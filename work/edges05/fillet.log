@@ -1,0 +1,40 @@
+== stub3_band_inner (step: stub face on -n side... check sign)
+ seg  4..16  L(-n side)=74.0  L(+n side)=60.6  10-90% width=4.89 px   profile: [72. 75. 76. 75. 75. 74. 74. 74. 74. 70. 66. 65. 64. 62. 61. 60. 61. 60.
+ 58.]
+ seg 16..28  L(-n side)=70.5  L(+n side)=59.6  10-90% width=4.79 px   profile: [68. 71. 70. 71. 70. 69. 70. 72. 72. 68. 65. 64. 63. 61. 60. 60. 60. 59.
+ 58.]
+ seg 28..40  L(-n side)=71.2  L(+n side)=59.2  10-90% width=4.15 px   profile: [51. 60. 68. 71. 70. 71. 71. 73. 74. 69. 64. 63. 62. 60. 60. 59. 59. 59.
+ 57.]
+ seg 40..52  L(-n side)=71.7  L(+n side)=57.7  10-90% width=4.11 px   profile: [40. 41. 45. 59. 69. 71. 72. 74. 74. 68. 63. 62. 61. 59. 58. 58. 57. 55.
+ 54.]
+ seg 52..64  L(-n side)=72.6  L(+n side)=53.3  10-90% width=5.46 px   profile: [35. 35. 38. 44. 56. 69. 73. 74. 73. 67. 61. 61. 60. 58. 57. 54. 53. 52.
+ 52.]
+ seg 64..76  L(-n side)=70.4  L(+n side)=52.0  10-90% width=4.90 px   profile: [34. 35. 36. 40. 45. 59. 70. 75. 74. 67. 61. 59. 58. 56. 53. 52. 52. 52.
+ 52.]
+ seg 76..88  L(-n side)=66.4  L(+n side)=51.6  10-90% width=4.42 px   profile: [33. 34. 38. 40. 44. 52. 66. 75. 75. 67. 61. 60. 58. 55. 53. 52. 52. 51.
+ 51.]
+== reference: stub outer edge (contour) and blade-4 ccw edge, 10-90 widths
+ stub outer 1235..1250: L 39 -> 73, 10-90% width 2.19 px
+ stub outer 1255..1270: L 34 -> 67, 10-90% width 3.18 px
+ blade4 ccw edge 1440..1460: L 40 -> 92, 10-90% width 1.63 px
+ blade4 ccw edge 1500..1520: L 39 -> 90, 10-90% width 1.20 px
+ blade0 ccw edge 2740..2760: L 53 -> 93, 10-90% width 1.42 px
+ hub far silhouette vs bench 250..270: L 59 -> 92, 10-90% width 1.54 px
+== root_line_blade4 (valley)
+ seg  2..12 (417,596): wall(-n)=79.9  valley=74.6  blade(+n)=83.3  FWHM=2.00 px   profile: [83. 82. 81. 80. 80. 80. 81. 81. 78. 75. 78. 80. 82. 83. 83. 84. 84. 84.
+ 84.]
+ seg 12..22 (425,602): wall(-n)=78.8  valley=77.4  blade(+n)=85.9  FWHM=1.50 px   profile: [81. 81. 80. 79. 78. 80. 81. 82. 81. 77. 82. 86. 85. 86. 86. 85. 83. 82.
+ 82.]
+ seg 22..32 (433,607): wall(-n)=78.8  valley=77.3  blade(+n)=83.3  FWHM=1.75 px   profile: [79. 78. 78. 78. 78. 80. 82. 81. 79. 77. 81. 86. 87. 87. 82. 79. 79. 80.
+ 81.]
+ seg 32..42 (442,612): wall(-n)=77.1  valley=76.9  blade(+n)=82.9  FWHM=1.50 px   profile: [77. 76. 76. 76. 77. 78. 79. 78. 77. 77. 80. 86. 86. 87. 81. 78. 77. 78.
+ 79.]
+ seg 42..52 (452,615): wall(-n)=76.8  valley=74.8  blade(+n)=84.7  FWHM=2.75 px   profile: [77. 75. 74. 75. 76. 77. 78. 77. 76. 75. 78. 83. 81. 85. 85. 83. 81. 80.
+ 79.]
+ seg 52..62 (462,618): wall(-n)=76.0  valley=75.3  blade(+n)=82.7  FWHM=1.75 px   profile: [75. 73. 73. 75. 76. 76. 76. 77. 76. 75. 80. 84. 84. 83. 82. 83. 84. 80.
+ 80.]
+ seg 62..72 (472,619): wall(-n)=73.1  valley=73.8  blade(+n)=83.9  FWHM=1.75 px   profile: [75. 73. 72. 73. 73. 74. 74. 74. 74. 74. 78. 82. 84. 83. 84. 84. 83. 82.
+ 81.]
+== stub band width (inner line -> outer contour): at ccw end 10.4, quartiles [4.1 5.6 9.6], at cw end 4.7 ; square end length 12.1 px
+== stub3_band_inner: image direction 138.2 deg (from +u toward +v), straight-line rms 2.21 px, max dev 4.74 px, length 96.3
+== root_line_blade4: image direction 22.1 deg (from +u toward +v), straight-line rms 2.34 px, max dev 4.83 px, length 75.6

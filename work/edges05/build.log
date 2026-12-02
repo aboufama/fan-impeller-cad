@@ -1,0 +1,22 @@
+hub_over_blade0_a        n=  22 sigma=0.02 contrast=  7.42  |g|=2.50  mean offset from ellipse (+ = toward hub) 0.28 px  (474,331)->(494,327)
+   blade 0: 22 of 132 px of the hub outline over the blade have a measurable step
+hub_over_blade5_a        n=  34 sigma=0.03 contrast= -5.22  |g|=2.82  mean offset from ellipse (+ = toward hub) -0.19 px  (362,521)->(356,489)
+hub_over_blade5_b        n=  15 sigma=0.01 contrast=  8.13  |g|=3.49  mean offset from ellipse (+ = toward hub) 0.19 px  (357,458)->(359,444)
+   blade 5: 49 of 99 px of the hub outline over the blade have a measurable step
+hub_over_blade1_a        n=  52 sigma=0.04 contrast= -4.40  |g|=2.11  mean offset from ellipse (+ = toward hub) -0.07 px  (574,342)->(614,372)
+   blade 1: 52 of 61 px of the hub outline over the blade have a measurable step
+root_line_blade4         n=  78 sigma=0.10 contrast=  3.95  R-L=  5.97
+patch_b4_top             n=  27 sigma=0.08 contrast=  2.28  R-L= -2.47
+patch_b4_right_end       n=   8 sigma=0.09 contrast= 13.41  R-L= 14.40
+wall_line_right_of_b4    n=  14 sigma=0.00 contrast= -2.19  R-L= -4.31
+wall_tick_right_of_b4    n=  12 sigma=0.07 contrast=  2.14  R-L= -0.98
+blade4_edge_over_wall    n=   8 sigma=0.01 contrast= 32.91  R-L= 34.07
+stub3_band_inner         n=  99 sigma=0.04 contrast=-11.64  R-L=-10.92
+stub3_square_end         n=  13 sigma=0.02 contrast= 22.45  R-L= 23.08
+patch_b3_left            n=  19 sigma=1.50 contrast= -1.06  R-L= -0.71
+wall_tick_b3             n=  11 sigma=0.02 contrast=  5.46  R-L=  0.20
+rim_band_blade1_300      n= 137 sigma=0.30 contrast= -2.67  R-L= -2.32
+rim_band_blade4_1414     n= 154 sigma=0.25 contrast= -1.71  R-L= -1.56
+rim_band_blade5_2098     n= 186 sigma=0.15 contrast= -2.62  R-L= -2.45
+rim_band_blade0_2724     n= 128 sigma=0.10 contrast= -3.22  R-L= -2.53
+rim_band_blade0_2882     n=  80 sigma=0.30 contrast= -1.70  R-L= -1.57

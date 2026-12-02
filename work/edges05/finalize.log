@@ -1,0 +1,52 @@
+{
+ "blade3": {
+  "source_polyline": "stub3_band_inner",
+  "ccw_high_end": {
+   "azimuth_fan_deg": 320.8,
+   "depth_below_top_of_wall_circle_mm": 8.7,
+   "depth_fraction_of_wall_height": 0.32
+  },
+  "cw_end_of_measured_part": {
+   "azimuth_fan_deg": 283.8,
+   "depth_below_top_of_wall_circle_mm": 31.0
+  },
+  "depth_gradient_mm_per_deg": 0.567,
+  "inclination_to_plane_normal_to_axis_deg": 40.1,
+  "azimuth_where_fitted_line_reaches_bottom_rim_deg": 288.0,
+  "azimuth_span_ccw_end_to_rim_deg": 32.8
+ },
+ "blade4": {
+  "source_polyline": "root_line_blade4",
+  "ccw_high_end": {
+   "azimuth_fan_deg": 260.2,
+   "depth_below_top_of_wall_circle_mm": 10.7,
+   "depth_fraction_of_wall_height": 0.39
+  },
+  "cw_end_of_measured_part": {
+   "azimuth_fan_deg": 241.5,
+   "depth_below_top_of_wall_circle_mm": 23.4
+  },
+  "depth_gradient_mm_per_deg": 0.667,
+  "inclination_to_plane_normal_to_axis_deg": 44.7,
+  "azimuth_where_fitted_line_reaches_bottom_rim_deg": 234.4,
+  "azimuth_span_ccw_end_to_rim_deg": 25.8
+ },
+ "pattern_check": {
+  "ccw_root_end_azimuth_blade3_minus_blade4_deg": 60.6,
+  "axial_witness_line_azimuth_deg": {
+   "near_blade3": 328.4,
+   "near_blade4": 268.2,
+   "difference": 60.3
+  },
+  "witness_line_offset_ccw_of_root_end_deg": {
+   "blade3": 7.6,
+   "blade4": 8.0
+  }
+ },
+ "assumptions": "baseline pose of scene05 (f = 1.0 x H, R_out = 38.64 mm, top-of-wall circle at z = -3.97 mm, bottom rim at z = -31.28 mm -> wall height 27.3 mm below that circle); points assumed ON the cylinder R_out. The near-side wall is strongly foreshortened (about 0.5-0.7 px per mm of height), so +-1 px = +-1.5..2 mm and the wall height itself ranges 21.5..29.6 mm over f = 0.7..1.4 x H: treat depths as +-3.5 mm and prefer the depth FRACTIONS and azimuths."
+}
+hub_over_blade0_a 22 {'mean': -0.28, 'rms': 0.3, 'min': -0.42, 'max': -0.09, 'note': 'signed distance from the fitted ellipse (+ = outside)'}
+hub_over_blade5_a 34 {'mean': 0.19, 'rms': 0.21, 'min': 0.07, 'max': 0.46, 'note': 'signed distance from the fitted ellipse (+ = outside)'}
+hub_over_blade5_b 15 {'mean': -0.19, 'rms': 0.2, 'min': -0.32, 'max': -0.05, 'note': 'signed distance from the fitted ellipse (+ = outside)'}
+hub_over_blade1_a 52 {'mean': 0.06, 'rms': 0.21, 'min': -0.22, 'max': 0.5, 'note': 'signed distance from the fitted ellipse (+ = outside)'}
+polylines 23 distractors 278

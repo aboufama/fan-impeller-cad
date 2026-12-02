@@ -1,0 +1,33 @@
+polylines 17 silhouette refs 6 distractors 277 (auto chains 226, specks 29)
+hub_over_blade0_a          hub_over_blade  b0 n= 22 len=  20.9 contrast= 7.42 sigma=0.50 conf=0.70 
+hub_over_blade5_a          hub_over_blade  b5 n= 34 len=  33.1 contrast= 5.22 sigma=0.50 conf=0.73 
+hub_over_blade5_b          hub_over_blade  b5 n= 15 len=  14.0 contrast= 8.13 sigma=0.50 conf=0.80 
+hub_over_blade1_a          hub_over_blade  b1 n= 52 len=  50.9 contrast= 4.40 sigma=0.50 conf=0.66 
+root_line_blade4           root_line       b4 n= 78 len=  77.5 contrast= 3.95 sigma=0.80 conf=0.70 
+     az [227.6, 227.6, 227.6, 227.6, 227.6, 227.6, 227.6, 233.8, 236.9, 239.2, 241.5, 244.3, 246.4, 248.2, 250.3, 252.4, 254.5, 256.6, 258.5, 260.2]
+     depth [15.61, 19.8, 24.09, 28.46, 32.92, 37.47, 42.09, 30.38, 26.68, 24.97, 23.4, 20.09, 18.69, 18.41, 16.85, 15.47, 13.99, 12.28, 10.85, 10.69]
+     ok [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+wall_line_right_of_b4      other           b4 n= 14 len=  13.1 contrast= 2.19 sigma=0.50 conf=0.45 
+     az [261.2, 263.0, 264.8, 266.7]
+     depth [12.28, 11.39, 10.74, 9.04]
+     ok [1, 1, 1, 1]
+wall_tick_right_of_b4      other           b4 n= 12 len=  11.3 contrast= 2.14 sigma=0.50 conf=0.50 
+     az [267.2, 267.5, 267.9, 268.1, 268.3, 268.3, 268.4, 268.4, 268.4, 268.5, 268.5, 268.5]
+     depth [10.13, 10.35, 10.69, 11.33, 12.32, 13.52, 14.78, 16.08, 17.41, 18.74, 20.07, 21.39]
+     ok [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+blade4_edge_over_wall      blade_over_hub  b4 n=  8 len=   7.0 contrast=32.91 sigma=0.50 conf=0.60 
+stub3_band_inner           cut_scar        b3 n= 99 len=  97.6 contrast=11.64 sigma=0.60 conf=0.75 
+     az [320.8, 319.3, 317.9, 316.5, 315.1, 313.7, 312.2, 310.8, 309.3, 307.8, 306.3, 304.8, 303.3, 301.7, 300.2, 298.6, 297.0, 295.4, 293.8, 292.2, 290.6, 288.9, 287.2, 285.6, 283.8]
+     depth [8.71, 9.44, 10.17, 10.82, 11.78, 12.92, 13.81, 14.78, 15.55, 16.26, 17.12, 18.08, 18.85, 19.42, 20.05, 20.96, 21.9, 22.58, 23.45, 24.47, 25.5, 26.7, 27.6, 28.78, 30.98]
+     ok [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+stub3_square_end           cut_scar        b3 n= 13 len=  12.1 contrast=22.45 sigma=0.60 conf=0.70 
+patch_b3_left              other           b3 n= 19 len=  17.5 contrast= 1.06 sigma=1.50 conf=0.25 
+wall_tick_b3               other           b3 n= 11 len=   9.5 contrast= 5.46 sigma=0.50 conf=0.60 
+     az [328.0, 328.1, 328.2, 328.3, 328.4, 328.5, 328.5, 328.6, 328.7, 328.7, 328.8]
+     depth [10.22, 11.64, 13.07, 14.5, 15.91, 17.31, 18.71, 20.12, 21.53, 22.95, 24.41]
+     ok [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+rim_band_blade1_300        rim_face        b1 n=127 len= 126.0 contrast= 2.75 sigma=0.80 conf=0.50 5.76
+rim_band_blade4_1414       rim_face        b4 n=154 len= 152.9 contrast= 1.71 sigma=0.80 conf=0.55 7.2
+rim_band_blade5_2098       rim_face        b5 n=186 len= 184.7 contrast= 2.62 sigma=0.80 conf=0.60 6.9
+rim_band_blade0_2724       rim_face        b0 n=128 len= 127.3 contrast= 3.22 sigma=0.80 conf=0.60 4.72
+rim_band_blade0_2882       rim_face        b0 n= 80 len=  79.2 contrast= 1.70 sigma=0.80 conf=0.40 4.86
