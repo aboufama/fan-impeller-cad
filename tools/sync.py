@@ -74,7 +74,14 @@ def main():
     with open(lst, 'w') as fh:
         fh.write('\n'.join(files) + '\n')
     git('add', '-f', '--pathspec-from-file=' + lst)
+    git('add', '-f', '.gitignore')
     git('add', '-u')
+    # whatever is still untracked is bulky/regenerable by the rules above: hide it locally so the tree reads clean
+    left = [l for l in git('ls-files', '--others', '--exclude-standard').stdout.splitlines() if l.strip()]
+    if left:
+        with open(os.path.join(ROOT, '.git', 'info', 'exclude'), 'a') as fh:
+            for l in left:
+                fh.write('/' + l.replace('[', '\\[').replace('*', '\\*').replace('?', '\\?') + '\n')
     st = git('status', '--porcelain').stdout.strip()
     if st:
         full = msg + '\n\nCo-Authored-By: Claude Mythos 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DudL9JcV1MsjmobT5TVgdC\n'

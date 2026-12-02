@@ -1,0 +1,12 @@
+# ~1 GB of regenerable debug crops live in this tree. Everything bulky is ignored by default;
+# tools/sync.py force-adds the essential images (photos, masks, selected overlays, video views).
+__pycache__/
+*.pyc
+*.npy
+*.pkl
+*.png
+video/frames/
+harness/dbg/
+harness/_build/
+model/_scratch/
+workflows/.watch_seen

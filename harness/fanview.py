@@ -579,7 +579,7 @@ def render_shaded(tris, cam, size, light=(-0.35, -0.5, -0.8)):
     return {"depth": zb, "normals": nm, "shade": shade, "id": idm, "mask": fg}
 
 
-def model_edges(depth, normals, mm_per_px=None, crease_deg=35.0):
+def model_edges(depth, normals, mm_per_px=None, crease_deg=35.0, border=False):
     """Label visible model edges: uint8 map, 1 = outer silhouette, 2 = occlusion (depth jump),
     3 = crease (normal jump).  `mm_per_px` (Zc/f) scales the depth-jump threshold."""
     fg = np.isfinite(depth)
@@ -610,10 +610,11 @@ def model_edges(depth, normals, mm_per_px=None, crease_deg=35.0):
         crs[a] |= both & ~jump & (dot < cosc)
         sil[a] |= fg[a] & ~fg[b]
         sil[b] |= fg[b] & ~fg[a]
-    sil[0, :] |= fg[0, :]
-    sil[-1, :] |= fg[-1, :]
-    sil[:, 0] |= fg[:, 0]
-    sil[:, -1] |= fg[:, -1]
+    if border:  # treat the image border as background (off by default: wrong for crops / tiles)
+        sil[0, :] |= fg[0, :]
+        sil[-1, :] |= fg[-1, :]
+        sil[:, 0] |= fg[:, 0]
+        sil[:, -1] |= fg[:, -1]
     out[crs] = 3
     out[occ] = 2
     out[sil] = 1
