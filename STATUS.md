@@ -1,6 +1,6 @@
 # Stage status
 
-Generated 2026-12-02 19:57 UTC by `tools/status.py` from the files on disk. "partial" or "in progress" stages may have had an agent running when this was written; re-run the stage if its deliverable never appeared (see HANDOFF.md §6).
+Generated 2026-12-02 19:58 UTC by `tools/status.py` from the files on disk. "partial" or "in progress" stages may have had an agent running when this was written; re-run the stage if its deliverable never appeared (see HANDOFF.md §6).
 
 | Stage | State | Missing deliverables |
 |---|---|---|
@@ -29,7 +29,7 @@ Generated 2026-12-02 19:57 UTC by `tools/status.py` from the files on disk. "par
 | Interior edges photo 05 | done |  |
 | Harness built | done |  |
 | Harness adversarially tested | not started / in progress | harness/tests |
-| Geometry kernel built | partial | model/README.md, model/default/params.json |
+| Geometry kernel built | partial | model/README.md |
 | Geometry kernel adversarially tested | not started / in progress | model/tests/review_* |
 | Master spec | not started / in progress | measurements.json, MEASUREMENTS.md |
 | Fit A (measurement-first) | not started / in progress | fit/A/params.json, fit/A/fit_report.json |

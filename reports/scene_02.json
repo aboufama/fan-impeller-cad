@@ -1,0 +1,203 @@
+{
+ "label": "scene:02",
+ "report": {
+  "summary": "All 11 deliverables for photo 02 are written to /home/user/fan-cad/work/scene02/ and every fit was checked on zoomed overlays. Three things matter most for the fitting stage: the 1:30 blade is not intact, the hub circles and side-wall lines pin the camera well and point to f \u2248 1.0 \u00d7 image height, and the mm scale rests on a strip pitch with real scatter.\n\n**Masks and contour.** `mask_fan.png` comes from a colour segmentation refined to the Lab gradient maximum along the normal. Bright plastic/bench edges sit within about 0.3 px; shaded plastic (lower hub wall, stub) is good to about 1\u20131.5 px. `mask_ignore.png` (8174 px) covers the blade-3 root sliver, the right-hand wall silhouette where blade 2 was cut, the kerf wedge and saw-marked root corner of blade 1, and a few low-contrast contour points.\n\n**Hub.** Two full-circle fits (recess floor edge, boss base) agree on orientation \u221218.5\u00b0 and axis ratio 0.894, each with rms 0.18\u20130.19 px. Partial arcs were fitted with that shape fixed.\n- The annular face steps DOWN about 1.8 mm into a recess with a sloping wall.\n- A conical boss rises UP from the recess floor; its flat top is about 2 mm ABOVE the annular face.\n- The bore is about 6 mm and looks D-shaped (flat toward the camera), low confidence.\n- Three dimples sit on the recess floor at r \u2248 21 mm, 120\u00b0 apart.\n- `shoulder_inner` is not measurable as an edge (reported null). The recess top edge is measured only on the far half; its near half is extrapolated.\n\n**Camera.** The two hub side-wall silhouette lines converge downward by 25.6\u00b0. In a perspective fit of the coaxial circles, their intersection matches the axis vanishing point at f = 1.0 H (plausible range 0.9\u20131.15 H). This assumes a straight cylindrical wall.\n\n**Blades.** Positions 0, 1, 4, 5 are present; 2 and 3 are removed. Root lines descend clockwise seen from +Z, so each blade's counter-clockwise edge is the high one. The 1:30 blade's lower root corner is cut free by a saw kerf about 39 px long and 8 px wide at its open end.\n\n**Strips.** The seven strips were separated by tracing the six inked cut bands. Cut pitch is 34.3, 35.4, 32.0, 34.8 and 41.0 px for strips 2\u20136; the regression slope is 35.0 px per 10 mm.\n\n**Scale (f = 1.0 H, values at 0.7 / 1.4 H in brackets).**\n- Hub outer diameter: 78.7 mm (81.6 / 76.3)\n- Fan tip diameter: about 212 mm (219 / 205)\n- Loose blade: 66.4 mm long, 60.7 mm wide, 38.2 mm root chord\n\nScale uncertainty is about 2.5 % (1\u03c3) on top of the focal-length spread.\n\nScripts are kept in the same directory; `final_masks.py`, `final_hub.py`, `final_rest.py`, `final_scale.py` and `final_scene.py` regenerate the outputs from the intermediate `.npy` files.",
+  "files": [
+   "/home/user/fan-cad/work/scene02/mask_fan.png",
+   "/home/user/fan-cad/work/scene02/mask_ignore.png",
+   "/home/user/fan-cad/work/scene02/contour_fan.json",
+   "/home/user/fan-cad/work/scene02/hub.json",
+   "/home/user/fan-cad/work/scene02/hub_edges.npz",
+   "/home/user/fan-cad/work/scene02/blades.json",
+   "/home/user/fan-cad/work/scene02/loose_blade.json",
+   "/home/user/fan-cad/work/scene02/mask_loose_blade.png",
+   "/home/user/fan-cad/work/scene02/strips.json",
+   "/home/user/fan-cad/work/scene02/strips_label.png",
+   "/home/user/fan-cad/work/scene02/stub.json",
+   "/home/user/fan-cad/work/scene02/scale.json",
+   "/home/user/fan-cad/work/scene02/loose_blade_outline_mm.json",
+   "/home/user/fan-cad/work/scene02/strips_outline_mm.json",
+   "/home/user/fan-cad/work/scene02/scene.json",
+   "/home/user/fan-cad/work/scene02/ignore_polys.json",
+   "/home/user/fan-cad/work/scene02/overlay_all_2x.png",
+   "/home/user/fan-cad/work/scene02/overlay_mask_fan_2x.png",
+   "/home/user/fan-cad/work/scene02/overlay_hub_ellipses_4x.png",
+   "/home/user/fan-cad/work/scene02/overlay_boss_bore_10x.png",
+   "/home/user/fan-cad/work/scene02/overlay_strips_4x.png",
+   "/home/user/fan-cad/work/scene02/overlay_loose_blade_4x.png",
+   "/home/user/fan-cad/work/scene02/overlay_stub_6x.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_76_104.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_281_104.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_486_104.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_76_309.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_281_309.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_486_309.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_76_514.png",
+   "/home/user/fan-cad/work/scene02/overlay_fan_tile_281_514.png",
+   "/home/user/fan-cad/work/scene02/lib.py",
+   "/home/user/fan-cad/work/scene02/pose.py",
+   "/home/user/fan-cad/work/scene02/final_masks.py",
+   "/home/user/fan-cad/work/scene02/final_hub.py",
+   "/home/user/fan-cad/work/scene02/final_rest.py",
+   "/home/user/fan-cad/work/scene02/final_scale.py",
+   "/home/user/fan-cad/work/scene02/final_scene.py"
+  ],
+  "key_values": [
+   {
+    "name": "image_size_px",
+    "value": "800 x 1124",
+    "note": "principal point assumed at (399.5, 561.5)"
+   },
+   {
+    "name": "mask_fan_area_px",
+    "value": "138253",
+    "note": "contour_fan.json has 2445 points, clockwise, 1 px spacing, starting at the top of blade 0; mask_ignore is 8174 px"
+   },
+   {
+    "name": "hub_common_orientation",
+    "value": "theta = -18.53 deg, b/a = 0.8938, tilt = 26.6 deg from axis ratio",
+    "note": "mean of the two free full-circle fits; perspective fit at f = 1.0 H gives 28.5 deg between the axis and the view ray to the hub"
+   },
+   {
+    "name": "projected_plus_Z_screen_direction",
+    "value": "(-0.318, -0.948)",
+    "note": "higher features are displaced up and slightly left"
+   },
+   {
+    "name": "recess_top_edge_ellipse",
+    "value": "cx 395.18, cy 356.18, a 90.86, b 81.21, theta -18.53",
+    "note": "z = 0 plane and hub centre used for blade tips; 330 points, rms 0.19 px, 185 deg (far half only), confidence 0.8"
+   },
+   {
+    "name": "recess_floor_edge_ellipse",
+    "value": "cx 395.77, cy 358.46, a 84.19, b 75.03, theta -18.82",
+    "note": "free fit, 697 points, rms 0.18 px, 360 deg, confidence 0.95; the thin floor line is the same circle"
+   },
+   {
+    "name": "boss_base_ellipse",
+    "value": "cx 395.35, cy 357.74, a 48.09, b 43.11, theta -18.24",
+    "note": "free fit, 701 points, rms 0.19 px, 360 deg, confidence 0.95"
+   },
+   {
+    "name": "boss_top_edge_ellipse",
+    "value": "cx 393.64, cy 351.14, a 40.35, b 36.07, theta -18.53",
+    "note": "constrained fit, 424 points, rms 0.26 px, 225 deg, confidence 0.8"
+   },
+   {
+    "name": "wall_silhouette_far_ellipse",
+    "value": "cx 397.00, cy 361.42, a 128.10, b 114.49, theta -18.53",
+    "note": "constrained fit, 118 contour points, rms 0.09 px, only 65 deg of arc; free fit gives 396.58, 359.80, 127.43, 112.77, -18.23"
+   },
+   {
+    "name": "wall_bottom_rim_ellipse",
+    "value": "cx 408.79, cy 401.10, a 114.88, b 102.68, theta -18.53",
+    "note": "confidence 0.4: 60 deg of arc, rms 0.46 px, right-hand arc borders the blade-2 cut zone"
+   },
+   {
+    "name": "bore_ellipse",
+    "value": "cx 393.56, cy 351.11, a 9.96, b 8.91; flat chord (387.0,356.2)-(401.1,354.1)",
+    "note": "D-shaped dark region, far arc fitted (36 points), confidence 0.5; probably a through hole"
+   },
+   {
+    "name": "dimples_px",
+    "value": "(369.8,304.1), (463.3,361.1), (352.9,409.6)",
+    "note": "on the recess floor; r about 21 mm, azimuths 113, -8, -127 deg in the fan frame"
+   },
+   {
+    "name": "side_wall_tangent_lines",
+    "value": "left through (294.76,441.08) at -119.05 deg, rms 0.37 px; right through (524.03,381.50) at -93.41 deg, rms 0.23 px; intersection (555.6, 910.7)",
+    "note": "right line lies in the blade-2 cut zone, confidence 0.45"
+   },
+   {
+    "name": "focal_length_hint",
+    "value": "f = 1.0 x image height (range 0.9-1.15)",
+    "note": "silhouette-line misfit to the axis vanishing point is +0.04 / +0.22 deg at 1.0 H; assumes a straight cylindrical wall"
+   },
+   {
+    "name": "axis_vanishing_point_f1.0",
+    "value": "(553, 908)",
+    "note": "also the camera nadir on the bench; the camera is almost directly above the loose blade"
+   },
+   {
+    "name": "blade_tip_points_px",
+    "value": "0: (305.06,117.77); 1: (667.72,200.90); 4: (165.16,614.45); 5: (84.51,369.72)",
+    "note": "positions 2 and 3 removed; tip = contour point farthest from (395.18,356.18)"
+   },
+   {
+    "name": "blade_junctions_px",
+    "value": "0: (300.64,291.24) and (399.14,245.30); 1: (468.21,260.53) and free corner (534.87,354.96); 4: (364.31,499.34) and (310.26,468.74); 5: (279.82,413.76) and (272.88,343.41)",
+    "note": "contour index ranges: blade 0 2187-166 (wraps), blade 1 238-719, blade 4 1059-1588, blade 5 1652-2127"
+   },
+   {
+    "name": "strip_cut_pitch_px",
+    "value": "34.25, 35.39, 32.02, 34.82, 41.01 (strips 2-6); mean 35.50, sd 3.34; regression slope 35.03 px per cut",
+    "note": "perpendicular distance between ink-band centrelines; strip 6 is about 20 % wider than the rest"
+   },
+   {
+    "name": "px_per_mm_at_strips",
+    "value": "3.50 in the image (regression); rectified at f = 1.0 H: 3.28 along u, 3.53 along v",
+    "note": "hub top plane at f = 1.0 H: 3.23 along u, 2.95 along v"
+   },
+   {
+    "name": "ink_band_width_px",
+    "value": "medians 3.2, 3.8, 5.9, 4.3, 5.0, 3.2 (mean 4.3 px, about 1.2 mm)",
+    "note": "kerf, ink margin and shadow cannot be separated; kerf loss is at most about 1.2 mm per cut"
+   },
+   {
+    "name": "hub_outer_diameter_mm",
+    "value": "78.7 (81.6 at f = 0.7 H, 76.3 at f = 1.4 H)",
+    "note": "from the far silhouette circle"
+   },
+   {
+    "name": "hub_feature_diameters_mm_f1.0",
+    "value": "recess top 55.6, recess floor 51.7, boss base 29.7, boss top 24.5, bore 6.0",
+    "note": "all change by about +3.7 / -3.1 % over f = 0.7-1.4 H"
+   },
+   {
+    "name": "hub_heights_mm_f1.0",
+    "value": "recess floor -1.80, boss base -2.04, boss top +2.05, far silhouette circle -2.16, bottom rim -26.4 to -29.8",
+    "note": "about +-0.4 mm except the rim; shoulder round-over about 4.2 mm if circular"
+   },
+   {
+    "name": "fan_tip_circle_mm",
+    "value": "radius 106.0 at z = -13.1 mm, diameter 212.0 (219.3 at f = 0.7 H, 205.4 at f = 1.4 H)",
+    "note": "tip height chosen so blades 0, 4, 5 agree (spread 1.9 mm); with tips at mid-wall height the diameter is 213.8"
+   },
+   {
+    "name": "loose_blade_px",
+    "value": "tip (408.95,779.54); root corners (506.43,1017.41) and (369.74,1021.65); length 241.75, root chord 136.76, max width 209.75",
+    "note": "sawn root edge is contour indices 318-467 and rises 9.95 px toward the tip"
+   },
+   {
+    "name": "loose_blade_mm_f1.0",
+    "value": "length 66.4 (65.6 / 67.2), max width 60.7 (62.0 / 59.6), root chord 38.2; widths at 10-60 mm from tip: 45.1, 57.7, 60.2, 56.5, 51.0, 43.9",
+    "note": "length is root-chord midpoint to tip; 63.8 to the deepest point of the root cut"
+   },
+   {
+    "name": "strips_mm_f1.0",
+    "value": "widths: cap 6.2, then 9.9, 10.2, 9.1, 9.7, 11.2, root piece 8.6; root-side cut chords: 34.7, 58.1, 62.3, 59.3, 53.4, 43.1, 37.2",
+    "note": "plan-view chord lengths, not arc lengths; tip-to-root sum 65.4 mm"
+   },
+   {
+    "name": "handwriting_candidates",
+    "value": "about 11 mm: recess floor ring width 11.0 mm, annular rim width 11.6 mm; 1.1 mm: no hub feature",
+    "note": "1.1 mm would be plausible as blade thickness, which this photo cannot show"
+   }
+  ],
+  "concerns": [
+   "Blade 1 (1:30) is not intact: its lower root corner at (534.9,355.0) is cut free by a saw kerf wedge with its apex near (521,318). Whether it is still attached along the hidden part of its root cannot be decided from this photo; photo 05 shows the gap along the whole exposed root. Down-weight or exclude this blade in pose and shape fitting.",
+   "The mm scale assumes the laid-out strips keep the original 10 mm cut pitch (gap = kerf). Pitches scatter by 0.75 mm sd and strip 6 is about 20 % wide. The only cross-check is that the strip stack (65.4 mm) matches the uncut blade (63.8-66.4 mm). Overall scale uncertainty is about 2.5 % (1 sigma).",
+   "Hub and fan dimensions change by +3.7 / -3.1 % between f = 0.7 H and 1.4 H. The f = 1.0 H hint depends on the hub wall being a straight cylinder and on the right silhouette line, which lies in the blade-2 cut zone.",
+   "wall_bottom_rim is weak (60 deg of arc, confidence 0.4), so rim height is only known as -26 to -30 mm. The bench plane was placed at the rim, assuming the hub stands on its open rim with its top face parallel to the bench.",
+   "shoulder_inner could not be measured: there is no edge between the flat annular face and the rounded shoulder. The near half of recess_top_edge is extrapolated, because the near step wall is as bright as the annular face.",
+   "The D-shape of the bore and its flat position rest on a 20 px wide dark blob (confidence 0.5). bore_outer_ring is a faint, noisy feature (confidence 0.25).",
+   "The briefing says the strips are laid out with small gaps. In this photo they abut or slightly overlap and are separated only by inked cut bands 3-6 px wide, so true sawn edges are known to about +-2 px and gap versus kerf cannot be separated.",
+   "The blade-2 cut left no resolvable stub; only candidate scar features are reported. The blade-3 sliver polylines, the blade-4 root line, the wedge polygon and the wall outline marks are manual readings from 8-14x zooms (+-1 to 1.5 px).",
+   "The kerf wedge beside blade 1 is included in mask_fan (it is grey, low-chroma, read as cut plastic in shadow) and covered by mask_ignore. If it is really shadowed bench, the silhouette there is wrong by up to 8 px.",
+   "The highlight lines on the blades and loose blade are specular or shading ridges, not creases, and depend on lighting (confidence 0.3-0.4).",
+   "That the visible +Z face is the convex side, and that the loose blade lies convex (+Z) face up, is inferred from shading and how the strips lie (confidence about 0.55-0.6). The close-up photos should confirm it.",
+   "The strips and loose blade stand 0-8 mm above the bench. Rectified outlines assume a plane 3 mm above it, so plan positions can be off by about 1 mm per 3 mm of height error near the strips; widths and pitches are robust.",
+   "The image shows 8x8 block artefacts and chroma blur, like a re-compressed video frame. Edges of shaded plastic (lower hub wall, stub) are only good to about 1-1.5 px."
+  ]
+ }
+}

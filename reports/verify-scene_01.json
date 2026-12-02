@@ -1,0 +1,193 @@
+{
+ "label": "verify-scene:01",
+ "report": {
+  "summary": "Adversarial verification of /home/user/fan-cad/work/scene01 (photo 01) is complete; verify_report.json was written last, so the directory is final.\n\n**Mask and contour (priority 1): no errors found, left unchanged.**\n- I inspected 18 boundary tiles at 5x covering the whole outline, plus 16 targeted crops at 7-16x and straightened-boundary strips.\n- No shadow is included, no shaded plastic excluded, no clutter leaks in, and there are no holes or wrongly bridged gaps.\n- Independent sub-pixel gradient-maximum edges along the normals agree with the contour: 0.00 \u00b1 0.20 px in sRGB values, -0.10 \u00b1 0.24 px in linear light (negative = mask marginally too large). That is about 0.03 mm, so I did not correct it.\n- On 24% of the outline (camera-facing low blade edges) the edge is a soft two-step transition. The contour correctly follows the outer boundary of the plastic there, but only to about \u00b11 px.\n- mask_ignore is minimal and sufficient.\n\n**Hub ellipses (priority 2): one real identification error, fixed.**\n- The thin dark line the author split into \"recess_top_edge (near side)\" and \"recess_floor_edge (far side)\" is a single circle. One ellipse fits it to 0.26 px rms over 354\u00b0. It is the recess floor edge.\n- The recess top edge is the outer boundary of the grey wall band, which is still about 5 px wide at both lateral extremes. So the recess wall is sloped, not vertical.\n- Consequence: recess depth is about 1.85 mm (was 2.9), top diameter 54.5 mm, floor diameter 51.8 mm.\n- Axis ratios and orientations are now consistent across the hub ellipses (0.882-0.890, about -4\u00b0 to -5\u00b0); before they were 0.91 / 0.89 / 0.956.\n- Bore: the D-shape with the flat on screen-left is confirmed, but the author's ellipse was too small. Rim diameter is 6.0 mm (was 5.0), 4.5 mm across the flat.\n- boss_base and the two soft shoulder features were re-fitted with the corrected shape; model projections were replaced.\n- boss_top_edge and wall_silhouette_far are confirmed to better than 0.1 px and 0.6 px rms respectively. Step directions are confirmed: recess down, boss up.\n\n**Ruler, blades, scale: confirmed.**\n- Ruler: inch labels, tick positions, zero and 6-inch ends agree with my own profile detection and projective fits to within 0.5 px.\n- Blades: count, indexing, tips, junctions, root attachments and marker lines are all correct.\n- Hub outer diameter re-derived with my own implementation: 78.5 mm (76.9-79.9 over f = 1000-1123 px and 0-10 mm of hub lift), matching scale.json.\n- The fan axis is tilted 3-5\u00b0 from the rule-plane normal, as the author found.\n\n**Changes made** (originals kept as *.orig, no keys removed, replaced atomically):\n- hub.json and hub_edges.npz: recess_top_edge, recess_floor_edge, boss_base, shoulder_inner, shoulder_highlight_near, bore, model_projected_ellipses, step_directions, omitted.floor_line; added a verification block.\n- scale.json: best_estimate values for recess, boss, bore, wall height, tip circle; handwriting candidates; added verification and a tip-circle recheck.\n- scene.json: ellipse centres, tilt, projected +Z direction, notes.\n- overlay_hub_4x*.png and overlay_bore_16x.png regenerated.\n- Added verify_contour_quality.json with per-point edge offsets and suggested sigma for the silhouette fit.",
+  "files": [
+   "/home/user/fan-cad/work/scene01/verify_report.json",
+   "/home/user/fan-cad/work/scene01/hub.json",
+   "/home/user/fan-cad/work/scene01/hub.json.orig",
+   "/home/user/fan-cad/work/scene01/hub_edges.npz",
+   "/home/user/fan-cad/work/scene01/hub_edges.npz.orig",
+   "/home/user/fan-cad/work/scene01/scale.json",
+   "/home/user/fan-cad/work/scene01/scale.json.orig",
+   "/home/user/fan-cad/work/scene01/scene.json",
+   "/home/user/fan-cad/work/scene01/scene.json.orig",
+   "/home/user/fan-cad/work/scene01/verify_contour_quality.json",
+   "/home/user/fan-cad/work/scene01/verify_scale_grid.json",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x.png",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x_top.png",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x_bottom.png",
+   "/home/user/fan-cad/work/scene01/overlay_bore_16x.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/final_recess_6x.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/ell5_straight.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/ell6_pts.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/bore_enh.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/dplot_orig.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/ruler_edges.png",
+   "/home/user/fan-cad/work/scene01/verify_tiles/blades_overview.png",
+   "/home/user/fan-cad/work/scene01/verify_common.py",
+   "/home/user/fan-cad/work/scene01/verify_tiles.py",
+   "/home/user/fan-cad/work/scene01/verify_edge.py",
+   "/home/user/fan-cad/work/scene01/verify_outer.py",
+   "/home/user/fan-cad/work/scene01/verify_ell.py",
+   "/home/user/fan-cad/work/scene01/verify_ell4.py",
+   "/home/user/fan-cad/work/scene01/verify_ell5.py",
+   "/home/user/fan-cad/work/scene01/verify_ell6.py",
+   "/home/user/fan-cad/work/scene01/verify_ell7.py",
+   "/home/user/fan-cad/work/scene01/verify_ruler.py",
+   "/home/user/fan-cad/work/scene01/verify_scale.py",
+   "/home/user/fan-cad/work/scene01/verify_apply_hub.py",
+   "/home/user/fan-cad/work/scene01/verify_apply_scale.py",
+   "/home/user/fan-cad/work/scene01/verify_overlays.py",
+   "/home/user/fan-cad/work/scene01/verify_finish.py",
+   "/home/user/fan-cad/work/scene01/verify_report_write.py"
+  ],
+  "key_values": [
+   {
+    "name": "mask_bias_px_mean",
+    "value": "-0.101",
+    "note": "Independent gradient-max edge (linear light) minus contour along the outward normal; negative = mask slightly too large. Same estimator in sRGB values: -0.003. Not corrected."
+   },
+   {
+    "name": "mask_bias_px_std",
+    "value": "0.242",
+    "note": "n = 3268 contour points (sRGB-space std 0.198); contour jitter 0.09 px rms"
+   },
+   {
+    "name": "mask_contour_verdict",
+    "value": "ok, unchanged",
+    "note": "mask_fan.png, contour_fan.json (3513 points) and mask_ignore.png are byte-identical to the author's; per-point sigma in verify_contour_quality.json"
+   },
+   {
+    "name": "two_step_soft_edge_fraction",
+    "value": "0.24",
+    "note": "Contour index runs 1957-2037, 2439-2595, 2949-3187, 3423-3497 and shorter ones: outline correct but only to about \u00b11 px"
+   },
+   {
+    "name": "recess_floor_edge_ellipse",
+    "value": "cx 480.52, cy 592.45, a 89.82, b 79.19, theta -5.22",
+    "note": "FIXED (was 480.53, 596.54, 91.68, 83.43, -9.45). Thin dark line as one free ellipse, 0.26 px rms over 354\u00b0, confidence 0.9"
+   },
+   {
+    "name": "recess_top_edge_ellipse",
+    "value": "cx 480.69, cy 589.86, a 95.04, b 83.78, theta -5.22",
+    "note": "FIXED (was 481.02, 588.89, 91.02, 82.83, -9.45). Outer boundary of the wall band, shape-constrained, rms 0.66 px; near side extrapolated, \u00b11 px"
+   },
+   {
+    "name": "boss_top_edge_ellipse",
+    "value": "cx 479.91, cy 585.33, a 42.45, b 37.79, theta -3.98",
+    "note": "Confirmed: independent fit gives 479.92, 585.34, 42.48, 37.78, -3.53"
+   },
+   {
+    "name": "boss_base_ellipse",
+    "value": "cx 477.84, cy 592.03, a 51.92, b 45.97, theta -4.37",
+    "note": "Re-fitted with the corrected common shape (was 477.48, 589.04, 53.49, 48.67, -9.45); soft, \u00b12 px"
+   },
+   {
+    "name": "bore_ellipse",
+    "value": "cx 479.71, cy 585.12, a 10.17, b 9.01, theta -4.37",
+    "note": "FIXED (was 481.16, 585.27, 8.73, 8.34, -21.7). D-shape, flat on screen-left, flat 4.84 px inside the ellipse"
+   },
+   {
+    "name": "wall_silhouette_far_ellipse",
+    "value": "cx 482.86, cy 591.68, a 132.41, b 115.93, theta 0.89",
+    "note": "Confirmed: 331 independently traced points lie on it at 0.62 px rms. It is an envelope, not a single circle"
+   },
+   {
+    "name": "projected_fan_origin_px",
+    "value": "(480.37, 587.46)",
+    "note": "From my hub model at f = 1123 px, \u00b11.5 px. Not equal to any ellipse centre. Projected +Z direction is (-0.133, -0.991)"
+   },
+   {
+    "name": "hub_outer_diameter_mm",
+    "value": "78.5 \u00b1 2.0",
+    "note": "Independent re-derivation: 76.9-79.9 (f 1000-1123, hub lift 0-10 mm, axis free). About +0.35 mm per +100 px of f, -0.26 mm per mm of hub lift"
+   },
+   {
+    "name": "recess_step_depth_mm",
+    "value": "1.85 \u00b1 0.45",
+    "note": "Was 2.9. Sloped wall with 1.36 mm radial run; cone versus fillet not resolved"
+   },
+   {
+    "name": "recess_top_edge_diameter_mm",
+    "value": "54.5 \u00b1 1.5",
+    "note": "Was 53.2, with a different feature meaning"
+   },
+   {
+    "name": "recess_floor_edge_diameter_mm",
+    "value": "51.8 \u00b1 1.3",
+    "note": "Was 52.5"
+   },
+   {
+    "name": "boss_top_edge_diameter_mm",
+    "value": "24.4 \u00b1 0.7",
+    "note": "Was 24.3 (confirmed)"
+   },
+   {
+    "name": "boss_top_above_annular_top_face_mm",
+    "value": "1.2 \u00b1 0.45",
+    "note": "Was 1.0. A candidate meaning for the '1.1 mm' handwriting, as is blade thickness of about 1 mm"
+   },
+   {
+    "name": "boss_height_above_recess_floor_mm",
+    "value": "3.0 \u00b1 0.5",
+    "note": "Was 3.9"
+   },
+   {
+    "name": "boss_base_diameter_mm",
+    "value": "30.5 \u00b1 1.5",
+    "note": "Was 29.2. The recess-floor ring is then 10.6 mm wide radially, a possible '11 mm' reading"
+   },
+   {
+    "name": "bore_diameter_round_part_mm",
+    "value": "6.0 \u00b1 0.35",
+    "note": "Was 5.0. Flat 1.4 mm deep, 4.5 mm across the flat; the rim may include an entry chamfer"
+   },
+   {
+    "name": "wall_height_top_face_to_bottom_rim_mm",
+    "value": "24.9 \u00b1 1.3",
+    "note": "Author had 26.0 \u00b1 1.2; consistent"
+   },
+   {
+    "name": "tip_circle_diameter_mm",
+    "value": "213 \u00b1 9",
+    "note": "At 13 mm below the top face (per blade 207-220); the author's 211 is confirmed"
+   },
+   {
+    "name": "fan_axis_tilt_from_rule_plane_normal_deg",
+    "value": "2.8-4.9",
+    "note": "At f 1000-1123. Fixed-axis fit leaves 1.7-1.9 px rms, free axis 0.7 px. Angle between axis and viewing ray at the hub: 30.0 \u00b1 1.5\u00b0"
+   },
+   {
+    "name": "px_per_mm_at_hub",
+    "value": "3.41",
+    "note": "Range 3.35-3.48 over hub lift 0-10 mm"
+   },
+   {
+    "name": "ruler_audit",
+    "value": "ok, unchanged",
+    "note": "Inch positions from my own fits agree within 0.5 px; 15 sixteenths and 9 tenths counted between inch 5 and 6; zero and 6-inch lines coincide with the rule ends"
+   },
+   {
+    "name": "blades_audit",
+    "value": "ok, unchanged",
+    "note": "6 blades, index 0 at the top, marked blade = 3. Marker centre lines agree with an independent centroid to 0.07-0.21 px rms"
+   }
+  ],
+  "concerns": [
+   "Any agent that read scene01's hub.json, hub_edges.npz or scale.json before about 19:49-19:53 used the old recess and bore values (vertical 2.9 mm recess, 5 mm bore) and must reload.",
+   "scene02 and scene05 hub.json were made with the same method and may contain the same mis-identification (near-side dark line taken as the recess top edge). I did not check them.",
+   "In scale.json the keys grid and spread_* still hold the author's original model grid. Only best_estimate and the new verification block carry the corrected recess, boss and bore values.",
+   "The recess wall shape between top and floor edge (straight cone versus fillet plus a short vertical part) is not resolved. Only top radius, floor radius and depth are measured.",
+   "recess_top_edge is extrapolated over about 120\u00b0 on the near side. At the left extreme a highlight line lies about 1 px outside the fitted ellipse, so a may be up to 1 px larger.",
+   "The bore rim diameter (6.0 mm) comes from about 200\u00b0 of arc with the ellipse shape imposed. An entry chamfer would make the true bore 5.5-6.0 mm; the D-flat depth depends on the same fit.",
+   "On 24% of the outline the mask edge is a soft two-step transition, good to about \u00b11 px only. The whole contour may be 0.10-0.25 px too large by linear-light estimates; I left it uncorrected.",
+   "Absolute scale depends on the assumed focal length (1000-1150 px, which relies on a central principal point in a cropped photo) and on the unknown lift of the hub above the bench. All lengths scale together.",
+   "The fan axis is tilted 3-5\u00b0 from the rule-plane normal in this photo (or the principal point is off-centre). Do not tie the fan attitude to the bench plane.",
+   "blades.json tip radii and angles still refer to the original reference centre (481.02, 588.89), not the projected fan origin (480.4, 587.5). Tips are 2D extremes, not a 3D tip definition.",
+   "The handwriting ('1.1 mm' or '11 mm') is not resolvable in photo 01. Candidates are listed in scale.json.",
+   "wall_bottom_rim, shoulder_inner, shoulder_highlight_near and boss_base remain low-confidence. My model and the author's differ by 1.6 px on the extrapolated bottom-rim ellipse.",
+   "The verification took longer than the 20-30 minute budget because the hub re-identification required new traces and a new 3D fit."
+  ]
+ }
+}

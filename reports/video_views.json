@@ -1,0 +1,121 @@
+{
+ "label": "video:views",
+ "report": {
+  "summary": "The video is now 33 silhouette views (4x masks, ignore masks, scene.json, overlays), a per-frame index for all 659 frames, and a notes file. In the low side views \u2014 the ones that matter most \u2014 the masks are only partly usable.\n\n**What works.** The top, oblique and underside views (about 20 of the 33) have clean masks. I looked at every overlay; the boundary sits on the 50 % transition, with an expected uncertainty of about 2\u20134 px at 4x (0.5\u20131 native px).\n\n**What does not.** Two problems hit the low side views:\n- **Shaded blades are missing.** Blade undersides in shade take on the bench colour, and the video's chroma carries no signal there. Those blades (usually the two on the left) are not in `mask_fan`; hand-drawn coarse polygons in `mask_ignore` cover them.\n- **Fan against the white wall.** In v0077, v0086, v0094, v0113, v0123, v0137, v0148, v0291 and v0320 the mask is cut at the bench's far edge and the zone above is ignored. In v0113\u2013v0148, v0275, v0291 and v0320, 51\u201377 % of the boundary is ignored.\n\nSo the lowest closed-face-up views (v0069, v0077, v0086, v0094) reliably give the hub sides, the lit front blade and the right blades' lower outline, and little else. The optimiser must honour `mask_ignore`: inside it the mask is not a valid silhouette.\n\n**Camera path.**\n- Frames 1\u2013200: closed face up on the bench, descending from about 60\u00b0 to about 5\u00b0 elevation (lowest around 65\u2013100), then a top view.\n- 201\u2013208: flipped by hand.\n- 209\u2013446: underside up on the bench (lowest around 290\u2013335).\n- 447\u2013659: hand-held, including near edge-on views at 481\u2013519 and underside close-ups at 575\u2013625.\n\n**Findings in `video_notes.json`** (read by eye from zoomed crops, not code-fitted, so treat as weak priors):\n- Blade count is 6.\n- The underside has 6 radial ribs ending in posts near the wall, a central sleeve and an inner ring.\n- Hub height / diameter is about 0.36 \u00b1 0.05.\n- With the closed face up, the fan rests on its blades with the hub rim off the bench.\n- The video is not mirrored relative to photo 01; seen from the closed face, the counter-clockwise edge of each blade is the raised one.\n- Nothing in the video explains the \"11 mm\" handwriting.\n\nThe task ran roughly twice the 40-minute budget.",
+  "files": [
+   "/home/user/fan-cad/work/video/video_views.json",
+   "/home/user/fan-cad/work/video/video_notes.json",
+   "/home/user/fan-cad/work/video/frames_index.json",
+   "/home/user/fan-cad/work/video/hints.json",
+   "/home/user/fan-cad/work/video/selection.json",
+   "/home/user/fan-cad/work/video/survey_masks.npy",
+   "/home/user/fan-cad/work/video/survey_raw.json",
+   "/home/user/fan-cad/work/video/v0086/scene.json",
+   "/home/user/fan-cad/work/video/v0086/mask_fan.png",
+   "/home/user/fan-cad/work/video/v0086/mask_ignore.png",
+   "/home/user/fan-cad/work/video/v0086/overlay.png",
+   "/home/user/fan-cad/work/video/v0086/frame_4x.png",
+   "/home/user/fan-cad/work/video/v0069/overlay.png",
+   "/home/user/fan-cad/work/video/v0002/overlay.png",
+   "/home/user/fan-cad/work/video/v0510/overlay.png",
+   "/home/user/fan-cad/work/video/scripts/04_survey.py",
+   "/home/user/fan-cad/work/video/scripts/07_segment.py",
+   "/home/user/fan-cad/work/video/scripts/10_finalize.py",
+   "/home/user/fan-cad/work/video/crops/side_v0086_hub_zoom.png",
+   "/home/user/fan-cad/work/video/crops/underside_f0583_zoom.png",
+   "/home/user/fan-cad/work/video/crops/underside_f0583_4x.png",
+   "/home/user/fan-cad/work/video/sheets/sheet_0001_0111.png"
+  ],
+  "key_values": [
+   {
+    "name": "n_selected_views",
+    "value": "33",
+    "note": "v0002 v0022 v0037 v0046 v0057 v0069 v0077 v0086 v0094 v0102 v0113 v0123 v0137 v0148 v0186 (closed face up, bench); v0229 v0239 v0251 v0275 v0291 v0320 v0350 v0373 v0386 v0404 v0415 (underside up, bench); v0463 v0490 v0498 v0510 v0529 v0606 v0655 (hand-held). 20 are fully in frame."
+   },
+   {
+    "name": "core_subset",
+    "value": "v0002, v0037, v0057, v0077, v0086, v0102, v0186, v0229, v0251, v0373, v0415, v0510",
+    "note": "12 views for optimisation loops; also listed under 'core' in video_views.json"
+   },
+   {
+    "name": "view_directory_contents",
+    "value": "frame.png, frame_4x.png, mask_fan.png, mask_ignore.png, overlay.png, scene.json, auto.json",
+    "note": "One directory /home/user/fan-cad/work/video/vNNNN/ per view. Masks are 896x512, 255 = fan or ignore. All coordinates are in the 4x image; divide by 4 for native pixels."
+   },
+   {
+    "name": "boundary_uncertainty_px_4x",
+    "value": "2 to 4.7",
+    "note": "Per view in scene.json (0.35 x measured 10-90 % edge width, minimum 2). Edge width is 4.5-7 px in sharp frames, of which about 4-5 px comes from the Lanczos upscale itself, and up to 13.5 px in the blurred low views (v0086, v0102, v0113)."
+   },
+   {
+    "name": "boundary_ignored_fraction",
+    "value": "0 to 0.77",
+    "note": "0-0.06 for clean top and underside views; 0.10-0.15 for v0057, v0069, v0102, v0373; 0.56-0.63 for v0077, v0086, v0094; 0.51-0.77 for v0113, v0123, v0137, v0148, v0275, v0291, v0320; 0.32-0.37 for the hand-held edge-on views."
+   },
+   {
+    "name": "mask_confidence_range",
+    "value": "0.35 to 0.9",
+    "note": "My own per-view judgement in scene.json: 0.85-0.9 for top and oblique views, 0.55-0.75 for the lowest closed-face-up side views, 0.35-0.5 for wall-affected and underside-up low views."
+   },
+   {
+    "name": "blade_count",
+    "value": "6",
+    "note": "confidence 0.99; evenly spaced in every top and underside view"
+   },
+   {
+    "name": "video_mirrored_vs_photo01",
+    "value": "false",
+    "note": "confidence about 0.75. Twist sense matches photo 01: seen from the closed face, the counter-clockwise edge of each blade is raised and the clockwise edge is low. Scribble-then-text order next to the marked blade also matches. Text is unreadable at 224 px."
+   },
+   {
+    "name": "hub_height_over_hub_diameter",
+    "value": "0.36",
+    "note": "+-0.05, low confidence. From v0086: hub silhouette 248+-8 px wide and 103+-6 px high at 4x, camera elevation about 3-5 deg. Read from a zoomed crop, not fitted."
+   },
+   {
+    "name": "rests_on_blades_closed_face_up",
+    "value": "true",
+    "note": "confidence 0.85. The fan stands on the low clockwise blade edges; a shadow gap shows under the hub's bottom rim in v0077, v0086, v0094. Clearance could not be measured (visually 0.1-0.3 of hub height)."
+   },
+   {
+    "name": "blade_below_hub_rim_over_hub_height",
+    "value": "null",
+    "note": "Upper bound 0.44 from v0086 (front blade's lowest point is 39 px at 4x below the hub rim, inflated by perspective). Raised blade edges reach about hub-top level (0 +-0.2 of hub height)."
+   },
+   {
+    "name": "underside_radial_ribs",
+    "value": "6",
+    "note": "confidence 0.8; at 60 deg spacing from the central sleeve to 6 small posts near the wall. Angular phase relative to the blades not determined."
+   },
+   {
+    "name": "underside_ratios_to_hub_outer_diameter",
+    "value": "post circle radius 0.76+-0.06 of hub outer radius; post dia 0.035+-0.015; sleeve OD 0.15+-0.03; bore 0.065+-0.02; inner ring dia 0.25+-0.05; floor step circle 0.58+-0.08; wall 0.03+-0.015",
+    "note": "From f0583 at 4x (hub outer radius about 157+-8 px, bore centre about (390,351)). Low precision; the floor step circle is the least certain (confidence 0.4)."
+   },
+   {
+    "name": "lowest_side_view_frames",
+    "value": "closed face up: v0086 (about 5 deg), v0077 and v0094 (about 8 deg), v0069 (about 12 deg); underside up: v0320 (about 5 deg), v0291 (about 8 deg); hand-held near edge-on: v0490, v0498, v0510",
+    "note": "Elevations are my estimates, +-10 deg."
+   },
+   {
+    "name": "frame_ranges",
+    "value": "1-200 closed/bench; 201-208 flip; 209-446 open/bench; 447-450 pick-up; 451-468 closed/hand; 469-520 edge-on/hand; 521-532 open/hand; 533-538 edge/hand; 539-566 closed/hand; 567-574 flip; 575-626 open/hand; 627-636 flip; 637-659 closed/hand",
+    "note": "Manual labels from the contact sheets, stored per frame in frames_index.json. For 649-659 the fan may be back on the bench."
+   }
+  ],
+  "concerns": [
+   "Shaded blade undersides are not segmented in any low view: they take on the bench colour and only lightness differs. They are absent from mask_fan and covered by coarse hand-drawn polygons in mask_ignore, so those views do not constrain the left blades.",
+   "Where the fan stands in front of the white wall (v0077, v0086, v0094, v0113, v0123, v0137, v0148, v0291, v0320) the mask is cut at the bench's far edge and is wrong above it. That zone is in mask_ignore; a loss that does not honour mask_ignore will be badly biased.",
+   "In v0113, v0123, v0137, v0148, v0275, v0291 and v0320, 51-77 % of the boundary is ignored. They are useful mainly as verification views and for the lower or bright-blade outlines.",
+   "The numbers in video_notes.json (hub height/diameter, underside ratios, blade extents) were read by eye from zoomed crops of 224x128 frames, not measured by code fits. Treat them as weak priors; the blade-below-rim value is null with only an upper bound.",
+   "The hand-drawn hint polygons in hints.json (ignore, exclude) were digitised from gridded overlays with roughly +-8 px accuracy at 4x. They are deliberately coarse and may swallow short stretches of good boundary next to the hub.",
+   "frames_index.json comes from a rough tracked colour segmentation. Fan area, bbox and fully_in_frame are approximate (wall leaks and clipping in frames about 75-160 and 260-345), and the sharpness values are only comparable between neighbouring frames.",
+   "blur_px_estimate includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame) and is a median over high-contrast boundary segments only.",
+   "face_up for the near edge-on hand-held views (v0490, v0498, v0510) is uncertain, and approx_elevation_deg is an eyeball estimate (+-10 deg) for every view.",
+   "Small enclosed gaps are kept as holes only if bench-coloured and at least 320 px at 4x. In the underside views the cup interior is force-filled (seal hint); v0404 still has a wrong boundary at the far cup rim, covered by an ignore box.",
+   "Frame 162 was dropped because the bench-edge highlight and wall leaked into its mask; 33 views remain, within the 30-45 target.",
+   "The marked blade's marker lines and the hub handwriting are visible in several views, but nothing in the video explains the '11 mm' note.",
+   "The task took roughly twice the 40-minute budget, and no camera-pose fit was run to cross-check the masks against a model."
+  ]
+ }
+}

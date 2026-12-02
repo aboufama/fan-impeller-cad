@@ -626,23 +626,36 @@ class MeshDistance:
             self.t = np.concatenate(parts); self.labels = np.concatenate(labs)
         else:
             self.t = _subdivide(t, max_edge); self.labels = None
-        # 7 probe points per triangle (centroid, corners, edge midpoints) -> candidate triangles
-        a, b, c = self.t[:, 0], self.t[:, 1], self.t[:, 2]
-        probes = np.concatenate([(a + b + c) / 3, a, b, c, 0.5 * (a + b), 0.5 * (b + c), 0.5 * (c + a)])
-        self.owner = np.tile(np.arange(len(self.t)), 7)
-        self.tree = cKDTree(probes)
+        self.cen = self.t.mean(axis=1)
+        self.cmax = float(np.linalg.norm(self.t - self.cen[:, None, :], axis=2).max())
+        self.tree = cKDTree(self.cen)
 
-    def query(self, P, k=16):
+    def query(self, P, dmax=0.4, chunk=20000):
+        """Exact distances for every point whose true distance is <= dmax: ALL triangles
+        whose centroid lies within cmax + dmax are tested (cmax = largest centroid-to-corner
+        distance), so the nearest triangle cannot be missed.  Farther points get the
+        distance to the triangle with the nearest centroid (an upper bound, > dmax)."""
         P = np.asarray(P, float)
-        _, idx = self.tree.query(P, k=k)
-        idx = self.owner[idx]
-        best = np.full(len(P), np.inf); arg = np.zeros(len(P), int)
-        for j in range(idx.shape[1]):
-            tr = self.t[idx[:, j]]
-            dd = _pt_tri_dist(P, tr[:, 0], tr[:, 1], tr[:, 2])
-            better = dd < best
-            best = np.where(better, dd, best); arg = np.where(better, idx[:, j], arg)
-        return best, arg
+        best = np.full(len(P), np.inf)
+        r = self.cmax + dmax
+        for s in range(0, len(P), chunk):
+            Q = P[s:s + chunk]
+            lists = self.tree.query_ball_point(Q, r)
+            cnt = np.fromiter((len(x) for x in lists), int, len(Q))
+            if cnt.sum():
+                pi = np.repeat(np.arange(len(Q)), cnt)
+                ti = np.concatenate([np.asarray(x, int) for x in lists if len(x)])
+                tr = self.t[ti]
+                dd = _pt_tri_dist(Q[pi], tr[:, 0], tr[:, 1], tr[:, 2])
+                bq = np.full(len(Q), np.inf)
+                np.minimum.at(bq, pi, dd)
+                best[s:s + chunk] = bq
+        miss = ~np.isfinite(best)
+        if miss.any():
+            _, i = self.tree.query(P[miss])
+            tr = self.t[i]
+            best[miss] = _pt_tri_dist(P[miss], tr[:, 0], tr[:, 1], tr[:, 2])
+        return best, None
 
 
 def _stats(d):
@@ -745,7 +758,7 @@ def verify_cad_vs_mesh(params, res=None, underside=True, whole_fan=True, fine_re
     mid_tris = np.concatenate([(mid0 @ blade.rot(k).T)[bb["faces_top"]] for k in mesh["blades"]])
     mid_md = MeshDistance(mid_tris, max_edge=1.5)
     d_all, rimflag, hubflag = [], [], []
-    n_env = n_hidden = 0
+    n_env = n_hidden = n_dimple = 0
     worst = []
     for kind, idx, t in comps:
         Pm = _subdivide(t, 3.0).mean(axis=1)
@@ -770,6 +783,11 @@ def verify_cad_vs_mesh(params, res=None, underside=True, whole_fan=True, fine_re
                     h_ |= (dmid < 0.5 * blade.t0 + 0.02) & (rq > dims["rin_bot"] - 2.0)
                 n_hidden += int(h_.sum())
             hid[np.nonzero(far)[0][h_]] = True
+        if kind == "hub" and prims[idx] is None:     # recess floor above the (unmeshed) dimples
+            for dmp in feat["dimples"]:
+                over = (np.hypot(Pm[:, 0] - dmp["x"], Pm[:, 1] - dmp["y"]) < 0.5 * dmp["d"] + 0.35) & \
+                       (np.abs(Pm[:, 2] - dmp["z"]) < 0.05)
+                n_dimple += int(over.sum()); hid |= over
         keep = ~hid
         d_all.append(dm_[keep]); rimflag.append(rim_tree.query(Pm[keep])[0] < 0.6)
         hubflag.append(np.full(int(keep.sum()), kind == "hub"))
@@ -781,6 +799,7 @@ def verify_cad_vs_mesh(params, res=None, underside=True, whole_fan=True, fine_re
         "n_exposed_samples": int(len(d_all)),
         "blade_samples_inside_hub_envelope_excluded": n_env,
         "hub_samples_hidden_inside_other_parts_excluded": n_hidden,
+        "hub_samples_over_unmeshed_dimples_excluded": n_dimple,
         "n_exposed_over_0.05": int((d_all > 0.05).sum()),
         "exposed_faces": _stats(d_all[~rimflag]), "exposed_blade_rims": _stats(d_all[rimflag]),
         "exposed_hub_only": _stats(d_all[hubflag]), "examples_over_0.05": worst[:12]}

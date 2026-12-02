@@ -1,24 +1,24 @@
 {
  "test_import_time": {
   "passed": true,
-  "seconds": 0.345,
+  "seconds": 0.373,
   "result": {
-   "import_s": 0.06526969800142979
+   "import_s": 0.06623646899970481
   }
  },
  "test_params_roundtrip_and_pack": {
   "passed": true,
-  "seconds": 0.039,
+  "seconds": 0.061,
   "result": null
  },
  "test_bspline_basis": {
   "passed": true,
-  "seconds": 0.264,
+  "seconds": 0.329,
   "result": null
  },
  "test_meshes_watertight_outward": {
   "passed": true,
-  "seconds": 0.489,
+  "seconds": 0.591,
   "result": {
    "blade_vol": 5473.463733746315,
    "blade_cut_vol": 5076.265552525091,
@@ -28,7 +28,7 @@
  },
  "test_default_chirality": {
   "passed": true,
-  "seconds": 0.025,
+  "seconds": 0.03,
   "result": {
    "z_min": -29.03872448520112,
    "blade_z_max": 0.7266083764966269,
@@ -37,14 +37,14 @@
  },
  "test_linear_basis_exact_jacobian": {
   "passed": true,
-  "seconds": 0.018,
+  "seconds": 0.019,
   "result": {
    "max_jacobian_error": 7.46156608721904e-14
   }
  },
  "test_cylinder_patch_isometry_and_section": {
   "passed": true,
-  "seconds": 0.042,
+  "seconds": 0.051,
   "result": {
    "fit_max_mm": 1.034334498427899e-05,
    "E_minus_1_max": 7.460214070942328e-07,
@@ -56,7 +56,7 @@
  },
  "test_design_layer": {
   "passed": true,
-  "seconds": 0.028,
+  "seconds": 0.05,
   "result": {
    "fit": {
     "rms_mm": 0.049080737002542896,
@@ -85,11 +85,11 @@
  },
  "test_outline_and_flat_pattern": {
   "passed": false,
-  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 253, in test_outline_and_flat_pattern\n    assert fit[\"max_mm\"] < 0.15, {k: v for k, v in fit.items() if k != \"ctrl\"}\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'rms_mm': 0.15008349715909636, 'max_mm': 0.5305095652584187}\n"
+  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 255, in test_outline_and_flat_pattern\n    assert np.abs(np.sort(O[:, 0]) + np.sort(-O[:, 0])).max() < 1e-6      # default outline is mirror-symmetric\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
  },
  "test_rim_root_section_curves": {
   "passed": true,
-  "seconds": 0.024,
+  "seconds": 0.037,
   "result": {
    "root_z_range": [
     -24.091808811209138,
@@ -100,18 +100,18 @@
  },
  "test_hub_profile_features_export": {
   "passed": true,
-  "seconds": 0.037,
+  "seconds": 0.052,
   "result": {
    "hub_solid_volume_mm3": 121291.97235709346
   }
  },
  "test_timings": {
   "passed": true,
-  "seconds": 0.159,
+  "seconds": 0.211,
   "result": {
-   "fan_mesh_ms": 2.010172200001155,
-   "rim_curves_ms": 0.17657012499512348,
-   "fan_mesh_plus_rim_new_outline_ms": 5.7595435000621364,
+   "fan_mesh_ms": 2.4313774999730713,
+   "rim_curves_ms": 0.27732239000215486,
+   "fan_mesh_plus_rim_new_outline_ms": 7.5190839988863445,
    "triangles": 32256,
    "triangles_per_blade": 4608
   }

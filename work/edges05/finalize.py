@@ -9,9 +9,10 @@ def ell_dist(e,P):
     th=np.deg2rad(e['theta_deg']); ct,st=np.cos(th),np.sin(th); x=(P[:,0]-e['cx'])*ct+(P[:,1]-e['cy'])*st; y=-(P[:,0]-e['cx'])*st+(P[:,1]-e['cy'])*ct
     return (np.hypot(x/e['a'],y/e['b'])-1)*0.5*(e['a']+e['b'])
 # consistency of the hub-over-blade traces with the far-silhouette ellipse of hub.json
-for b in (0,5,1):
-    d=PL['hub_over_blade%d'%b]; r=ell_dist(far,np.array(d['points']))
-    d['vs_hub_json_wall_silhouette_far_px']=dict(mean=round(float(r.mean()),2),rms=round(float(np.sqrt((r**2).mean())),2),min=round(float(r.min()),2),max=round(float(r.max()),2),note='signed distance from the fitted ellipse (+ = outside); independent re-trace of the same edge')
+for nm,d in PL.items():
+    if d['class']!='hub_over_blade': continue
+    r=ell_dist(far,np.array(d['points']))
+    d['vs_hub_json_wall_silhouette_far_px']=dict(mean=round(float(r.mean()),2),rms=round(float(np.sqrt((r**2).mean())),2),min=round(float(r.min()),2),max=round(float(r.max()),2),note='signed distance from the fitted ellipse (+ = outside)')
 # root geometry summary (model dependent)
 def wc(name):
     w=PL[name]['derived_wall_coords']; ok=np.array(w['well_conditioned']); return np.array(w['azimuth_fan_deg'])[ok],np.array(w['depth_below_top_of_wall_circle_mm'])[ok]
@@ -45,19 +46,27 @@ core['measurements']=dict(
      interpretation='left side = hub shoulder outline (bright, in front); right side = straight root-side edge of blade 1. Interior along the mid-line: v < ~390 light grey (L 54-68, b 6-7) = shaded plastic, i.e. closed (wall or remaining root material); v 392..420 dark neutral (L 42-46, b 4.5-7; bench has b 15-17, ink b -1) = ink-blackened sawn surface / deep shadow, not bench; v > ~423 (width 12-17 px) L 47-50, b 9-11 = trending toward bench colour with white chips: open gap. So the blade-1 root is certainly detached only over the lowest ~1/3 of the wedge length.'),
   blade2_scar=dict(interior_root_line=None,note='blade 2 was sawn flush and its root lies on the right LIMB of the hub (seen edge-on), so no root line can be traced inside the silhouette. Evidence: ragged silhouette with whitish burrs between v 452 and 500 (strip 2-3 px wide, +2..5 L) and a 2 px bump at (652.3,496.7); below v 500 the wall band is uniform (L 56-60) up to 1 L. See silhouette polyline scar2_flush_cut_outline.',right_flank_profiles=sw['right_flank_profiles']))
 core['distractors'].append(dict(label='faint lighter strip along the right-flank silhouette (burrs of the blade-2 cut above v 500; below it <= 1 L, probably sharpening halo)',contour_index_range=[1059,1160],note='not traceable as an edge'))
+def hsum(b):
+    ds_=[d for d in core['polylines'] if d['class']=='hub_over_blade' and d['blade']==b]
+    inv=[x for x in core.get('hub_outline_invisible_parts',[]) if x['blade']==b]
+    return ('hub is in front; outline measured where a sharp step exists: '+', '.join('%s (%d px, %s)'%(d['name'],d['n_points'],d.get('polarity','')) for d in ds_)+
+            '; NOT measurable (no contrast) over '+', '.join('%d px from (%.0f,%.0f) to (%.0f,%.0f)'%(x['length_px'],*x['from_px'],*x['to_px']) for x in inv))
+def rsum(b):
+    ds_=[d for d in core['polylines'] if d['class']=='rim_face' and d['blade']==b]
+    return '; '.join('%s: %d px long, band width median %.1f px (range %.1f..%.1f)'%(d['name'],d['n_points'],d['band_width_px_median'],*d['band_width_px_range']) for d in ds_)
 core['per_blade']={
- '0':dict(root_line='not visible (far side, hidden behind the hub)',edges_over_hub='none: the hub is in front; hub_over_blade0 measured (130 px)',rim_face='two segments on the ccw (screen-left) edge',hub_over_blade=True),
- '1':dict(root_line='not visible (hidden behind the hub); the cw part of the root region is cut open (kerf wedge)',edges_over_hub='none; hub_over_blade1 measured from the ccw junction to the wedge apex (60 px)',rim_face='ccw (screen upper-left) edge, 126 px',kerf_wedge='silhouette polylines kerf_wedge_hub_side / kerf_wedge_blade_side / blade1_ragged_lower_edge'),
+ '0':dict(root_line=None,root_line_note='not visible (far side, hidden behind the hub)',blade_over_hub=None,hub_over_blade=hsum(0),rim_face='ccw (screen-left) edge: '+rsum(0)),
+ '1':dict(root_line=None,root_line_note='not visible (hidden behind the hub); the cw part of the root region is cut open (kerf wedge)',blade_over_hub=None,hub_over_blade=hsum(1),rim_face='ccw (screen upper-left) edge: '+rsum(1),kerf_wedge='silhouette polylines kerf_wedge_hub_side / kerf_wedge_blade_side / blade1_ragged_lower_edge; see measurements.kerf_wedge'),
  '2':dict(removed=True,root_line=None,cut_scar='flush cut on the right limb, only the silhouette outline (scar2_flush_cut_outline); no interior line measurable'),
- '3':dict(removed=True,root_line='upper-face root line = stub3_band_inner (98 px, sigma 0.6)',cut_scar='stub3_band_inner (inner), stub3_band_outer (silhouette), stub3_square_end (ccw end), stub3_sliver (silhouette)',other='wall_tick_b3, patch_b3_left'),
- '4':dict(root_line='upper-face root line root_line_blade4 (77.5 px) from the cw junction (411.5,591.5) to the ccw root corner (481.5,620.8); the lower (cw) end is hidden behind the hub',edges_over_hub='blade4_edge_over_wall (8 px: ccw edge between root corner and rim crossing)',rim_face='ccw (screen-right) edge, 153 px',other='wall_line_right_of_b4, wall_tick_right_of_b4'),
- '5':dict(root_line='not visible (far side)',edges_over_hub='none; hub_over_blade5 measured (97 px)',rim_face='ccw (screen-lower) edge, 185 px')}
+ '3':dict(removed=True,root_line='upper-face root line = stub3_band_inner (%d px, sigma 0.6)'%PL['stub3_band_inner']['n_points'],cut_scar='stub3_band_inner (inner outline), stub3_band_outer (silhouette), stub3_square_end (ccw end), stub3_sliver (silhouette)',other='wall_tick_b3, patch_b3_left'),
+ '4':dict(root_line='upper-face root line root_line_blade4 (%d px) from the cw junction (411.5,591.5) to the ccw root corner (481.5,620.8); its low (cw) end is hidden behind the hub'%PL['root_line_blade4']['n_points'],blade_over_hub='blade4_edge_over_wall (%d px: ccw edge between root corner and rim crossing)'%PL['blade4_edge_over_wall']['n_points'],hub_over_blade=None,rim_face='ccw (screen-right) edge: '+rsum(4),other='wall_line_right_of_b4, wall_tick_right_of_b4'),
+ '5':dict(root_line=None,root_line_note='not visible (far side)',blade_over_hub=None,hub_over_blade=hsum(5),rim_face='ccw (screen-lower) edge: '+rsum(5))}
 core['findings']=[
  'Rim bands exist only on the counter-clockwise (raised) edges of all four blades (4.7-7.2 px wide = 1.3-1.9 mm at 3.75 px/mm) and never on the clockwise (low) edges: the edge face of a raised edge faces outward-and-up and is visible from above, width ~ thickness x sin(local pitch).',
  'The blade root does not start at the shoulder: its ccw (high) end sits about one third of the way down the wall (blade 3: 8.5 mm, blade 4: 10.7 mm below the top-of-wall circle, +-3.5 mm, wall height 27.3 mm in the baseline pose) and the upper-face root line descends clockwise at ~40-45 deg, reaching the bottom rim after ~33-37 deg of azimuth (blade 3). The ccw root ends of blades 3 and 4 are 60.5 deg apart.',
  'Two axial witness lines on the wall (wall_tick_b3 at az 328.4, wall_tick_right_of_b4 at az 268.4) are 60.0 deg apart and each lies ~8 deg ccw of a ccw root end; with a faint circumferential line at the root-top level they outline a mould-insert patch. They repeat with the blade pitch, so they are moulded, not damage.',
  'The stub of blade 3: its INNER outline is the root line (high at the square ccw end, at the rim at the cw end); its OUTER outline is the sawn edge, which projects ~2 px outside the bottom-rim line along its whole length (a roughly axial saw cut hugging the hub). This answers the open question in scene05/stub.json: the band does not hug the rim at its ccw end, only its outer edge does.',
- 'Hub outline over blades 1 and 5 is accompanied by a 2-3 px dark contact line on the blade side; over blade 0 it is a pure low-contrast step (2.6 L).',
+ 'The rounded hub shoulder darkens gradually toward its outline (limb darkening, about 1 L/px over 4-6 px, on the HUB side). The outline over a far-side blade is a sharp step only where the blade behind differs in brightness (blade 1: 52 of 61 px, blade 5: 49 of 99 px, blade 0: 22 of 132 px); elsewhere it is invisible. The gradient maximum of the shading ramp lies 2.5-3.8 px INSIDE the outline: an edge detector started inside the hub locks onto it (an earlier pass of this task did; caught by comparison with the hub.json ellipse and corrected).',
  'Handwriting "11 mm": it sits above the ccw root end of removed blade 2; the measured drop from the top of the wall to the ccw root end (8.5-10.7 mm below the top-of-wall circle, i.e. ~12.5-14.7 mm below the top face, +-3.5 mm) is the only dimension found here that could match it. Unconfirmed.']
 core['notes']['scene_inputs_loaded_fresh']={k:time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(os.path.getmtime(SCENE+k))) for k in ('mask_fan.png','contour_fan.json','hub.json','hub_edges.npz','blades.json','stub.json','scene.json')}
 core['notes']['verify_report_present']=os.path.exists(SCENE+'verify_report.json')
@@ -66,5 +75,6 @@ core['notes']['generated']=time.strftime('%Y-%m-%d %H:%M:%S')
 core['notes']['reproduce']='run_all.sh: edges1.py (sub-pixel Canny, L s1.0/s2.0 + LCN s1.2/s2.5) -> ridges1.py (Steger lines s1.2/s2.0) -> cands.py -> rim1.py -> build.py (seeds chosen by inspection of zoomed tiles, snapped to gradient maximum / line centre along normals) -> final.py -> fillet.py -> scar_wedge.py -> finalize.py -> ov_final.py'
 atomic_json(OUT+'edges.json',core)
 print(json.dumps(root,indent=1)); 
-for b in (0,5,1): print('hub_over_blade%d vs ellipse'%b,PL['hub_over_blade%d'%b]['vs_hub_json_wall_silhouette_far_px'])
+for nm,d in PL.items():
+    if d['class']=='hub_over_blade': print(nm,d['n_points'],d['vs_hub_json_wall_silhouette_far_px'])
 print('polylines',len(core['polylines']),'distractors',len(core['distractors']))

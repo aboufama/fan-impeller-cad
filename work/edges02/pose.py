@@ -7,7 +7,8 @@ def load_pose(key='1.0'):
     R=np.array(p['pose']['R_columns_ex_ey_ez']).T   # columns given as list of 3 column vectors
     t=np.array(p['pose']['t_mm']); f=p['f_px']
     d=p['dims']
-    return dict(R=R,t=t,f=f,cx=(800-1)/2,cy=(1124-1)/2,r_wall=d['hub_outer_diameter_mm']/2,z_rim=d['hub_wall_bottom_rim_z_mm_free_fit'],z_rim2=d['hub_wall_bottom_rim_z_mm_r_fixed_to_far'],dims=d)
+    zr=-d['hub_wall_height_top_face_to_bottom_rim_mm_outline_model'] if 'hub_wall_height_top_face_to_bottom_rim_mm_outline_model' in d else d['hub_wall_bottom_rim_z_mm_r_fixed_to_far']
+    return dict(R=R,t=t,f=f,cx=(800-1)/2,cy=(1124-1)/2,r_wall=d['hub_outer_diameter_mm']/2,z_rim=zr,z_rim2=d['hub_wall_bottom_rim_z_mm_r_fixed_to_far'],dims=d)
 def project(P,X):
     X=np.atleast_2d(X); Xc=X@P['R'].T+P['t']
     return np.stack([P['f']*Xc[:,0]/Xc[:,2]+P['cx'],P['f']*Xc[:,1]/Xc[:,2]+P['cy']],1)

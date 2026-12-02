@@ -91,7 +91,7 @@ META={'10':dict(strip=6,strip_conf=0.6,cut='6|7',alt_cut='5|6',
                   'The lone left piece is ~0.77x as long as the group strips (strip 7 is 0.72-0.76x of strips 4/5 in photo 02) and widens toward its lower end like strip 7 -> it is the root piece, the group is 5,4,3,2,1 and strip 6 is missing',
                   '(a2) in photo 11 the left pile has grown to two pieces (a short one + a longer one carrying a compact dark blob at 57% of its length, where the "6" sits on strip 6): the strip held here was put down there afterwards',
                   '(b) free end: the far sawn edge reaches ~23 px (~2 mm) further than the near one and the end is pointed: fits strip 6, whose tip-side cut is ~4.7 mm longer than its root-side cut at BOTH ends, with the root-side cut toward the camera',
-                  '(b2) visible length / sawn-face thickness = 19.6 here against 23.6 in photo 11: ratio 0.83 = length ratio of cut 6|7 to cut 5|6 (0.81) if the blade thickness is the same at both cuts',
+                  '(b2) at nearly equal photo scale (finger widths) the sawn face is ~20% thicker here (21.9 px) than in photo 11 (18.3 px): this section is the more inboard of the two (the blade thickens toward the root: ~1.6 mm at the tip cap)',
                   '(c) no label visible: only a <=20 px wide sliver of one broad face is seen, near the free end'],
         bench=dict(n_pieces=6,labels_legible=[],arrangement='1 short piece alone at the left (read as strip 7), gap, group of 5 at the right (read as 5,4,3,2 and the tip cap 1 right-most); whole loose blade below, fan at the right; view rotated ~90 deg clockwise vs photo 02')),
       '11':dict(strip=5,strip_conf=0.6,cut='5|6',alt_cut='4|5',
@@ -102,7 +102,7 @@ META={'10':dict(strip=6,strip_conf=0.6,cut='6|7',alt_cut='5|6',
                   'length ratio 0.80 vs 0.81 for 7/6 in photo 02) + right group of 3 clearly visible strips with label smudges (read as 4,3,2; the tip cap would lie behind the held strip / thumb). '
                   'One piece moved from the hand to the left pile since photo 10 -> strips are being worked through from the root side: 7 (before), 6 (photo 10), 5 (this photo)',
                   '(b) free end is cut nearly square (the two sawn edges end within ~2 px of each other): fits the left end of strip 5 (difference 0.9 mm) or strip 4 (0.0 mm), not strip 6 (4.6 mm at both ends)',
-                  '(b2) visible length / sawn-face thickness = 23.6 against 19.6 in photo 10 (see p10.json)',
+                  '(b2) sawn face ~20% thinner than in photo 10 at nearly equal photo scale: this section is further outboard than the one in photo 10',
                   '(c) no label visible on the held strip'],
         bench=dict(n_pieces='5 visible (+1 presumably hidden behind the held strip and thumb)',labels_legible=[],arrangement='left pile: short piece (7) partly under a longer piece (6); right group: 3 strips with label smudges (4,3,2) and a rounded outline at its lower right; whole loose blade below; fan at the right'))}
 
@@ -121,7 +121,11 @@ def build(name,ref):
     # ---- scale / hidden fraction
     cut=ref['cut_chord_mm'][meta['cut']]; Lmm=cut['best_mm']; Lsig=cut['sigma_mm']
     vis_trace=N['arc_px']; partial=v0-vanish
-    hid_mm=5.0; hid_rng=(2.0,9.0)       # strip length gripped beyond the point where the band vanishes: fingertip pinch, not measurable
+    # strip length gripped beyond the point where the band vanishes between the finger pads: NOT measurable. Prior: a fingertip
+    # pinch hides 2-9 mm. The index finger is ~125 px wide in photo 10 and ~130 px in photo 11 (+-8 px, measured between the
+    # strip and the neighbouring finger), so both photos have nearly the same scale (ratio 11/10 = 1.04 +- 0.10); with equal
+    # visible lengths (417 / 425 px) and cuts of 44.6 / 51.9 mm this asks for ~7 mm MORE of the strip gripped in photo 11.
+    hid_mm,hid_rng={'10':(3.0,(0.5,7.0)),'11':(7.0,(3.0,12.0))}[name]
     def scale(Lm,h): return (vis_trace+partial)/(Lm-h)
     ppm=scale(Lmm,hid_mm); ppm_lo=scale(Lmm+Lsig,hid_rng[0]); ppm_hi=scale(Lmm-Lsig,hid_rng[1])
     hidden=(partial/ppm+hid_mm)/Lmm; hidden_rng=((partial/ppm_lo+hid_rng[0])/(Lmm+Lsig),(partial/ppm_hi+hid_rng[1])/(Lmm-Lsig))
@@ -142,7 +146,7 @@ def build(name,ref):
     d['edge_facing_camera']=dict(value='root',cut=meta['cut'],confidence=0.55 if name=='10' else 0.45,
         note=('the far sawn edge is LONGER than the near one at the free end (pointed end, far corner ~23 px beyond the near corner, no end face visible); on strip 6 the tip-side cut is longer than the root-side cut at both ends, so the near edge is the root-side cut 6|7. Conditional on the strip being 6.'
               if name=='10' else
-              'weak: the free end is square, which does not discriminate. Chosen because photo 10 and this photo show the same picture (same S, burr and ink on the same side, same end free), i.e. the strips were held the same way, and photo 10 shows a root-side edge; the thickness-normalised length ratio 0.83 between the two photos also fits cuts 6|7 and 5|6 (0.81) better than cuts 5|6 and 4|5 (0.90). Alternative: tip-side cut 4|5.'))
+              'weak: the free end is square, which does not discriminate. Chosen because photo 10 and this photo show the same picture (same S, burr and ink on the same side, same end free), i.e. the strips were held the same way, and photo 10 shows a root-side edge; Alternative: tip-side cut 4|5 (then photo 10 would have to show a tip-side edge too, against its end shape).'))
     d['pinched_end']=dict(value='right',free_end='left',confidence=0.45 if name=='10' else 0.55,
         note=('on strip 6 both ends are oblique by the same amount (4.6 / 4.8 mm), so the end shape does not say which end is free; taken over from photo 11 (same grip). The measured obliquity (far edge ~2 mm longer) is nearer the 4.6 mm of either end than to zero.'
               if name=='10' else
@@ -173,7 +177,7 @@ def build(name,ref):
         visible_arc_px=r(N['arc_px'],1),
         hidden_fraction_estimate=r(hidden,2),hidden_fraction_range=r(hidden_rng,2),
         hidden_fraction_note=('fraction of the %.1f mm long cut %s that is NOT covered by the trace: %d px of band partly covered by the finger pads plus an assumed %.0f mm (%.0f-%.0f mm) gripped beyond the point where the band disappears. '
-                              'There is no independent scale in this photo, so this is a judgement from the size of a fingertip pinch, not a measurement.')%(Lmm,meta['cut'],int(partial),hid_mm,hid_rng[0],hid_rng[1]))
+                              'There is no independent scale in this photo: the grip depth is a judgement (fingertip pinch, and the finger-size comparison between photos 10 and 11 in scale.finger_scale_check), not a measurement.')%(Lmm,meta['cut'],int(partial),hid_mm,hid_rng[0],hid_rng[1]))
     d['perspective']=dict(view_quality=0.7 if name=='10' else 0.8,
         broad_face_visible=True,broad_face_side='image right (the +y / convex side of the free-end hump)',
         broad_face_width_px_at_distance_from_free_end={str(int(v1-k)):r(v,1) for k,v in sorted(fw_use.items())},
@@ -214,6 +218,10 @@ def build(name,ref):
         note=('thickness = %.1f px body / scale; scale = (traced arc %.0f px + %d px partly hidden) / (cut %s length %.1f mm - %.0f mm gripped). '
               'If the edge were the other cut of this strip (%s, %.1f mm) the scale would be %.2f px/mm and the thickness %.2f mm. A saw cut not square to the surface would inflate the value.')
               %(t_mid,vis_trace,int(partial),meta['cut'],Lmm,hid_mm,meta['alt_cut'],alt['best_mm'],ppm_alt,t_mid/ppm_alt),
+        finger_scale_check=dict(index_finger_visible_width_px={'photo10':125,'photo11':130},sigma_px=8,scale_ratio_photo11_over_photo10=1.04,scale_ratio_sigma=0.10,
+            this_solution_ratio=None,
+            note='hand read from 2.5x crops (p10_hand.png, p11_hand.png): the two photos were taken at nearly the same scale. An index finger seen from the side is 12-14 mm thick -> 9-10.8 px/mm, consistent with the estimate. '
+                 'With equal scale the sawn face is ~20% thicker in photo 10 (21.9 px) than in photo 11 (18.3 px): the photo-10 section is the thicker, i.e. presumably the more inboard one (the tip cap measures ~1.6 mm in p04.json).'),
         handwriting_11mm_note=('nothing measured here is 11 mm or 1.1 mm: section thickness ~%.1f mm (a 1.1 mm blade would need a scale of %.0f px/mm, i.e. a visible length of only %.0f mm of a %.0f mm cut), '
                                'camber hump ~%.1f mm, reflex ~%.1f mm, strip width 10 mm.')%(t_mm,t_mid/1.1,N['chord_px']/(t_mid/1.1),Lmm,N['max_camber']*N['chord_px']/ppm,abs(N['min_camber'])*N['chord_px']/ppm))
     d['strip_reference']=ref
@@ -229,6 +237,8 @@ def main():
     ref=strip_reference()
     D={};NN={}
     for nm in ['10','11']: D[nm],NN[nm]=build(nm,ref)
+    rat=round(D['11']['scale']['px_per_mm_estimate']/D['10']['scale']['px_per_mm_estimate'],3)
+    for nm in ['10','11']: D[nm]['scale']['finger_scale_check']['this_solution_ratio']=rat
     # ---- comparison of the two normalised traces
     a=np.array(D['10']['normalised']['camber_norm']); b=np.array(D['11']['normalised']['camber_norm'])
     dif=a[:,1]-b[:,1]; rms=float(np.sqrt(np.mean(dif**2)))

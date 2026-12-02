@@ -1,0 +1,167 @@
+{
+ "label": "verify-scene:05",
+ "report": {
+  "summary": "Scene05 (photo 05) audit is finished and verify_report.json is written; the directory is final. The author's work held up well: no gross errors, three small fixes, one unresolved item (bottom-rim ellipse).\n\n**Changes made (originals kept as NAME.orig, all replaced atomically, no key or format changes):**\n- **contour_fan.json**: every point moved along its normal by at most 0.25 px (mean 0.07 px inward) onto the linear-light gradient maximum. Same 3048 points and indexing. The original sat 0.09 px outside because its gradient maximum was taken on gamma-compressed L; a synthetic blurred-disk test confirms that method is biased outward.\n- **mask_fan.png**: re-rasterised from the refined contour. 350 boundary pixels removed, none added, topology unchanged. Boundary bias went from +0.15 px outward to +0.02 px (std 0.20).\n- **mask_ignore.png / mask_ignore_polygons.json**: added polygon `blade2_sawn_root_scar_right_flank` (u 639..659, v 444..512). On the right hub flank the silhouette is the sawn-flush root scar of removed blade 2, not pristine wall. It matches the predicted hub limb to about \u00b11 px, so it is not proud, but it is a sawn surface.\n- **blades.json**: removed one highlight polyline listed under blade 4 that actually lies on the blade-3 stub.\n- **hub.json / stub.json**: verifier remarks appended to descriptions; confidence lowered for `wall_bottom_rim` (0.45 to 0.3) and the right-flank tangent line (0.6 to 0.4). No ellipse parameter changed.\n- **scene.json**: two notes appended, verify_report.json added to the file list.\n\n**Mask audit:** I viewed the whole boundary in 25 tiles at 6x plus 9\u201324x enhanced crops of the shaded wall, right flank, wedge, stub and junction corners. No shadow is included, the shaded near-side wall is included, there are no holes, and the blade/hub gaps are open.\n\n**Ellipse audit (independent ray-gradient traces, RANSAC direct fit):**\n- `boss_top_edge`, `boss_base`, `recess_floor_edge` agree with the author to 0.06, 0.13 and 0.77 px.\n- `recess_top_edge` (soft) is confirmed to 1.6 px max once the near-side highlight is included.\n- `wall_silhouette_far` agrees to 0.72 px on the three gap arcs (125..305\u00b0); elsewhere b and theta are weakly determined.\n- `bore` agrees within 1 px; in linear light its radius is 0.4 px (3.5 %) larger.\n- `wall_bottom_rim` is unresolved: one of its three arcs was the scarred flank, and the two clean arcs allow a = 134..143 px.\n- Step directions are confirmed: recess down, boss up. The bore reads as D-shaped with the flat on the screen-lower side.\n\n**Scale audit:** my own pinhole/bench implementation reproduces the author's rectified loose-blade outline exactly and the strip pitch to 0.5 %. Hub outer diameter comes out at 75.7 mm against the author's 77.3 mm under identical assumptions, inside the stated \u00b17 %.\n\n**Strips, loose blade, stubs, blade data:** all checked and correct \u2014 labels 1\u20137, which removed blade is which, tips, junctions, higher edges, and the blade-1 detached-corner statement.",
+  "files": [
+   "/home/user/fan-cad/work/scene05/verify_report.json",
+   "/home/user/fan-cad/work/scene05/contour_fan.json",
+   "/home/user/fan-cad/work/scene05/mask_fan.png",
+   "/home/user/fan-cad/work/scene05/mask_ignore.png",
+   "/home/user/fan-cad/work/scene05/mask_ignore_polygons.json",
+   "/home/user/fan-cad/work/scene05/hub.json",
+   "/home/user/fan-cad/work/scene05/stub.json",
+   "/home/user/fan-cad/work/scene05/blades.json",
+   "/home/user/fan-cad/work/scene05/scene.json",
+   "/home/user/fan-cad/work/scene05/contour_fan.json.orig",
+   "/home/user/fan-cad/work/scene05/mask_fan.png.orig",
+   "/home/user/fan-cad/work/scene05/mask_ignore.png.orig",
+   "/home/user/fan-cad/work/scene05/mask_ignore_polygons.json.orig",
+   "/home/user/fan-cad/work/scene05/hub.json.orig",
+   "/home/user/fan-cad/work/scene05/stub.json.orig",
+   "/home/user/fan-cad/work/scene05/blades.json.orig",
+   "/home/user/fan-cad/work/scene05/scene.json.orig",
+   "/home/user/fan-cad/work/scene05/verify_fix_mask.py",
+   "/home/user/fan-cad/work/scene05/verify_fix_json.py",
+   "/home/user/fan-cad/work/scene05/verify_write_report.py",
+   "/home/user/fan-cad/work/scene05/verify_edge.py",
+   "/home/user/fan-cad/work/scene05/verify_refine.py",
+   "/home/user/fan-cad/work/scene05/verify_synth.py",
+   "/home/user/fan-cad/work/scene05/verify_ell.py",
+   "/home/user/fan-cad/work/scene05/verify_fit3d.py",
+   "/home/user/fan-cad/work/scene05/verify_scale.py",
+   "/home/user/fan-cad/work/scene05/verify_ell_fits.json",
+   "/home/user/fan-cad/work/scene05/verify_fit3d.json",
+   "/home/user/fan-cad/work/scene05/verify_tiles"
+  ],
+  "key_values": [
+   {
+    "name": "mask_bias_px_after",
+    "value": "mean +0.02, std 0.20",
+    "note": "mask_fan.png boundary minus independent linear-light gradient-maximum edge along the outward normal; positive = mask too large; 2632 points outside mask_ignore"
+   },
+   {
+    "name": "mask_bias_px_before",
+    "value": "mean +0.15, std 0.21",
+    "note": "author's mask; +0.22 (std 0.30) against a two-colour half-level estimator"
+   },
+   {
+    "name": "contour_bias_px_before_after",
+    "value": "+0.09 (std 0.08) -> 0.00 (std 0.07)",
+    "note": "contour_fan.json; max point move 0.25 px, 3048 points, indexing unchanged"
+   },
+   {
+    "name": "mask_pixels_changed",
+    "value": "350 removed, 0 added",
+    "note": "202641 -> 202291 px, all within the 1-px boundary band, single component, no holes"
+   },
+   {
+    "name": "mask_ignore_px",
+    "value": "8275 -> 9234",
+    "note": "new polygon blade2_sawn_root_scar_right_flank [[639,444],[659,444],[659,512],[639,512]]"
+   },
+   {
+    "name": "ignored_contour_index_runs",
+    "value": "841..1123, 1176..1360, 1398..1416, 2009..2028",
+    "note": "contour_fan.json point indices inside mask_ignore after the fix"
+   },
+   {
+    "name": "clean_rim_arcs_contour_indices",
+    "value": "1124..1175 (right-lower), 1361..1397 (bottom)",
+    "note": "the only hard bottom-rim data; use these rather than the wall_bottom_rim ellipse"
+   },
+   {
+    "name": "boss_top_edge_refit",
+    "value": "cx 496.02 cy 462.63 a 46.51 b 44.01 theta -37.5",
+    "note": "max 0.06 px from the author's ellipse"
+   },
+   {
+    "name": "boss_base_refit",
+    "value": "cx 498.75 cy 467.86 a 55.54 b 53.05 theta -37.2",
+    "note": "max 0.13 px from the author's ellipse"
+   },
+   {
+    "name": "recess_floor_edge_refit",
+    "value": "cx 499.11 cy 468.52 a 97.42 b 92.68 theta -42.4",
+    "note": "max 0.77 px from the author's ellipse (499.53, 468.47, 97.30, 93.04, -40.3)"
+   },
+   {
+    "name": "recess_top_edge_check",
+    "value": "mean +0.13, max 1.56 px vs author",
+    "note": "fit to far-side rise plus near-side highlight peaks; soft edge, +-1.5 px remains the honest uncertainty"
+   },
+   {
+    "name": "wall_silhouette_far_check",
+    "value": "mean +0.02, max 0.72 px on arc 125..305 deg",
+    "note": "gap-arc-only free fit; up to 2.8 px apart outside the observed arc (b +-1.7 px, theta +-5 deg)"
+   },
+   {
+    "name": "wall_bottom_rim",
+    "value": "unresolved; a = 134..143 px",
+    "note": "author's 141.79 kept with confidence 0.3; refit without the scar flank gives cx 516.15 cy 501.55 a 134.19 b 128.68"
+   },
+   {
+    "name": "bore_linear_light",
+    "value": "cx 495.80 cy 462.53 a 11.96 b 11.31",
+    "note": "author 496.06, 462.85, 11.55, 10.93 left in hub.json (difference under 1 px); about 6.0 mm at the baseline scale"
+   },
+   {
+    "name": "bore_flat_chord",
+    "value": "through (496.90, 468.00), -12.2 deg, 5.58 px from centre = 0.47 R",
+    "note": "D-shaped bore, flat on the screen-lower side; author's chord 4.94 px = 0.43 R"
+   },
+   {
+    "name": "step_directions",
+    "value": "recess DOWN toward centre, boss UP",
+    "note": "confirmed from band-width asymmetry and centre parallax; projected +Z at -117.6 deg (author -117.3)"
+   },
+   {
+    "name": "heights_from_this_photo_mm",
+    "value": "recess depth 2.0-2.5, boss 4.8-5.3 above floor, boss top 2.5-2.8 proud of annular face",
+    "note": "at tilt 17.4 deg; photo-01 analysis has 2.9 / 3.9 / 1.0"
+   },
+   {
+    "name": "tilt_axis_to_viewing_ray_deg",
+    "value": "17.70 / 16.78 / 16.50",
+    "note": "my independent 3D fit at f = 0.7 / 1.0 / 1.4 x image height; author 19.25 / 17.41 / 16.67"
+   },
+   {
+    "name": "hub_outer_diameter_mm_independent",
+    "value": "75.7",
+    "note": "f = 1.0 x H, hub top 34.2 mm above bench, same strip rule as the author (77.28); grid 71.3..78.9 over f 0.7..1.4 and height 26..36 mm"
+   },
+   {
+    "name": "hub_OD_sensitivity",
+    "value": "f: -4.9 % / +2.4 %; height above bench: -0.27 %/mm; kerf/gap: +0.4 % .. -9.6 %",
+    "note": "f = 0.7 / 1.4 x H relative to 1.0; height slope at f = 1.0 x H"
+   },
+   {
+    "name": "rectified_outline_check_mm",
+    "value": "38.21 / 66.76 / 60.53",
+    "note": "loose blade root chord / length / max width from my back-projection with the author's pose; author 38.21 / 66.77 / 60.55"
+   },
+   {
+    "name": "loose_blade_bias_px",
+    "value": "contour +0.10, mask +0.25",
+    "note": "not changed; sawn root edge +0.21"
+   },
+   {
+    "name": "removed_blades",
+    "value": "2 = marked blade (strips), 3 = loose whole blade",
+    "note": "confirmed against photo 01: handwriting sits on the counter-clockwise side of the marked blade's root"
+   }
+  ],
+  "concerns": [
+   "Bottom rim / wall height is unresolved: rim radius trades against wall height in this near-axial view (0.56 px per mm on the bottom arc). With photo 01's 26 mm wall and rim radius equal to outer radius, the bottom arc lies 2.4-4.3 px outside the prediction for f = 1.0-1.4 x H. A rim 1-3 % larger, a taller wall, or a longer focal length would each explain it.",
+   "The author's wall_bottom_rim ellipse included the right-flank arc (contour 1059..1101), which is limb outline carrying the blade-2 scar, not rim. I kept the ellipse because it still fits the two clean arcs, but it should not be used as data.",
+   "The right hub flank (contour 1050..1123) is now ignored, so photo 05 has no hard constraint on the right limb above v = 512. If the harness needs one, that segment is usable at about +-1 px.",
+   "Boss height conflicts between photos: 4.8-5.3 mm here (centre parallax and flank widths agree) against 3.9 mm from photo 01, and boss top 2.5-2.8 mm proud here against 1.0 mm there. Not reconciled.",
+   "Bore size and flat conflict between photos: 5.8-6.0 mm with the flat at 0.43-0.47 R here, against 5.0 mm and 0.76 R reported for photo 01.",
+   "Absolute scale from this photo is still +-7 % (strip kerf/gap, focal length, hub top assumed parallel to the bench). My re-derivation is 2 % below the author's; the difference is in the measured un-inked strip widths (0.6 px per strip), not the geometry. Prefer the rule in photo 01 for absolute size.",
+   "blades.json tip and junction u,v values were not updated after the contour refinement; they can differ from contour_fan.json at the stored index by up to 0.25 px. Blade 5's tip is a blunt maximum (index 2356 vs 2359).",
+   "The loose-blade contour and mask were left unrefined (+0.10 px and +0.25 px outward), and the strip long edges remain defined at the saw-band centres (+-1.5 px).",
+   "wall_silhouette_far is hard data only on the three gap arcs; the hub outline over blades 5/0/1 is a soft step (independent traces scatter +-1.4 px).",
+   "Principal point at the image centre and zero distortion are assumed; measured ellipse orientations deviate from the pinhole model by up to 7 deg (about 1.5 sigma).",
+   "The handwriting ('11 mm' or '1.1 mm') is not explained by anything measured here. Candidates from the author's numbers are the annular face width (~11.7 mm), the boss top radius (~11.8 mm), or a blade thickness of ~1.1 mm."
+  ]
+ }
+}

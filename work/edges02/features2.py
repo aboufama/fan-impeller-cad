@@ -53,6 +53,8 @@ add('sliver_lower',[[499.8,454.5],[492,463],[484,470],[474,478.5],[462,487.5],[4
 add('sliver_end',[[492.5,447.5],[496,450.5],[499.8,453.8]],mode='edge',polarity=0,win=1.5,sigma=0.8,lam=4.0,smooth_seed=False)
 add('sliver_tip_upper',[[424,504.5],[420,507.5],[416,511.5],[413,515.5],[411,519]],mode='edge',polarity=-1,win=2.5,sigma=1.0,lam=3.0)
 add('pad_3_side',[[502.7,433.5],[503.5,441],[504.6,449.5]],mode='valley',win=1.5,sigma=0.7,lam=4.0,smooth_seed=False)
+# ---------- grey band along the right limb: inner boundary (candidate blade-2 scar / sawn flat) ----------
+add('b2_band_inner',[[522.6,363.5],[521.3,372],[519.5,380],[517.5,386],[515.5,392],[513.5,398],[511,404],[508.5,410],[507,413]],mode='edge',polarity=+1,win=2.0,sigma=1.0,lam=4.0)
 # ---------- shoulder shading terminator on the near side (distractor) ----------
 add('shoulder_terminator',resample(ell_t(far,np.arange(4,128,0.5)),1.0)[::-1],mode='edge',polarity=0,win=3.0,sigma=1.5,lam=6.0,smooth_seed=False)
 # ---------- rim faces ----------

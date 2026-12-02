@@ -713,6 +713,7 @@ class MaskTarget:
         ln = np.linalg.norm(n, axis=1)
         ln[ln < 1e-6] = 1.0
         ok = sample(self.validf, pts, cv2.BORDER_CONSTANT) > 0.999
+        self.n_boundary = max(len(pts), 1)
         self.bpts_all = pts
         self.bpts = pts[ok]
         self.bnrm = (n / ln[:, None])[ok]
@@ -1143,6 +1144,14 @@ def feature_cost(cam, fsets, cap=10.0):
     return num / den if den > 0 else 0.0
 
 
+def rank_cost(target, cmp_, cam, fsets=()):
+    """Cost used to RANK candidate cameras (px): capped chamfer cost + (1 - IoU) x (mask area /
+    boundary length) + 0.5 x feature-circle cost.  The middle term is the mean displacement implied
+    by the area mismatch; unlike the capped chamfer it keeps growing for gross errors such as a
+    blade lying where the image has none."""
+    return float(cmp_["cost"] + (1.0 - cmp_["iou"]) * target.area / target.n_boundary + 0.5 * feature_cost(cam, fsets))
+
+
 def _polish(target, mesh, cam, s, free_f, f_bounds, f_prior, f_sigma, maxfev=40, fsets=()):
     """Derivative-free polish (Nelder-Mead) of the rendered symmetric capped chamfer cost (plus the
     feature-circle cost and the focal prior)."""
@@ -1161,7 +1170,8 @@ def _polish(target, mesh, cam, s, free_f, f_bounds, f_prior, f_sigma, maxfev=40,
 
     def cost(y):
         c = mk(y)
-        v = compare(target, msh, c, s, cap=10.0)["cost"] + 0.5 * feature_cost(c, fsets)
+        cm = compare(target, msh, c, s, cap=10.0)
+        v = rank_cost(target, cm, c, fsets)
         if free_f and f_prior:
             v += 0.02 * ((math.log(c.f) - math.log(f_prior)) / f_sigma) ** 2
         return v
@@ -1409,7 +1419,7 @@ def fit_camera(scene, parts, init=None, missing=None, features=None, polish=True
         for c in cands:
             cam = _icp(tg, mesh, c["cam"], s=0.25, n_outer=5, f_scales=(16.0, 10.0, 6.0), nmax=500, n_inner=3, **kw)
             cm = compare(tg, mesh.for_pixel(cam.mm_per_px() * 4), cam, 0.25)
-            c.update(cam1=cam, cost1=cm["cost"] + 0.5 * feature_cost(cam, fsets), iou1=cm["iou"])
+            c.update(cam1=cam, cost1=rank_cost(tg, cm, cam, fsets), iou1=cm["iou"])
         cands.sort(key=lambda c: c["cost1"])
         finals = []
         for c in cands[:max(1, n_refine)]:
@@ -1421,7 +1431,7 @@ def fit_camera(scene, parts, init=None, missing=None, features=None, polish=True
     for fz in finals:
         cm = compare(tg, mesh, fz["cam"], 1.0)
         fz["cmp"] = cm
-        fz["total"] = cm["cost"] + 0.5 * feature_cost(fz["cam"], fsets)
+        fz["total"] = rank_cost(tg, cm, fz["cam"], fsets)
         if best is None or fz["total"] < best["total"]:
             best = fz
     cam = best["cam"]
@@ -1431,15 +1441,15 @@ def fit_camera(scene, parts, init=None, missing=None, features=None, polish=True
         cam2, c1, c0 = _polish(tg, mesh, cam, ps, free_f, scene.f_bounds, scene.f_prior, scene.f_sigma or 0.15,
                                fsets=fsets)
         cm2 = compare(tg, mesh, cam2, 1.0)
-        tot2 = cm2["cost"] + 0.5 * feature_cost(cam2, fsets)
+        tot2 = rank_cost(tg, cm2, cam2, fsets)
         pol = {"total_cost_before": best["total"], "total_cost_after": tot2, "accepted": bool(tot2 < best["total"]),
-               "definition": "chamfer cost_px + 0.5 x feature-circle cost"}
+               "definition": "rank_cost = cost_px + (1 - IoU) x area / boundary length + 0.5 x feature-circle cost"}
         if tot2 < best["total"]:
             cam, best = cam2, {"cam": cam2, "cmp": cm2, "total": tot2}
     cmp_ = best["cmp"]
     scr = screen_indices(parts, cam)
     out = {"camera": cam, "metrics": metrics_dict(cmp_, cam), "compare": cmp_,
-           "feature_cost_px": feature_cost(cam, fsets),
+           "feature_cost_px": feature_cost(cam, fsets), "rank_cost_px": best["total"],
            "missing_model": list(missing_model), "missing_screen": sorted(scr[k] for k in missing_model),
            "missing_expected_screen": scene.missing_expected(),
            "features": feature_report(cam, fsets), "starts": starts, "polish": pol,

@@ -43,6 +43,8 @@ def pl_entry(e):
            sigma_px=round(float(max(e['sigma'],FLOOR[e['cls']] if e['mode']!='fixed' else e['sigma'])),2),
            confidence=e['conf'],nearer_side=e.get('near'),description=e['desc'])
     if e.get('also'): d['also_class']=e['also']
+    for k in ('polarity','offset_from_hub_json_ellipse_px_mean','grad_L_per_px_median'):
+        if k in e: d[k]=(round(e[k],2) if isinstance(e[k],float) else e[k])
     if 'contour_range' in e: d['contour_index_range']=e['contour_range']
     return d,P
 by={}
@@ -63,8 +65,6 @@ by['blade4_edge_over_wall'][0]['nearer_side']='blade 4 (brighter side; on the RI
 by['stub3_band_inner'][0]['nearer_side']='the stub (remaining root of blade 3, bright, on the LEFT of travel = bench side) stands proud of the wall; the shaded hub wall is on the RIGHT of travel (toward the hub centre)'
 by['stub3_square_end'][0]['nearer_side']='stub of blade 3 (bright, lower-left); wall patch on the upper-right'
 by['root_line_blade4'][0]['nearer_side']='crease: hub wall on the LEFT of travel (above), blade 4 upper face on the RIGHT (below); neither occludes the other except near the cw end where the hub shoulder is in front'
-for nm in ('hub_over_blade0','hub_over_blade5','hub_over_blade1'):
-    by[nm][0]['nearer_side']='hub (on the RIGHT of travel, toward the hub centre); the blade upper face passes behind it'
 # derived wall coordinates
 for nm in ('root_line_blade4','stub3_band_inner','wall_tick_b3','wall_tick_right_of_b4','wall_line_right_of_b4'):
     d,P=by[nm]; Ps=(P[::4] if len(P)>12 else P); wc=wallcoords(Ps)
@@ -117,6 +117,15 @@ distract.append(dict(label='scratch or pen stroke on blade 1',points=[[604.0,357
 for b in bl['blades']:
     for h in b.get('highlight_lines',[]):
         distract.append(dict(label='specular highlight / bright rim line (from scene05/blades.json)',blade=b['index'],points=h['polyline']))
+hubinfo=pickle.load(open('hubinfo.pkl','rb')); invisible=[]
+for b,info in hubinfo.items():
+    inv=~info['valid']; lb_,n_=ndi.label(inv)
+    for q in range(1,n_+1):
+        idx=np.nonzero(lb_==q)[0]
+        if len(idx)<4: continue
+        invisible.append(dict(blade=b,from_px=np.round(info['seed'][idx[0]],1).tolist(),to_px=np.round(info['seed'][idx[-1]],1).tolist(),length_px=int(len(idx)),
+            note='hub outline over the blade has no reliably measurable step here (hub edge and blade equally bright, or contrast erratic over a few px); expected position = far-silhouette ellipse of hub.json (prediction, not a measurement)'))
+distract.append(dict(label='soft limb-darkening ramp of the rounded hub shoulder, 2-5 px INSIDE the hub outline over blades 0, 1 and 5 (about 1 L/px over 4-6 px); its gradient maximum lies 2.5-3.8 px inside the true outline and must not be used as the hub edge',blades=[0,1,5]))
 # candidate chains not explained by an accepted polyline
 cands=pickle.load(open('cands.pkl','rb'))
 acc=np.vstack([np.array(d['points']) for d in polylines]+[np.array(d['points']) for d in sil]); atree=cKDTree(acc)
@@ -173,7 +182,7 @@ notes=dict(
  candidates_matching_hub_rings='%d auto chains coincide with hub rings already in hub.json and were neither re-measured nor listed as distractors'%len(in_hub_json),
  blade_over_blade='none: no blade overlaps a neighbour anywhere in this view (gaps between all neighbouring blades at the hub).',
 )
-out=dict(photo='05',image_size=[W,H],polylines=polylines+sil,distractors=distract,notes=notes)
+out=dict(photo='05',image_size=[W,H],polylines=polylines+sil,distractors=distract,hub_outline_invisible_parts=invisible,notes=notes)
 pickle.dump(dict(polylines=polylines,sil=sil,distract=distract),open('final_work.pkl','wb'))
 json.dump(out,open(OUT+'edges_core.tmp.json','w'))
 os.replace(OUT+'edges_core.tmp.json',OUT+'edges_core.json')

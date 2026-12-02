@@ -1,0 +1,107 @@
+{
+ "label": "verify-scene:02",
+ "report": {
+  "summary": "Adversarial verification of /home/user/fan-cad/work/scene02/ (photo 02) is complete; verify_report.json (23 checks: 16 ok, 5 fixed, 2 unresolved) was written last. The silhouette and most hub ellipses held up; the real errors were in the bottom-rim ellipse and the scale chain.\n\n**1. Mask / contour (priority 1): correct, no geometric change.**\n- I inspected the whole boundary on 26 tiles at 6x, 6 contrast-stretched zooms at 7-12x and 8 junction zooms at 12x. There are no shadow leaks, no excluded shaded plastic, no holes and no wrong bridges.\n- Independent gradient-maximum edge along normals: signed bias -0.03 px mean, 0.13 px std (2033 points outside mask_ignore). In linear light the edge is 0.12-0.16 px further in. There is no half-pixel convention error.\n- Fixed: mask_fan.png was rasterised with a >=50 % coverage rule, giving 114 extra boundary pixels (0.05 px outward). It is now the exact pixel-centre raster of contour_fan.json, which is unchanged, so blades.json indices stay valid.\n- mask_ignore is sufficient and unchanged.\n- Unresolved: the dark wedge beside the blade-1 root is a real gap (bench visible through it in photo 05) but is still inside mask_fan; it is covered by mask_ignore.\n\n**2. Hub ellipses (priority 2): one replaced, the rest confirmed.**\n- Re-fitted with ray gradient maxima plus a robust geometric fit, and with my own joint perspective model of coaxial circles. recess_floor_edge, boss_base, recess_top_edge (far arc), wall_silhouette_far and the bore arc agree to 0.3 px or better.\n- Fixed: wall_bottom_rim was 5 % too small (a = 114.9 px) because it used scar-zone points; it was up to 13 px off on the hidden side and implied a 29.8 mm wall. It is replaced by a physically consistent rim ellipse (a = 120.75 px) from an outline model fitted to the far arcs, left wall and bottom arc. The original is kept in fit_author_orig.\n- Unresolved: boss_top_edge far side. A weak edge lies 0.4-1.6 px inside the author's ellipse, so cy and b are uncertain by up to 0.7 px and the boss-top height is 1.8-2.1 mm.\n- Step directions are confirmed (down into the recess, up the boss). The D-shaped bore is confirmed as real: in photo 01 the flat keeps its azimuth relative to the handwriting instead of following the camera.\n\n**3. Scale: two errors fixed, values regenerated.**\n- The bench plane was taken from the biased free rim fit (29.75 mm below the top face at f = 1.0 H); the outline model gives 26.6 mm, matching photo 01's 26.0 mm.\n- hub_outer_diameter_mm was the far-silhouette circle on the shoulder roundover, not the cylinder wall.\n- I re-ran the author's pipeline with these two changes (it reproduced the original files bit-for-bit before patching). scale.json, loose_blade_outline_mm.json and strips_outline_mm.json are regenerated; mm values rise 1.2 % at f = 1.0 H.\n- Focal-length plausible range widened from 0.9-1.15 to 0.8-1.4 x image height: the right wall line is in the saw-scar zone and the wall may have draft.\n\n**4. Strips, loose blade, stub, blade data: all confirmed.** Strip labels 1-7, strip contours, the loose-blade contour (-0.03 px mean, 0.24 px std), the stub polylines (within about 1 px), blade indexing, tips and junctions are right. The rectified outlines match my own back-projection to 0.1 mm.\n\nAll existing keys and formats are preserved (only additions), every replacement was atomic, and originals are kept as NAME.orig. scene.json notes are updated.\n\nTotal time was about 58 minutes, over the 20-30 minute budget.",
+  "files": [
+   "/home/user/fan-cad/work/scene02/verify_report.json",
+   "/home/user/fan-cad/work/scene02/mask_fan.png",
+   "/home/user/fan-cad/work/scene02/hub.json",
+   "/home/user/fan-cad/work/scene02/scale.json",
+   "/home/user/fan-cad/work/scene02/loose_blade_outline_mm.json",
+   "/home/user/fan-cad/work/scene02/strips_outline_mm.json",
+   "/home/user/fan-cad/work/scene02/stub.json",
+   "/home/user/fan-cad/work/scene02/scene.json",
+   "/home/user/fan-cad/work/scene02/scale2.py",
+   "/home/user/fan-cad/work/scene02/verify_overlay_hub_final_4x.png",
+   "/home/user/fan-cad/work/scene02/verify_apply.py",
+   "/home/user/fan-cad/work/scene02/verify_sil_run.py",
+   "/home/user/fan-cad/work/scene02/verify_scale.py",
+   "/home/user/fan-cad/work/scene02/verify_tiles/sil_bottom.png"
+  ],
+  "key_values": [
+   {
+    "name": "mask_bias_px_mean",
+    "value": "-0.03",
+    "note": "Independent gradient-maximum edge relative to contour_fan.json, positive outward; -0.015 to -0.06 across channels and smoothing, -0.12 to -0.16 in linear light."
+   },
+   {
+    "name": "mask_bias_px_std",
+    "value": "0.13",
+    "note": "2033 of 2445 contour points (outside mask_ignore, step contrast > 40); 0.13-0.24 over methods."
+   },
+   {
+    "name": "mask_fan_px",
+    "value": "138139",
+    "note": "Was 138253; 114 boundary pixels removed by the exact pixel-centre raster, none added. contour_fan.json unchanged."
+   },
+   {
+    "name": "wall_bottom_rim_ellipse_new",
+    "value": "cx 406.566, cy 394.844, a 120.746, b 108.944, theta -18.009",
+    "note": "At f = 1.0 H, confidence 0.5. Was 408.788, 401.101, 114.881, 102.68, -18.527. Agrees with the old one to <0.5 px on the visible bottom arc."
+   },
+   {
+    "name": "outline_model_units_f1p0",
+    "value": "Ro 1.4255, shoulder radius 0.1259, wall height 0.9469",
+    "note": "Units of recess_top_edge radius; fit rms 0.37 px. Wall height / hub radius 0.664 against 0.662 in photo 01."
+   },
+   {
+    "name": "mm_per_unit_f1p0",
+    "value": "28.135",
+    "note": "Was 27.795. My independent re-derivation gives 28.38. Values at f = 0.7 / 1.4 H: 28.656 / 27.378."
+   },
+   {
+    "name": "hub_outer_diameter_mm_f1p0",
+    "value": "80.21",
+    "note": "Cylinder wall; was 78.72 (far-silhouette circle, now kept as far_silhouette_circle_diameter_mm = 79.69). Independent re-derivation 80.91. At f = 0.7 / 1.4 H: 82.41 / 77.39. Photo 01 gives 78.5 +-2.5."
+   },
+   {
+    "name": "hub_top_height_above_bench_mm_f1p0",
+    "value": "26.64",
+    "note": "Was 29.75. Hub OD changes by -0.24 mm per mm of bench height."
+   },
+   {
+    "name": "focal_length_plausible_range_over_H",
+    "value": "0.8 to 1.4",
+    "note": "Was 0.9-1.15; best value left at 1.0. The coaxial circles do not constrain f."
+   },
+   {
+    "name": "joint_pose_f1p0",
+    "value": "tilt view ray vs axis 28.59 deg, axis vanishing point (553, 908)",
+    "note": "Author had 28.55 deg and (553.4, 907.5): confirmed by my own implementation, circle-fit rms 0.24 px."
+   },
+   {
+    "name": "boss_top_edge_alternatives",
+    "value": "free fit cy 351.79 b 35.30; joint model cy 351.43 b 35.84",
+    "note": "Author value cy 351.143, b 36.065 left in place; alternatives stored in the feature's verify block."
+   },
+   {
+    "name": "bore",
+    "value": "D-shaped, a = 10.0 +-0.15 px, chord 0.43-0.53 b below centre",
+    "note": "Confidence raised from 0.5 to 0.6. Flat depth is inconsistent across photos (0.76 R in photo 01)."
+   },
+   {
+    "name": "handwriting_candidates_mm",
+    "value": "floor ring width 11.2, annular rim width 12.0",
+    "note": "At f = 1.0 H with the corrected scale; 1.1 mm would fit blade thickness, which is not measurable here."
+   },
+   {
+    "name": "report_verdicts",
+    "value": "16 ok, 5 fixed, 2 unresolved",
+    "note": "Unresolved: wedge inside mask_fan; boss_top_edge far side."
+   }
+  ],
+  "concerns": [
+   "Absolute scale rests on the assumption that each strip pitch is 10 mm (gap between laid-out strips equals the kerf); strip 6 is about 15 % wider than the others. Uncertainty is about +-2.5 %. Hub OD here is 80.2-80.9 mm against 78.5 +-2.5 mm from the steel rule in photo 01.",
+   "Focal length is not determined by this photo (0.8-1.4 x image height); hub dimensions fall about 6 % from f = 0.7 H to 1.4 H.",
+   "The bench plane assumes the hub stands on its open rim. If the fan rests on blade edges, mm values drop by about 0.3 % per mm.",
+   "Between contour indices about 740 and 1000 (right wall and blade-3 sliver) the photographed hub was sawn and lies 0-3 px inside the intact outline. Consumers must apply mask_ignore.",
+   "The wedge beside the blade-1 root is a gap but remains inside mask_fan (covered by mask_ignore). I left it so contour indices in blades.json stay valid. Blade 1 is cut free at its lower root corner and may be displaced.",
+   "boss_top_edge far side (0.4-1.6 px) and recess_top_edge near side (-0.5/+1.5 px) cannot be measured directly; heights derived from their centres carry about +-0.3 mm.",
+   "The bore D-flat is real, but its depth differs between photos: 0.43-0.53 R here and in photo 05, 0.76 R in photo 01.",
+   "The contour is the gradient maximum of the gamma-encoded image; in linear light the edge is 0.10-0.15 px further in.",
+   "Re-running the author's final_scale.py or final_scene.py would drop my notes and the verification block (numbers stay correct because scale2.py is patched, original in scale2.py.orig). Re-running final_hub.py would restore the old wall_bottom_rim ellipse.",
+   "scale.json, both rectified outline files, hub.json, scene.json, stub.json and mask_fan.png changed at about 19:50-19:52 UTC; downstream agents that read them earlier must re-run.",
+   "A trapezoid outline on the near wall right of the blade-4 root (u 366-392, v 488-503) is a physical mark of unknown nature, visible in photos 02 and 05. It is inside the silhouette and does not affect the mask."
+  ]
+ }
+}

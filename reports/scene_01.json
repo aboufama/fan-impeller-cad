@@ -1,0 +1,218 @@
+{
+ "label": "scene:01",
+ "report": {
+  "summary": "Photo 01 metrology is complete in /home/user/fan-cad/work/scene01/ : all ten deliverables are written, and every fit was drawn over 4-16x crops and inspected.\n\n**Mask and contour.** mask_fan.png is the filled silhouette (one component, no holes, 233416 px), rasterised from contour_fan.json (3513 sub-pixel points, 1 px spacing, clockwise on screen). The boundary was refined to the gradient maximum along the local normal and sits within about 1 px on all 4x tiles I checked, including the caliper and steel-bar contacts. mask_ignore.png (1420 px) covers the 12 hub/blade junction corners, the 13 spots where marker ink was bridged on blade 3, and the short stretch where blade 1 runs against blade 2.\n\n**Hub.** Nine ellipse features are in hub.json, with supporting points in hub_edges.npz.\n- The recess steps DOWN toward the centre (about 2.9 mm): its wall is exposed on the far side only, and the floor-edge centre is shifted 7.65 px down-screen.\n- The central boss rises UP from the recess floor (about 3.9 mm), ending about 1 mm proud of the annular face, with a conical or filleted flank.\n- The bore is D-shaped (flat on the screen-left side), about 5 mm, and not see-through.\n- Three dimples sit on the recess floor at 120 degree spacing.\n- No separate floor line and no bottom lip were found.\n\n**Rule.** 108 graduation lines plus both long edges give a homography with 0.29 px tick rms. The right end maps to 6.006 in, so it is the 6.000 inch end. The 3/4 inch width fits; 15/32 inch is excluded.\n\n**Scale.** Best estimates, taken at f = 1000-1123 px with the hub bottom 5 +- 5 mm above the bench:\n\n| Quantity | Estimate |\n|---|---|\n| Hub outer diameter | 78.5 +- 2.5 mm |\n| Wall height (top face to bottom rim) | 26.0 +- 1.2 mm |\n| Recess top-edge diameter | 53.2 +- 1.6 mm |\n| Recess depth | 2.9 +- 0.4 mm |\n| Boss top diameter | 24.3 +- 0.9 mm |\n| Boss base diameter | 29.2 +- 1.3 mm |\n| Bore (round part) | 5.0 +- 0.4 mm |\n| Tip-circle diameter | 211 +- 9 mm |\n\nThe 10 mm marker pitch back-projects to 9.5-9.8 mm on average, confirming the rule-derived scale to 2-5 %.\n\n**Two findings contradict the working assumptions.**\n- **Fan attitude:** the fan is probably not parallel to the bench in this photo, because blade 5 lies on the caliper jaws.\n- **Focal length:** the rule implies f of about 1000-1150 px, the low end of the stated range.\n\nBlades are indexed 0 (top), 1 (right), 2 (lower right), 3 (bottom, the marked blade), 4 (left), 5 (upper left). For every blade the counter-clockwise-side edge (facing blade index-1) is the high edge; this was seen directly on blades 2, 3 and 4 and inferred by symmetry for 0, 1 and 5.",
+  "files": [
+   "/home/user/fan-cad/work/scene01/mask_fan.png",
+   "/home/user/fan-cad/work/scene01/mask_ignore.png",
+   "/home/user/fan-cad/work/scene01/contour_fan.json",
+   "/home/user/fan-cad/work/scene01/hub.json",
+   "/home/user/fan-cad/work/scene01/hub_edges.npz",
+   "/home/user/fan-cad/work/scene01/blades.json",
+   "/home/user/fan-cad/work/scene01/ruler.json",
+   "/home/user/fan-cad/work/scene01/scale.json",
+   "/home/user/fan-cad/work/scene01/scene.json",
+   "/home/user/fan-cad/work/scene01/overlay_mask_outline_4x.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_outline_1x.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b0b1.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b1tip.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b2.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b3.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b4.png",
+   "/home/user/fan-cad/work/scene01/overlay_mask_tile_b5.png",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x.png",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x_top.png",
+   "/home/user/fan-cad/work/scene01/overlay_hub_4x_bottom.png",
+   "/home/user/fan-cad/work/scene01/overlay_bore_16x.png",
+   "/home/user/fan-cad/work/scene01/overlay_ruler_4x_left.png",
+   "/home/user/fan-cad/work/scene01/overlay_ruler_4x_right.png",
+   "/home/user/fan-cad/work/scene01/overlay_marker_lines_5x.png",
+   "/home/user/fan-cad/work/scene01/ell.py",
+   "/home/user/fan-cad/work/scene01/scale_fit.py",
+   "/home/user/fan-cad/work/scene01/seg6.py",
+   "/home/user/fan-cad/work/scene01/refine.py",
+   "/home/user/fan-cad/work/scene01/finalize_mask.py",
+   "/home/user/fan-cad/work/scene01/hub_collect.py",
+   "/home/user/fan-cad/work/scene01/hub_extra.py",
+   "/home/user/fan-cad/work/scene01/ruler5.py",
+   "/home/user/fan-cad/work/scene01/marker2.py",
+   "/home/user/fan-cad/work/scene01/final1.py",
+   "/home/user/fan-cad/work/scene01/final2.py",
+   "/home/user/fan-cad/work/scene01/final3.py",
+   "/home/user/fan-cad/work/scene01/final4.py",
+   "/home/user/fan-cad/work/scene01/final5.py"
+  ],
+  "key_values": [
+   {
+    "name": "image_size_px",
+    "value": "1144 x 1572",
+    "note": "photo 01"
+   },
+   {
+    "name": "contour_fan",
+    "value": "3513 points, 1.0 px spacing, clockwise on screen",
+    "note": "mask_fan area 233416 px, 1 component, bore filled; mask is the exact rasterisation of contour_fan.json"
+   },
+   {
+    "name": "hub_centre_px (recess_top_edge ellipse)",
+    "value": "cx=481.02 cy=588.89 a=91.02 b=82.83 theta=-9.45",
+    "note": "free fit, 223 pts, rms 0.37 px, 245 deg coverage; step goes DOWN toward centre; far-side arc is a soft edge (possible 1-2 px bias)"
+   },
+   {
+    "name": "recess_floor_edge",
+    "value": "cx=480.53 cy=596.54 a=91.68 b=83.43 theta=-9.45",
+    "note": "far side only, axis ratio and theta fixed to recess_top_edge; 141 pts, rms 0.47 px; centre 7.65 px down-screen of the top edge"
+   },
+   {
+    "name": "wall_silhouette_far",
+    "value": "cx=482.86 cy=591.68 a=132.41 b=115.93 theta=0.89",
+    "note": "153 pts, rms 0.63 px, 175 deg; occluding contour of shoulder and wall, not a single circle"
+   },
+   {
+    "name": "wall_bottom_rim",
+    "value": "cx=486.20 cy=630.41 a=127.44 b=115.44 theta=-6.63",
+    "note": "MODEL PROJECTION (best 3D hub fit), not a free 2D fit; only 60 contour points on two short near-side arcs support it, rms 0.98 px"
+   },
+   {
+    "name": "boss_top_edge",
+    "value": "cx=479.91 cy=585.33 a=42.45 b=37.79 theta=-3.98",
+    "note": "free fit, 321 pts, rms 0.36 px, 335 deg; best-determined hub ellipse (b/a 0.890)"
+   },
+   {
+    "name": "boss_base",
+    "value": "cx=477.48 cy=589.04 a=53.49 b=48.67 theta=-9.45",
+    "note": "near half only, shape-constrained, soft edge, rms 0.66 px; boss flank is conical/filleted; confidence 0.45"
+   },
+   {
+    "name": "bore",
+    "value": "cx=481.16 cy=585.27 a=8.73 b=8.34 theta=-21.7",
+    "note": "D-shaped, flat on the screen-left side cutting 2.07 px inside the ellipse; interior neutral grey, not see-through"
+   },
+   {
+    "name": "shoulder_inner",
+    "value": "cx=479.83 cy=590.54 a=125.26 b=113.98 theta=-9.45",
+    "note": "shading onset only, an upper bound for the flat face radius; confidence 0.25, not a sharp edge"
+   },
+   {
+    "name": "dimples_px",
+    "value": "(420.84,557.51) (543.2,562.5) (475.06,656.94)",
+    "note": "3 marks on the recess floor at about 120 deg spacing"
+   },
+   {
+    "name": "blade_tips_px (index 0..5)",
+    "value": "0:(540.11,317.61) 1:(808.99,503.16) 2:(776.14,805.69) 3:(414.07,949.29) 4:(137.48,731.64) 5:(191.99,461.85)",
+    "note": "contour points farthest from the hub centre; blade 3 is the marked blade"
+   },
+   {
+    "name": "blade_contour_index_ranges",
+    "value": "0:[1567,2042] 1:[2062,2611] 2:[2611,3205] 3:[3247,313] (wraps) 4:[380,959] 5:[1024,1510]",
+    "note": "each segment runs from the ccw-side junction (high edge) to the cw-side junction (low edge); junction corners +-2 px"
+   },
+   {
+    "name": "ruler_inch_marks_px (top / bottom edge)",
+    "value": "1:(329.17,1018.51)/(324.84,1091.56) 2:(423.19,1018.19)/(421.04,1090.70) 3:(515.90,1017.86)/(515.87,1089.85) 4:(607.31,1017.55)/(609.35,1089.02) 5:(697.47,1017.23)/(701.51,1088.19)",
+    "note": "from the homography fitted to 108 ticks (rms 0.29 px) and both edges; ends at 0:(233.80,1018.84)/(227.23,1092.43), 6:(786.39,1016.93)/(792.38,1087.38)"
+   },
+   {
+    "name": "ruler_right_end",
+    "value": "6.006 +- 0.003 in",
+    "note": "the right-hand end is the 6.000 inch end; zero end at left, upper corner visible beside the thumb"
+   },
+   {
+    "name": "ruler_px_per_inch",
+    "value": "about 95 at inch 1, 92 at inch 3, 90 at inch 5",
+    "note": "rule width 73.4 px at left to 70.6 px at right"
+   },
+   {
+    "name": "ruler_physical_width",
+    "value": "19.04 mm at f=1000 px, 19.23 mm at f=1100, 20.35 mm at f=1572, 22.27 mm at f=2201",
+    "note": "3/4 inch (19.05 mm) fits; 15/32 inch excluded"
+   },
+   {
+    "name": "focal_length_hint_px",
+    "value": "1000-1150 (0.64-0.73 x image height)",
+    "note": "from rule width = 3/4 in (f about 1000) and orthogonality of the rule axes (f = 1123); valid only if the principal point is at the image centre"
+   },
+   {
+    "name": "hub_outer_diameter_mm",
+    "value": "78.5 +- 2.5",
+    "note": "75.6-80.1 over f=1000-1123, g=0-10 mm, axis fixed or free; 76.2-81.7 over the requested grid (0.7/1.0/1.4 x H, g=0/5/10)"
+   },
+   {
+    "name": "hub_wall_height_mm",
+    "value": "26.0 +- 1.2",
+    "note": "annular top face to bottom rim, including the shoulder"
+   },
+   {
+    "name": "recess_mm",
+    "value": "top-edge diameter 53.2 +- 1.6, depth 2.9 +- 0.4, floor-edge diameter 52.5 +- 1.6",
+    "note": ""
+   },
+   {
+    "name": "boss_mm",
+    "value": "top diameter 24.3 +- 0.9, height above floor 3.9 +- 0.5 (1.0 +- 0.4 above the annular face), base diameter 29.2 +- 1.3",
+    "note": ""
+   },
+   {
+    "name": "bore_mm",
+    "value": "5.0 +- 0.4 round part, about 4.4 across the flat",
+    "note": "consistent with a 5 mm D-shaft"
+   },
+   {
+    "name": "shoulder_fillet_radius_mm",
+    "value": "3.5 +- 2.0",
+    "note": "poorly constrained (1.5 with axis fixed, 5.2 with axis free)"
+   },
+   {
+    "name": "tip_circle_diameter_mm",
+    "value": "211 +- 9",
+    "note": "200-224 depending on the assumed tip height (5-21 mm below the top face), g and tilt"
+   },
+   {
+    "name": "camera_tilt_deg",
+    "value": "29.5 +- 2.5",
+    "note": "angle between fan axis and viewing ray at the hub from the 3D fits; ellipse axis ratios alone give 24.5-28.9"
+   },
+   {
+    "name": "projected_plusZ_screen_direction",
+    "value": "(-0.05, -1.0), +- 9 deg",
+    "note": "+Z projects up the screen; axis-fixed fit gives (0.018,-1.0), axis-free fit (-0.158,-0.987)"
+   },
+   {
+    "name": "fan_axis_tilt_from_bench_normal_deg",
+    "value": "4.5 at f=1000, 5.7 at f=1123, 10.8 at f=1572, 17.8 at f=2201",
+    "note": "axis-free fit rms 1.05-1.09 px versus 1.9-6.0 px with the axis fixed to the bench normal"
+   },
+   {
+    "name": "marker_line_mid_spacing_px",
+    "value": "34.0, 30.8, 28.3, 34.1, 37.4 (mean 32.9)",
+    "note": "back-projects to 10.4, 9.2, 8.3, 9.8, 10.6 mm (mean 9.5-9.8) with the rule-derived scale"
+   },
+   {
+    "name": "marker_line_end_points_px (left / right, hub outward)",
+    "value": "1:(416.61,781.04)/(538.37,743.92) 2:(399.68,813.98)/(547.79,779.26) 3:(383.38,842.81)/(551.73,806.92) 4:(369.81,868.73)/(555.44,841.60) 5:(360.52,899.74)/(548.66,879.25) 6:(370.07,927.27)/(525.14,917.80)",
+    "note": "left +-1.5 px; right +-3 px (ink stops 2-13 px short of the edge, extrapolated along the fitted cubic)"
+   },
+   {
+    "name": "handwriting_bbox_px",
+    "value": "text [468,679,523,696], scribble [526,668,548,688]",
+    "note": "unreadable at this resolution; about 1.1 mm would match the boss height above the annular face (1.0 +- 0.4 mm) or the blade thickness (edge face about 3 px, roughly 1 mm); nothing on the hub measures 11 mm"
+   }
+  ],
+  "concerns": [
+   "The assumption that the hub top face is parallel to the bench is doubtful for photo 01: blade 5 lies on the caliper jaws and the tip of blade 1 overlaps the steel bar. With the axis fixed to the bench normal the hub model misfits the ellipses by 1.9-2.2 px rms at f=1000-1123 (6 px at f=2201); a free axis fits to about 1.07 px with 4.5-5.7 deg of tilt. The later fit should leave the fan attitude free.",
+   "The focal-length hint from the rule (1000-1150 px) is at the low end of the stated plausible range and relies on the principal point being at the image centre; the photo is a crop, so an off-centre principal point could mimic both the low f and the apparent fan tilt.",
+   "wall_bottom_rim in hub.json is a model projection, not a measured ellipse: only two short near-side arcs (60 contour points) are exposed. Left of the kink at (418.4,728.1) the visible lower wall edge deviates from it (blade-4 root pad or fillet).",
+   "shoulder_inner is not a real edge (soft shading onset, confidence 0.25) and boss_base is a soft edge on a conical flank (misfit 2.2-2.7 px in the 3D model). The shoulder fillet radius is essentially undetermined (1.5-5.2 mm).",
+   "Ellipse orientations disagree: theta is -9.45 for recess_top_edge, -3.98 for boss_top_edge and +0.89 for the silhouette, and axis ratios are 0.910 versus 0.890. At these near-circular aspect ratios theta is weakly determined, and the far-side arc of recess_top_edge may be biased 1-2 px. The projected +Z direction is therefore only known to about +-9 deg.",
+   "No floor line distinct from the recess edges was found: the thin dark circular line is read as recess_top_edge on the near side and recess_floor_edge on the far side. No bottom lip or flange is visible.",
+   "Hub diameter also depends on the unknown hub-bottom height above the bench (about -0.26 mm per mm) and on f (about +1 mm per +250 px). The marker-line check suggests the rule-derived scale could be 2-5 % low, which would put the hub nearer 80-82 mm.",
+   "The marker lines are hand-drawn: spacing scatters 28-37 px (+-15 %), lines 4 and 5 were drawn twice, and the ink stops short of the right (high) edge, so right end points are extrapolated (+-3 px).",
+   "Blade highlight lines are automatic bright-ridge detections of low reliability (none for the marked blade). Root-attachment end points exist only for blades 2, 3 and 4 and were read visually from zoomed crops (+-2-3 px), not fitted. The high-edge rule for blades 0, 1 and 5 is inferred from symmetry.",
+   "Hub/blade junction corners are uncertain by about 2 px (some sit in ink or shadow crevices) and are flagged in mask_ignore; the blade-3 contour was bridged with straight chords across 13 marker-ink notches. Between blades 1 and 2 no hub outline is exposed, and between blades 0 and 1 only about 20 contour points.",
+   "Rule: the 64ths (1-3 in, top) and 100ths (2-3 in, bottom) are not resolved, so the 1-3 in span is constrained only by the whole-inch lines. Both rule edges show a small curvature (0.5-0.85 px sag over 540 px), hinting at slight lens distortion that the mandated pinhole model ignores. A rule thickness of 0.8 mm was assumed.",
+   "Tip-circle diameter depends strongly on the unknown height of each tip point; per-blade tip radii differ by up to 10 mm in the axis-fixed solutions.",
+   "The handwriting could not be read; the 1.1 mm interpretation (boss proud of the face, or blade thickness) is speculative."
+  ]
+ }
+}

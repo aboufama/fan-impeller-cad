@@ -1,0 +1,222 @@
+{
+ "label": "profiles:10+11",
+ "report": {
+  "summary": "Photos 10 and 11 are traced and written to p10.json / p11.json with 4x overlays; both show an S-shaped (reflexed) camber line. The traces are solid, but which strip is held and how it is oriented are low-confidence readings from a blurred bench.\n\n**Strip identification (no label legible in either photo)**\n- Photo 10: most likely strip 6 (confidence 0.6). The bench shows one short piece alone on the left (read as root piece 7) and a group of five with the tip cap right-most.\n- Photo 11: most likely strip 5 (0.6). The left pile has grown to two pieces (read as 7 and 6); the right group shows three strips, with the cap presumably hidden behind the hand.\n- The two strips are different (pointed free end in 10, square in 11) but held the same way: same S sense, burr and ink on the same side.\n\n**Orientation (weak, 0.45-0.55, and mutually linked)**\n- Camera-facing edge: root-side in both (cut 6|7 in photo 10, cut 5|6 in photo 11).\n- Pinched end: right (as in photo 02, labels upright); free end: left.\n- Visible smooth broad face (image right, last ~35% toward the free end): back face.\n- Flip rule is in the JSON: (root edge, right end pinched) or (tip edge, left end pinched) puts the labelled face on image left.\n\n**Trace method**\n- Upper boundary: the crisp burr-free edge on the image-right side, tracked in a straightened frame and fitted with a robust cubic spline (scatter 0.2 px).\n- Lower boundary: upper edge plus a constant body thickness, because the left side carries saw burr and marker ink and cannot be traced point by point.\n- Centre line: the midline between the two, 2 px spacing, ordered free end to fingers.\n- Both overlays were checked at 4x and 8x: the centre line sits in the middle of the solid face along the whole visible length.\n\n**Normalised shape (x from free end to last fully visible point, +y = image right)**\n\n| | Photo 10 | Photo 11 |\n|---|---|---|\n| Visible chord (px) | 392.3 | 407.2 |\n| Max camber / position | 0.074 at x=0.37 | 0.065 at x=0.32 |\n| Reflex lobe / position | -0.004 at x=0.92 | -0.009 at x=0.84 |\n| Inflection | x=0.51 | x=0.56 |\n| End slope, free / fingers (deg) | 18.0 / 2.0 | 15.8 / 3.9 |\n| Body thickness (px) | 21.9 (bracket 20.4-23.4) | 18.3 (bracket 15.5-21.1) |\n| Thickness / visible chord | 0.056 | 0.045 |\n| Scale (px/mm) | 10.1 (9.3-11.6) | 9.5 (8.4-11.1) |\n| Blade thickness (mm) | 2.16 \u00b1 0.28 | 1.93 \u00b1 0.40 |\n| Hidden fraction | 0.12 (0.06-0.21) | 0.16 (0.08-0.26) |\n| Obliquity at free end (deg) | 10.8 | 9.9 |\n| View quality | 0.7 | 0.8 |\n\nThe two normalised traces differ by RMS 0.0076 (max 0.0128); reversing one gives 0.045, which supports \"same grip, neighbouring sections\".\n\nThe final computation was re-run at 19:57 after all three verify_report.json files appeared and after the verifier replaced scene02/strips_outline_mm.json (19:50); cut lengths moved by 0.1 mm or less.",
+  "files": [
+   "/home/user/fan-cad/work/profiles/p10.json",
+   "/home/user/fan-cad/work/profiles/p11.json",
+   "/home/user/fan-cad/work/profiles/p10_overlay.png",
+   "/home/user/fan-cad/work/profiles/p11_overlay.png",
+   "/home/user/fan-cad/work/profiles/p10_overlay_t0.png",
+   "/home/user/fan-cad/work/profiles/p10_overlay_t1.png",
+   "/home/user/fan-cad/work/profiles/p10_overlay_t2.png",
+   "/home/user/fan-cad/work/profiles/p10_overlay_t3.png",
+   "/home/user/fan-cad/work/profiles/p11_overlay_t0.png",
+   "/home/user/fan-cad/work/profiles/p11_overlay_t1.png",
+   "/home/user/fan-cad/work/profiles/p11_overlay_t2.png",
+   "/home/user/fan-cad/work/profiles/p11_overlay_t3.png",
+   "/home/user/fan-cad/work/profiles/p10_p11_resid.png",
+   "/home/user/fan-cad/work/profiles/p10_hand.png",
+   "/home/user/fan-cad/work/profiles/p11_hand.png",
+   "/home/user/fan-cad/work/profiles/p10_p11_run_all.sh",
+   "/home/user/fan-cad/work/profiles/p10_p11_lib.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_crops.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_straight1.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_prof1.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_edges1.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_trace.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_measure_extra.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_overlay.py",
+   "/home/user/fan-cad/work/profiles/p10_p11_report.py"
+  ],
+  "key_values": [
+   {
+    "name": "p10_strip",
+    "value": "6",
+    "note": "confidence 0.6; alternatives 5 (0.2), 7 (0.08), 4 (0.07); from blurred bench piece count and sizes, no label read"
+   },
+   {
+    "name": "p11_strip",
+    "value": "5",
+    "note": "confidence 0.6; alternatives 4 (0.2), 6 (0.08), 3 (0.07)"
+   },
+   {
+    "name": "p10_edge_facing_camera",
+    "value": "root (cut 6|7)",
+    "note": "confidence 0.55; far edge is longer than near edge at the pointed free end"
+   },
+   {
+    "name": "p11_edge_facing_camera",
+    "value": "root (cut 5|6)",
+    "note": "confidence 0.45; square free end does not discriminate, taken from same grip as photo 10"
+   },
+   {
+    "name": "p10_pinched_end",
+    "value": "right",
+    "note": "free end left; confidence 0.45, taken over from photo 11"
+   },
+   {
+    "name": "p11_pinched_end",
+    "value": "right",
+    "note": "free end left; confidence 0.55, from the square free end matching strip 5's left end"
+   },
+   {
+    "name": "visible_broad_face_both",
+    "value": "back",
+    "note": "confidence 0.45; on image right near the free end; linked to edge and pinched-end answers, flip rule in JSON"
+   },
+   {
+    "name": "p10_visible_chord_px",
+    "value": "392.29",
+    "note": "arc 398.7 px; free end (512.42, 935.27), last fully visible point (413.32, 555.71)"
+   },
+   {
+    "name": "p11_visible_chord_px",
+    "value": "407.16",
+    "note": "arc 413.2 px; free end (626.22, 1019.69), last fully visible point (533.06, 624.36)"
+   },
+   {
+    "name": "p10_max_camber",
+    "value": "0.0739",
+    "note": "at x=0.369 from the free end; sigma about 0.006"
+   },
+   {
+    "name": "p11_max_camber",
+    "value": "0.0652",
+    "note": "at x=0.316 from the free end; sigma about 0.005"
+   },
+   {
+    "name": "p10_reflex_camber",
+    "value": "-0.0035",
+    "note": "at x=0.923"
+   },
+   {
+    "name": "p11_reflex_camber",
+    "value": "-0.0092",
+    "note": "at x=0.842"
+   },
+   {
+    "name": "p10_inflection_x",
+    "value": "0.51",
+    "note": "one curvature sign change; turning angles -33.1 / +19.2 deg"
+   },
+   {
+    "name": "p11_inflection_x",
+    "value": "0.56",
+    "note": "one curvature sign change; turning angles -28.9 / +16.7 deg"
+   },
+   {
+    "name": "p10_end_slopes_deg",
+    "value": "18.0 (free), 2.0 (fingers)",
+    "note": "means over x=0.02-0.08 and 0.92-0.98"
+   },
+   {
+    "name": "p11_end_slopes_deg",
+    "value": "15.8 (free), 3.9 (fingers)",
+    "note": "means over x=0.02-0.08 and 0.92-0.98"
+   },
+   {
+    "name": "p10_thickness_body_px",
+    "value": "21.87",
+    "note": "bracket 20.45 (bright body) to 23.42 (incl. burr base); thickness/visible chord 0.0557"
+   },
+   {
+    "name": "p11_thickness_body_px",
+    "value": "18.32",
+    "note": "bracket 15.45 to 21.13; thickness/visible chord 0.0450"
+   },
+   {
+    "name": "p10_px_per_mm",
+    "value": "10.11",
+    "note": "range 9.25-11.62; assumes cut 6|7 = 44.6 mm and 3 mm gripped"
+   },
+   {
+    "name": "p11_px_per_mm",
+    "value": "9.47",
+    "note": "range 8.40-11.13; assumes cut 5|6 = 51.9 mm and 7 mm gripped"
+   },
+   {
+    "name": "p10_blade_thickness_mm",
+    "value": "2.16",
+    "note": "sigma 0.28, range 1.76-2.53"
+   },
+   {
+    "name": "p11_blade_thickness_mm",
+    "value": "1.93",
+    "note": "sigma 0.40, range 1.39-2.52"
+   },
+   {
+    "name": "p10_hidden_fraction_estimate",
+    "value": "0.12",
+    "note": "range 0.06-0.21; judgement, not measured"
+   },
+   {
+    "name": "p11_hidden_fraction_estimate",
+    "value": "0.16",
+    "note": "range 0.08-0.26; judgement, not measured"
+   },
+   {
+    "name": "p10_obliquity_deg",
+    "value": "10.8",
+    "note": "range 7.6-14.6; at the free end, falls to zero about 148 px from it"
+   },
+   {
+    "name": "p11_obliquity_deg",
+    "value": "9.9",
+    "note": "range 6.9-13.3; at the free end, falls to zero about 149 px from it"
+   },
+   {
+    "name": "p10_view_quality",
+    "value": "0.7",
+    "note": "edge blur sigma 0.7 px; 84 px of upper edge has no usable contrast"
+   },
+   {
+    "name": "p11_view_quality",
+    "value": "0.8",
+    "note": "edge blur sigma 1.0 px"
+   },
+   {
+    "name": "p10_centerline_sigma_px",
+    "value": "0.77",
+    "note": "1.5 px in the bridged stretch 198-282 px from the free end"
+   },
+   {
+    "name": "p11_centerline_sigma_px",
+    "value": "1.43",
+    "note": "dominated by the thickness bracket"
+   },
+   {
+    "name": "p10_vs_p11_rms_diff_norm",
+    "value": "0.0076",
+    "note": "max 0.0128; 0.0451 if one trace is reversed; different strips, so partly a real difference"
+   },
+   {
+    "name": "cut_chord_mm_6|7",
+    "value": "44.6",
+    "note": "sigma 1.4; mean of photo 02 (43.1 at f=1.0) and photo 05 (46.0)"
+   },
+   {
+    "name": "cut_chord_mm_5|6",
+    "value": "51.9",
+    "note": "sigma 1.7; mean of photo 02 (53.5 at f=1.0) and photo 05 (50.2)"
+   },
+   {
+    "name": "plus_y_dir_image_uv",
+    "value": "p10 [0.9676, -0.2526]; p11 [0.9734, -0.2291]",
+    "note": "+y is image right: the side of the crisp edge and the visible smooth face; burr and ink are on -y"
+   }
+  ],
+  "concerns": [
+   "Strip identity rests on counting and sizing blurred bench pieces; no label could be read in photo 10 or 11. Confidence is 0.6 for each, and if one is wrong the cut lengths, scale and mm thickness change with it.",
+   "Edge, pinched end and visible face are weak (0.45-0.55) and linked. Independent evidence conflicts: marker ink and saw burr sit together on the image-left side; ink there suggests the labelled face is on the left, but an exit-side burr would suggest the back face is on the left.",
+   "The lower (burr/ink side) boundary is not traced point by point. It is the upper edge plus a constant body thickness taken as the middle of a measured bracket (p10 20.4-23.4 px, p11 15.5-21.1 px). A wrong thickness shifts the centre line sideways by up to about 1.4 px.",
+   "Photo 10: 84 px of the upper edge (198-282 px from the free end) lies against a blurred white bench strip with no usable contrast. The curve there is held by four low-weight anchors I read from averaged luminance profiles (about +-1.2 px); a further 30 px is bridged by the spline.",
+   "The last 23 px (photo 10) and 29 px (photo 11) before the free end are a smooth continuation, not data, because the section tapers there. Max camber moves by about +-0.005 depending on how the free end is defined.",
+   "Hidden fraction and absolute scale are not measurable in these photos. I assumed 3 mm gripped in photo 10 and 7 mm in photo 11, from finger widths (about 125 px vs 130 px) suggesting near-equal photo scale. The mm thicknesses carry roughly +-15-20%.",
+   "Nothing here explains the '11 mm / 1.1 mm' handwriting: section thickness is about 2 mm, the camber hump about 2.8-2.9 mm.",
+   "The briefing says photos were probably taken in strip order. The bench in photos 10 and 11 instead suggests strips being picked from the root side (6 then 5). I checked photos 03 and 06 only (in-focus bench labels show strips 1 and 2 held); other photos were not examined.",
+   "Photo 11 shows a small speckled facet (about 18 px) beyond the end of the sawn face that I could not explain; it may be the strip's end face or a chamfered/torn corner.",
+   "The S shape itself is robust: a projective view of a near-plane cut edge cannot create an inflection. Amplitudes carry about 8% and x positions about 0.02 uncertainty from uncorrected close-range perspective."
+  ]
+ }
+}

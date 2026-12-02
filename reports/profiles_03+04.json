@@ -1,0 +1,167 @@
+{
+ "label": "profiles:03+04",
+ "report": {
+  "summary": "Photos 03 and 04 both show strip 1 (the tip cap), held the same way and seen along its only sawn edge, the root-side cut 1|2. Photo 04 is sharp and is the reference trace; photo 03 is focused on the bench, so its strip is blurred and it serves only as a low-weight cross-check.\n\n**Strip identification.** In photo 03 the bench holds exactly six pieces with labels 2 to 7 all legible. Photo 04 shows the same six-piece fan arrangement, blurred. The marker-ink speckle pattern along the sawn face matches between the two photos with windowed correlation of about 0.99 in 10 of 14 windows and 0.89-0.93 in the last four toward the free end, so it is the same strip, edge and grip.\n\n**Profile shape (photo 04).** The camber line is S-shaped and nearly flat, not a simple C:\n- a +2.5% hump at 22% of the visible chord from the free end;\n- a -1.8% dip at 81%;\n- one inflection at 0.48;\n- tangent to the chord about +12\u00b0 at the free end, -6\u00b0 mid-chord, +11\u00b0 at the fingers.\n\nIn millimetres this is roughly +0.8 / -0.55 mm over a ~31 mm visible chord. Photo 03 gives the same S (+2.3% at 0.24, -1.75% at 0.81); the RMS difference after normalisation is 0.0039 of chord, about 1.2 px at photo-04 scale.\n\n**How the trace was made.** The upper-right edge of the sawn face is clean and was located to sub-pixel accuracy; the centre line is that edge plus half the face thickness (15.3 px in photo 04). In photo 03 the lower edge is not resolvable, so the thickness was transferred from photo 04 through the speckle-pattern scale map. Both overlays were inspected: the centre line sits mid-face in 04 and along the bright core in 03.\n\n**Orientation.** Which end is pinched is only weakly determined (best guess: the right end as laid out in photo 02, confidence 0.6). Because the facing edge is fixed and an S maps onto itself under a 180\u00b0 rotation, the handedness does not depend on that guess. Seen as in photo 02 (labelled face up, tip at top), the part nearer the left (sharp) end bulges toward the back face and the part nearer the right (blunt) end bulges toward the labelled face.\n\n**Thickness.** About 1.6 \u00b1 0.25 mm at this section, limited mainly by not knowing how much of the strip is hidden in the fingers (estimated 10%, range 3-20%).\n\nEverything is in `/home/user/fan-cad/work/profiles/`; `p03_p04_run_all.sh` regenerates all results in about a minute, and a full rerun reproduced the JSON exactly.",
+  "files": [
+   "/home/user/fan-cad/work/profiles/p04.json",
+   "/home/user/fan-cad/work/profiles/p03.json",
+   "/home/user/fan-cad/work/profiles/p04_overlay.png",
+   "/home/user/fan-cad/work/profiles/p03_overlay.png",
+   "/home/user/fan-cad/work/profiles/p03_p04_run_all.sh",
+   "/home/user/fan-cad/work/profiles/p03_p04_report.py",
+   "/home/user/fan-cad/work/profiles/p03_p04_lib.py",
+   "/home/user/fan-cad/work/profiles/p03_p04_match.py",
+   "/home/user/fan-cad/work/profiles/p04_final.py",
+   "/home/user/fan-cad/work/profiles/p03_final.py",
+   "/home/user/fan-cad/work/profiles/p04_trace.npz",
+   "/home/user/fan-cad/work/profiles/p03_trace.npz",
+   "/home/user/fan-cad/work/profiles/p03_p04_match.png",
+   "/home/user/fan-cad/work/profiles/p03_bench_labels.png",
+   "/home/user/fan-cad/work/profiles/p04_bench_labels.png",
+   "/home/user/fan-cad/work/profiles/p03_ref05_strip1_grid.png",
+   "/home/user/fan-cad/work/profiles/p03_ref02_strip1_grid.png"
+  ],
+  "key_values": [
+   {
+    "name": "p03_strip_id",
+    "value": "1",
+    "note": "Tip cap. Confidence 0.93: bench in focus shows 6 pieces with labels 2,3,4,5,6,7 legible. Alternative strip 2, p~0.03."
+   },
+   {
+    "name": "p04_strip_id",
+    "value": "1",
+    "note": "Confidence 0.90: same 6-piece bench arrangement (labels blurred) and ink-speckle pattern matches photo 03 (windowed correlation ~0.99 in 10 of 14 windows, 0.89-0.93 in the last four toward the free end). Alternative strip 2, p~0.05."
+   },
+   {
+    "name": "edge_facing_camera",
+    "value": "root",
+    "note": "Both photos. Strip 1 has only one sawn edge (cut 1|2, root side); the face seen is ink-speckled and saw-streaked. Confidence 0.9, conditional on strip id."
+   },
+   {
+    "name": "pinched_end",
+    "value": "right",
+    "note": "As in photo 02 with labels upright; free end = left (sharp) end. Confidence 0.6 (p04) / 0.55 (p03). Based on the visible sliver of broad face tapering to zero toward the free end; burr could hide it."
+   },
+   {
+    "name": "visible_broad_face",
+    "value": "labelled",
+    "note": "Confidence 0.55. It is the lower-left face, in shadow. Geometrically linked to pinched_end: right <=> labelled, left <=> back. Flip both together if other evidence disagrees."
+   },
+   {
+    "name": "handedness_invariant",
+    "value": "left part bulges toward back face, right part toward labelled face",
+    "note": "Seen as in photo 02 (labelled face up, tip at top). Independent of the pinched-end ambiguity; requires only that the facing edge is the root-side cut."
+   },
+   {
+    "name": "p04_shape_class",
+    "value": "S-shaped (reflexed), 1 inflection at x=0.483",
+    "note": "x runs from the free end (0) to the last fully visible point at the fingers (1). Turning angles -17.2 deg then +15.3 deg."
+   },
+   {
+    "name": "p04_max_camber",
+    "value": "0.0254 at x=0.225",
+    "note": "Fraction of visible chord; +y is the image upper-right side, away from the visible broad face. Falls to 0.0216 if the lower edge is taken as the white-band edge including burr."
+   },
+   {
+    "name": "p04_reflex_camber",
+    "value": "-0.0180 at x=0.811",
+    "note": "Becomes -0.0156 at 0.836 with the burr-inclusive lower edge."
+   },
+   {
+    "name": "p04_end_slopes_deg",
+    "value": "free 11.97, fingers 10.79, mid -6.34",
+    "note": "Tangent angle to the visible chord at x=0.02 / 0.98 / 0.45-0.55. Means over 3-10% from each end: 9.39 and 7.07."
+   },
+   {
+    "name": "p04_visible_chord_px",
+    "value": "299.96",
+    "note": "Arc 301.5 px. Free end (593.93, 840.89), last fully visible point (361.99, 650.68) in full-res pixels. Band is partially visible ~16.5 px further into the fingers."
+   },
+   {
+    "name": "p04_thickness_px",
+    "value": "15.3",
+    "note": "Solid sawn face, IQR 14.65-16.35, from the first ~60% from the fingers. The white band is 18.1 px wide in the last third toward the free end, attributed to burr."
+   },
+   {
+    "name": "p04_thickness_over_visible_chord",
+    "value": "0.051",
+    "note": "Sigma 0.003."
+   },
+   {
+    "name": "blade_thickness_mm",
+    "value": "1.58",
+    "note": "Sigma 0.25. Assumes strip 1 sawn edge = 34.5 +-2 mm (photos 02/05) and 10% hidden. Range 1.40 (20% hidden) to 1.70 (3% hidden); ~1.85 if the 18 px band is solid."
+   },
+   {
+    "name": "hidden_fraction_estimate",
+    "value": "0.10",
+    "note": "Range 0.03-0.20, low confidence. No independent scale in photos 03/04; bounded only by strip length and thumb-nail width."
+   },
+   {
+    "name": "p04_px_per_mm_estimate",
+    "value": "9.71",
+    "note": "Range 8.3-10.8. Photo 03: 7.89."
+   },
+   {
+    "name": "p04_obliquity_deg",
+    "value": "5.1",
+    "note": "Range 3-8. Tilt toward the lower-left broad face (grey band 3.9 px). Effect on camber height 0.4%, negligible."
+   },
+   {
+    "name": "p04_view_quality",
+    "value": "0.75",
+    "note": "Sharp along the whole strip (edge sigma 0.5 px), nearly edge-on. Tilt about the thickness axis is not measurable; focus bounds it to under ~25-30 deg."
+   },
+   {
+    "name": "p03_view_quality",
+    "value": "0.3",
+    "note": "Strip defocused (edge sigma ~3 px), more oblique than 04, thickness transferred from 04. Centre-line sigma ~1.2 px."
+   },
+   {
+    "name": "p03_max_camber",
+    "value": "0.0233 at x=0.236",
+    "note": "Reflex -0.0175 at x=0.806; one inflection at 0.434; visible chord 244.5 px."
+   },
+   {
+    "name": "p03_vs_p04_rms_diff_norm",
+    "value": "0.0039",
+    "note": "Max abs 0.0085; 1.17 px at photo-04 scale; 0.0041 with physical points matched through the speckle map. Traces agree."
+   },
+   {
+    "name": "p03_to_p04_scale",
+    "value": "s04 = 1.2305*s03 - 2.40",
+    "note": "RMS 1 px. Local scale ratio falls from 1.29 at the fingers to 1.17 at the free end, so the two photos differ in tilt about the thickness axis by roughly 20-30 deg."
+   },
+   {
+    "name": "strip1_sawn_edge_chord_mm",
+    "value": "34.5",
+    "note": "Sigma 2. Plan-view chord 121.6 px (photo 02) and 136.4 px (photo 05), with strip pitch 35.4-40.2 px taken as 10 mm."
+   },
+   {
+    "name": "strip1_max_width_mm",
+    "value": "5.0",
+    "note": "Sigma 0.8 (4.4-5.7 from photos 02/05). Widest at ~63% from the left end."
+   },
+   {
+    "name": "camber_lobes_mm",
+    "value": "+0.78 / -0.56 over 30.9 mm visible chord",
+    "note": "Scale uncertainty about 12%."
+   }
+  ],
+  "concerns": [
+   "Photos 03 and 04 are the same strip (strip 1), so together they give one section, not two: the cut 1|2 near the blade tip.",
+   "Strip 1 is only about 5 mm wide at its widest in plan view (4.4-5.7 mm), not 10 mm. The first cut lies roughly 5 mm inboard of the tip, which conflicts with a uniform 10 mm reading of 'cut in 10 mm increments' for the tip cap.",
+   "The section is a nearly flat S (+2.5% / -1.8% of visible chord), not the strongly cambered C the briefing implies. The S is almost antisymmetric, so the 'dominant camber toward +y' sign is marginal; the JSON gives plus_y_dir_image_uv to undo it.",
+   "About 10% (3-20%) of the strip is hidden in the fingers. All normalised values refer to the visible chord only; full-chord camber values and positions will differ.",
+   "Which end is pinched and which broad face is visible are weakly determined (confidence 0.55-0.6) and are linked. The handedness statement does not depend on them, but the assignment of the larger lobe and of the hidden part to the left or right end does.",
+   "In the last third toward the free end of photo 04 the white band is 18 px wide against 15.3 px elsewhere. I treated the extra 2-3 px on the lower-left as saw burr; if it is solid face, the centre line there shifts up to 1.4 px, max camber drops to 0.0216 and thickness there is ~1.85 mm.",
+   "Tilt of the strip about its thickness axis is not measurable in either photo. Focus uniformity in 04 bounds it only to under ~25-30 deg, and the two photos differ by roughly 20-30 deg. Treat camber amplitudes as +-10% relative and normalised x positions as +-0.025.",
+   "The mm scale in photos 03/04 has no independent reference; thickness and mm cambers rest on the strip-1 length from photos 02/05 and the guessed hidden fraction.",
+   "The handwritten '1.1 mm' is not explained by this section's thickness (~1.6 mm); 1.1 mm would need 37% of the strip hidden and an 8 mm thumb nail.",
+   "Photo 03's lower edge is not measured: its thickness is transferred from photo 04, so its thickness ratio is not independent. Its centre line has a small noise kink in the last 5% at the free end.",
+   "In photo 04 the upper edge is extrapolated over the last ~9 px before the free end, where the real corner is rounded by the moulded blade edge; the free-end slope at x below 0.03 is therefore soft.",
+   "The cut face is assumed planar and square to the blade surface; a wandering or bevelled hand-saw cut would distort both the profile and the thickness.",
+   "Helper scripts are named p03_p04_* rather than strictly p03_ or p04_. Running them also wrote three p03_p04_*.pyc files into the shared __pycache__ directory."
+  ]
+ }
+}

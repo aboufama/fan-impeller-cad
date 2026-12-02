@@ -151,9 +151,13 @@ Cs = ndi.gaussian_filter1d(C, 2, axis=0, mode='wrap')
 T = np.roll(Cs,-1,0)-np.roll(Cs,1,0); T/= np.linalg.norm(T,axis=1,keepdims=True)
 Nc = np.stack([-T[:,1],T[:,0]],1)
 treeC = cKDTree(C)
-def ink_near(p, r=3, thr=62):
-    mn = ndi.minimum_filter(Ls, size=2*r+1)
-    return samp(mn, p, order=0) < thr
+INK_R = 3
+er3 = cv2.erode((m>0).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))>0
+INKMASK = (Ls < 62) & er3            # marker ink / dark dirt inside the fan (the dark bench outside the outline is excluded)
+def ink_near(p, r=None):
+    r = INK_R if r is None else r
+    dil = cv2.dilate(INKMASK.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)))
+    return samp(dil.astype(np.float32), p, order=0) > 0
 RIM_INFO = {}
 def rim(blade, lo, hi, d0, hw=3.5, min_grad=0.6, conf=0.7, note='', weak=True):
     idx = np.arange(lo,hi)%nC
@@ -191,7 +195,12 @@ rim(5, 1027, 1215, 5.5, conf=0.6, note='Band slightly brighter/bluer than the bl
 rim(0, 1569, 1700, 6.5, conf=0.6, note='Band has the same tone as the blade; its inner boundary is a 1.5 px wide bright arris line parallel to the edge (not the broad specular streak further in).')
 i2 = np.arange(2613,2806); d2 = np.interp(i2, [2613,2725,2745,2806], [6.0,6.0,8.0,8.0])
 rim(2, 2613, 2806, d2, hw=3.0, conf=0.8, note='Clear bright band (edge face) along the upper-right rim, bounded by a bright arris line; it WIDENS from ~5.5 px at the root to ~8 px near (780,690), where the blade specular highlight touches it; the arris fades at about (789,706).')
-rim(3, 3250, 3513+75, 5.5, conf=0.6, note='Band along the right rim and round the tip; interrupted by marker-ink smears (those stretches removed).')
+INK_R = 4
+rim(3, 3327, 3513+75, 5.5, conf=0.6, note="Band along the right rim and round the tip; interrupted by marker-ink smears (those stretches removed). Between the root and marker line 3 (v 735..815) the band is covered by ink smears and was not traced.")
+INK_R = 3
+for P in RIM_INFO[2]:
+    if P['band_width_px_stats']['mean']>9.0:
+        P['confidence']=0.4; P['sigma_px']=1.5; P['notes']+=' THIS SEGMENT lies at the specular hot spot: the traced flank is ~1.5 px inside the arris line (arris at ~8.3 px from the silhouette); biased inward.'
 # extension of the blade-2 band between the hub and the start of the silhouette contour (seen against blade 1)
 feat('rim_face_inner_2_root','rim_face',2, [(614.5,627.6),(620,627.6),(626,628.0),(632,628.6)], 'edge',2.0,0.8,-1,'-n',0.6,0.7,
      'continuation of the blade-2 rim band inner boundary from the start of the silhouette contour back to the hub wall (here the outer boundary of the band is blade2_high_edge_over_blade1, not the fan silhouette)',

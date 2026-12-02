@@ -148,3 +148,67 @@ for v0 in (310,475,640,805):
 overlay(110,290,720,680,2,OUT+'/overlay_full.png',labels=False)
 pickle.dump(dict(DIS=DIS,TILES=TILES,known_hub=known_hub,n_auto=n_auto), open(OUT+'/part2.pkl','wb'))
 print('tiles', len(TILES))
+
+# ---------------- edges.json
+EXi = pickle.load(open(OUT+'/extra.pkl','rb'))
+def mt(p): 
+    return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(os.path.getmtime(p)))
+inputs = {k: dict(path=SC+'/'+k, mtime=mt(SC+'/'+k), size=os.path.getsize(SC+'/'+k)) for k in ('mask_fan.png','contour_fan.json','hub.json','hub_edges.npz','blades.json')}
+inputs['verify_report_present'] = os.path.exists(SC+'/verify_report.json')
+polys_out=[]
+for P in POLY:
+    Q = {k:v for k,v in P.items() if not k.startswith('_')}
+    polys_out.append(Q)
+J = {b['index']:b['junctions'] for b in blades['blades']}
+def names(cls, b): return [P['name'] for P in POLY if P['class']==cls and (P['blade']==b or (isinstance(P['blade'],list) and b in P['blade']))]
+per_blade = {}
+desc = {
+ 0: dict(position='far side (top of image)', root_line='NOT measurable: hidden behind the hub top', hub_over_blade='measured (hub_over_blade_0, crisp, 127 px)', blade_over_hub='none', rim_face='ccw (left) rim: thin bright arris line ~7.3 px inside the silhouette for 125 px'),
+ 1: dict(position='far side (right)', root_line='NOT measurable: hidden behind the hub', hub_over_blade='upper 32 px measured (hub_over_blade_1_upper); lower 96 px only INFERRED from the silhouette ellipse (shaded wall limb and shadowed blade have the same tone)', blade_over_hub='none', rim_face='none visible on the ccw rim (seen edge-on); bright 2-3 px highlight along the tip rim listed as distractor', blade_over_blade='its low (cw) edge region is overlapped by the high edge of blade 2 for ~21 px beside the hub'),
+ 2: dict(position='near side (lower right)', root_line='measured (root_line_2, 99 px, thin dark crease + parallel bright streak); from the high-edge corner at the right limb (613.5,626) to the low-edge junction at the bottom rim', hub_over_blade='none (blade is in front)', blade_over_hub='only the first ~2-4 px of its high edge next to the limb (u 615-618) are in front of the (shadowed, inferred) wall limb; included in blade2_high_edge_over_blade1', rim_face='ccw (upper) rim: clear band, 5.5 px at the root widening to ~8 px, traced for ~190 px'),
+ 3: dict(position='near side (bottom, marked blade)', root_line='measured (root_line_3, 92 px, wall/blade tone boundary; left 25 px in a dirt/shadow crevice)', hub_over_blade='none', blade_over_hub='measured (blade3_high_edge_over_wall, 14.4 px): the high (right) edge climbs from the bottom-rim junction (536.6,734.6) to the root corner (532.5,720.5)', rim_face='ccw (right) rim and tip: band 7 px (mid-span) narrowing to ~4 px at the tip; several stretches lost to marker ink'),
+ 4: dict(position='near side (left)', root_line='measured with lower confidence (root_line_4, 57 px, thin bright streak; diffuse dark crease 1.5-3 px on the blade side); from the left limb junction (356.3,651.8) to the high-edge corner (396.3,703.8)', hub_over_blade='none', blade_over_hub='none measurable: the high (lower) edge meets the wall foot at (392..397, 704..708) without crossing in front of the wall', rim_face='ccw (lower) rim: clear band 6-7 px wide for 123 px from the root, weak continuation further out'),
+ 5: dict(position='far side (upper left)', root_line='NOT measurable: hidden behind the hub', hub_over_blade='measured (hub_over_blade_5, 85 px) along the TRUE occluding outline (weak contrast, guided by the silhouette ellipse)', blade_over_hub='none', rim_face='ccw (lower-left) rim: band 6-7 px, traced for ~175 px'),
+}
+for b in range(6):
+    d = dict(desc[b]); d['polylines'] = [P['name'] for P in POLY if (P['blade']==b or (isinstance(P['blade'],list) and b in P['blade'])) and P['class']!='marker_line']
+    per_blade[str(b)] = d
+out = dict(
+ photo='01', image_path=PHOTO, image_size=dict(width=W,height=H),
+ generated=time.strftime('%Y-%m-%d %H:%M:%S'),
+ inputs=inputs,
+ conventions=dict(pixels='(u,v) = (column,row), origin at the centre of the top-left pixel, full-resolution photo pixels',
+                  blade_index='scene01/blades.json indexing 0..5 clockwise on screen from the blade whose tip is nearest the image top; blade 3 is the marked blade',
+                  normal='+n = polyline tangent (direction of the point list) rotated from +u toward +v, i.e. clockwise on screen',
+                  nearer_side="'+n'/'-n' = side of the polyline on which the nearer (occluding) surface lies; null where both sides belong to connected surfaces (root lines, patch outlines, marker lines)",
+                  contrast='CIE L* (0..100) differences', sigma_px='1-sigma lateral uncertainty of the polyline as a representation of the named physical edge (includes identification uncertainty, not only localisation noise)',
+                  point_spacing_px=1.0),
+ classes=['hub_over_blade','blade_over_hub','root_line','blade_over_blade','rim_face','other','marker_line'],
+ polylines=polys_out,
+ distractors=DIS,
+ per_blade=per_blade,
+ root_corners=dict(note='points where the edge of a near-side blade top surface meets the hub wall',
+     blade2=dict(high_edge_top_surface_corner=[613.5,626.0], rim_outer_line_at_wall=[614.8,623.8], low_edge_junction=[J[2]['cw_side']['u'],J[2]['cw_side']['v']], uncertainty_px=2.0),
+     blade3=dict(high_edge_top_surface_corner=[532.5,720.5], silhouette_junction_at_bottom_rim=[J[3]['ccw_side']['u'],J[3]['ccw_side']['v']], low_edge_junction=[J[3]['cw_side']['u'],J[3]['cw_side']['v']], uncertainty_px=1.5),
+     blade4=dict(high_edge_top_surface_corner=[396.3,703.8], rim_outer_corner_silhouette_junction=[J[4]['ccw_side']['u'],J[4]['ccw_side']['v']], low_edge_junction=[J[4]['cw_side']['u'],J[4]['cw_side']['v']], uncertainty_px=2.5)),
+ patches=dict(description='tan-toned, thinly dark-outlined patch of the WALL at the wall foot, immediately beyond the high-edge root of each near-side blade (blade 3: quadrilateral ~13 x 16 px; blade 4: triangular/curved, ~28 px along the bottom rim). Its lower boundary is the wall bottom rim (fan silhouette). Interpretation: mould shut-off / insert witness beside the high edge of every blade (different surface finish, slight step); the one of blade 2 would lie behind the right limb. Not a blade surface.',
+     blade3_corners=dict(at_blade_root_corner=[532.8,720.5], upper_right=[545.5,711.6], lower_right_on_bottom_rim=[550.0,727.5], lower_left_on_bottom_rim=[J[3]['ccw_side']['u'],J[3]['ccw_side']['v']], uncertainty_px=1.0),
+     blade4_ends=dict(at_blade_root_corner=[397.3,703.9], on_bottom_rim=[417.8,728.8], uncertainty_px=1.5)),
+ hub_silhouette_ellipse=dict(note='ellipse fitted here to the hub-against-BENCH silhouette points of the fan contour (gaps 4/5 [v<625], 5/0, 0/1); used as guide for the hub_over_blade polylines. On the left flank it lies up to 5.6 px OUTSIDE hub.json wall_silhouette_far, which there follows the shading terminator of the shoulder instead of the occluding outline.',
+     cx=round(EXi['ES']['cx'],2), cy=round(EXi['ES']['cy'],2), a=round(EXi['ES']['a'],2), b=round(EXi['ES']['b'],2), theta_deg=round(EXi['ES']['theta_deg'],2), rms_px=round(EXi['ES_rms'],3), n_points=EXi['n_sil'], valid_arc='left limb (v 592..625) over the top to the gap 0/1 (u~571); the right flank is an extrapolation'),
+ edge_map=dict(file='edge_map.png', variant_without_hub_rings='edge_map_nohub.png',
+     definition='uint8, same size as the photo. value = 255 * confidence * exp(-d^2 / (2*0.8^2)), d = distance (px) to the nearest accepted GEOMETRIC polyline (classes hub_over_blade, blade_over_hub, root_line, blade_over_blade, rim_face, other); maximum over polylines. Zero outside the fan mask eroded by 2 px (5x5 ellipse) and inside the handwriting / ink-scribble boxes. Marker lines and all distractors are NOT in the map.',
+     hub_rings_included_in_edge_map_png={k:v for k,v in HUBMAP.items()},
+     hub_rings_note='edge_map.png additionally contains the hub ring edges exactly as measured in scene01/hub_edges.npz (not re-measured here), weighted with their hub.json confidence; edge_map_nohub.png contains only the polylines of this file'),
+ overlays=dict(tiles=TILES, full='overlay_full.png', legend='dots: red hub_over_blade, orange blade_over_hub, yellow root_line, magenta blade_over_blade, green rim_face (inner boundary), cyan other (patch outlines), blue marker_line; thin grey-blue lines/boxes: distractors; white line: fan silhouette contour'),
+ notes=[
+  'Method: automatic sub-pixel candidates (Canny on L at sigma 1 and 2, Canny on locally contrast-normalised L, Steger-type dark/bright lines at sigma 1.2 and 2.2) inside the mask eroded by 2 px -> 407 de-duplicated chains, inspected on 15 tiles at 5x; accepted features were then re-traced from guide polylines by dynamic-programming snapping to the gradient maximum (edges) or to the 2nd-derivative extremum (thin lines) along the normals (0.25 px steps, parabolic refinement), and checked on 8-20x crops (verify/*.png).',
+  'IMPORTANT: on the left and right flanks the hub has a 2-5 px wide darker limb band; the strongest luminance edge there (inner side of the band, followed by hub.json wall_silhouette_far and hub_wall_tangent_lines right limb) is NOT the occluding outline. The outline measured against the bench (gap 4/5) is at u=345.5 for v 590..600, hub.json ellipse gives 350.45. hub_over_blade_5 follows the true outline; on the right flank the outline below v~531 is not visible and is given only as an inferred polyline.',
+  'Blade attitude confirmed: for every blade the ccw edge is the high edge. Near-side blades 2, 3, 4 show their top surface right up to the wall; their root lines run diagonally over the wall from the bottom rim at the low (cw) edge to a high-edge corner that lies only ~15 px (projected) above the bottom rim for blade 3, i.e. roughly the lower 40% of the visible wall height: the roots do NOT reach the shoulder.',
+  'Root junctions show no wide fillet: transition band 2.5-4 px (about 0.7-1.2 mm at ~3.4 px/mm).',
+  'Rim bands: a band 4-8 px wide runs along the ccw (high) rim of blades 0, 2, 3, 4, 5 (not blade 1), bounded inside by a thin bright arris line. On blades 2, 3, 4 the band is 3-5 L brighter than the top surface (edge face of the blade thickness, or a bevel/rounding of the high edge); on blades 0 and 5 only the arris line stands out. Width 5.5-8 px = 1.6-2.4 mm projected: either the blades are about 2 mm thick at the high edge or the high edge carries a bevel; the cross-section photos should decide. The polylines give the INNER boundary; band_width_px = distance to the silhouette.',
+  'No blade overlaps a neighbour except blade 2 (high edge) over blade 1 (low edge) for ~21 px next to the hub. No parting line, step or lip on the wall other than the two outlined patches; no ribs visible through gaps; the wall bottom has no flange.',
+  'Handwriting (11 mm / 1.1 mm): nothing measured here explains it directly; for reference the rim-band widths correspond to 1.6-2.4 mm and the patch of blade 3 is about 13 x 16 px (3.8 x 4.7 mm).',
+ ])
+save_json(OUT+'/edges.json', out)
+print('edges.json written:', len(polys_out), 'polylines,', len(DIS), 'distractors', os.path.getsize(OUT+'/edges.json'), 'bytes')

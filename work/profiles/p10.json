@@ -28,7 +28,7 @@
    "(a) bench (blurred, labels illegible): 6 pieces = 1 short piece alone on the left + a group of 5 on the right whose right-most member is the small tip cap; the scene is seen rotated 90 deg clockwise from photo 02 (fan at right, whole blade below), so root pieces are at the left and tip pieces at the right. The lone left piece is ~0.77x as long as the group strips (strip 7 is 0.72-0.76x of strips 4/5 in photo 02) and widens toward its lower end like strip 7 -> it is the root piece, the group is 5,4,3,2,1 and strip 6 is missing",
    "(a2) in photo 11 the left pile has grown to two pieces (a short one + a longer one carrying a compact dark blob at 57% of its length, where the \"6\" sits on strip 6): the strip held here was put down there afterwards",
    "(b) free end: the far sawn edge reaches ~23 px (~2 mm) further than the near one and the end is pointed: fits strip 6, whose tip-side cut is ~4.7 mm longer than its root-side cut at BOTH ends, with the root-side cut toward the camera",
-   "(b2) visible length / sawn-face thickness = 19.6 here against 23.6 in photo 11: ratio 0.83 = length ratio of cut 6|7 to cut 5|6 (0.81) if the blade thickness is the same at both cuts",
+   "(b2) at nearly equal photo scale (finger widths) the sawn face is ~20% thicker here (21.9 px) than in photo 11 (18.3 px): this section is the more inboard of the two (the blade thickens toward the root: ~1.6 mm at the tip cap)",
    "(c) no label visible: only a <=20 px wide sliver of one broad face is seen, near the free end"
   ],
   "bench": {
@@ -2709,12 +2709,12 @@
   "partially_visible_extra_length_px": 22.0,
   "free_end_is": "middle of the END edge of the rough sawn face, which runs obliquely across the band over ~18 px of strip length (+-4 px along the strip)",
   "visible_arc_px": 398.7,
-  "hidden_fraction_estimate": 0.16,
+  "hidden_fraction_estimate": 0.12,
   "hidden_fraction_range": [
-   0.09,
-   0.25
+   0.06,
+   0.21
   ],
-  "hidden_fraction_note": "fraction of the 44.6 mm long cut 6|7 that is NOT covered by the trace: 22 px of band partly covered by the finger pads plus an assumed 5 mm (2-9 mm) gripped beyond the point where the band disappears. There is no independent scale in this photo, so this is a judgement from the size of a fingertip pinch, not a measurement."
+  "hidden_fraction_note": "fraction of the 44.6 mm long cut 6|7 that is NOT covered by the trace: 22 px of band partly covered by the finger pads plus an assumed 3 mm (0-7 mm) gripped beyond the point where the band disappears. There is no independent scale in this photo: the grip depth is a judgement (fingertip pinch, and the finger-size comparison between photos 10 and 11 in scale.finger_scale_check), not a measurement."
  },
  "perspective": {
   "view_quality": 0.7,
@@ -2728,13 +2728,13 @@
    "8": 19.0
   },
   "broad_face_width_note": "L-threshold (grey face against blurred white pieces) cross-checked on the 8x zoom; +-2 px; zero beyond ~148 px from the free end",
-  "obliquity_deg": 10.3,
+  "obliquity_deg": 10.8,
   "obliquity_deg_range": [
-   7.2,
-   13.9
+   7.6,
+   14.6
   ],
-  "obliquity_note": "rotation of the view about the chord (long) axis toward the image-right broad face at the free end: visible face width 19 px over a strip width of 10 mm ~ 106 px. It falls to zero ~148 px from the free end and presumably changes sign toward the fingers (the far edge is hidden behind the burr there): the two sawn edges of the strip are not parallel curves (blade twist + camber change over 10 mm of radius), so no single view is edge-on everywhere.",
-  "effect_on_camber": "Only the NEAR sawn edge is traced, a (nearly) plane curve. A rotation about the chord axis foreshortens camber heights by cos(obliquity) (1.6% at 10 deg); a rotation about the thickness axis foreshortens the chord and inflates camber/chord by 1/cos. A projective view of a plane curve cannot create or remove an inflection, so the S shape is real. At close range the image scale also varies along the strip if one end is nearer the camera: normalised x positions uncertain by ~0.02, amplitudes by ~8% (not corrected).",
+  "obliquity_note": "rotation of the view about the chord (long) axis toward the image-right broad face at the free end: visible face width 19 px over a strip width of 10 mm ~ 101 px. It falls to zero ~148 px from the free end and presumably changes sign toward the fingers (the far edge is hidden behind the burr there): the two sawn edges of the strip are not parallel curves (blade twist + camber change over 10 mm of radius), so no single view is edge-on everywhere.",
+  "effect_on_camber": "Only the NEAR sawn edge is traced, a (nearly) plane curve. A rotation about the chord axis foreshortens camber heights by cos(obliquity) (1.8% at 11 deg); a rotation about the thickness axis foreshortens the chord and inflates camber/chord by 1/cos. A projective view of a plane curve cannot create or remove an inflection, so the S shape is real. At close range the image scale also varies along the strip if one end is nearer the camera: normalised x positions uncertain by ~0.02, amplitudes by ~8% (not corrected).",
   "yaw_evidence": "free end: no end face visible, far corner displaced ~23 px along the strip -> real planform obliquity of the end, yaw about the thickness axis <= ~0",
   "camber_amplitude_relative_uncertainty": 0.08,
   "normalised_x_uncertainty": 0.02,
@@ -3032,25 +3032,36 @@
    0.0521,
    0.0597
   ],
-  "hidden_part_note": "the chord is the VISIBLE chord only; about 16% of the strip continues into the fingers beyond x=1, so full-chord camber values and positions differ accordingly"
+  "hidden_part_note": "the chord is the VISIBLE chord only; about 12% of the strip continues into the fingers beyond x=1, so full-chord camber values and positions differ accordingly"
  },
  "scale": {
-  "px_per_mm_estimate": 10.62,
+  "px_per_mm_estimate": 10.11,
   "px_per_mm_range": [
-   9.56,
-   12.3
+   9.25,
+   11.62
   ],
-  "blade_thickness_mm": 2.06,
-  "blade_thickness_mm_sigma": 0.29,
+  "blade_thickness_mm": 2.16,
+  "blade_thickness_mm_sigma": 0.28,
   "blade_thickness_mm_range": [
-   1.66,
-   2.45
+   1.76,
+   2.53
   ],
-  "visible_chord_mm": 36.9,
-  "max_camber_mm": 2.73,
-  "reflex_camber_mm": -0.13,
-  "note": "thickness = 21.9 px body / scale; scale = (traced arc 399 px + 22 px partly hidden) / (cut 6|7 length 44.6 mm - 5 mm gripped). If the edge were the other cut of this strip (5|6, 51.9 mm) the scale would be 8.97 px/mm and the thickness 2.44 mm. A saw cut not square to the surface would inflate the value.",
-  "handwriting_11mm_note": "nothing measured here is 11 mm or 1.1 mm: section thickness ~2.1 mm (a 1.1 mm blade would need a scale of 20 px/mm, i.e. a visible length of only 20 mm of a 45 mm cut), camber hump ~2.7 mm, reflex ~0.1 mm, strip width 10 mm."
+  "visible_chord_mm": 38.8,
+  "max_camber_mm": 2.87,
+  "reflex_camber_mm": -0.14,
+  "note": "thickness = 21.9 px body / scale; scale = (traced arc 399 px + 22 px partly hidden) / (cut 6|7 length 44.6 mm - 3 mm gripped). If the edge were the other cut of this strip (5|6, 51.9 mm) the scale would be 8.60 px/mm and the thickness 2.54 mm. A saw cut not square to the surface would inflate the value.",
+  "finger_scale_check": {
+   "index_finger_visible_width_px": {
+    "photo10": 125,
+    "photo11": 130
+   },
+   "sigma_px": 8,
+   "scale_ratio_photo11_over_photo10": 1.04,
+   "scale_ratio_sigma": 0.1,
+   "this_solution_ratio": 0.937,
+   "note": "hand read from 2.5x crops (p10_hand.png, p11_hand.png): the two photos were taken at nearly the same scale. An index finger seen from the side is 12-14 mm thick -> 9-10.8 px/mm, consistent with the estimate. With equal scale the sawn face is ~20% thicker in photo 10 (21.9 px) than in photo 11 (18.3 px): the photo-10 section is the thicker, i.e. presumably the more inboard one (the tip cap measures ~1.6 mm in p04.json)."
+  },
+  "handwriting_11mm_note": "nothing measured here is 11 mm or 1.1 mm: section thickness ~2.2 mm (a 1.1 mm blade would need a scale of 20 px/mm, i.e. a visible length of only 20 mm of a 45 mm cut), camber hump ~2.9 mm, reflex ~0.1 mm, strip width 10 mm."
  },
  "strip_reference": {
   "cut_chord_mm": {
@@ -3163,7 +3174,7 @@
   "verify_report_present": {
    "scene01": true,
    "scene02": true,
-   "scene05": false
+   "scene05": true
   },
   "orig_backups_present": {
    "scene02": [
@@ -3192,9 +3203,9 @@
  "overlay_legend": "red = upper (crisp) boundary, blue = lower boundary of the solid body, green = centre line (yellow-green dashes near the fingers = partly hidden stretch, not in the trace); yellow ticks = arc length from the band vanishing point in px; 4x zoom of the photo crop, red rulers in full-resolution px",
  "handedness_invariant": {
   "statement": "Whatever the identification of ends and faces: seen with the strip hanging from the fingers, the camber line is an S. Its larger hump lies in the half near the FREE end and bulges toward the image-right side, which is the side of the crisp burr-free edge and of the broad face that becomes visible near the free end; saw burr and marker ink are on the hollow (image-left) side of that hump. The smaller, opposite lobe lies near the fingers.",
-  "hump_free_end_mm": 2.73,
-  "lobe_finger_end_mm": 0.13,
-  "visible_chord_mm": 36.9,
+  "hump_free_end_mm": 2.87,
+  "lobe_finger_end_mm": 0.14,
+  "visible_chord_mm": 38.8,
   "mm_values_scale_uncertainty_rel": 0.12
  },
  "scripts": [

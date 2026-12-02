@@ -1,0 +1,169 @@
+{
+ "label": "profiles:07+08",
+ "report": {
+  "summary": "Photos 07 and 08 are traced and written to p07.json / p08.json with overlays; the traces are solid, but which sawn edge faces the camera is inferred, not read. They show different strips (3 and 4), so there is no same-strip cross-check.\n\n**Strip identification (both ~0.88).** Bench labels are unreadable smudges; identification rests on piece count, grouping and outline. Photo 07 has 2 + 4 pieces on the bench (strips 1, 2 set aside; 4\u20137 stacked), so strip 3 is held. Photo 08 has 3 + 3, so strip 4 is held.\n\n**Orientation (same for both photos).** Adopted: root-side sawn edge toward the camera (0.72), pinched end = left, free end = right (0.62), visible broad face = labelled (0.62). The last two are linked: flip both together.\n- The root-side call comes from the S having the same handedness as the tip-cap section in p03/p04, and from shading of the strips in photos 02/05.\n- Labelled-face-up rests on two thin ink strokes on the top face in photo 08, at 42\u201350% of the visible length from the free end, consistent with the \"4\" seen at grazing incidence.\n- If the edge call is wrong, the section is mirrored.\n\n**Trace method.** The upper corner of the sawn face is the sharp silhouette where nothing lies behind it, and the thin dark corner line where the top broad face is visible. The lower edge is the upper corner plus a thickness that is linear along the strip, fitted jointly and robustly with ink specks skipped. I checked every fit on 6x overlays, both on the photo and on the band straightened along the final centre line; the centre line sits mid-face along the whole body.\n\n**Shape.** Both sections are S-shaped (reflexed), not a simple arc: convex toward the visible face over the free-end ~60%, one inflection near x \u2248 0.6, concave toward the fingers. With the free-end zones removed, the two normalised camber lines agree to rms 0.0026 of chord.\n\n**Thickness.** Sawn-face width is 14.9 px (07) and 18.0 px (08), ratio to visible chord 0.036 in both, giving about 2.0 \u00b1 0.2 mm. That is thicker than the 1.6 mm p04 reports for the tip cap. Nothing on these sections matches the hub handwriting (1.1 or 11 mm).\n\n**Scene data.** scene02/verify_report.json appeared during the task and strips_outline_mm.json was replaced; the final report run used the updated file (cut lengths moved by 0.1 mm). Scenes 01 and 05 had no verify report at finish.",
+  "files": [
+   "/home/user/fan-cad/work/profiles/p07.json",
+   "/home/user/fan-cad/work/profiles/p08.json",
+   "/home/user/fan-cad/work/profiles/p07_overlay.png",
+   "/home/user/fan-cad/work/profiles/p08_overlay.png",
+   "/home/user/fan-cad/work/profiles/p07_overlay6x_a.png",
+   "/home/user/fan-cad/work/profiles/p07_overlay6x_b.png",
+   "/home/user/fan-cad/work/profiles/p08_overlay6x_a.png",
+   "/home/user/fan-cad/work/profiles/p08_overlay6x_b.png",
+   "/home/user/fan-cad/work/profiles/p07_p08_shading.png",
+   "/home/user/fan-cad/work/profiles/p07_p08_run_all.sh",
+   "/home/user/fan-cad/work/profiles/p07_p08_lib.py",
+   "/home/user/fan-cad/work/profiles/p07_p08_pass1.py",
+   "/home/user/fan-cad/work/profiles/p07_p08_pass2.py",
+   "/home/user/fan-cad/work/profiles/p07_p08_final_trace.py",
+   "/home/user/fan-cad/work/profiles/p07_p08_report.py",
+   "/home/user/fan-cad/work/profiles/p07_p08_cutlen.py"
+  ],
+  "key_values": [
+   {
+    "name": "p07_strip",
+    "value": "3",
+    "note": "confidence 0.88; alternatives strip 4 (0.07), strip 2 (0.03); bench 2+4 pieces, labels unreadable"
+   },
+   {
+    "name": "p08_strip",
+    "value": "4",
+    "note": "confidence 0.88; alternatives strip 5 (0.07), strip 3 (0.03); bench 3+3 pieces, labels unreadable"
+   },
+   {
+    "name": "p07_edge_facing_camera",
+    "value": "root (cut 3|4)",
+    "note": "confidence 0.72, inferred from S handedness vs p03/p04 and shading in photos 02/05; mirrored section if wrong"
+   },
+   {
+    "name": "p08_edge_facing_camera",
+    "value": "root (cut 4|5)",
+    "note": "confidence 0.72, same inference"
+   },
+   {
+    "name": "pinched_end_both",
+    "value": "left (free end = right)",
+    "note": "confidence 0.62; linked to visible face"
+   },
+   {
+    "name": "visible_broad_face_both",
+    "value": "labelled",
+    "note": "confidence 0.62; seen above the sawn face on the free-end part; the other face is seen in shadow below it near the fingers"
+   },
+   {
+    "name": "orientation_joint_probability_adopted",
+    "value": "0.55",
+    "note": "labelled up + pinched left + root edge near; 0.17 for its 180-degree twin (same fan-frame section); 0.28 for the two mirror cases"
+   },
+   {
+    "name": "p07_visible_chord_px",
+    "value": "414.7",
+    "note": "arc 425.8 px; free end (1096.5, 632.8), last fully visible point (690.1, 715.4); 214 points at 2 px"
+   },
+   {
+    "name": "p08_visible_chord_px",
+    "value": "496.7",
+    "note": "arc 506.3 px; free end (1212.0, 622.0), last fully visible point (724.3, 716.0); 254 points at 2 px"
+   },
+   {
+    "name": "p07_thickness_px",
+    "value": "14.9",
+    "note": "thickness / visible chord 0.0360; local scatter 1.9 px, systematic about 1.2 px"
+   },
+   {
+    "name": "p08_thickness_px",
+    "value": "18.0",
+    "note": "thickness / visible chord 0.0363"
+   },
+   {
+    "name": "p07_blade_thickness_mm",
+    "value": "2.06",
+    "note": "sigma 0.21; uses cut 3|4 chord 60.1 mm, hidden 0.05, 7.26 px/mm"
+   },
+   {
+    "name": "p08_blade_thickness_mm",
+    "value": "1.94",
+    "note": "sigma 0.17; uses cut 4|5 chord 57.5 mm, hidden 0.07, 9.28 px/mm"
+   },
+   {
+    "name": "p07_max_camber",
+    "value": "0.0896 at x=0.329",
+    "note": "full visible chord, x from free end; reflex -0.0049 at x=0; inflection x=0.619"
+   },
+   {
+    "name": "p07_max_camber_excluding_free_end_zone",
+    "value": "0.0641 at x=0.305",
+    "note": "reflex -0.0105 at x=0.861; inflection x=0.575; chord 379.9 px"
+   },
+   {
+    "name": "p08_max_camber",
+    "value": "0.0759 at x=0.336",
+    "note": "reflex -0.0070 at x=0.879; inflection x=0.601"
+   },
+   {
+    "name": "p08_max_camber_excluding_free_end_zone",
+    "value": "0.0666 at x=0.323",
+    "note": "reflex -0.0095 at x=0.854; inflection x=0.579; chord 474.7 px"
+   },
+   {
+    "name": "p07_end_slopes_deg",
+    "value": "25.3 (free), 2.1 (fingers)",
+    "note": "means over x 0.03-0.10 and 0.90-0.97; the free-end value is dominated by the down-turned end zone"
+   },
+   {
+    "name": "p08_end_slopes_deg",
+    "value": "17.8 (free), 4.3 (fingers)",
+    "note": "same convention"
+   },
+   {
+    "name": "curvature_sign_changes",
+    "value": "1 in both",
+    "note": "S-shaped: convex lobe turns the tangent 43 deg (07) / 31 deg (08), concave lobe 19 / 20 deg"
+   },
+   {
+    "name": "p07_hidden_fraction",
+    "value": "0.05",
+    "note": "range 0.02-0.12; judgement from the grip only"
+   },
+   {
+    "name": "p08_hidden_fraction",
+    "value": "0.07",
+    "note": "range 0.04-0.13; a further ~28 px tapers into the pinch untraced"
+   },
+   {
+    "name": "p07_vs_p08_rms_diff_norm",
+    "value": "0.0109",
+    "note": "different strips, information only; 0.0026 with free-end zones removed; max 0.0162"
+   },
+   {
+    "name": "far_edge_apparent_rotation_deg",
+    "value": "5.4 (07), 4.3 (08)",
+    "note": "counter-clockwise on screen; crossover at 46% / 66% of visible length from the free end; twist and/or oblique view"
+   },
+   {
+    "name": "view_quality",
+    "value": "0.75 (07), 0.80 (08)",
+    "note": "strip in focus, edge blur sigma 0.98 / 1.27 px"
+   },
+   {
+    "name": "centerline_sigma_px",
+    "value": "0.9 body, 1.5 where the upper corner is weak, 2.5 free-end zone",
+    "note": "weak-corner stretches: photo 07 against the blurred white bench strips; both photos where the top face is only 1-5 px high"
+   }
+  ],
+  "concerns": [
+   "Which sawn edge faces the camera is not readable in either photo. If the root-side call (0.72) is wrong, both sections are mirrored in the fan frame; the pipeline should test both.",
+   "Labelled-face-up and pinched-left stand or fall together and rest mainly on two ink strokes in photo 08; photo 07 has no ink mark on the face and inherits the call from the identical grip.",
+   "Free-end zone (last ~40 px in 07, ~24 px in 08, about 3 mm): the sawn face thickens to 20-23 px and turns down (~10 px in 07, ~4 px in 08). It may be real blade shape or saw tear-out. Sections there are hand-measured. Both normalisations are in the JSON; the chord direction differs by 2.7 deg (07) and 1.1 deg (08) between them.",
+   "The lower edge of the sawn face is ragged (white burr lumps, inked fuzz, ink on the face). It is defined through a linear thickness model; local scatter is 1.9 px, so the centre line could be off by about 1 px over stretches of 30-50 px.",
+   "The grey band under the sawn face in photo 07 (up to 14 px) was judged to be the other broad face in shadow, not sawn face. If that is wrong, thickness doubles and the centre line moves by up to 7 px on the finger half.",
+   "Scale is not measured in these photos. All mm values depend on plan-view cut lengths from scenes 02 and 05, which disagree by 3-6%, and on a guessed hidden fraction.",
+   "Thickness of about 2.0 mm here versus 1.6 +- 0.25 mm at the tip cap in p04.json: either a real taper toward the tip or a systematic difference in edge definition or hidden fraction. A cut not square to the surface would inflate my value by up to ~6%.",
+   "The far-edge rotation of 4-5 deg per strip cannot be separated into blade twist and oblique line of sight from a single photo. The claim that perspective distortion of the camber is small assumes uniform blade thickness along the chord.",
+   "Strip identification relies on piece counts on a blurred bench; no label could be read even after contrast enhancement.",
+   "Only scene02 had been verified when I finished (its strips_outline_mm.json was replaced; my final run used it). If scene05 strip outlines change later, re-run p07_p08_report.py to refresh the mm values.",
+   "camber_norm has x running right-to-left on screen with +y up, so a plot of it is the mirror image of the photo view; use chord_dir_image_uv and plus_y_dir_image_uv to map back."
+  ]
+ }
+}

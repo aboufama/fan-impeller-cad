@@ -28,13 +28,16 @@ photos 01/02/05, an honest statement of the remaining error and assumptions, and
   (saw kerf): down-weight it.
 - Photos 03, 04, 06–13: close-ups looking along the sawn edge of one strip (blade cross-sections).
   03+04 both show strip 1 (cut 1|2): a nearly flat S-shaped camber line (+2.5 % / −1.8 % of chord),
-  thickness ≈ 1.6 ± 0.25 mm.
+  thickness ≈ 1.6 ± 0.25 mm. 10 ≈ strip 6 and 11 ≈ strip 5 (confidence only 0.6): S-shaped, max camber
+  ≈ 7 % of the visible chord at ≈ 35 % from the free end, thickness ≈ 1.9–2.2 mm. 12+13 both show
+  strip 7 (root piece). Strip identities/orientations are finally settled by `sections.json`.
 - Scale: hub outer diameter ≈ **78.5 ± 2.5 mm** from the ruler (photo 01), 78.7 mm from the 10 mm strip
   pitch (photo 02), 77.3 ± 5 mm (photo 05). Tip-circle diameter ≈ 206–212 mm. Hub wall height ≈ 26 mm.
-- Hub top: rounded shoulder, flat annular face (z = 0), recess stepping DOWN ≈ 2–3 mm (top edge Ø ≈ 54,
-  floor edge Ø ≈ 52), 3 dimples on the recess floor at r ≈ 20–21 mm, conical boss rising from the floor
-  (base Ø ≈ 29.5, top Ø ≈ 24.4, top ≈ 1–2 mm above the annular face), bore ≈ 5 mm D-shaped, not
-  see-through. Underside (video): thin-walled open cup, central sleeve, 6 radial ribs to 6 small posts.
+- Hub top: rounded shoulder, flat annular face (z = 0), recess stepping DOWN ≈ 1.85–2.5 mm with a sloped
+  wall (top edge Ø ≈ 54.5, floor edge Ø ≈ 51.8; photo-01 verifier corrected the first 2.9 mm reading),
+  3 dimples on the recess floor at r ≈ 20–21 mm, conical boss rising from the floor (base Ø ≈ 29.5,
+  top Ø ≈ 24.4, top ≈ 1–2.5 mm above the annular face), bore ≈ 6.0 mm at the rim, D-shaped (≈ 4.5 mm
+  across the flat), not see-through. Underside (video): thin-walled open cup, central sleeve, 6 radial ribs to 6 small posts.
 - Loose whole blade: root chord ≈ 38 mm, root-to-tip ≈ 66.5 mm, max width ≈ 60.6 mm; it probably lies
   −Z face up. Strips: tip cap ≈ 5–6 mm, five ≈ 10 mm strips, root piece ≈ 8.6 mm; kerf ≈ 1 mm.
 - Chirality: seen from +Z (closed hub face), the **counter-clockwise edge of each blade is the raised
@@ -73,6 +76,7 @@ photos 01/02/05, an honest statement of the remaining error and assumptions, and
 | `fit/A`, `fit/B`, `fit/rN` | model fits (params.json, cams.json, model/, score/ overlays, fit_report.json, history/) |
 | `review/rN` | critics' findings and the fixer's report per review round |
 | `workflows/` | the Workflow-tool scripts for every stage (see §6) |
+| `reports/` | every finished agent's own structured report (summary, key values, concerns) — read these for detail and caveats |
 | `tools/sync.py`, `tools/status.py` | backup/push and stage-status scripts |
 
 Bulky debug crops, `.npy` caches and raw video frames are deliberately not committed (≈ 1 GB).

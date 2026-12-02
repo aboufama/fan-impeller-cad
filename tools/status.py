@@ -51,4 +51,9 @@ def main():
 
 
 if __name__ == '__main__':
+    try:
+        import dump_reports
+        dump_reports.main()
+    except Exception as e:
+        print('dump_reports failed:', e)
     main()

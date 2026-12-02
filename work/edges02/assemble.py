@@ -36,11 +36,11 @@ emit(polylines,'hub_over_blade_0_measured','hub_over_blade',0,p,'right of travel
 r=f('hub_over_blade_0_inferred')
 emit(polylines,'hub_over_blade_0_inferred','hub_over_blade',0,r['points'],'right of travel (hub shoulder occludes blade 0)',None,0.45,1.0,
      'NOT MEASURED: arc of the hub.json wall_silhouette_far ellipse between the blade-0 junction and the measured part. No photometric edge exists at the true silhouette here (hub limb and blade both L*~88.5). The ellipse fits the true silhouette with 0.0+-0.1 px offset in the bench arcs on both sides (t=210-237 and 288-318 deg). The only visible feature is a soft shading step 2-3.75 px INSIDE the ellipse (see distractor limb_shading_0): do not fit the silhouette to it.',measured=False)
-r=f('hub_over_blade_1'); p=r['points']
-emit(polylines,'hub_over_blade_1','hub_over_blade',1,p,'right of travel (hub shoulder occludes blade 1)',-float(np.mean(f('crevice_1_centre')['contrast'])),0.75,0.6,
-     'Inner (hub-side) flank of the thin dark crevice line that separates the hub shoulder from blade 1 (line depth ~4.5 L*, width ~1.5 px). Coincides with the hub.json far ellipse within +-0.5 px. The crevice widens downward into the kerf wedge; it is probably the saw kerf / gap between hub and blade 1 (dark specks along it). contrast_Lstar = depth of the dark line.')
-r=f('crevice_1_centre')
-emit(aux,'crevice_1_centre','hub_over_blade',1,r['points'],None,np.mean(r['contrast']),0.75,0.5,'Centre line of the dark crevice between hub and blade 1 (valley of L*); hub edge = hub_over_blade_1, about 0.7-1.2 px toward the hub centre.',kind='dark_line')
+r=f('crevice_1_centre'); p=r['points']
+emit(polylines,'hub_over_blade_1','hub_over_blade',1,p,'right of travel (hub shoulder occludes blade 1)',np.mean(r['contrast']),0.75,0.6,
+     'Centre line of the thin dark crevice line (valley of L*, depth ~4.5 L*, 1.5-2.5 px wide) that separates the hub shoulder from blade 1; the hub occluding edge lies within +-0.7 px of it. The line coincides with the hub.json far ellipse within +-0.5 px. On its hub side the shoulder shows a gradual limb-shading ramp (see auxiliary crevice_1_inner_flank, up to 2 px inside). The crevice widens downward into the kerf wedge: it is probably the saw kerf / gap between hub and blade 1 (dark specks along it), not a moulded junction. contrast_Lstar = line centre minus mean of both sides.',kind='dark_line')
+r=f('hub_over_blade_1')
+emit(aux,'crevice_1_inner_flank','hub_over_blade',1,r['points'],None,None,0.4,0.8,'Hub-side flank (maximum of the hub-to-dark gradient) of the crevice between hub and blade 1; 0.7 px inside the line centre in the upper part, up to 2 px inside in the lower part where the hub limb shading forms a ramp. Not the occluding edge.')
 rl=f('hub_over_blade_5_lower'); ru=f('hub_over_blade_5_upper')
 emit(polylines,'hub_over_blade_5_lower','hub_over_blade',5,rl['points'],'right of travel (hub occludes blade 5)',np.mean(rl['contrast']),0.6,0.7,
      'Hub left outline against blade 5, lower part (v 358-413): here the hub limb is DARKER than the blade behind it (limb shading), the edge is the outer flank of a faint dark line; within +-0.5 px of the hub.json far ellipse / left tangent. Negative contrast = hub side darker.')
@@ -53,6 +53,10 @@ emit(polylines,'kerf_wedge_hub_side','cut_scar',1,r['points'],'right of travel (
 r=f('kerf_wedge_blade_side')
 emit(polylines,'kerf_wedge_blade_side','cut_scar',1,r['points'],'left of travel (blade 1 sawn root-side edge, nearer than the wedge interior)',np.mean(r['contrast']),0.8,0.5,
      'Right boundary of the kerf wedge = straight sawn root-side edge of blade 1 running to its free lower root corner near (535,350-355). Bright side (left of travel) = blade 1 top face; dark side = wedge interior (grey, L* 46-60 = shaded hub side wall / cut faces seen through the gap; the brown bench appears only below v~350). The wedge bottom (opening toward the bench) is on the outer contour (contour indices ~719-736).',extra={'blades_involved':[1,2]})
+r=f('b2_band_inner'); _w=ctree.query(r['points'])[0]
+emit(polylines,'b2_band_inner','cut_scar',2,r['points'],None,np.mean(r['contrast']),0.45,0.5,
+     'Inner (hub-side) boundary of the uniform grey band (L* 58-62, 5-11 px wide) that runs along the right-hand outline of the hub from the bottom of the kerf wedge (v~363) to v~413; its outer boundary is the fan outer contour. The boundary is sharp here (80 -> 60 L* within 2-3 px) whereas the shoulder shading terminator further round the near side is gradual (5-8 px). Candidate reading A (confidence 0.45): edge of the flat sawn surface left where blade 2 was cut off flush (scene02 verifier: the outline here is 0-2.5 px INSIDE the intact hub outline, i.e. material was removed); the band itself would be sawn plastic in shade. Reading B: merely the shaded side wall seen at grazing incidence at the limb, the boundary being the shoulder/wall shading terminator. No stub, burr line or texture separates A from B in this photo; no protruding blade-2 stub exists. Bright side (right of travel) = lit hub shoulder.',
+     extra={'band_width_px':{'mean':round(float(_w.mean()),2),'at_top':round(float(_w[:5].mean()),2),'at_bottom':round(float(_w[-5:].mean()),2)},'outer_outline':'fan outer contour (contour_fan.json indices ~737-800)','wall_coords_nominal_pose_az_deg_z_mm':wallmap(r['points'][::6]),'surface':'undetermined: sawn plastic (probable) or shaded wall'})
 # ---------------- blade 4 ----------------
 r=f('root_line_4')
 emit(polylines,'root_line_4','root_line',4,r['points'],None,np.mean(r['contrast']),0.8,0.5,
@@ -120,7 +124,7 @@ def dis(name,typ,pts,note,blade=None,extra=None):
     distractors.append(d)
 r=f('limb_shading_0'); dis('limb_shading_0','soft_shading',sm(r['points'],7),'Soft brightness step (2.8 L*, sigma ~1.4 px) on the hub shoulder 2-3.75 px INSIDE the true far silhouette behind blade 0: limb shading of the rounded shoulder, not the occluding edge.',0)
 r=f('limb_shading_5'); dis('limb_shading_5','soft_shading',sm(r['points'],7),'Same limb shading on the hub left shoulder next to blade 5, ~3 px inside the outline.',5)
-r=f('shoulder_terminator'); p=r['points']; keep=(p[:,0]>=369)&~((p[:,0]>520)&(p[:,1]<360))
+r=f('shoulder_terminator'); p=r['points']; keep=(p[:,0]>=369)&~((p[:,0]>505)&(p[:,1]<414))
 pt=p[keep]
 dis('shoulder_terminator_near_side','soft_shading',sm(pt,7),'Boundary between the bright rounded shoulder and the shaded side wall on the camera side (contrast 15-30 L*, 10-90% width 3-6 px; sharpest at the right limb where the shaded wall is seen as a 5-7 px wide uniform grey band L*~60 along the outline, v 365-445). It is a shading terminator on the roundover, within ~1.5 px of the continuation of the hub.json far ellipse; useful as a soft cue for the top of the wall, NOT a sharp geometric edge. The grey band at the right limb is the shaded wall itself, not a resolvable blade-2 scar.')
 hw=hub['other_marks']['handwriting']['bbox_uv']

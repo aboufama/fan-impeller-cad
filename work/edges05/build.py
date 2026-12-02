@@ -13,15 +13,34 @@ def add(name,cls,blade,seed,mode='step',sig=1.0,w=2.5,pol=None,near=None,conf=0.
 
 # ---- b. hub outline over far-side blades (seed = fitted far silhouette ellipse) -------------
 # travel direction: clockwise on screen (same as contour) -> hub interior is on the RIGHT (+n)
-add('hub_over_blade0','hub_over_blade',0,ellipse_arc(far,jp(0,'ccw_side'),jp(0,'cw_side')),'step',1.0,2.5,None,
-    near='right (+n) = hub (shoulder/top of wall), blade 0 upper face behind',conf=0.8,
-    desc='Occluding outline of the hub shoulder seen against the upper face of blade 0, from the blade-0 ccw junction to its cw junction with the fan contour.')
-add('hub_over_blade5','hub_over_blade',5,ellipse_arc(far,jp(5,'ccw_side'),jp(5,'cw_side')),'step',0.8,2.5,+1,
-    near='right (+n) = hub, blade 5 upper face behind',conf=0.8,
-    desc='Occluding outline of the hub shoulder against blade 5: hub-side flank of a 2-3 px wide dark contact line between hub and blade.')
-add('hub_over_blade1','hub_over_blade',1,ellipse_arc(far,jp(1,'ccw_side'),(620.5,374.9)),'step',0.8,2.5,+1,
-    near='right (+n) = hub, blade 1 upper face behind',conf=0.75,
-    desc='Occluding outline of the hub shoulder against blade 1 from the blade-1 ccw junction to the apex of the kerf wedge: hub-side flank of the thin dark contact line.')
+HUBSEEDS=[(0,ellipse_arc(far,jp(0,'ccw_side'),jp(0,'cw_side'))),(5,ellipse_arc(far,jp(5,'ccw_side'),jp(5,'cw_side'))),(1,ellipse_arc(far,jp(1,'ccw_side'),(620.5,374.9)))]
+def hub_outline_runs(seed,sig=0.8,w=1.6,gthr=1.5,minlen=6):
+    """occluding outline of the hub over a blade: sharp step within +-w px of the far-silhouette ellipse.
+    The rounded shoulder darkens gradually (about 1 L/px over 4-6 px) toward its outline; that ramp is NOT the edge,
+    so only steps steeper than gthr (L/px, after Gaussian sigma) are accepted. Returns a list of runs."""
+    from scipy import ndimage as ndi
+    I=Ls(sig); P=resample(seed,1.0); N=normals(P)          # +n = toward the hub centre
+    ds=np.arange(-w-1.0,w+1.0001,0.1)
+    prof=ndi.map_coordinates(I,[P[:,None,1]+ds[None,:]*N[:,None,1],P[:,None,0]+ds[None,:]*N[:,None,0]],order=3,mode='nearest')
+    prof=ndi.uniform_filter1d(prof,5,axis=0,mode='nearest')
+    g=np.gradient(prof,ds,axis=1); sel=np.nonzero(np.abs(ds)<=w+1e-9)[0]
+    k=sel[np.argmax(np.abs(g[:,sel]),axis=1)]; r=np.arange(len(P)); gv=g[r,k]
+    interior=(k>sel[0])&(k<sel[-1])
+    a,b,c=np.abs(g[r,k-1]),np.abs(g[r,k]),np.abs(g[r,np.minimum(k+1,len(ds)-1)]); den=a+c-2*b
+    off=ds[k]+0.1*np.clip(np.where(np.abs(den)>1e-12,0.5*(a-c)/den,0),-1,1)
+    valid=interior&(np.abs(gv)>=gthr)
+    valid[:3]=False; valid[-3:]=False            # junctions with the bench outline contaminate the gradient
+    valid=ndi.binary_closing(valid,np.ones(3)); valid=ndi.binary_opening(valid,np.ones(minlen)); valid[:3]=False; valid[-3:]=False
+    lab_,n=ndi.label(valid); runs=[]
+    for q in range(1,n+1):
+        idx=np.nonzero(lab_==q)[0]
+        o=off[idx]; os_=ndi.gaussian_filter1d(ndi.median_filter(o,size=5,mode='nearest'),2.0,mode='nearest')
+        Q=P[idx]+os_[:,None]*N[idx]
+        sm=lambda d: ndi.map_coordinates(Ls(0.7),[Q[:,1]+d*N[idx,1],Q[:,0]+d*N[idx,0]],order=1,mode='nearest')
+        res=o-os_
+        runs.append(dict(P=Q,Praw=P[idx]+o[:,None]*N[idx],sigma=float(1.4826*np.median(np.abs(res-np.median(res)))),contrast=sm(2.0)-sm(-2.0),strength=gv[idx],res=res,
+                         side_right_minus_left=sm(2.5)-sm(-2.5),offset_from_ellipse_px=os_,grad_L_per_px=gv[idx]))
+    return runs,dict(n_seed=len(P),n_valid=int(valid.sum()),seed=P,valid=valid)
 # ---- c. root line of blade 4 --------------------------------------------------------------
 add('root_line_blade4','root_line',4,[(411.5,591.5),(420,598),(430,604.5),(440,609.5),(447,612.3),(456,614.8),(465,617.2),(473,619.3),(481.5,620.8)],'valley',1.0,2.0,None,
     near='left (-n) = hub wall above the line; right = blade 4 upper face',conf=0.7,
@@ -62,7 +81,19 @@ for b,(i0,i1),cf in [(1,(300,432),0.5),(4,(1414,1566),0.55),(5,(2098,2288),0.6),
         near='the band (left of travel, toward the silhouette) and the blade face (right) belong to the same blade',
         desc='Inner boundary of the bright narrow band that runs along the counter-clockwise (raised) edge of blade %d just inside the silhouette (contour index %d..%d); band = edge face / rounded rim of the blade catching the light.'%(b,i0,i1))
 pickle.dump(E,open('seeds.pkl','wb'))
-out=[]
+out=[]; hubinfo={}
+for b,seed in HUBSEEDS:
+    runs,info=hub_outline_runs(seed); hubinfo[b]=info
+    for q,r in enumerate(runs):
+        pol='blade darker than hub' if np.median(r['grad_L_per_px'])>0 else 'blade brighter than the limb-darkened hub edge'
+        e=dict(name='hub_over_blade%d_%s'%(b,'abcdefgh'[q]),cls='hub_over_blade',blade=b,seed=seed,mode='step',sig=0.8,w=1.6,pol=None,conf=float(np.clip(0.45+0.1*np.median(np.abs(r['grad_L_per_px'])),0.5,0.85)),smooth=2.0,
+               near='hub (on the RIGHT of travel, toward the hub centre); the blade upper face passes behind it',
+               desc='Occluding outline of the hub shoulder (top of the far-side wall) seen against the upper face of blade %d: sharp brightness step within 1.6 px of the far-silhouette ellipse of hub.json (%s); only the part where the step is steeper than 1.5 L/px.'%(b,pol),
+               polarity=pol,offset_from_hub_json_ellipse_px_mean=float(np.mean(r['offset_from_ellipse_px'])),grad_L_per_px_median=float(np.median(np.abs(r['grad_L_per_px']))))
+        e.update(r); out.append(e)
+        print('%-24s n=%4d sigma=%.2f contrast=%6.2f  |g|=%.2f  mean offset from ellipse (+ = toward hub) %.2f px  (%.0f,%.0f)->(%.0f,%.0f)'%(e['name'],len(e['P']),e['sigma'],np.median(e['contrast']),e['grad_L_per_px_median'],e['offset_from_hub_json_ellipse_px_mean'],*e['P'][0],*e['P'][-1]))
+    print('   blade %d: %d of %d px of the hub outline over the blade have a measurable step'%(b,info['n_valid'],info['n_seed']))
+pickle.dump({b:dict(n_seed=i['n_seed'],n_valid=i['n_valid'],seed=i['seed'],valid=i['valid']) for b,i in hubinfo.items()},open('hubinfo.pkl','wb'))
 for e in E:
     if e['mode']=='fixed':
         P=resample(e['seed']); N=normals(P)
