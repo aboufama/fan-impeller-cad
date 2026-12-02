@@ -18,3 +18,7 @@ analysis/cfd/**/VTK/
 analysis/cfd/**/dynamicCode/
 analysis/cfd/**/[1-9]*/
 analysis/cfd/**/0.[0-9]*/
+analysis/cfd/**/*.stl
+analysis/cfd/**/*.eMesh
+analysis/cfd/**/*.obj
+analysis/cfd/**/*.vtk
