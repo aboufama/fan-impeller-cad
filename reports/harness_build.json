@@ -1,0 +1,137 @@
+{
+ "label": "harness:build",
+ "report": {
+  "summary": "The overlay-scoring harness is built in /home/user/fan-cad/harness/ and runs end to end on the real photos and the 12 core video views; the thorough synthetic self test passes on every assertion. All parts A to G are delivered. It took about 115 minutes against the 75 budgeted.\n\n**What exists**\n- `fanview.py`: Camera, scene loading, a compiled C z-buffer rasteriser (OpenCV fallback if no gcc), silhouette / shaded / edge renders, boundary metrics and `fit_camera`.\n- `score.py`: the CLI as specified, plus `score_model()`, `view_residuals()` and `residual_vector()` for in-process optimisers.\n- `checks.py`: the ruler check for photo 01 and the loose-blade check for photos 02/05.\n- `selftest.py`, `synth.py`, `make_baseline.py`, `README.md`, and `baseline/` with its score and pictures.\n\n**How the fit works**\n- Photos start from a hub ellipse (three focal lengths, both tilt solutions, azimuth scan); video views start from a global grid over elevation, azimuth and roll.\n- Refinement is coarse-to-fine robust least squares on boundary-point residuals plus hub feature circles and a focal prior, then an optional Nelder-Mead polish.\n- Candidate cameras are ranked by capped chamfer plus an area-mismatch term plus feature-circle cost. The area term was necessary: without it the wrong adjacent pair of missing blades won in photos 02 and 05.\n\n**Self test (synthetic, exact model)**\n\n| Case | IoU | Boundary mean | f error | Rotation error |\n|---|---|---|---|---|\n| Photo-like (7 cases) | \u2265 0.9988 | \u2264 0.124 px | \u2264 2.4 % | \u2264 0.18\u00b0 |\n| Video-like, global search (10 cases) | \u2265 0.9946 | \u2264 0.15 px | \u2264 6 % | \u2264 0.40\u00b0 |\n\nRuler scale correction is recovered to better than 0.01 %; the synthetic loose blade reaches IoU 0.992. This validates the optimiser and conventions, not the accuracy reachable with an imperfect model.\n\n**Baseline on real data**\n- I looked at the overlays: in all three photos the camera locks onto the hub and the blade azimuths, and photos 02 and 05 both report missing screen blades [2, 3] as expected.\n- The clear video views land at elevations consistent with the scene estimates. The low, heavily ignored views (v0077, v0086, v0510) are plausible but not verifiable with this crude model.\n\n| Views | Mean IoU | Boundary mean | p95 |\n|---|---|---|---|\n| Photos 01/02/05 | 0.813 | 16.3 px = 4.56 mm | 47 px |\n| Core video (12) | 0.860 | 9.7 px = 3.52 mm | 33 px |\n\n**Scene data updates**\nAll three `verify_report.json` files appeared (19:51 to 19:55) and verifiers replaced hub.json, hub_edges.npz, masks and contours in the scene directories. The harness loads scene data fresh, and the final baseline run (about 20:00 to 20:03) used the updated files.\n\n**Speed**\n- Fixed cameras: 0.10 s per photo, 0.02 s per video view.\n- Quick refit from stored cameras: about 2 s for all 15 views.\n- Full fit from scratch: 3 to 4 s per photo, 7 to 12 s per video view.",
+  "files": [
+   "/home/user/fan-cad/harness/fanview.py",
+   "/home/user/fan-cad/harness/score.py",
+   "/home/user/fan-cad/harness/checks.py",
+   "/home/user/fan-cad/harness/selftest.py",
+   "/home/user/fan-cad/harness/synth.py",
+   "/home/user/fan-cad/harness/make_baseline.py",
+   "/home/user/fan-cad/harness/README.md",
+   "/home/user/fan-cad/harness/baseline/hub.stl",
+   "/home/user/fan-cad/harness/baseline/blade.stl",
+   "/home/user/fan-cad/harness/baseline/blade_cut.stl",
+   "/home/user/fan-cad/harness/baseline/features.json",
+   "/home/user/fan-cad/harness/baseline/params.json",
+   "/home/user/fan-cad/harness/baseline/score/score.json",
+   "/home/user/fan-cad/harness/baseline/score/cams.json",
+   "/home/user/fan-cad/harness/baseline/score/contact_video.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_01.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_02.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_05.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_01_zoom_1.png",
+   "/home/user/fan-cad/harness/baseline/score/diff_01.png",
+   "/home/user/fan-cad/harness/baseline/score/shaded_01.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_loose_02.png",
+   "/home/user/fan-cad/harness/baseline/score/overlay_loose_05.png",
+   "/home/user/fan-cad/harness/dbg/selftest_final.log",
+   "/home/user/fan-cad/harness/dbg/baseline_final.log"
+  ],
+  "key_values": [
+   {
+    "name": "selftest_thorough",
+    "value": "ALL PASSED (119 s)",
+    "note": "python3 selftest.py --thorough; default set takes about 60 s. Log: dbg/selftest_final.log"
+   },
+   {
+    "name": "selftest_photo_like_worst",
+    "value": "IoU 0.9988, boundary mean 0.124 px, f error 2.4 %, rotation error 0.18 deg",
+    "note": "7 cases incl. 3 with two adjacent blades missing (identified correctly in all 3); thresholds 0.98 / 0.6 px / 10 % / 1.5 deg"
+   },
+   {
+    "name": "selftest_video_like_worst",
+    "value": "IoU 0.9946, rotation error 0.40 deg, f error 6 %",
+    "note": "10 cases, global search without ellipses, elevations 5 to 85 deg, underside, unknown face, clipped + ignore; worst case is elevation 5 deg; thresholds 0.96 / 4 deg"
+   },
+   {
+    "name": "selftest_ruler_and_loose",
+    "value": "scale_correction error < 0.01 % (true 1.0 and 0.93); loose blade IoU 0.992, resting height -0.01 mm",
+    "note": "thresholds 0.5 % and IoU 0.97"
+   },
+   {
+    "name": "baseline_photos_aggregate",
+    "value": "mean IoU 0.8127 (min 0.7854), boundary mean 16.29 px = 4.56 mm, p95 47.3 px",
+    "note": "crude placeholder model; run after all verify_report.json files appeared"
+   },
+   {
+    "name": "baseline_photo_01",
+    "value": "IoU 0.8592, boundary mean 12.49 px (3.57 mm), p95 40.0 px, f/long side 0.818, axis-to-ray tilt about 29 deg",
+    "note": "feature circles: recess_top_edge rms 1.90 px, boss_top_edge rms 0.68 px"
+   },
+   {
+    "name": "baseline_photo_02",
+    "value": "IoU 0.7854, boundary mean 16.90 px (5.01 mm), p95 46.0 px, f/long side 1.613, missing_screen [2,3]",
+    "note": "matches expected [2,3]; feature rms 5.6 / 2.3 px"
+   },
+   {
+    "name": "baseline_photo_05",
+    "value": "IoU 0.7935, boundary mean 19.47 px (5.11 mm), p95 56.1 px, f/long side 2.000, missing_screen [2,3]",
+    "note": "matches expected [2,3]; f sits at the upper bound; boss_top_edge rms 3.6 px"
+   },
+   {
+    "name": "baseline_video_core_aggregate",
+    "value": "mean IoU 0.8601 (min 0.7286 at v0186), boundary mean 9.69 px = 3.52 mm, p95 33.3 px",
+    "note": "12 core views, px at the 4x frame"
+   },
+   {
+    "name": "baseline_video_elevations_deg",
+    "value": "v0002 55, v0037 29, v0057 15, v0077 6, v0086 6, v0102 16, v0186 73, v0229 -68, v0251 -42, v0373 -29, v0415 -34, v0510 2",
+    "note": "negative = seen from the open underside; consistent with the scenes' approx_elevation_deg except v0510: fitted +2 = closed-face side, scene says open, 10 deg"
+   },
+   {
+    "name": "ruler_check_baseline",
+    "value": "25.239 mm per inch, scale_correction 1.0064",
+    "note": "bench plane perpendicular to Z through the lowest model point, rule face 0.8 mm above; without rule thickness 1.0041; quick-refit camera gives 1.0076"
+   },
+   {
+    "name": "ruler_check_free_plane_baseline",
+    "value": "scale_correction 1.0044, rule plane tilted 6.5 deg from the fan axis",
+    "note": "rule width 19.6 mm at the fitted f (19.2 mm on the axis plane) against a nominal 19.05 mm; mm/inch 25.61 on the low half of the rule and 24.58 on the high half"
+   },
+   {
+    "name": "loose_blade_check_baseline",
+    "value": "02: IoU 0.785, mean 13.9 px, resting height -0.38 mm; 05: IoU 0.780, mean 14.9 px, resting height -0.33 mm",
+    "note": "blade_cut.stl is a copy of the uncut baseline blade; second-best start costs only 3 % more, so orientation is ambiguous"
+   },
+   {
+    "name": "speed_fixed_cameras",
+    "value": "0.10 s per photo, 0.02 s per video view; 0.57 s for all 15 views",
+    "note": "score_model(refit=False); view_residuals costs the same"
+   },
+   {
+    "name": "speed_refit",
+    "value": "about 2 s for 15 views with fast refit; from scratch 3 to 4 s per photo and 7 to 12 s per video view",
+    "note": "full CLI run with pictures and checks: 158 s for 15 views"
+   },
+   {
+    "name": "rasteriser_speed",
+    "value": "26k triangles at 1144x1572: 0.04 s z-buffer, 0.07 s shaded",
+    "note": "compiled on first import into harness/_build; fallback is slower and biased by about +0.5 px"
+   },
+   {
+    "name": "score_output_size",
+    "value": "about 57 MB per model with pictures",
+    "note": "use --fast (metrics only) inside optimisation loops"
+   },
+   {
+    "name": "verification_status",
+    "value": "verify_report.json present for scenes 01, 02, 05 (19:54, 19:51, 19:55); final baseline run about 20:00 to 20:03 used the updated data",
+    "note": "scene01 hub.json / hub_edges.npz, scene02 mask_fan.png / hub.json and scene05 mask / contour / ignore / hub.json were replaced; contour-versus-mask consistency check passes for all three"
+   }
+  ],
+  "concerns": [
+   "Focal length is essentially unobservable with a crude model: the baseline gives f/long side 0.82 (photo 01), 1.61 (02) and 2.00 (05, at the upper bound) although the scene notes suggest about 0.65 to 1.0. I added a weak log-normal prior for photos (centre 1.0 x long side, sigma 0.30), which the briefing did not ask for; set scene.f_prior = None to disable it. Distances and ruler_check inherit this uncertainty.",
+   "Low video views with large ignore regions are weakly constrained (ignored boundary fraction: v0077 0.63, v0086 0.64, v0510 0.42). The model can hide inside ignore zones, so their high IoU (0.90 to 0.94) is not evidence of a correct viewpoint. v0510 is labelled an underside view at 10 deg in scene.json but was fitted at +2 deg, i.e. marginally from the closed-face side.",
+   "The baseline ruler scale_correction of about 1.006 is not independent evidence: the baseline dimensions come from scene estimates that were themselves scaled by the ruler. The diagnostic shows the rule plane tilted 6.5 deg from the fitted fan axis and a 4 % drift of mm/inch along the rule, so the 'bench perpendicular to the fan axis' assumption is violated in photo 01 or the camera tilt is off.",
+   "Quick refit and polished fit do not optimise exactly the same objective. Refitting the baseline from its own cams.json with --fast changes the photo mean IoU from 0.813 to 0.820 and scale_correction from 1.0064 to 1.0076. Compare candidate models in the same mode.",
+   "The baseline features.json radii (recess_top_edge r 26.5 mm, boss_top_edge r 12.1 mm z 1.2 mm) are placeholders taken from scene01's hub model before the verifier re-identified the recess features in scene01/hub.json. They are not measurements; model makers should take feature circles from the verified hub.json.",
+   "Loose-blade pose fitting converges slowly in in-plane rotation for smooth outlines; I use 24 rotation starts x 2 faces and refine the best 3. With a blade of the wrong shape the best and second-best poses differ by only 3 % in cost, so the reported face and orientation are unreliable until the blade model is good.",
+   "Without gcc the OpenCV fallback rasteriser dilates coverage by about 0.5 px; two strict raster checks in selftest.py then fail by design, while the camera fits still pass. gcc is present on this machine.",
+   "Deviations from the briefing: azimuth is scanned in 6 deg steps rather than 6 discrete offsets; the 6 choices of missing pair are absorbed into a full-turn azimuth search (model always lacks blades 0 and 1, result reported as screen indices); the polish runs at half resolution for photos and is off by default in score_model().",
+   "The score is silhouette-only apart from the hub feature circles: camber, recess depth and underside ribs are not scored, only visible as cyan edges in the overlays. Cyan crease edges flood thin grazing slivers in very low video views (cosmetic).",
+   "Handwriting '11 mm' / '1.1 mm': the harness measures nothing that explains it. The scene05 verifier lists annular top-face radial width about 11.7 mm and boss-top radius about 11.8 mm as candidates; scene01's pre-verification hub model put the boss top about 1.2 mm above the annular face, which would fit '1.1 mm'. Treat these as hints only."
+  ]
+ }
+}
