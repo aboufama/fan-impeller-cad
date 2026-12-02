@@ -20,21 +20,34 @@ def ell_pts(E, t):
     x = E['a']*np.cos(t); y = E['b']*np.sin(t)
     return np.stack([E['cx']+c*x-s*y, E['cy']+s*x+c*y],1)
 EW = [f for f in hub['features'] if f['name']=='wall_silhouette_far'][0]
-# --- ellipse through the TRUE hub silhouette (hub against bench in the gaps 4/5, 5/0, 0/1 of the fan contour)
+# --- hub OUTLINE ellipse: fitted to points that are certainly on the occluding outline of the hub:
+#     (1) hub-against-bench silhouette points of the fan contour in the gaps 4/5 (v<625), 5/0, 0/1
+#     (2) the sharp step edge lit hub / deeply shadowed blade 1 on the right flank (v 553..613)
+#     (3) the far outline against blade 0 (traced with the ellipse of (1)+(2) as guide)
 import ellfit
 G = blades['gaps']
 g45 = C[G['between_4_and_5'][0]+3:G['between_4_and_5'][1]-2]; g50 = C[G['between_5_and_0'][0]+3:G['between_5_and_0'][1]-2]; g01 = C[G['between_0_and_1'][0]+3:G['between_0_and_1'][1]-2]
-sil_pts = np.vstack([g45[g45[:,1]<625], g50, g01])
-ps = ellfit.fit(sil_pts, [EW['cx'],EW['cy'],EW['a'],EW['b'],np.deg2rad(EW['theta_deg'])])
-ES = dict(cx=float(ps[0]),cy=float(ps[1]),a=float(ps[2]),b=float(ps[3]),theta_deg=float(np.rad2deg(ps[4])))
-ES_rms = float(np.sqrt(np.mean(ellfit.ell_dist(ps,sil_pts)**2)))
-print('silhouette ellipse', {k:round(v,2) for k,v in ES.items()}, 'rms', round(ES_rms,3), 'n', len(sil_pts))
+gap_pts = np.vstack([g45[g45[:,1]<625], g50, g01])
+_pw = [EW['cx'],EW['cy'],EW['a'],EW['b'],np.deg2rad(EW['theta_deg'])]
+ES = None
 def arc(p0,p1,E=None):
     E = ES if E is None else E
     t = np.linspace(0,2*np.pi,7200,endpoint=False); q = ell_pts(E,t)
     t0 = t[np.argmin(np.hypot(q[:,0]-p0[0], q[:,1]-p0[1]))]; t1 = t[np.argmin(np.hypot(q[:,0]-p1[0], q[:,1]-p1[1]))]
     if t1<t0: t1+=2*np.pi
     return ell_pts(E, np.linspace(t0,t1,int((t1-t0)*E['a'])+2))
+def as_E(p): return dict(cx=float(p[0]),cy=float(p[1]),a=float(p[2]),b=float(p[3]),theta_deg=float(np.rad2deg(p[4])))
+_q = ell_pts(EW, np.linspace(0,2*np.pi,7200,endpoint=False)); _g = _q[(_q[:,0]>590)&(_q[:,1]>550)&(_q[:,1]<616)]; _g = _g[np.argsort(_g[:,1])]
+RS = trace(L, _g, 'edge', 2.5, 1.0, sign=0, lam=2.0)['pts'][3:-3]          # right-flank step edge
+_J = {b_['index']:b_['junctions'] for b_ in blades['blades']}
+pA = ellfit.fit(np.vstack([gap_pts,RS]), [481,597.5,135.5,122,np.deg2rad(-4)])
+B0 = trace(L, arc((_J[0]['ccw_side']['u'],_J[0]['ccw_side']['v']), (_J[0]['cw_side']['u'],_J[0]['cw_side']['v']), as_E(pA)), 'edge', 2.0, 1.0, 0, lam=2.0, prior=0.5)['pts'][2:-2]
+sil_pts = np.vstack([gap_pts, B0, RS])
+ps = ellfit.fit(sil_pts, pA)
+ES = as_E(ps)
+ES_rms = float(np.sqrt(np.mean(ellfit.ell_dist(ps,sil_pts)**2)))
+ES_res = {k: round(float(np.sqrt(np.mean(ellfit.ell_dist(ps,v)**2))),2) for k,v in dict(bench_gaps=gap_pts, far_outline_blade0=B0, right_flank_step=RS).items()}
+print('outline ellipse', {k:round(v,2) for k,v in ES.items()}, 'rms', round(ES_rms,3), 'n', len(sil_pts), ES_res)
 def respace(p, step=1.0):
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
     n = max(2,int(round(d[-1]/step))+1); t = np.linspace(0,d[-1],n)
@@ -98,26 +111,25 @@ J = {b['index']:b['junctions'] for b in blades['blades']}
 def jp(b,side): return (J[b][side]['u'], J[b][side]['v'])
 
 # ---------------- b. hub outline seen against the far-side blades (clockwise on screen => +n points to the hub centre)
-# Guide = ellipse fitted to the true hub silhouette in the bench gaps (NOT hub.json wall_silhouette_far, whose flanks follow the
-# shading terminator of the shoulder, 2-5 px inside the occluding outline).
-SILNOTE = ' Guide: ellipse fitted to the hub-against-bench silhouette points of gaps 4/5, 5/0 and 0/1 (cx %.2f cy %.2f a %.2f b %.2f theta %.2f deg, rms %.2f px), then snapped within +-1.5 px.'%(ES['cx'],ES['cy'],ES['a'],ES['b'],ES['theta_deg'],ES_rms)
+SILNOTE = ' Guide: hub outline ellipse (cx %.2f cy %.2f a %.2f b %.2f theta %.2f deg) fitted to bench-gap silhouette points, the far outline and the right-flank step edge (rms %.2f px).'%(ES['cx'],ES['cy'],ES['a'],ES['b'],ES['theta_deg'],ES_rms)
 feat('hub_over_blade_5','hub_over_blade',5, arc(jp(5,'ccw_side'), jp(5,'cw_side')), 'edge',1.5,1.0,0,'+n',0.7,0.8,
-     'occluding outline of the hub (wall limb below, shoulder above) against the upper surface of blade 5. The hub carries a 2-4.5 px wide darker limb band inside this outline; the STRONGER luminance edge at the inner side of that band (hub.json wall_silhouette_far) is a shading terminator, not the outline. Contrast across the true outline is weak (dark speckled blade root below v~550, light blade above).'+SILNOTE, trim=(2,2), lam=2.0, prior=1.0)
+     'occluding outline of the hub (shoulder) against the upper surface of blade 5. The hub carries a 2-5 px wide darker band (steep outer zone of the rounded shoulder, turned away from the light) INSIDE this outline; the STRONGER luminance edge at the inner side of that band (hub.json wall_silhouette_far on this flank) is a shading terminator, not the outline. Contrast across the true outline is weak (dark speckled blade root below v~550, light blade above); snapped within +-1.5 px of the guide.'+SILNOTE, trim=(2,2), lam=2.0, prior=1.0)
 feat('hub_over_blade_0','hub_over_blade',0, arc(jp(0,'ccw_side'), jp(0,'cw_side')), 'edge',2.0,1.0,0,'+n',0.9,0.4,
      'hub shoulder silhouette occluding blade 0 (far side); between the two bench gaps 5/0 and 0/1. Crisp: bright blade above, ~2 px dark limb line of the hub directly below the outline.'+SILNOTE, trim=(2,2), lam=2.0, prior=0.5)
-g1 = arc(jp(1,'ccw_side'), (616.6,622.5)); ksplit = int(np.argmin(np.abs(g1[:,1]-531.0)))
-feat('hub_over_blade_1_upper','hub_over_blade',1, g1[:ksplit+1], 'edge',1.5,1.0,0,'+n',0.75,0.6,
-     'occluding outline of the hub against blade 1, upper part (bright blade outside, 0-3 px wide dark limb band of the hub inside).'+SILNOTE, trim=(2,0), lam=2.0, prior=1.0)
-P = finish('hub_over_blade_1_lower_inferred','hub_over_blade',1, g1[ksplit:], 'edge', np.full(len(g1)-ksplit,0.3), None, '+n', 0.3, 1.5,
-     'INFERRED, not directly visible: continuation of the hub right limb down to the high edge of blade 2, taken from the silhouette-fitted ellipse without snapping. Here the shaded wall limb and the shadowed blade 1 have the same tone. The crisp bright edge 1-3.5 px further in (u~615.3 at v 588-612; hub.json wall_silhouette_far / hub_wall_tangent_lines right limb) is the shading terminator of the shoulder. hub.json model circles put the limb at u~616.2-617; this ellipse at u~618.7: true position expected between.'+SILNOTE)
+g1 = arc(jp(1,'ccw_side'), (614.0,619.0)); k1 = int(np.argmin(np.abs(g1[:,1]-519.0))); k2 = int(np.argmin(np.abs(g1[:,1]-552.0)))
+feat('hub_over_blade_1_upper','hub_over_blade',1, g1[:k1+1], 'edge',1.2,1.0,0,'+n',0.75,0.6,
+     'occluding outline of the hub against blade 1 just below the bench gap 0/1: single step, bright blade outside.'+SILNOTE, trim=(2,0), lam=2.0, prior=1.0)
+P = finish('hub_over_blade_1_mid_interpolated','hub_over_blade',1, g1[k1:k2+1], 'edge', np.full(k2-k1+1,0.5), None, '+n', 0.45, 1.2,
+     'INTERPOLATED (outline ellipse, not snapped): along this stretch a 2-3 px wide dark line runs beside the outline; at its upper end the dark line is the limb shading of the hub (outline = its outer flank), at its lower end it is the shadow on blade 1 (outline = its inner flank). The outline crosses the dark line obliquely somewhere in between; the ellipse passes through it.'+SILNOTE)
 P['inferred']=True
-# shading terminators along the flanks (distractors): strongest luminance edge near the hub.json ellipse
+feat('hub_over_blade_1_lower','hub_over_blade',1, g1[k2:], 'edge',1.5,1.0,+1,'+n',0.75,0.6,
+     'hub right limb (lit shoulder and wall, bright) against the deeply shadowed low-edge region of blade 1: sharp step edge, ends where the limb meets the high edge of blade 2. The verifier 3D hub model (hub.json model_projected_ellipses, shoulder_tangent_on_wall) predicts the limb 0.5-0.8 px outside this edge; a faint possibility remains that a dark limb band (as on the left flank) hides in the shadow, which would put the outline up to 3 px further out.'+SILNOTE, trim=(0,3), lam=2.0, prior=0.5)
+# shading terminator along the LEFT flank (distractor): strongest luminance edge near the hub.json ellipse
 EXTRA_DIS=[]
-for nm,p0,p1 in (('5',jp(5,'ccw_side'),jp(5,'cw_side')),('1',jp(1,'ccw_side'),(614.6,621.0))):
-    r = trace(L, arc(p0,p1,EW), 'edge', 3.0, 1.0, 0, lam=1.0)
-    EXTRA_DIS.append(dict(kind='shading_terminator_on_hub_shoulder', description='strongest luminance edge on the hub flank beside blade %s: inner boundary of the dark limb band (shading terminator of the rounded shoulder), 0-5 px INSIDE the occluding outline; this is what hub.json wall_silhouette_far follows on the flanks'%nm,
-                          polyline=[[round(float(x),1),round(float(y),1)] for x,y in r['pts'][2:-2]], bbox_uv=None))
-pickle.dump(dict(EXTRA_DIS=EXTRA_DIS, ES=ES, ES_rms=ES_rms, n_sil=len(sil_pts)), open(OUT+'/extra.pkl','wb'))
+r = trace(L, arc(jp(5,'ccw_side'),jp(5,'cw_side'),EW), 'edge', 3.0, 1.0, 0, lam=1.0)
+EXTRA_DIS.append(dict(kind='shading_terminator_on_hub_shoulder', description='strongest luminance edge on the hub LEFT flank beside blade 5: inner boundary of the dark band of the shoulder (shading terminator), up to 5 px INSIDE the occluding outline; this is what hub.json wall_silhouette_far follows on the left flank',
+                      polyline=[[round(float(x),1),round(float(y),1)] for x,y in r['pts'][2:-2]], bbox_uv=None))
+pickle.dump(dict(EXTRA_DIS=EXTRA_DIS, ES=ES, ES_rms=ES_rms, ES_res=ES_res, n_sil=len(sil_pts)), open(OUT+'/extra.pkl','wb'))
 # ---------------- d. blade over blade
 feat('blade2_high_edge_over_blade1','blade_over_blade',[2,1], [(615.0,623.3),(620,623.2),(627,623.5),(635.5,623.4)], 'edge',2.0,0.8,+1,'+n',0.7,0.5,
      'outer (silhouette-side) line of the rim band of the high (ccw) edge of blade 2, seen against the shadowed lower surface region of blade 1 (its low edge) between the hub limb and the point where the bench wedge opens (~u 627-636). Blade 2 is the nearer surface. From u~627 a <1.5 px sliver of bench separates the blades.')

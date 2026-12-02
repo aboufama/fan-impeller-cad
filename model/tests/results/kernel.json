@@ -1,45 +1,45 @@
 {
  "test_import_time": {
   "passed": true,
-  "seconds": 0.31,
+  "seconds": 0.257,
   "result": {
-   "import_s": 0.058651698998801294
+   "import_s": 0.056414200998915476
   }
  },
  "test_params_roundtrip_and_pack": {
   "passed": true,
-  "seconds": 0.055,
+  "seconds": 0.065,
   "result": null
  },
  "test_bspline_basis": {
   "passed": true,
-  "seconds": 0.275,
+  "seconds": 0.297,
   "result": null
  },
  "test_meshes_watertight_outward": {
   "passed": true,
-  "seconds": 0.505,
+  "seconds": 0.516,
   "result": {
-   "blade_vol": 5473.463733746315,
-   "blade_cut_vol": 5076.265552525091,
+   "blade_vol": 5473.593076066172,
+   "blade_cut_vol": 5076.185229986419,
    "hub_solid_vol": 121244.77288918725,
    "hub_cup_bodies": 20
   }
  },
  "test_default_chirality": {
   "passed": true,
-  "seconds": 0.023,
+  "seconds": 0.024,
   "result": {
-   "z_min": -29.03872448520112,
-   "blade_z_max": 0.7266083764966269,
-   "tip_radius": 105.95630563383453
+   "z_min": -29.0680168044536,
+   "blade_z_max": 0.7021826199444914,
+   "tip_radius": 105.93241768929151
   }
  },
  "test_linear_basis_exact_jacobian": {
   "passed": true,
-  "seconds": 0.018,
+  "seconds": 0.019,
   "result": {
-   "max_jacobian_error": 7.46156608721904e-14
+   "max_jacobian_error": 6.294964549624638e-14
   }
  },
  "test_cylinder_patch_isometry_and_section": {
@@ -47,11 +47,11 @@
   "seconds": 0.043,
   "result": {
    "fit_max_mm": 1.034334498427899e-05,
-   "E_minus_1_max": 7.460214070942328e-07,
-   "radius_fit_y0": 89.99993226612287,
-   "radius_fit_y20": 89.99991307109016,
-   "radius_fit_y40": 90.00001827809325,
-   "radius_fit_y60": 89.99981358113105
+   "E_minus_1_max": 7.478928273352281e-07,
+   "radius_fit_y0": 89.99992416499484,
+   "radius_fit_y20": 89.99991257157035,
+   "radius_fit_y40": 90.0000182988915,
+   "radius_fit_y60": 89.99980672415926
   }
  },
  "test_design_layer": {
@@ -64,19 +64,19 @@
    },
    "isometry": {
     "E_minus_1": {
-     "mean": 2.973289491533817e-05,
-     "rms": 0.0012526036951156165,
-     "max_abs": 0.004082556814478444
+     "mean": 2.9179937067624e-05,
+     "rms": 0.0012575032182082656,
+     "max_abs": 0.004071758027122341
     },
     "F": {
-     "mean": 0.0027837013957319767,
-     "rms": 0.016005694207764563,
-     "max_abs": 0.03394973796382494
+     "mean": 0.0027954433548853567,
+     "rms": 0.016018660056056313,
+     "max_abs": 0.03399011921254645
     },
     "G_minus_1": {
-     "mean": 0.025967983732980503,
-     "rms": 0.026234074886631698,
-     "max_abs": 0.04275300712572783
+     "mean": 0.025968784745337654,
+     "rms": 0.026234129967495624,
+     "max_abs": 0.04271363925543259
     },
     "n_samples": 1092,
     "y_min": 0.0
@@ -84,34 +84,46 @@
   }
  },
  "test_outline_and_flat_pattern": {
-  "passed": false,
-  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 257, in test_outline_and_flat_pattern\n    assert fm.outline_from_polygon(ell[::-1], 16)[\"max_mm\"] < 0.05\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  "passed": true,
+  "seconds": 0.068,
+  "result": {
+   "area_mm2": 3604.163049241599,
+   "widths": {
+    "0": 39.81493956189456,
+    "10": 46.04631806531095,
+    "20": 55.03751755687772,
+    "30": 59.443596362263676,
+    "40": 60.69758003472081,
+    "50": 56.57711407277735,
+    "60": 37.29805079931715
+   }
+  }
  },
  "test_rim_root_section_curves": {
   "passed": true,
   "seconds": 0.024,
   "result": {
    "root_z_range": [
-    -24.091808811209138,
-    -1.7385269348548735
+    -24.11760966472028,
+    -1.7174187350005468
    ],
-   "root_width_mm": 37.24846412509231
+   "root_width_mm": 37.318378935364535
   }
  },
  "test_hub_profile_features_export": {
   "passed": true,
-  "seconds": 0.041,
+  "seconds": 0.042,
   "result": {
    "hub_solid_volume_mm3": 121291.97235709346
   }
  },
  "test_timings": {
   "passed": true,
-  "seconds": 0.189,
+  "seconds": 0.166,
   "result": {
-   "fan_mesh_ms": 2.5143305000407663,
-   "rim_curves_ms": 0.256483514995125,
-   "fan_mesh_plus_rim_new_outline_ms": 5.616921999717306,
+   "fan_mesh_ms": 1.862386933316884,
+   "rim_curves_ms": 0.2058067750022019,
+   "fan_mesh_plus_rim_new_outline_ms": 6.233351999981096,
    "triangles": 32256,
    "triangles_per_blade": 4608
   }

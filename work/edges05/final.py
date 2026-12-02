@@ -10,7 +10,7 @@ scene=json.load(open(SCENE+'scene.json')); hub=json.load(open(SCENE+'hub.json'))
 C=np.array(json.load(open(SCENE+'contour_fan.json'))['points'],float); ctree=cKDTree(C)
 EF={f['name']:f for f in hub['features']}
 E=pickle.load(open('edges_work.pkl','rb'))
-FLOOR={'hub_over_blade':0.5,'root_line':0.6,'cut_scar':0.6,'other':0.5,'blade_over_hub':0.5,'rim_face':0.8}
+FLOOR={'hub_over_blade':0.5,'root_line':0.8,'cut_scar':0.6,'other':0.5,'blade_over_hub':0.5,'rim_face':0.8}
 ILLUM={'patch_b4_top','patch_b4_right_end'}      # reclassified as illumination boundaries -> distractors
 TRIM={'rim_band_blade1_300':(10,0)}
 # ---------- derived wall coordinates (baseline pose f = 1.0 x H) ---------------------------------

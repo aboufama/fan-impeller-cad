@@ -54,10 +54,13 @@ def overlay(p, cam, g, X=None, S=4, out=None, pts_obs=None, names=True, extra=No
                 cv2.circle(c, (int(round(q[0])), int(round(q[1]))), 1, (40, 40, 40), -1)
     if extra is not None: extra(c, S, u0, v0)
     if names:
+        items = [('hull', 'outer body silhouette (shoulder fillet torus + drafted wall + bottom rim)'), ('sh_in', 'fillet / top-face tangent circle (outer limit of flat face)'), ('sh_w', 'fillet / wall tangent circle'),
+                 ('rt', 'recess top edge (z = 0, soft)'), ('rf', 'recess floor edge'), ('bb', 'boss base'), ('bt', 'boss top edge'), ('bore', 'bore, round part (D-flat not drawn)')]
+        cv2.rectangle(c, (0, 0), (470, 16 * len(items) + 24), (30, 30, 30), -1)
         y = 16
-        for k, t in [('hull', 'outer body silhouette (fillet torus + drafted wall + bottom rim)'), ('sh_in', 'fillet/top-face tangent circle'), ('sh_w', 'fillet/wall tangent circle'), ('rim', 'bottom rim (near half)'),
-                     ('rt', 'recess top edge z=0'), ('rf', 'recess floor edge'), ('bb', 'boss base'), ('bt', 'boss top edge'), ('bore', 'bore (round part)')]:
-            cv2.putText(c, t, (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 3, cv2.LINE_AA); cv2.putText(c, t, (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.45, COL[k], 1, cv2.LINE_AA); y += 16
+        for k, t in items:
+            cv2.putText(c, t, (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, COL[k], 1, cv2.LINE_AA); y += 16
+        cv2.putText(c, 'o = observed point feature, + = reprojected 3D landmark', (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (230, 230, 230), 1, cv2.LINE_AA)
     if out: cv2.imwrite(out, c)
     return c
 if __name__ == '__main__':

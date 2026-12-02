@@ -44,19 +44,19 @@ def hub_outline_runs(seed,sig=0.8,w=1.6,gthr=1.5,minlen=6):
 # ---- c. root line of blade 4 --------------------------------------------------------------
 add('root_line_blade4','root_line',4,[(411.5,591.5),(420,598),(430,604.5),(440,609.5),(447,612.3),(456,614.8),(465,617.2),(473,619.3),(481.5,620.8)],'valley',1.0,2.0,None,
     near='left (-n) = hub wall above the line; right = blade 4 upper face',conf=0.7,
-    desc='Dark crease where the upper face of blade 4 meets the hub wall, from the cw junction with the hub outline to the ccw root corner of the blade.')
+    desc='Dark crease where the upper face of blade 4 meets the hub wall, from the cw junction with the hub outline to the ccw root corner of the blade. Traced as the centre of the dark line; for u > 465 the crease has no distinct minimum and the wall-to-blade brightness step lies about 1 px further toward the blade (down-screen).')
 # ---- f. patch at blade-4 ccw root end and wall features -------------------------------------
 add('patch_b4_top','other',4,[(455.5,609.5),(462,610.3),(470,611.2),(476,611.8),(481,612.3)],'valley',1.0,1.5,None,conf=0.5,
     desc='Upper outline (thin dark line) of the grey patch on the wall directly above the ccw end of the blade-4 root line.')
 add('patch_b4_right_end','other',4,[(482.2,613.2),(482.6,616.5),(482.6,620.0)],'step',0.8,1.5,None,conf=0.5,smooth=1.5,
     desc='Rounded right end of the grey patch above the blade-4 root: lighter patch on the left, dark lower wall band on the right.')
 add('wall_line_right_of_b4','other',4,[(484.0,621.2),(488,621.2),(493,621.3),(497,621.3)],'ridge',0.8,1.5,None,conf=0.45,smooth=1.5,
-    desc='Thin bright line on the lower wall running 14 px clockwise->counter-clockwise from the blade-4 ccw root corner (top outline of a patch at the wall bottom).')
+    desc='Upper boundary of the darker rectangular patch at the bottom of the wall next to the blade-4 ccw root corner: a 3-6 L step (lighter wall above, darker patch below) with a thin bright overshoot, traced on the overshoot (the step itself is ~0.5 px lower). Ambiguous: moulded patch outline or the upper edge of the shadow cast by the blade-4 root corner.')
 add('wall_tick_right_of_b4','other',4,[(498.0,620.3),(500.5,622.5),(503.0,625.0),(505.8,628.0)],'valley',0.8,1.5,None,conf=0.5,smooth=1.5,
     desc='Short dark tick on the lower wall ~20 px ccw of the blade-4 ccw root corner, closing the patch outlined by wall_line_right_of_b4.')
-add('blade4_edge_over_wall','blade_over_hub',4,[(482.4,620.8),(481.6,623.5),(480.6,626.0),(479.9,628.2)],'step',0.8,1.5,-1,conf=0.6,smooth=1.5,
+add('blade4_edge_over_wall','blade_over_hub',4,[(481.9,621.5),(481.6,622.0),(480.8,624.0),(479.9,626.0),(479.3,628.0)],'step',0.8,1.2,+1,conf=0.6,smooth=1.5,
     near='left... blade 4 (ccw raised edge) on the left of the downward travel is +n? see side field',
-    desc='ccw (raised) edge of blade 4 between its root corner and its crossing of the wall bottom-rim line: blade (bright) against the shaded lower wall.')
+    desc='ccw (raised) edge of blade 4 between its root corner and its crossing of the wall bottom-rim line: blade (bright, L 80-85) against the shaded lower wall (L 47-50); continues the fan contour upward from the junction (479.9,628.2).')
 # ---- g. stub of blade 3 ------------------------------------------------------------------------
 # seed: hand-checked points along the inner outline of the stub band (independent of auto-chain ids)
 s3=[(616.7,563.9),(612.9,569.8),(608.9,575.5),(604.9,581.2),(600.5,586.6),(595.8,591.8),(591.0,596.8),(585.8,601.5),(580.4,605.8),(575.0,610.2),(569.2,614.1),(563.4,618.0),(557.5,621.6),(551.3,624.8),(545.7,628.9)]

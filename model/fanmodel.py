@@ -1293,16 +1293,29 @@ def outline_from_polygon(poly, K=20, n_s=None):
     cl = np.vstack([poly, poly[:1]])
     pts = np.column_stack([np.interp(sa, L, cl[:, 0]), np.interp(sa, L, cl[:, 1])])
     s = np.arange(n_s) * (K / n_s)
-    for _ in range(4):                               # re-parametrise by closest curve parameter
-        B = periodic_cubic_basis(K, s)
-        ctrl = np.linalg.lstsq(B, pts, rcond=None)[0]
-        fine_s = np.arange(40 * K) * (1.0 / 40)
-        fine = periodic_cubic_basis(K, fine_s) @ ctrl
-        d2 = ((pts[:, None, :] - fine[None, :, :]) ** 2).sum(axis=2)
-        s = fine_s[np.argmin(d2, axis=1)]
-    B = periodic_cubic_basis(K, s)
-    ctrl = np.linalg.lstsq(B, pts, rcond=None)[0]
-    err = np.sqrt(np.min(((pts[:, None, :] - (periodic_cubic_basis(K, fine_s) @ ctrl)[None, :, :]) ** 2).sum(axis=2), axis=1))
+    m = 40 * K
+    fine_s = np.arange(m) * (1.0 / 40)
+    Bf = periodic_cubic_basis(K, fine_s)
+
+    def project(ctrl):
+        """Closest point of every target point on the fitted curve (as a fine polyline):
+        continuous curve parameter and distance."""
+        fine = Bf @ ctrl
+        i = np.argmin(((pts[:, None, :] - fine[None, :, :]) ** 2).sum(axis=2), axis=1)
+        best_d = np.full(len(pts), np.inf); best_s = np.zeros(len(pts))
+        for i0 in ((i - 1) % m, i):
+            a = fine[i0]; ab = fine[(i0 + 1) % m] - a
+            t = np.clip(np.einsum("ij,ij->i", pts - a, ab) / np.maximum(np.einsum("ij,ij->i", ab, ab), 1e-300), 0, 1)
+            dd = np.linalg.norm(pts - (a + t[:, None] * ab), axis=1)
+            better = dd < best_d
+            best_d = np.where(better, dd, best_d); best_s = np.where(better, (i0 + t) / 40.0, best_s)
+        return best_s, best_d
+
+    for _ in range(6):                               # re-parametrise by closest curve parameter
+        ctrl = np.linalg.lstsq(periodic_cubic_basis(K, s), pts, rcond=None)[0]
+        s, err = project(ctrl)
+    ctrl = np.linalg.lstsq(periodic_cubic_basis(K, s), pts, rcond=None)[0]
+    _, err = project(ctrl)
     return {"ctrl": ctrl.tolist(), "rms_mm": float(np.sqrt(np.mean(err ** 2))), "max_mm": float(err.max())}
 
 

@@ -13,14 +13,15 @@ def frame(im,cap,sub=''):
     if sub: cv2.putText(f,sub,(24,70),cv2.FONT_HERSHEY_SIMPLEX,0.55,(190,190,190),1,cv2.LINE_AA)
     return f
 box=(120,135,830,815)
+_ej=json.load(open(OUT+'edges.json')); _nk=sum(1 for p in _ej['polylines'] if not p.get('on_silhouette')); _nd=len(_ej['distractors']); _nc=len(pickle.load(open(OUT+'cands.pkl','rb')))
 frames=[]
 frames.append(frame(img[box[1]:box[3],box[0]:box[2]],'1. Photo 05: fan with two blades sawn off','goal: every visible edge INSIDE the outline, to sub-pixel accuracy'))
 L=lab[...,0]; d=(L-cv2.GaussianBlur(L,(0,0),4.0))[box[1]:box[3],box[0]:box[2]]
 frames.append(frame(cv2.cvtColor((127.5+127.5*d/4).clip(0,255).astype(np.uint8),cv2.COLOR_GRAY2BGR),'2. Local-contrast image','white-on-white edges differ by only 2-8 lightness units out of 100'))
 tile(box[0],box[1],box[2],box[3],2,OUT+'process_clip/_cand.png','ESNVR',1.5,False)
-frames.append(frame(cv2.imread(OUT+'process_clip/_cand.png'),'3. Automatic candidates: 590 sub-pixel edge and line chains','Canny-type steps (green/orange/yellow) and Steger ridges/valleys (magenta/blue) at two scales'))
+frames.append(frame(cv2.imread(OUT+'process_clip/_cand.png'),'3. Automatic candidates: %d sub-pixel edge and line chains'%_nc,'Canny-type steps (green/orange/yellow) and Steger ridges/valleys (magenta/blue) at two scales'))
 draw(box[0],box[1],box[2],box[3],2,OUT+'process_clip/_final.png',labels=False)
-frames.append(frame(cv2.imread(OUT+'process_clip/_final.png'),'4. Classified by inspection of zoomed tiles: 17 geometric edges kept, 278 distractors listed','blue hub outline over blades, red root line, magenta saw stub, green mould lines, cyan rim bands; thin red = rejected'))
+frames.append(frame(cv2.imread(OUT+'process_clip/_final.png'),'4. Classified by inspection of zoomed tiles: %d geometric edges kept, %d distractors listed'%(_nk,_nd),'blue hub outline over blades, red root line, magenta saw stub, green mould lines, cyan rim bands; thin red = rejected'))
 draw(535,550,645,640,8,OUT+'process_clip/_stub.png',labels=False,dis=False)
 frames.append(frame(cv2.imread(OUT+'process_clip/_stub.png'),'5. Sawn stub of a removed blade (8x): its inner outline is the blade root line on the hub wall','snapped to the gradient maximum along the normal, scatter below 0.1 px'))
 draw(400,578,515,638,8,OUT+'process_clip/_root.png',labels=False,dis=False)

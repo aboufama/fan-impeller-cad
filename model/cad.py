@@ -303,6 +303,7 @@ def build_blade(params, method="auto"):
                 sf = solid.fillet(r, edges)
                 if sf.isValid() and len(sf.Solids()) == 1:
                     solid = sf.Solids()[0]; info["rim_fillet"] = r
+                    info["volume_mm3"] = _volume(solid.wrapped)
             except Exception as exc:                  # noqa: BLE001
                 info["rim_fillet_error"] = str(exc)[:200]
         return solid, info

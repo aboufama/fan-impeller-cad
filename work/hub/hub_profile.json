@@ -1,0 +1,2483 @@
+{
+ "photo_set": [
+  "01",
+  "02",
+  "05"
+ ],
+ "units": "mm (fan frame: Z = axis, +Z out of the closed hub face, z = 0 on the flat annular top face); pixels full-resolution",
+ "scale_source": {
+  "primary": "steel rule in photo 01: rule homography (scene01/ruler.json, 108 ticks, rms 0.29 px) decomposed with the jointly fitted focal length of photo 01 -> metric bench plane; hub scale from the height of the hub bottom-rim centre above the bench",
+  "mm_per_model_unit": 0.9771,
+  "model_unit": "boss_top_edge radius := 12.2 units (gauge of the joint fit)",
+  "nominal_bench_gap_below_hub_rim_mm": 6.0,
+  "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+   0.9985,
+   0.9842,
+   0.97,
+   0.9558
+  ],
+  "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+   78.719,
+   77.597,
+   76.474,
+   75.352
+  ],
+  "sensitivity": "-0.36 % of every length per extra mm of gap between hub bottom rim and bench",
+  "most_plausible_gap": "4-8 mm: the video side views (v0077/v0086/v0094) show a shadow gap of about 0.15-0.25 hub heights (4-6.5 mm) under the bottom rim when the intact fan rests on its blades; in photo 01 the fan is additionally propped (blade 5 lies on the caliper jaws: hub axis 3.7 deg off the bench normal), which lifts the rim centre by a further 1-3 mm. Nominal = mean of the 4 mm and 8 mm cases.",
+  "relative_sigma": 0.018,
+  "rule_width_mm_at_fitted_f": 19.018,
+  "rule_axes_nonorthogonality_deg_at_fitted_f": 0.397,
+  "f_making_rule_axes_orthogonal_px": 1122.811,
+  "assumed_rule_thickness_mm": 0.8
+ },
+ "features": [
+  {
+   "name": "bore_rim",
+   "description": "top rim of the D-shaped shaft bore at the boss top (round part)",
+   "r_mm": 2.956,
+   "z_mm": 0.698,
+   "sigma_r_mm": 0.1,
+   "sigma_z_mm": 0.35,
+   "step_direction": "hole DOWN (through bore assumed)",
+   "confidence": 0.7
+  },
+  {
+   "name": "boss_top_edge",
+   "description": "outer edge of the flat top face of the central boss (top of the conical flank)",
+   "r_mm": 11.921,
+   "z_mm": 0.698,
+   "sigma_r_mm": 0.279,
+   "sigma_z_mm": 0.35,
+   "step_direction": "outward: DOWN the conical flank to the recess floor",
+   "confidence": 0.85
+  },
+  {
+   "name": "boss_base",
+   "description": "foot of the conical boss flank on the recess floor",
+   "r_mm": 14.443,
+   "z_mm": -2.912,
+   "sigma_r_mm": 0.326,
+   "sigma_z_mm": 0.348,
+   "step_direction": "inward: UP the boss flank",
+   "confidence": 0.8,
+   "note": "free fit puts the boss base 0.24 mm lower than the floor edge (small fillet / slightly dished floor); tied to z_f here"
+  },
+  {
+   "name": "recess_floor_edge",
+   "description": "outer edge of the flat recessed floor = foot of the recess step wall (thin dark dirt line all round)",
+   "r_mm": 25.357,
+   "z_mm": -2.912,
+   "sigma_r_mm": 0.577,
+   "sigma_z_mm": 0.3,
+   "step_direction": "outward: UP the drafted step wall to the annular top face",
+   "confidence": 0.85
+  },
+  {
+   "name": "recess_top_edge",
+   "description": "inner edge of the flat annular top face = top of the recess step (soft, rounded corner: outer boundary of the shaded step band)",
+   "r_mm": 26.688,
+   "z_mm": 0.0,
+   "sigma_r_mm": 0.699,
+   "sigma_z_mm": 0.1,
+   "step_direction": "inward: DOWN into the recess",
+   "confidence": 0.5
+  },
+  {
+   "name": "annulus_outer_edge",
+   "description": "outer limit of the flat annular top face = start of the shoulder fillet (tangent circle, not a visible edge)",
+   "r_mm": 34.31,
+   "z_mm": 0.0,
+   "sigma_r_mm": 0.875,
+   "sigma_z_mm": 0.1,
+   "step_direction": "outward: shoulder fillet DOWN to the wall",
+   "confidence": 0.5
+  },
+  {
+   "name": "wall_top_tangent",
+   "description": "end of the shoulder fillet on the outer wall (tangent circle, not a visible edge); radius = hub outer radius at the top of the wall",
+   "r_mm": 38.518,
+   "z_mm": -4.127,
+   "sigma_r_mm": 0.87,
+   "sigma_z_mm": 0.38,
+   "step_direction": "DOWN the drafted outer wall",
+   "confidence": 0.8
+  },
+  {
+   "name": "wall_bottom_rim",
+   "description": "lower (open-end) edge of the outer wall",
+   "r_mm": 38.949,
+   "z_mm": -26.272,
+   "sigma_r_mm": 0.775,
+   "sigma_z_mm": 0.835,
+   "step_direction": "open end of the cup",
+   "confidence": 0.6
+  }
+ ],
+ "outer_wall": {
+  "r_top_mm": 38.518,
+  "d_top_mm": 77.036,
+  "r_bottom_mm": 38.949,
+  "d_bottom_mm": 77.899,
+  "height_mm": 26.272,
+  "draft_deg": 1.117,
+  "shoulder_fillet_r_mm": 4.209,
+  "sigma_r_mm": 0.87,
+  "sigma_height_mm": 0.835,
+  "sigma_draft_deg": 0.834,
+  "sigma_fillet_mm": 0.38,
+  "draft_note": "radius grows toward the open end (positive draft); strongly correlated with focal length: +1.4 deg at f=0.8H, -0.1 deg at 1.0H, -1.6 deg at 1.3H (negative draft is implausible for a moulded cup, which argues for f < 1.0 H). A plain cylinder of r = 38.73 mm reprojects within ~1 px.",
+  "height_note": "bottom-rim arcs disagree between photos by about +-1.5 px (photo 01 left arc -1.0 px, photo 05 bottom arc +1.7 px, photo 02 bottom arc -0.3 px): height good to about +-0.8 mm"
+ },
+ "top_annulus": {
+  "z_mm": 0.0,
+  "r_inner_mm": 26.688,
+  "r_outer_flat_mm": 34.31,
+  "r_outer_wall_mm": 38.518,
+  "flat_width_mm": 7.621,
+  "total_width_incl_shoulder_mm": 11.83,
+  "note": "flat and featureless; carries the handwriting at azimuth -76..-59 deg, r = 32-33 mm. z = 0 gauge is defined by the ink strokes (multi-view points) together with the soft recess top edge and the top of the shoulder fillet."
+ },
+ "recess": {
+  "depth_mm": 2.912,
+  "sigma_depth_mm": 0.3,
+  "depth_range_mm": [
+   2.1,
+   3.0
+  ],
+  "floor_z_mm": -2.912,
+  "r_top_mm": 26.688,
+  "r_floor_mm": 25.357,
+  "d_top_mm": 53.376,
+  "d_floor_mm": 50.714,
+  "wall_angle_from_axis_deg": 24.57,
+  "floor_ring_radial_width_mm": 10.914,
+  "top_corner": "rounded (soft edge), radius ~0.8 mm assumed",
+  "floor": "flat; 3 small ring-like marks (dimples)",
+  "note": "depth depends on the z gauge of the annular face: 2.9 mm with the consistent own edge traces (all f modes 2.8-3.0), but 2.1 mm if the scene recess_top/recess_floor point sets are used as they are; an independent triangulation of the ink strokes vs the floor (sharp circles + points only, f fixed 0.8-1.3 H) gives 2.7-2.8 mm, supporting the deep value"
+ },
+ "boss": {
+  "r_mm": 11.921,
+  "d_top_mm": 23.842,
+  "r_base_mm": 14.443,
+  "d_base_mm": 28.886,
+  "height_above_floor_mm": 3.61,
+  "sigma_height_above_floor_mm": 0.35,
+  "top_z_mm": 0.698,
+  "sigma_top_z_mm": 0.35,
+  "flank_angle_from_axis_deg": 34.942,
+  "shape": "truncated cone with flat top",
+  "top_z_range_over_variants_mm": [
+   0.684,
+   1.566
+  ],
+  "note": "the boss top stands PROUD of the annular face by 0.7 mm (0.9 at f=0.8H, 1.0 at 1.0H, 1.2 at 1.3H; 1.6 with the scene step point sets); height above the recess floor (3.6-4.2 mm) is the better-determined number. One triangulated speck on the boss top lies ~0.9 mm above the fitted edge plane (single point, 2 sigma): a slightly domed top cannot be excluded."
+ },
+ "bore": {
+  "d_mm": 5.912,
+  "sigma_d_mm": 0.2,
+  "shape": "D-shaped (round bore with one flat)",
+  "flat_distance_from_axis_mm": 1.463,
+  "sigma_flat_mm": 0.15,
+  "across_flat_mm": 4.419,
+  "flat_outward_normal_azimuth_deg": 189.204,
+  "d_round_from_circle_fit_mm": 5.808,
+  "d_round_from_half_level_contour_mm": 6.015,
+  "per_photo": {
+   "01": {
+    "round_radius_units": 3.0102845125369866,
+    "flat_distance_from_axis_units": 1.6068100687248588,
+    "flat_normal_az_deg": 190.85796700832464
+   },
+   "02": {
+    "round_radius_units": 3.1283167440718884,
+    "flat_distance_from_axis_units": 1.4407524559621239,
+    "flat_normal_az_deg": 187.51718997582105
+   },
+   "05": {
+    "round_radius_units": 3.095701237002759,
+    "flat_distance_from_axis_units": 1.4454121052525202,
+    "flat_normal_az_deg": 189.2362873783777
+   }
+  },
+  "nominal_suggestion": "6.0 mm D-bore, 4.5 mm across the flat (standard 6 mm D-shaft)",
+  "through": true,
+  "through_assumed": true,
+  "notes": "The opening contours of all three photos, back-projected onto the boss-top plane and overlaid in the common fan frame (bore_fanframe.png), coincide to ~0.1 mm although the cameras look from azimuths 80 deg apart: the flat is geometry, not lighting. A faint ring at r~3.8 mm around the bore (photo 02) may be a small chamfer or lip; not modelled."
+ },
+ "dimples": {
+  "count": 3,
+  "radial_position_mm": 20.565,
+  "radial_positions_mm": [
+   20.706,
+   20.302,
+   20.685
+  ],
+  "sigma_radial_mm": 0.4,
+  "diameter_mm": 1.5,
+  "sigma_diameter_mm": 0.3,
+  "azimuths_deg": [
+   -92.893,
+   28.386,
+   148.667
+  ],
+  "azimuth_spacings_deg": [
+   120.282,
+   118.439,
+   121.279
+  ],
+  "z_mm": [
+   -2.734,
+   -3.279,
+   -3.156
+  ],
+  "on": "recess floor",
+  "description": "small ring-shaped witness marks (dark ring ~1.5 mm with bright centre: ejector-pin or gate vestiges), 120 deg apart; triangulated 0.0-0.4 mm below the floor plane (shallow pits or just noise)",
+  "azimuth_reference": "common fan frame of the cameras below; relative to the bore flat normal (189.2 deg) the dimples are at [77.903, 199.182, 319.464] deg"
+ },
+ "bottom": {
+  "lip_or_flange": null,
+  "note": "no flange or lip is visible at the open end in any photo; faint rectangular outlines (mould-insert witness lines, ~4 x 5 mm) on the wall next to the high-edge root of each blade; rim plane assumed perpendicular to the axis"
+ },
+ "underside": {
+  "assumed": true,
+  "source": "video frames f0583/v0606 (224x128 px), proportions only",
+  "wall_thickness_mm": {
+   "value": 2.0,
+   "assumed": true,
+   "note": "video: ~0.03 x OD (2.3 +- 1.2 mm)"
+  },
+  "shaft_sleeve": {
+   "outer_d_mm": 11.555,
+   "bottom_z_mm": -14.0,
+   "assumed": true,
+   "note": "video: sleeve OD ~0.15 x OD; length not measurable (taken as about half the cup depth)"
+  },
+  "boss_pocket": {
+   "assumed": true,
+   "note": "boss modelled as a hollow shell; its underside edge (d ~22 mm) matches the \"inner ring\" seen in the video at 0.25 +- 0.05 x OD"
+  },
+  "radial_ribs": {
+   "count": 6,
+   "spacing_deg": 60,
+   "thickness_mm": 1.2,
+   "height_below_floor_underside_mm": 3.0,
+   "r_inner_mm": 5.778,
+   "r_outer_mm": 29.274,
+   "assumed": true,
+   "angular_phase_vs_blades": null,
+   "note": "4 ribs clear + 2 faint in f0583; ribs are low; phase relative to the blades not determined"
+  },
+  "posts": {
+   "count": 6,
+   "radial_position_mm": 29.274,
+   "diameter_mm": 2.696,
+   "height_mm": 8.0,
+   "assumed": true,
+   "note": "one small round post at the outer end of each rib, standing clear of the wall (video: r = 0.76 +- 0.06 R, d = 0.035 +- 0.015 OD); height guessed (taller than the ribs)"
+  }
+ },
+ "profile_polyline": {
+  "description": "closed half cross-section in the (r, z) plane for a revolve about the Z axis, ordered: bore top -> over the visible top surface -> down the outer wall -> bottom rim -> assumed inner surface (uniform 2.0 mm shell) -> assumed shaft sleeve -> back up the bore. Each vertex is a sharp corner to be rounded with fillet_r_mm. Ribs, posts, dimples and the bore D-flat are not axisymmetric and are listed separately.",
+  "vertices": [
+   {
+    "name": "bore_top",
+    "r_mm": 2.956,
+    "z_mm": 0.698,
+    "fillet_r_mm": 0.0,
+    "assumed": false,
+    "note": "D-shaped bore: revolve gives the round part; cut the D-flat separately (see bore)"
+   },
+   {
+    "name": "boss_top_edge",
+    "r_mm": 11.921,
+    "z_mm": 0.698,
+    "fillet_r_mm": 0.2,
+    "assumed": false,
+    "note": "edge looks crisp; 0.2 mm moulding radius assumed"
+   },
+   {
+    "name": "boss_base",
+    "r_mm": 14.443,
+    "z_mm": -2.912,
+    "fillet_r_mm": 0.3,
+    "assumed": false,
+    "note": "0.3 mm fillet assumed"
+   },
+   {
+    "name": "recess_floor_edge",
+    "r_mm": 25.357,
+    "z_mm": -2.912,
+    "fillet_r_mm": 0.3,
+    "assumed": false,
+    "note": "0.3 mm fillet assumed (concave corner, holds dirt)"
+   },
+   {
+    "name": "recess_top_edge",
+    "r_mm": 26.688,
+    "z_mm": 0.0,
+    "fillet_r_mm": 0.8,
+    "assumed": false,
+    "note": "soft/rounded convex corner; radius ~0.8 mm estimated from the 4-5 px wide brightness ramp, not measured"
+   },
+   {
+    "name": "shoulder_corner",
+    "r_mm": 38.437,
+    "z_mm": 0.0,
+    "fillet_r_mm": 4.209,
+    "assumed": false,
+    "note": "sharp-corner equivalent of the outer shoulder; fillet radius measured (silhouette of the torus)"
+   },
+   {
+    "name": "wall_bottom_rim_outer",
+    "r_mm": 38.949,
+    "z_mm": -26.272,
+    "fillet_r_mm": 0.0,
+    "assumed": false
+   },
+   {
+    "name": "wall_bottom_rim_inner",
+    "r_mm": 36.949,
+    "z_mm": -26.272,
+    "fillet_r_mm": 0.0,
+    "assumed": true
+   },
+   {
+    "name": "inner_shoulder_corner",
+    "r_mm": 36.476,
+    "z_mm": -2.0,
+    "fillet_r_mm": 2.209,
+    "assumed": true
+   },
+   {
+    "name": "inner_recess_top",
+    "r_mm": 27.973,
+    "z_mm": -2.0,
+    "fillet_r_mm": 0.3,
+    "assumed": true
+   },
+   {
+    "name": "inner_recess_floor_edge",
+    "r_mm": 26.642,
+    "z_mm": -4.912,
+    "fillet_r_mm": 0.3,
+    "assumed": true
+   },
+   {
+    "name": "inner_boss_base",
+    "r_mm": 13.4,
+    "z_mm": -4.912,
+    "fillet_r_mm": 0.3,
+    "assumed": true
+   },
+   {
+    "name": "inner_boss_flank_top",
+    "r_mm": 10.878,
+    "z_mm": -1.302,
+    "fillet_r_mm": 0.3,
+    "assumed": true
+   },
+   {
+    "name": "sleeve_root_under_boss_top",
+    "r_mm": 5.778,
+    "z_mm": -1.302,
+    "fillet_r_mm": 0.5,
+    "assumed": true
+   },
+   {
+    "name": "sleeve_bottom_outer",
+    "r_mm": 5.778,
+    "z_mm": -14.0,
+    "fillet_r_mm": 0.0,
+    "assumed": true
+   },
+   {
+    "name": "sleeve_bottom_bore",
+    "r_mm": 2.956,
+    "z_mm": -14.0,
+    "fillet_r_mm": 0.0,
+    "assumed": true
+   }
+  ]
+ },
+ "cameras": {
+  "convention": "X_cam = R X_fan + t, u = f Xc/Zc + cx, v = f Yc/Zc + cy; all three cameras share ONE fan frame (rotation about Z fixed by multi-view point features; fan X = the in-plane direction that projects toward image +u in photo 01)",
+  "01": {
+   "f_px": 988.996,
+   "f_over_image_height": 0.629,
+   "image_size": [
+    1144,
+    1572
+   ],
+   "principal_point": [
+    571.5,
+    785.5
+   ],
+   "R": [
+    [
+     0.999888,
+     -0.000403,
+     0.014941
+    ],
+    [
+     0.004117,
+     -0.953544,
+     -0.301227
+    ],
+    [
+     0.014368,
+     0.301255,
+     -0.953435
+    ]
+   ],
+   "t_mm": [
+    -25.906,
+    -56.521,
+    279.929
+   ],
+   "camera_centre_fan_mm": [
+    22.114,
+    -138.236,
+    250.256
+   ],
+   "angle_axis_to_view_ray_at_hub_deg": 29.223,
+   "camera_azimuth_in_fan_frame_deg": -80.911,
+   "projected_plusZ_screen_direction": [
+    -0.147,
+    -0.989
+   ]
+  },
+  "02": {
+   "f_px": 849.032,
+   "f_over_image_height": 0.755,
+   "image_size": [
+    800,
+    1124
+   ],
+   "principal_point": [
+    399.5,
+    561.5
+   ],
+   "R": [
+    [
+     0.098441,
+     -0.987846,
+     -0.120293
+    ],
+    [
+     -0.96332,
+     -0.06427,
+     -0.260546
+    ],
+    [
+     0.249648,
+     0.141529,
+     -0.957938
+    ]
+   ],
+   "t_mm": [
+    -1.713,
+    -62.142,
+    252.102
+   ],
+   "camera_centre_fan_mm": [
+    -122.631,
+    -41.366,
+    225.101
+   ],
+   "angle_axis_to_view_ray_at_hub_deg": 29.896,
+   "camera_azimuth_in_fan_frame_deg": -161.36,
+   "projected_plusZ_screen_direction": [
+    -0.247,
+    -0.969
+   ]
+  },
+  "05": {
+   "f_px": 1131.648,
+   "f_over_image_height": 0.832,
+   "image_size": [
+    954,
+    1360
+   ],
+   "principal_point": [
+    476.5,
+    679.5
+   ],
+   "R": [
+    [
+     0.033636,
+     -0.98489,
+     -0.169886
+    ],
+    [
+     -0.991057,
+     -0.010906,
+     -0.132995
+    ],
+    [
+     0.129133,
+     0.17284,
+     -0.976448
+    ]
+   ],
+   "t_mm": [
+    5.089,
+    -55.634,
+    291.529
+   ],
+   "camera_centre_fan_mm": [
+    -92.953,
+    -45.983,
+    278.129
+   ],
+   "angle_axis_to_view_ray_at_hub_deg": 20.449,
+   "camera_azimuth_in_fan_frame_deg": -153.679,
+   "projected_plusZ_screen_direction": [
+    -0.432,
+    -0.902
+   ]
+  }
+ },
+ "residuals_px": {
+  "note": "signed perpendicular distance of the supporting edge points to the projected model feature (+ = outside / larger radius); \"fit_sets\" are the sets the nominal fit used, \"scene_hub_edges_npz\" are ALL current scene point sets evaluated against the same model (independent check)",
+  "fit_sets": {
+   "01": {
+    "boss_top_edge": {
+     "n_points": 321,
+     "rms_px": 0.454,
+     "mean_px": 0.166,
+     "model_feature": "bt",
+     "sigma_assumed_px": 0.35
+    },
+    "bore": {
+     "n_points": 108,
+     "rms_px": 0.503,
+     "mean_px": -0.195,
+     "model_feature": "bore",
+     "sigma_assumed_px": 0.6
+    },
+    "silhouette_gap50_contour": {
+     "n_points": 50,
+     "rms_px": 0.122,
+     "mean_px": -0.106,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.4
+    },
+    "silhouette_gap01_contour": {
+     "n_points": 15,
+     "rms_px": 0.2,
+     "mean_px": 0.191,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.4
+    },
+    "wall_side_left_gap45": {
+     "n_points": 58,
+     "rms_px": 0.561,
+     "mean_px": 0.547,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "wall_silhouette_far(against blades)": {
+     "n_points": 153,
+     "rms_px": 1.222,
+     "mean_px": -0.548,
+     "model_feature": "hull",
+     "sigma_assumed_px": 1.5
+    },
+    "wall_bottom_rim_left": {
+     "n_points": 26,
+     "rms_px": 1.04,
+     "mean_px": -1.018,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "wall_bottom_rim_right": {
+     "n_points": 34,
+     "rms_px": 1.208,
+     "mean_px": -0.175,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "recess_floor_edge(own trace: min_or_gneg)": {
+     "n_points": 276,
+     "rms_px": 0.35,
+     "mean_px": 0.024,
+     "model_feature": "rf",
+     "sigma_assumed_px": 0.4
+    },
+    "recess_top_edge(own trace: outer boundary of shaded step band, soft)": {
+     "n_points": 275,
+     "rms_px": 1.026,
+     "mean_px": -0.251,
+     "model_feature": "rt",
+     "sigma_assumed_px": 1.0
+    },
+    "boss_base(own trace, camera-side half)": {
+     "n_points": 110,
+     "rms_px": 0.983,
+     "mean_px": -0.177,
+     "model_feature": "bb",
+     "sigma_assumed_px": 1.5
+    }
+   },
+   "02": {
+    "boss_base": {
+     "n_points": 701,
+     "rms_px": 0.227,
+     "mean_px": 0.018,
+     "model_feature": "bb",
+     "sigma_assumed_px": 0.3
+    },
+    "boss_top_edge": {
+     "n_points": 424,
+     "rms_px": 0.273,
+     "mean_px": -0.087,
+     "model_feature": "bt",
+     "sigma_assumed_px": 0.35
+    },
+    "bore": {
+     "n_points": 36,
+     "rms_px": 0.155,
+     "mean_px": 0.105,
+     "model_feature": "bore",
+     "sigma_assumed_px": 0.6
+    },
+    "wall_silhouette_far": {
+     "n_points": 118,
+     "rms_px": 0.135,
+     "mean_px": -0.007,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.4
+    },
+    "wall_bottom_rim(bottom arc)": {
+     "n_points": 53,
+     "rms_px": 0.771,
+     "mean_px": -0.304,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "wall_bottom_rim(right arc, scar zone)": {
+     "n_points": 46,
+     "rms_px": 0.807,
+     "mean_px": -0.777,
+     "model_feature": "hull",
+     "sigma_assumed_px": 3.0
+    },
+    "side_line_left": {
+     "n_points": 58,
+     "rms_px": 0.277,
+     "mean_px": 0.125,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.6
+    },
+    "side_line_right(scar zone)": {
+     "n_points": 34,
+     "rms_px": 0.795,
+     "mean_px": -0.414,
+     "model_feature": "hull",
+     "sigma_assumed_px": 3.0
+    },
+    "recess_floor_edge(own trace: min_or_gneg)": {
+     "n_points": 308,
+     "rms_px": 0.317,
+     "mean_px": 0.034,
+     "model_feature": "rf",
+     "sigma_assumed_px": 0.4
+    },
+    "recess_top_edge(own trace: outer boundary of shaded step band, soft)": {
+     "n_points": 328,
+     "rms_px": 0.956,
+     "mean_px": -0.034,
+     "model_feature": "rt",
+     "sigma_assumed_px": 1.0
+    }
+   },
+   "05": {
+    "boss_base": {
+     "n_points": 692,
+     "rms_px": 0.518,
+     "mean_px": -0.022,
+     "model_feature": "bb",
+     "sigma_assumed_px": 0.5
+    },
+    "boss_top_edge": {
+     "n_points": 686,
+     "rms_px": 0.457,
+     "mean_px": -0.077,
+     "model_feature": "bt",
+     "sigma_assumed_px": 0.4
+    },
+    "bore": {
+     "n_points": 58,
+     "rms_px": 0.219,
+     "mean_px": 0.093,
+     "model_feature": "bore",
+     "sigma_assumed_px": 0.6
+    },
+    "wall_silhouette_far": {
+     "n_points": 302,
+     "rms_px": 0.331,
+     "mean_px": -0.071,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.4
+    },
+    "wall_bottom_rim_right_upper": {
+     "n_points": 43,
+     "rms_px": 0.845,
+     "mean_px": 0.125,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "wall_bottom_rim_right_lower": {
+     "n_points": 73,
+     "rms_px": 0.479,
+     "mean_px": -0.134,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "wall_bottom_rim_bottom": {
+     "n_points": 57,
+     "rms_px": 1.915,
+     "mean_px": 1.669,
+     "model_feature": "hull",
+     "sigma_assumed_px": 0.5
+    },
+    "recess_floor_edge(own trace: min_or_gneg)": {
+     "n_points": 294,
+     "rms_px": 0.521,
+     "mean_px": -0.078,
+     "model_feature": "rf",
+     "sigma_assumed_px": 0.4
+    },
+    "recess_top_edge(own trace: outer boundary of shaded step band, soft)": {
+     "n_points": 303,
+     "rms_px": 1.047,
+     "mean_px": 0.136,
+     "model_feature": "rt",
+     "sigma_assumed_px": 1.0
+    }
+   }
+  },
+  "scene_hub_edges_npz": {
+   "01": {
+    "recess_top_edge": {
+     "model_feature": "rt",
+     "n": 447,
+     "rms_px": 1.472,
+     "mean_px": -0.411,
+     "p95_abs_px": 2.865
+    },
+    "recess_floor_edge": {
+     "model_feature": "rf",
+     "n": 704,
+     "rms_px": 0.69,
+     "mean_px": 0.359,
+     "p95_abs_px": 1.28
+    },
+    "boss_top_edge": {
+     "model_feature": "bt",
+     "n": 321,
+     "rms_px": 0.454,
+     "mean_px": 0.166,
+     "p95_abs_px": 1.026
+    },
+    "boss_base": {
+     "model_feature": "bb",
+     "n": 361,
+     "rms_px": 2.411,
+     "mean_px": 1.225,
+     "p95_abs_px": 4.531
+    },
+    "wall_silhouette_far": {
+     "model_feature": "hull",
+     "n": 153,
+     "rms_px": 1.222,
+     "mean_px": -0.548,
+     "p95_abs_px": 2.612
+    },
+    "wall_bottom_rim_left": {
+     "model_feature": "hull",
+     "n": 26,
+     "rms_px": 1.04,
+     "mean_px": -1.018,
+     "p95_abs_px": 1.35
+    },
+    "wall_bottom_rim_right": {
+     "model_feature": "hull",
+     "n": 34,
+     "rms_px": 1.208,
+     "mean_px": -0.175,
+     "p95_abs_px": 1.875
+    },
+    "wall_side_left_gap45": {
+     "model_feature": "hull",
+     "n": 58,
+     "rms_px": 0.561,
+     "mean_px": 0.547,
+     "p95_abs_px": 0.758
+    },
+    "silhouette_gap50_contour": {
+     "model_feature": "hull",
+     "n": 50,
+     "rms_px": 0.122,
+     "mean_px": -0.106,
+     "p95_abs_px": 0.178
+    },
+    "silhouette_gap01_contour": {
+     "model_feature": "hull",
+     "n": 15,
+     "rms_px": 0.2,
+     "mean_px": 0.191,
+     "p95_abs_px": 0.261
+    },
+    "bore": {
+     "model_feature": "bore",
+     "n": 108,
+     "rms_px": 0.503,
+     "mean_px": -0.195,
+     "p95_abs_px": 0.979
+    },
+    "wall_bottom_rim": {
+     "model_feature": "hull",
+     "n": 60,
+     "rms_px": 1.138,
+     "mean_px": -0.54,
+     "p95_abs_px": 1.814
+    }
+   },
+   "02": {
+    "wall_silhouette_far": {
+     "model_feature": "hull",
+     "n": 118,
+     "rms_px": 0.135,
+     "mean_px": -0.007,
+     "p95_abs_px": 0.22
+    },
+    "wall_bottom_rim": {
+     "model_feature": "hull",
+     "n": 99,
+     "rms_px": 0.788,
+     "mean_px": -0.524,
+     "p95_abs_px": 1.196
+    },
+    "recess_top_edge": {
+     "model_feature": "rt",
+     "n": 330,
+     "rms_px": 0.68,
+     "mean_px": -0.202,
+     "p95_abs_px": 1.137
+    },
+    "recess_floor_edge": {
+     "model_feature": "rf",
+     "n": 697,
+     "rms_px": 0.618,
+     "mean_px": -0.439,
+     "p95_abs_px": 1.187
+    },
+    "boss_base": {
+     "model_feature": "bb",
+     "n": 701,
+     "rms_px": 0.227,
+     "mean_px": 0.018,
+     "p95_abs_px": 0.44
+    },
+    "boss_top_edge": {
+     "model_feature": "bt",
+     "n": 424,
+     "rms_px": 0.273,
+     "mean_px": -0.087,
+     "p95_abs_px": 0.541
+    },
+    "bore": {
+     "model_feature": "bore",
+     "n": 36,
+     "rms_px": 0.155,
+     "mean_px": 0.105,
+     "p95_abs_px": 0.275
+    },
+    "side_line_left": {
+     "model_feature": "hull",
+     "n": 58,
+     "rms_px": 0.277,
+     "mean_px": 0.125,
+     "p95_abs_px": 0.486
+    },
+    "side_line_right": {
+     "model_feature": "hull",
+     "n": 34,
+     "rms_px": 0.795,
+     "mean_px": -0.414,
+     "p95_abs_px": 1.672
+    }
+   },
+   "05": {
+    "wall_silhouette_far": {
+     "model_feature": "hull",
+     "n": 302,
+     "rms_px": 0.331,
+     "mean_px": -0.071,
+     "p95_abs_px": 0.635
+    },
+    "wall_bottom_rim": {
+     "model_feature": "hull",
+     "n": 173,
+     "rms_px": 1.218,
+     "mean_px": 0.525,
+     "p95_abs_px": 2.857
+    },
+    "wall_bottom_rim_right_upper": {
+     "model_feature": "hull",
+     "n": 43,
+     "rms_px": 0.845,
+     "mean_px": 0.125,
+     "p95_abs_px": 1.433
+    },
+    "wall_bottom_rim_right_lower": {
+     "model_feature": "hull",
+     "n": 73,
+     "rms_px": 0.479,
+     "mean_px": -0.134,
+     "p95_abs_px": 0.78
+    },
+    "wall_bottom_rim_bottom": {
+     "model_feature": "hull",
+     "n": 57,
+     "rms_px": 1.915,
+     "mean_px": 1.669,
+     "p95_abs_px": 2.999
+    },
+    "recess_top_edge": {
+     "model_feature": "rt",
+     "n": 333,
+     "rms_px": 0.521,
+     "mean_px": 0.375,
+     "p95_abs_px": 0.917
+    },
+    "recess_floor_edge": {
+     "model_feature": "rf",
+     "n": 625,
+     "rms_px": 0.759,
+     "mean_px": -0.065,
+     "p95_abs_px": 1.474
+    },
+    "recess_floor_edge_far_step": {
+     "model_feature": "rf",
+     "n": 401,
+     "rms_px": 0.693,
+     "mean_px": -0.423,
+     "p95_abs_px": 1.309
+    },
+    "recess_floor_edge_near_line": {
+     "model_feature": "rf",
+     "n": 224,
+     "rms_px": 0.864,
+     "mean_px": 0.574,
+     "p95_abs_px": 1.733
+    },
+    "boss_base": {
+     "model_feature": "bb",
+     "n": 692,
+     "rms_px": 0.518,
+     "mean_px": -0.022,
+     "p95_abs_px": 0.946
+    },
+    "boss_base_near": {
+     "model_feature": "bb",
+     "n": 342,
+     "rms_px": 0.675,
+     "mean_px": 0.268,
+     "p95_abs_px": 1.017
+    },
+    "boss_top_edge": {
+     "model_feature": "bt",
+     "n": 686,
+     "rms_px": 0.457,
+     "mean_px": -0.077,
+     "p95_abs_px": 0.897
+    },
+    "bore": {
+     "model_feature": "bore",
+     "n": 58,
+     "rms_px": 0.219,
+     "mean_px": 0.093,
+     "p95_abs_px": 0.47
+    }
+   }
+  },
+  "point_features_rms_px": 0.298
+ },
+ "landmarks_mm": {
+  "note": "multi-view point features triangulated in the common fan frame (ink strokes tied to z = 0); usable to fix the rotation about Z in other fits",
+  "points": {
+   "ink_stroke1": {
+    "xyz_mm": [
+     7.777,
+     -30.92,
+     0.0
+    ],
+    "r_mm": 31.883,
+    "az_deg": -75.882,
+    "z_mm": 0.0,
+    "on": "top",
+    "reprojection_error_px": {
+     "01": [
+      -0.066,
+      -0.375
+     ],
+     "02": [
+      -0.333,
+      0.178
+     ],
+     "05": [
+      0.7,
+      -0.222
+     ]
+    },
+    "observed_px": {
+     "01": [
+      505.38,
+      687.22
+     ],
+     "02": [
+      500.48,
+      331.28
+     ],
+     "05": [
+      616.88,
+      431.46
+     ]
+    }
+   },
+   "ink_stroke2": {
+    "xyz_mm": [
+     10.628,
+     -30.46,
+     0.0
+    ],
+    "r_mm": 32.261,
+    "az_deg": -70.766,
+    "z_mm": 0.0,
+    "on": "top",
+    "reprojection_error_px": {
+     "01": [
+      -0.238,
+      -0.447
+     ],
+     "02": [
+      -0.253,
+      0.002
+     ],
+     "05": [
+      0.676,
+      -0.239
+     ]
+    },
+    "observed_px": {
+     "01": [
+      516.0,
+      685.8
+     ],
+     "02": [
+      499.5,
+      322.76
+     ],
+     "05": [
+      615.28,
+      420.73
+     ]
+    }
+   },
+   "ink_scribble": {
+    "xyz_mm": [
+     16.613,
+     -28.057,
+     0.0
+    ],
+    "r_mm": 32.607,
+    "az_deg": -59.369,
+    "z_mm": 0.0,
+    "on": "top",
+    "reprojection_error_px": {
+     "01": [
+      0.009,
+      -0.37
+     ],
+     "02": [
+      -0.245,
+      0.052
+     ],
+     "05": [
+      0.557,
+      -0.04
+     ]
+    },
+    "observed_px": {
+     "01": [
+      537.7,
+      677.77
+     ],
+     "02": [
+      492.76,
+      304.52
+     ],
+     "05": [
+      606.34,
+      398.25
+     ]
+    }
+   },
+   "speck_boss_top": {
+    "xyz_mm": [
+     2.067,
+     -10.616,
+     1.588
+    ],
+    "r_mm": 10.815,
+    "az_deg": -78.983,
+    "z_mm": 1.588,
+    "on": "boss_top",
+    "reprojection_error_px": {
+     "01": [
+      -0.069,
+      0.067
+     ],
+     "02": [
+      -0.232,
+      0.016
+     ],
+     "05": [
+      0.137,
+      -0.093
+     ]
+    },
+    "observed_px": {
+     "01": [
+      486.01,
+      617.03
+     ],
+     "02": [
+      429.62,
+      344.24
+     ],
+     "05": [
+      536.57,
+      452.89
+     ]
+    }
+   },
+   "dot_shoulder_az5": {
+    "xyz_mm": [
+     1.352,
+     -36.956,
+     -0.99
+    ],
+    "r_mm": 36.98,
+    "az_deg": -87.905,
+    "z_mm": -0.99,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "01": [
+      -0.043,
+      -0.171
+     ],
+     "02": [
+      -0.587,
+      0.395
+     ],
+     "05": [
+      0.695,
+      -0.385
+     ]
+    },
+    "observed_px": {
+     "01": [
+      481.52,
+      708.76
+     ],
+     "02": [
+      519.99,
+      353.05
+     ],
+     "05": [
+      640.64,
+      456.79
+     ]
+    }
+   },
+   "dimple_0": {
+    "xyz_mm": [
+     -1.045,
+     -20.68,
+     -2.734
+    ],
+    "r_mm": 20.706,
+    "az_deg": -92.893,
+    "z_mm": -2.734,
+    "on": "floor",
+    "reprojection_error_px": {
+     "01": [
+      -0.15,
+      -0.242
+     ],
+     "02": [
+      0.135,
+      0.933
+     ],
+     "05": [
+      0.042,
+      -0.899
+     ]
+    },
+    "observed_px": {
+     "01": [
+      475.06,
+      656.94
+     ],
+     "02": [
+      463.3,
+      361.1
+     ],
+     "05": [
+      577.3,
+      470.0
+     ]
+    }
+   },
+   "dimple_120": {
+    "xyz_mm": [
+     17.861,
+     9.652,
+     -3.279
+    ],
+    "r_mm": 20.302,
+    "az_deg": 28.386,
+    "z_mm": -3.279,
+    "on": "floor",
+    "reprojection_error_px": {
+     "01": [
+      0.311,
+      -0.435
+     ],
+     "02": [
+      0.122,
+      0.11
+     ],
+     "05": [
+      0.253,
+      0.224
+     ]
+    },
+    "observed_px": {
+     "01": [
+      543.2,
+      562.5
+     ],
+     "02": [
+      369.8,
+      304.1
+     ],
+     "05": [
+      463.9,
+      402.7
+     ]
+    }
+   },
+   "dimple_240": {
+    "xyz_mm": [
+     -17.669,
+     10.757,
+     -3.156
+    ],
+    "r_mm": 20.685,
+    "az_deg": 148.667,
+    "z_mm": -3.156,
+    "on": "floor",
+    "reprojection_error_px": {
+     "01": [
+      -0.235,
+      0.046
+     ],
+     "02": [
+      0.49,
+      0.462
+     ],
+     "05": [
+      -0.5,
+      -0.583
+     ]
+    },
+    "observed_px": {
+     "01": [
+      420.84,
+      557.51
+     ],
+     "02": [
+      352.9,
+      409.6
+     ],
+     "05": [
+      455.6,
+      534.6
+     ]
+    }
+   },
+   "dirt_176": {
+    "xyz_mm": [
+     3.313,
+     25.366,
+     -3.098
+    ],
+    "r_mm": 25.582,
+    "az_deg": 82.56,
+    "z_mm": -3.098,
+    "on": "floor_edge",
+    "reprojection_error_px": {
+     "01": [
+      -0.034,
+      0.17
+     ],
+     "02": [
+      0.222,
+      -0.261
+     ],
+     "05": [
+      -0.322,
+      0.189
+     ]
+    },
+    "observed_px": {
+     "01": [
+      494.44,
+      513.85
+     ],
+     "02": [
+      313.97,
+      345.3
+     ],
+     "05": [
+      404.03,
+      457.11
+     ]
+    }
+   },
+   "dirt_262": {
+    "xyz_mm": [
+     -25.089,
+     5.013,
+     -2.506
+    ],
+    "r_mm": 25.585,
+    "az_deg": 168.701,
+    "z_mm": -2.506,
+    "on": "floor_edge",
+    "reprojection_error_px": {
+     "01": [
+      -0.097,
+      0.09
+     ],
+     "02": [
+      -0.286,
+      0.053
+     ],
+     "05": [
+      0.167,
+      -0.155
+     ]
+    },
+    "observed_px": {
+     "01": [
+      393.55,
+      573.81
+     ],
+     "02": [
+      369.66,
+      433.07
+     ],
+     "05": [
+      475.3,
+      561.33
+     ]
+    }
+   },
+   "dirt_028": {
+    "xyz_mm": [
+     11.059,
+     -22.842,
+     -2.417
+    ],
+    "r_mm": 25.378,
+    "az_deg": -64.167,
+    "z_mm": -2.417,
+    "on": "floor_edge",
+    "reprojection_error_px": {
+     "01": [
+      0.08,
+      -0.128
+     ],
+     "02": [
+      -0.324,
+      0.034
+     ],
+     "05": [
+      0.391,
+      0.035
+     ]
+    },
+    "observed_px": {
+     "01": [
+      518.02,
+      663.7
+     ],
+     "02": [
+      474.15,
+      325.1
+     ],
+     "05": [
+      586.29,
+      423.04
+     ]
+    }
+   },
+   "speck_r15": {
+    "xyz_mm": [
+     -8.17,
+     12.484,
+     -2.777
+    ],
+    "r_mm": 14.92,
+    "az_deg": 123.204,
+    "z_mm": -2.777,
+    "on": "boss_flank",
+    "reprojection_error_px": {
+     "02": [
+      0.134,
+      -0.004
+     ],
+     "05": [
+      -0.116,
+      0.012
+     ]
+    },
+    "observed_px": {
+     "02": [
+      350.94,
+      380.18
+     ],
+     "05": [
+      449.76,
+      498.24
+     ]
+    }
+   },
+   "dot_sh_50": {
+    "xyz_mm": [
+     26.564,
+     -24.459,
+     -0.215
+    ],
+    "r_mm": 36.11,
+    "az_deg": -42.638,
+    "z_mm": -0.215,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "02": [
+      -0.309,
+      -0.028
+     ],
+     "05": [
+      0.261,
+      0.008
+     ]
+    },
+    "observed_px": {
+     "02": [
+      483.19,
+      275.38
+     ],
+     "05": [
+      593.35,
+      361.85
+     ]
+    }
+   },
+   "dot_sh_53": {
+    "xyz_mm": [
+     27.81,
+     -22.85,
+     0.018
+    ],
+    "r_mm": 35.994,
+    "az_deg": -39.408,
+    "z_mm": 0.018,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "02": [
+      -0.424,
+      -0.036
+     ],
+     "05": [
+      0.355,
+      0.009
+     ]
+    },
+    "observed_px": {
+     "02": [
+      478.24,
+      271.21
+     ],
+     "05": [
+      587.02,
+      357.09
+     ]
+    }
+   },
+   "dot_sh_61": {
+    "xyz_mm": [
+     30.717,
+     -18.718,
+     -0.738
+    ],
+    "r_mm": 35.97,
+    "az_deg": -31.357,
+    "z_mm": -0.738,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "02": [
+      0.016,
+      0.001
+     ],
+     "05": [
+      -0.014,
+      -0.0
+     ]
+    },
+    "observed_px": {
+     "02": [
+      464.98,
+      264.02
+     ],
+     "05": [
+      571.85,
+      348.2
+     ]
+    }
+   },
+   "dot_sh_68": {
+    "xyz_mm": [
+     33.829,
+     -14.61,
+     -1.968
+    ],
+    "r_mm": 36.849,
+    "az_deg": -23.358,
+    "z_mm": -1.968,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "02": [
+      -0.043,
+      -0.003
+     ],
+     "05": [
+      0.036,
+      -0.0
+     ]
+    },
+    "observed_px": {
+     "02": [
+      452.65,
+      257.33
+     ],
+     "05": [
+      556.75,
+      339.43
+     ]
+    }
+   },
+   "dot_sh_71": {
+    "xyz_mm": [
+     34.147,
+     -13.041,
+     -0.843
+    ],
+    "r_mm": 36.552,
+    "az_deg": -20.903,
+    "z_mm": -0.843,
+    "on": "shoulder",
+    "reprojection_error_px": {
+     "02": [
+      -0.061,
+      -0.004
+     ],
+     "05": [
+      0.052,
+      -0.0
+     ]
+    },
+    "observed_px": {
+     "02": [
+      447.42,
+      254.13
+     ],
+     "05": [
+      550.32,
+      336.67
+     ]
+    }
+   }
+  }
+ },
+ "focal_length_study": {
+  "note": "joint fit repeated with f free (nominal: weak prior f01 = 1060 px +- 7.5 % from the steel rule), f free without prior, f fixed to 0.8/1.0/1.3 x image height for all photos, and analysis variants (floor-edge definition, rim weight, point-feature weight, scene step point sets). Every row uses its own rule-based scale at the nominal bench gap.",
+  "runs": {
+   "nominal": {
+    "cost": 935.36,
+    "f_px": {
+     "01": 988.996,
+     "02": 849.032,
+     "05": 1131.648
+    },
+    "f_over_H": {
+     "01": 0.629,
+     "02": 0.755,
+     "05": 0.832
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     0.9985,
+     0.9842,
+     0.97,
+     0.9558
+    ],
+    "mm_per_model_unit_used": 0.9771,
+    "rule_width_mm": 19.018,
+    "rule_axes_nonorthogonality_deg": 0.397,
+    "hub_axis_to_bench_normal_deg_photo01": 3.676,
+    "hub_OD_mm": 77.036,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     78.719,
+     77.597,
+     76.474,
+     75.352
+    ],
+    "wall_height_mm": 26.272,
+    "shoulder_fillet_r_mm": 4.209,
+    "draft_deg": 1.117,
+    "recess_top_d_mm": 53.376,
+    "recess_floor_d_mm": 50.714,
+    "recess_depth_mm": 2.912,
+    "boss_base_d_mm": 28.886,
+    "boss_top_d_mm": 23.842,
+    "boss_top_z_mm": 0.698,
+    "boss_height_above_floor_mm": 3.61,
+    "point_feature_rms_px": 0.298
+   },
+   "free_noprior": {
+    "cost": 934.007,
+    "f_px": {
+     "01": 968.931,
+     "02": 843.9,
+     "05": 1127.721
+    },
+    "f_over_H": {
+     "01": 0.616,
+     "02": 0.751,
+     "05": 0.829
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     0.9967,
+     0.9822,
+     0.9678,
+     0.9533
+    ],
+    "mm_per_model_unit_used": 0.975,
+    "rule_width_mm": 18.981,
+    "rule_axes_nonorthogonality_deg": 0.454,
+    "hub_axis_to_bench_normal_deg_photo01": 3.514,
+    "hub_OD_mm": 76.881,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     78.593,
+     77.452,
+     76.311,
+     75.169
+    ],
+    "wall_height_mm": 26.262,
+    "shoulder_fillet_r_mm": 4.205,
+    "draft_deg": 1.124,
+    "recess_top_d_mm": 53.26,
+    "recess_floor_d_mm": 50.613,
+    "recess_depth_mm": 2.91,
+    "boss_base_d_mm": 28.827,
+    "boss_top_d_mm": 23.79,
+    "boss_top_z_mm": 0.684,
+    "boss_height_above_floor_mm": 3.594,
+    "point_feature_rms_px": 0.297
+   },
+   "f0.8H": {
+    "cost": 988.333,
+    "f_px": {
+     "01": 1257.6,
+     "02": 899.2,
+     "05": 1088.0
+    },
+    "f_over_H": {
+     "01": 0.8,
+     "02": 0.8,
+     "05": 0.8
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0156,
+     1.0038,
+     0.992,
+     0.9802
+    ],
+    "mm_per_model_unit_used": 0.9979,
+    "rule_width_mm": 19.572,
+    "rule_axes_nonorthogonality_deg": -0.437,
+    "hub_axis_to_bench_normal_deg_photo01": 6.329,
+    "hub_OD_mm": 78.583,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     79.975,
+     79.047,
+     78.119,
+     77.19
+    ],
+    "wall_height_mm": 26.123,
+    "shoulder_fillet_r_mm": 4.208,
+    "draft_deg": 1.438,
+    "recess_top_d_mm": 54.545,
+    "recess_floor_d_mm": 51.778,
+    "recess_depth_mm": 2.924,
+    "boss_base_d_mm": 29.478,
+    "boss_top_d_mm": 24.349,
+    "boss_top_z_mm": 0.869,
+    "boss_height_above_floor_mm": 3.794,
+    "point_feature_rms_px": 0.356
+   },
+   "f1.0H": {
+    "cost": 1033.161,
+    "f_px": {
+     "01": 1572.0,
+     "02": 1124.0,
+     "05": 1360.0
+    },
+    "f_over_H": {
+     "01": 1.0,
+     "02": 1.0,
+     "05": 1.0
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0251,
+     1.0152,
+     1.0052,
+     0.9952
+    ],
+    "mm_per_model_unit_used": 1.0102,
+    "rule_width_mm": 20.353,
+    "rule_axes_nonorthogonality_deg": -1.577,
+    "hub_axis_to_bench_normal_deg_photo01": 9.893,
+    "hub_OD_mm": 79.424,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     80.6,
+     79.816,
+     79.032,
+     78.247
+    ],
+    "wall_height_mm": 27.282,
+    "shoulder_fillet_r_mm": 4.497,
+    "draft_deg": -0.078,
+    "recess_top_d_mm": 55.207,
+    "recess_floor_d_mm": 52.307,
+    "recess_depth_mm": 2.993,
+    "boss_base_d_mm": 29.782,
+    "boss_top_d_mm": 24.649,
+    "boss_top_z_mm": 1.023,
+    "boss_height_above_floor_mm": 4.016,
+    "point_feature_rms_px": 0.317
+   },
+   "f1.3H": {
+    "cost": 1132.583,
+    "f_px": {
+     "01": 2043.6,
+     "02": 1461.2,
+     "05": 1768.0
+    },
+    "f_over_H": {
+     "01": 1.3,
+     "02": 1.3,
+     "05": 1.3
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0329,
+     1.0245,
+     1.0161,
+     1.0077
+    ],
+    "mm_per_model_unit_used": 1.0203,
+    "rule_width_mm": 21.753,
+    "rule_axes_nonorthogonality_deg": -3.521,
+    "hub_axis_to_bench_normal_deg_photo01": 15.14,
+    "hub_OD_mm": 80.049,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     81.034,
+     80.377,
+     79.72,
+     79.063
+    ],
+    "wall_height_mm": 28.21,
+    "shoulder_fillet_r_mm": 4.742,
+    "draft_deg": -1.554,
+    "recess_top_d_mm": 55.754,
+    "recess_floor_d_mm": 52.727,
+    "recess_depth_mm": 3.002,
+    "boss_base_d_mm": 30.023,
+    "boss_top_d_mm": 24.896,
+    "boss_top_z_mm": 1.202,
+    "boss_height_above_floor_mm": 4.204,
+    "point_feature_rms_px": 0.291
+   },
+   "v_rf_gneg": {
+    "cost": 972.446,
+    "f_px": {
+     "01": 1027.217,
+     "02": 907.156,
+     "05": 1156.926
+    },
+    "f_over_H": {
+     "01": 0.653,
+     "02": 0.807,
+     "05": 0.851
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0029,
+     0.9891,
+     0.9752,
+     0.9614
+    ],
+    "mm_per_model_unit_used": 0.9821,
+    "rule_width_mm": 19.09,
+    "rule_axes_nonorthogonality_deg": 0.288,
+    "hub_axis_to_bench_normal_deg_photo01": 3.924,
+    "hub_OD_mm": 77.373,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     79.007,
+     77.918,
+     76.828,
+     75.739
+    ],
+    "wall_height_mm": 26.176,
+    "shoulder_fillet_r_mm": 4.155,
+    "draft_deg": 1.108,
+    "recess_top_d_mm": 53.679,
+    "recess_floor_d_mm": 50.694,
+    "recess_depth_mm": 2.789,
+    "boss_base_d_mm": 29.013,
+    "boss_top_d_mm": 23.964,
+    "boss_top_z_mm": 0.743,
+    "boss_height_above_floor_mm": 3.532,
+    "point_feature_rms_px": 0.304
+   },
+   "v_rf_min": {
+    "cost": 831.409,
+    "f_px": {
+     "01": 1000.43,
+     "02": 849.236,
+     "05": 1115.228
+    },
+    "f_over_H": {
+     "01": 0.636,
+     "02": 0.756,
+     "05": 0.82
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0011,
+     0.987,
+     0.9728,
+     0.9587
+    ],
+    "mm_per_model_unit_used": 0.9799,
+    "rule_width_mm": 19.039,
+    "rule_axes_nonorthogonality_deg": 0.365,
+    "hub_axis_to_bench_normal_deg_photo01": 3.734,
+    "hub_OD_mm": 77.076,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     78.743,
+     77.632,
+     76.52,
+     75.409
+    ],
+    "wall_height_mm": 26.107,
+    "shoulder_fillet_r_mm": 3.816,
+    "draft_deg": 1.149,
+    "recess_top_d_mm": 53.564,
+    "recess_floor_d_mm": 50.967,
+    "recess_depth_mm": 2.846,
+    "boss_base_d_mm": 28.972,
+    "boss_top_d_mm": 23.909,
+    "boss_top_z_mm": 0.689,
+    "boss_height_above_floor_mm": 3.534,
+    "point_feature_rms_px": 0.327
+   },
+   "v_rim1.0": {
+    "cost": 793.034,
+    "f_px": {
+     "01": 1205.937,
+     "02": 928.399,
+     "05": 1223.621
+    },
+    "f_over_H": {
+     "01": 0.767,
+     "02": 0.826,
+     "05": 0.9
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0142,
+     1.002,
+     0.9898,
+     0.9776
+    ],
+    "mm_per_model_unit_used": 0.9959,
+    "rule_width_mm": 19.456,
+    "rule_axes_nonorthogonality_deg": -0.265,
+    "hub_axis_to_bench_normal_deg_photo01": 5.599,
+    "hub_OD_mm": 78.407,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     79.846,
+     78.887,
+     77.927,
+     76.968
+    ],
+    "wall_height_mm": 26.513,
+    "shoulder_fillet_r_mm": 4.291,
+    "draft_deg": 0.818,
+    "recess_top_d_mm": 54.426,
+    "recess_floor_d_mm": 51.634,
+    "recess_depth_mm": 2.938,
+    "boss_base_d_mm": 29.405,
+    "boss_top_d_mm": 24.3,
+    "boss_top_z_mm": 0.857,
+    "boss_height_above_floor_mm": 3.795,
+    "point_feature_rms_px": 0.275
+   },
+   "v_nopts": {
+    "cost": 929.064,
+    "f_px": {
+     "01": 990.456,
+     "02": 857.003,
+     "05": 1125.658
+    },
+    "f_over_H": {
+     "01": 0.63,
+     "02": 0.762,
+     "05": 0.828
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     0.9984,
+     0.9842,
+     0.97,
+     0.9558
+    ],
+    "mm_per_model_unit_used": 0.9771,
+    "rule_width_mm": 19.021,
+    "rule_axes_nonorthogonality_deg": 0.393,
+    "hub_axis_to_bench_normal_deg_photo01": 3.701,
+    "hub_OD_mm": 77.035,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     78.716,
+     77.595,
+     76.474,
+     75.353
+    ],
+    "wall_height_mm": 26.294,
+    "shoulder_fillet_r_mm": 4.217,
+    "draft_deg": 1.128,
+    "recess_top_d_mm": 53.376,
+    "recess_floor_d_mm": 50.717,
+    "recess_depth_mm": 2.924,
+    "boss_base_d_mm": 28.889,
+    "boss_top_d_mm": 23.842,
+    "boss_top_z_mm": 0.689,
+    "boss_height_above_floor_mm": 3.613,
+    "point_feature_rms_px": 0.312
+   },
+   "v_ptsx3": {
+    "cost": 965.973,
+    "f_px": {
+     "01": 969.547,
+     "02": 827.808,
+     "05": 1146.459
+    },
+    "f_over_H": {
+     "01": 0.617,
+     "02": 0.736,
+     "05": 0.843
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     0.9969,
+     0.9825,
+     0.968,
+     0.9535
+    ],
+    "mm_per_model_unit_used": 0.9752,
+    "rule_width_mm": 18.983,
+    "rule_axes_nonorthogonality_deg": 0.452,
+    "hub_axis_to_bench_normal_deg_photo01": 3.515,
+    "hub_OD_mm": 76.913,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     78.624,
+     77.483,
+     76.342,
+     75.202
+    ],
+    "wall_height_mm": 26.217,
+    "shoulder_fillet_r_mm": 4.219,
+    "draft_deg": 1.097,
+    "recess_top_d_mm": 53.263,
+    "recess_floor_d_mm": 50.612,
+    "recess_depth_mm": 2.887,
+    "boss_base_d_mm": 28.825,
+    "boss_top_d_mm": 23.796,
+    "boss_top_z_mm": 0.721,
+    "boss_height_above_floor_mm": 3.608,
+    "point_feature_rms_px": 0.262
+   },
+   "v_scene_sets": {
+    "cost": 1139.097,
+    "f_px": {
+     "01": 1082.242,
+     "02": 1082.036,
+     "05": 1160.522
+    },
+    "f_over_H": {
+     "01": 0.688,
+     "02": 0.963,
+     "05": 0.853
+    },
+    "mm_per_model_unit_at_bench_gap_0_4_8_12mm": [
+     1.0082,
+     0.995,
+     0.9817,
+     0.9684
+    ],
+    "mm_per_model_unit_used": 0.9883,
+    "rule_width_mm": 19.197,
+    "rule_axes_nonorthogonality_deg": 0.124,
+    "hub_axis_to_bench_normal_deg_photo01": 4.639,
+    "hub_OD_mm": 77.867,
+    "hub_OD_mm_at_bench_gap_0_4_8_12mm": [
+     79.437,
+     78.39,
+     77.344,
+     76.297
+    ],
+    "wall_height_mm": 25.648,
+    "shoulder_fillet_r_mm": 3.261,
+    "draft_deg": 1.054,
+    "recess_top_d_mm": 54.507,
+    "recess_floor_d_mm": 51.248,
+    "recess_depth_mm": 2.127,
+    "boss_base_d_mm": 29.272,
+    "boss_top_d_mm": 24.115,
+    "boss_top_z_mm": 1.566,
+    "boss_height_above_floor_mm": 3.693,
+    "point_feature_rms_px": 0.449
+   }
+  },
+  "formal_sigma_ln_f": {
+   "01": 0.02497782266258152,
+   "02": 0.028975390275726563,
+   "05": 0.01520148538589288
+  },
+  "conclusion": "cost rises monotonically with f (935 free, 988 at 0.8H, 1033 at 1.0H, 1133 at 1.3H); the rule in photo 01 is 19.04 mm (= 3/4 in) wide at the fitted f01 but 20.4 / 21.8 mm at 1.0H / 1.3H, the hub axis would be 10 / 15 deg off the bench normal and the wall draft negative: f ~ 0.63 H (01), 0.75 H (02), 0.83 H (05) preferred, 1.3 H disfavoured"
+ },
+ "uncertainty_budget": {
+  "R_out": {
+   "nominal": 38.518,
+   "sigma": 0.87,
+   "spread_over_variants": 0.525,
+   "formal": 0.035,
+   "scale": 0.693,
+   "min": 38.441,
+   "max": 40.024
+  },
+  "r_bot": {
+   "nominal": 38.949,
+   "sigma": 0.775,
+   "spread_over_variants": 0.328,
+   "formal": 0.035,
+   "scale": 0.701,
+   "min": 38.875,
+   "max": 39.844
+  },
+  "rho": {
+   "nominal": 4.209,
+   "sigma": 0.38,
+   "spread_over_variants": 0.358,
+   "formal": 0.101,
+   "scale": 0.076,
+   "min": 3.261,
+   "max": 4.742
+  },
+  "draft_deg": {
+   "nominal": 1.117,
+   "sigma": 0.834,
+   "spread_over_variants": 0.819,
+   "formal": 0.156,
+   "scale": 0.0,
+   "min": -1.554,
+   "max": 1.438
+  },
+  "z_bot": {
+   "nominal": -26.272,
+   "sigma": 0.835,
+   "spread_over_variants": 0.666,
+   "formal": 0.173,
+   "scale": 0.473,
+   "min": -28.21,
+   "max": -25.648
+  },
+  "r_annulus_outer": {
+   "nominal": 34.31,
+   "sigma": 0.778,
+   "spread_over_variants": 0.472,
+   "formal": 0.035,
+   "scale": 0.618,
+   "min": 34.236,
+   "max": 35.673
+  },
+  "r_rt": {
+   "nominal": 26.688,
+   "sigma": 0.631,
+   "spread_over_variants": 0.409,
+   "formal": 0.021,
+   "scale": 0.48,
+   "min": 26.63,
+   "max": 27.877
+  },
+  "r_rf": {
+   "nominal": 25.357,
+   "sigma": 0.577,
+   "spread_over_variants": 0.353,
+   "formal": 0.017,
+   "scale": 0.456,
+   "min": 25.306,
+   "max": 26.363
+  },
+  "z_f": {
+   "nominal": -2.912,
+   "sigma": 0.242,
+   "spread_over_variants": 0.233,
+   "formal": 0.04,
+   "scale": 0.052,
+   "min": -3.002,
+   "max": -2.127
+  },
+  "r_bb": {
+   "nominal": 14.443,
+   "sigma": 0.326,
+   "spread_over_variants": 0.197,
+   "formal": 0.012,
+   "scale": 0.26,
+   "min": 14.412,
+   "max": 15.011
+  },
+  "r_bt": {
+   "nominal": 11.921,
+   "sigma": 0.279,
+   "spread_over_variants": 0.178,
+   "formal": 0.0,
+   "scale": 0.215,
+   "min": 11.895,
+   "max": 12.448
+  },
+  "z_bt": {
+   "nominal": 0.698,
+   "sigma": 0.271,
+   "spread_over_variants": 0.267,
+   "formal": 0.046,
+   "scale": 0.013,
+   "min": 0.684,
+   "max": 1.566
+  },
+  "r_bore": {
+   "nominal": 2.904,
+   "sigma": 0.073,
+   "spread_over_variants": 0.043,
+   "formal": 0.028,
+   "scale": 0.052,
+   "min": 2.896,
+   "max": 3.033
+  },
+  "boss_height": {
+   "nominal": 3.61,
+   "sigma": 0.218,
+   "spread_over_variants": 0.203,
+   "formal": 0.046,
+   "scale": 0.065,
+   "min": 3.532,
+   "max": 4.204
+  },
+  "floor_ring_width": {
+   "nominal": 10.914,
+   "sigma": 0.254,
+   "spread_over_variants": 0.16,
+   "formal": 0.017,
+   "scale": 0.196,
+   "min": 10.841,
+   "max": 11.352
+  },
+  "rim_width_total": {
+   "nominal": 11.83,
+   "sigma": 0.258,
+   "spread_over_variants": 0.142,
+   "formal": 0.035,
+   "scale": 0.213,
+   "min": 11.68,
+   "max": 12.147
+  }
+ },
+ "cross_checks": {
+  "strips_10mm_pitch_photos_02_05": {
+   "per_photo": {
+    "02": {
+     "pitches_model_units": [
+      9.873,
+      10.021,
+      8.911,
+      9.534,
+      11.005
+     ],
+     "mean_pitch_model_units": 9.8689,
+     "mm_per_unit_if_pitch_as_laid_10mm": 1.0133,
+     "mm_per_unit_if_strips_abut_kerf_0p5mm": 0.9626,
+     "mm_per_unit_if_strips_abut_kerf_1mm": 0.912,
+     "hub_OD_mm_if_pitch_10mm": 79.89,
+     "hub_OD_mm_if_kerf_0p5mm": 75.89
+    },
+    "05": {
+     "pitches_model_units": [
+      10.05,
+      10.122,
+      9.094,
+      10.008,
+      11.284
+     ],
+     "mean_pitch_model_units": 10.1116,
+     "mm_per_unit_if_pitch_as_laid_10mm": 0.989,
+     "mm_per_unit_if_strips_abut_kerf_0p5mm": 0.9395,
+     "mm_per_unit_if_strips_abut_kerf_1mm": 0.8901,
+     "hub_OD_mm_if_pitch_10mm": 77.97,
+     "hub_OD_mm_if_kerf_0p5mm": 74.07
+    }
+   },
+   "rule_based_mm_per_unit": 0.9771,
+   "note": "cut centre-lines of the laid-out strips back-projected with the joint cameras onto a bench plane perpendicular to the fan axis 4 mm below the hub rim (strip edges 1.5 mm above the bench). If the strips were laid with their original 10 mm pitch the scale is 1.013 (02) / 0.989 (05) mm per unit, i.e. hub OD 79.9 / 78.0 mm; if they abut with 0.5 mm kerf loss per cut, 0.963 / 0.940 (OD 75.9 / 74.1). The rule-based value (0.9771, OD 77.0) lies inside this bracket; the 2.4 % difference between 02 and 05 shows the accuracy of the transfer."
+  },
+  "bore_as_gauge": "if the bore is a standard 6.00 mm D-bore the scale would be 0.9746 mm/unit (contour) .. 1.0094 (circle fit): consistent with the rule (0.9771)",
+  "z_gauge_test": {
+   "own_traces_free_f": {
+    "face_above_floor": 2.436885471728976,
+    "boss_above_face": 1.6372992154198935,
+    "ink_z": [
+     -0.5308385204960027,
+     -0.6615855517600769,
+     -0.4359894473943009
+    ],
+    "f_over_H": {
+     "01": 1.464302698749068,
+     "02": 0.9494947143441631,
+     "05": 0.8489338664065774
+    },
+    "pt_rms": 0.29184955023961057
+   },
+   "scene_sets_free_f": {
+    "face_above_floor": 2.1073528220058817,
+    "boss_above_face": 2.0728087073922405,
+    "ink_z": [
+     -0.8652150961524023,
+     -1.003825239130146,
+     -0.7479711335371151
+    ],
+    "f_over_H": {
+     "01": 2.8962007802410836,
+     "02": 1.4807933935934268,
+     "05": 0.7202986680925966
+    },
+    "pt_rms": 0.44695098966875413
+   },
+   "own_traces_f0.8H": {
+    "face_above_floor": 2.7801174670997075,
+    "boss_above_face": 1.0857488957701404,
+    "ink_z": [
+     -0.16935119835662707,
+     -0.3019436523218093,
+     -0.12742268285975072
+    ],
+    "f_over_H": {
+     "01": 0.8,
+     "02": 0.8,
+     "05": 0.8
+    },
+    "pt_rms": 0.24639107001266516
+   },
+   "own_traces_f1.0H": {
+    "face_above_floor": 2.854518506418888,
+    "boss_above_face": 1.1674872269633558,
+    "ink_z": [
+     -0.09531989159430354,
+     -0.23464480891910325,
+     -0.0455497150672388
+    ],
+    "f_over_H": {
+     "01": 1.0,
+     "02": 1.0,
+     "05": 1.0
+    },
+    "pt_rms": 0.24652015942775368
+   },
+   "scene_sets_f1.0H": {
+    "face_above_floor": 2.8945001931045637,
+    "boss_above_face": 1.0312095430235677,
+    "ink_z": [
+     -0.06972361150767438,
+     -0.19712918187943645,
+     0.011283437863493171
+    ],
+    "f_over_H": {
+     "01": 1.0,
+     "02": 1.0,
+     "05": 1.0
+    },
+    "pt_rms": 0.306469807600945
+   },
+   "own_traces_f1.3H": {
+    "face_above_floor": 2.8499882129321943,
+    "boss_above_face": 1.314148899805586,
+    "ink_z": [
+     -0.09388842565067701,
+     -0.24393987670002995,
+     -0.051276993690019625
+    ],
+    "f_over_H": {
+     "01": 1.3,
+     "02": 1.3,
+     "05": 1.3
+    },
+    "pt_rms": 0.2460992240488051
+   }
+  },
+  "z_gauge_test_note": "cameras from sharp circles (boss top/base, floor edge, bore) + points only, ink strokes free in 3D: height of the ink (annular face) above the recess floor / of the boss top above the ink, in model units",
+  "scene_reports": {
+   "photo01_rule": {
+    "hub_OD_mm": 78.5,
+    "wall_height_mm": 24.9,
+    "boss_top_above_face_mm": 1.2
+   },
+   "photo02_strips": {
+    "hub_OD_mm_f1p0": 80.213
+   },
+   "photo05_strips": {
+    "hub_OD_mm": 77.28,
+    "wall_height_mm": 30.0
+   }
+  },
+  "single_photo_analyses": {
+   "note": "heights from the single-photo coaxial-ellipse analyses of the scene agents / verifiers (their z = 0 is the SOFT recess-top shading edge, which lies partway down the rounded step corner, so their recess is shallower and their boss prouder than in the ink/shoulder gauge used here)",
+   "photo01_verified": {
+    "recess_depth_mm": 1.85,
+    "boss_height_above_floor_mm": 3.0,
+    "boss_top_above_face_mm": 1.2,
+    "wall_height_mm": 24.9,
+    "hub_OD_mm": 78.5,
+    "bore_d_mm": 6.0,
+    "bore_across_flat_mm": 4.5
+   },
+   "photo02_f1p0": {
+    "recess_depth_mm": 1.8234,
+    "boss_top_above_face_mm": 2.0729,
+    "hub_OD_mm": 80.213
+   },
+   "photo05": {
+    "recess_depth_mm": 2.54,
+    "boss_height_above_floor_mm": 5.0,
+    "boss_top_above_face_mm": 2.46,
+    "hub_OD_mm": 77.28
+   },
+   "this_joint_fit": {
+    "recess_depth_mm": 2.912,
+    "boss_height_above_floor_mm": 3.61,
+    "boss_top_above_face_mm": 0.698,
+    "wall_height_mm": 26.272,
+    "hub_OD_mm": 77.036
+   }
+  },
+  "video": {
+   "hub_height_over_diameter_video": 0.36,
+   "hub_height_over_diameter_fit": 0.341,
+   "note": "video value includes the D sin(e) term of the low viewpoint: consistent"
+  }
+ },
+ "handwriting_11mm": {
+  "reading": "scribbled-out mark, then two digit-like strokes and \"mm\": most likely \"11 mm\"; \"1.1 mm\" cannot be excluded (see handwriting.png)",
+  "candidates_11mm": {
+   "radial width of the flat recessed floor (boss base to recess floor edge)": 10.914,
+   "radial width of the rim from the recess top edge to the outer wall (the band the note is written on)": 11.83,
+   "boss top radius": 11.921
+  },
+  "candidates_1p1mm": {
+   "boss top proud of the annular face": 0.698,
+   "note": "nominal 0.7 mm, 1.0-1.2 mm in the f = 1.0-1.3 H solutions; blade or wall thickness (not measurable here) are other candidates"
+  }
+ },
+ "assumptions": [
+  "ideal pinhole, principal point at the image centre, no distortion (the photos are crops: an off-centre principal point would bias tilt-dependent heights)",
+  "hub is a body of revolution; outer body = flat top + circular shoulder fillet + straight drafted wall + sharp bottom rim",
+  "floor edge = centre of the thin dark dirt line where it exists, else the gradient edge of the shaded step band (own polar traces, same definition in all photos)",
+  "recess top edge = outer boundary of the shaded step band (soft); the boss base is tied to the floor height",
+  "ink strokes of the handwriting lie on the annular face (z = 0)",
+  "rule graduated face 0.8 mm above the bench; bench plane = rule plane",
+  "bench 6 mm (4..8) below the hub bottom-rim centre in photo 01",
+  "underside: every dimension assumed (uniform 2 mm shell, sleeve, ribs, posts)"
+ ],
+ "inputs_state": {
+  "scene_file_mtimes_utc": {
+   "scene01": {
+    "hub.json": "19:49:16",
+    "hub_edges.npz": "19:49:16"
+   },
+   "scene02": {
+    "hub.json": "19:50:15",
+    "hub_edges.npz": "18:51:04"
+   },
+   "scene05": {
+    "hub.json": "19:52:20",
+    "hub_edges.npz": "19:08:15"
+   }
+  },
+  "verify_reports_present": {
+   "scene01": true,
+   "scene02": true,
+   "scene05": true
+  },
+  "note": "all scene data loaded fresh by the scripts; the final run used the verifier-corrected scene01 hub_edges.npz (bore re-traced, recess/boss sets corrected)"
+ },
+ "files": {
+  "overlays": [
+   "hub_overlay_01.png",
+   "hub_overlay_02.png",
+   "hub_overlay_05.png"
+  ],
+  "overlays_with_points": [
+   "hub_overlay_01_points.png",
+   "hub_overlay_02_points.png",
+   "hub_overlay_05_points.png"
+  ],
+  "section": "hub_section.png",
+  "extra": [
+   "bore_fanframe.png",
+   "dimples_rect.png",
+   "handwriting.png",
+   "pb_step_ov.png",
+   "pb_boss_ov.png",
+   "pb_shoulder_ov.png"
+  ],
+  "scripts": "fitlib.py fitlib2.py fitlib3.py fitlib4.py trace.py scale.py strips_scale.py run_all.py (A, B) bore.py gauge_test.py assemble.py finalize.py"
+ }
+}

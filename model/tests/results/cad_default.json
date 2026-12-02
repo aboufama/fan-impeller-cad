@@ -1,6 +1,67 @@
 {
  "run_cad_default": {
-  "passed": false,
-  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 401, in run_cad_default\n    s, bi = cad.build_blade(p, m)\n            ~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/user/fan-cad/model/cad.py\", line 306, in build_blade\n    raise RuntimeError(\"all blade construction routes failed: \" + json.dumps(info[\"fallbacks\"]))\nRuntimeError: all blade construction routes failed: [{\"method\": \"prism\", \"error\": \"RuntimeError: blade/prism: volume 5311.62 differs from mesh volume 5476.75\"}]\n"
+  "passed": true,
+  "seconds": 17.633,
+  "result": {
+   "seconds": 9.060873746871948,
+   "info": {
+    "blade": {
+     "fallbacks": [],
+     "mesh_volume_mm3": 5476.766085104365,
+     "offset_fit_top": {
+      "n_ctrl": [
+       11,
+       14
+      ],
+      "knot_subdivision": 2,
+      "max_err_mm_in_outline_bbox": 6.02813587067317e-05,
+      "max_err_mm_whole_patch": 9.704399446992348e-05
+     },
+     "offset_fit_bottom": {
+      "n_ctrl": [
+       11,
+       14
+      ],
+      "knot_subdivision": 2,
+      "max_err_mm_in_outline_bbox": 6.0281358681863434e-05,
+      "max_err_mm_whole_patch": 9.704399444760626e-05
+     },
+     "method": "shell",
+     "volume_mm3": 5475.880548770481,
+     "seconds": 0.49
+    },
+    "blade_trimmed_volume_mm3": 5257.594397326679,
+    "fuse_attempts": [
+     {
+      "fuzzy_tol": null,
+      "solids": 1,
+      "valid": true,
+      "cleaned": false
+     }
+    ],
+    "volume_mm3": 57026.94994800073,
+    "valid": true,
+    "n_solids": 1,
+    "n_faces": 162,
+    "seconds": 8.45,
+    "hub_volume_mm3": 26174.68920694411
+   },
+   "hub_mesh_volume_incl_overlaps_mm3": 26634.030163342646,
+   "blade_routes": {
+    "shell": {
+     "valid": true,
+     "volume_mm3": 5475.880548770481
+    },
+    "thicken": {
+     "valid": true,
+     "volume_mm3": 5476.549528295726
+    },
+    "prism": {
+     "valid": true,
+     "volume_mm3": 5476.655744784269
+    }
+   },
+   "no_underside_volume_mm3": 152134.21279778623
+  }
  }
 }
