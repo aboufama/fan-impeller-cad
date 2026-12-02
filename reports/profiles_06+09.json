@@ -1,0 +1,206 @@
+{
+ "label": "profiles:06+09",
+ "report": {
+  "summary": "Both profiles are traced and written (p06.json, p09.json, overlays), but neither is a clean measurement: photo 09 is sharp with an unresolved edge/end assignment, and photo 06 is badly defocused.\n\n**Photo 09 \u2014 piece 7 (root piece), confidence 0.85.** The bench shows six pieces whose labels read 1, 2, 3, blob, 5, 6 after rotating and sharpening; the missing one is 7. So the photos are not in strip order.\n- **Trace:** the crisp image-right corner of the sawn face is fitted to 0.24 px. The centre line is that corner plus half a 12.5 \u00b1 2.5 px body; the burr side cannot be traced directly.\n- **Shape:** S-shaped, hump 0.067 \u00b1 0.008 of the visible chord at x = 0.37 from the free end, bulging to image right. One robust inflection at x \u2248 0.55; the finger half is nearly straight.\n- **End zone (last ~35 % of the arc):** a smooth grey face appears right of the sawn face. I traced the black ink line bordering it as the sawn-face corner (primary). The alternative, following the silhouette, differs by 5\u201311 px but gives almost the same camber (0.061 at 0.32; rms difference 0.012).\n- **Thickness:** 1.8 \u00b1 0.4 mm at 6.9 px/mm (range 6.4\u20138.1).\n- **Cross-check:** the primary trace matches photo 10's camber (which that agent read as cut 6|7, the same cut) to rms 0.010; reversed it is 0.037.\n- **Not settled:** which sawn edge faces the camera. Root saw cut with right end free is 0.5; cut 6|7 with left end free is 0.4. The handedness rule linking edge, free end and face is in the JSON so this can be decided globally.\n\n**Photo 06 \u2014 strip 2, confidence 0.8 (strip 4 not excluded).** Labels 7, 6, 5, 3 and 1 are legible on the in-focus bench; a sixth piece sits in the slot of 4, almost entirely hidden behind the held strip.\n- **Trace:** the focus is on the bench, so the held strip is a 21\u201327 px blur. Only the finger-side 43 % of the arc is measured (\u00b13 px). The rest is bridged from weak cues with an assumed 12 px body (\u00b14\u20136 px).\n- **Shape:** S-shaped with the same sense as photo 09: hump 0.056 \u00b1 0.015 at x = 0.26, reflex \u22120.017 at x = 0.77, one inflection at 0.47. The hump lies entirely in the weakly measured part.\n- **Thickness:** not measurable (null); upper bound 2.6 mm.\n- **Orientation:** edge is a weak prior only (root, 0.4); pinched end is null.\n\nThe two photos show different strips, so their agreement is not expected (rms difference 0.023). All three scene verification reports had appeared by the end; strip reference dimensions were re-read fresh and both JSONs regenerated after them (20:04).",
+  "files": [
+   "/home/user/fan-cad/work/profiles/p09.json",
+   "/home/user/fan-cad/work/profiles/p06.json",
+   "/home/user/fan-cad/work/profiles/p09_overlay.png",
+   "/home/user/fan-cad/work/profiles/p09_overlay_end.png",
+   "/home/user/fan-cad/work/profiles/p06_overlay.png",
+   "/home/user/fan-cad/work/profiles/p09_final.py",
+   "/home/user/fan-cad/work/profiles/p06_final.py",
+   "/home/user/fan-cad/work/profiles/p06_s4.py",
+   "/home/user/fan-cad/work/profiles/p06_p09_report.py",
+   "/home/user/fan-cad/work/profiles/p06_p09_norm.py",
+   "/home/user/fan-cad/work/profiles/p06_p09_refdims.py",
+   "/home/user/fan-cad/work/profiles/p09_bench_rot_ccw.png",
+   "/home/user/fan-cad/work/profiles/p06_bench.png"
+  ],
+  "key_values": [
+   {
+    "name": "p09_strip",
+    "value": "7",
+    "note": "root piece; confidence 0.85; bench shows 6 pieces with labels 1,2,3,blob,5,6; alternatives 6 (0.08), 4 (0.04), 5 (0.03)"
+   },
+   {
+    "name": "p09_edge_facing_camera",
+    "value": "root",
+    "note": "hub-side saw cut, confidence 0.5; alternative cut 6|7 (tip side) 0.4; not settled"
+   },
+   {
+    "name": "p09_free_end",
+    "value": "right",
+    "note": "pinched left, confidence 0.5; linked by handedness: labelled face on image right means root edge <=> right end free, tip edge <=> left end free"
+   },
+   {
+    "name": "p09_visible_broad_face",
+    "value": "labelled",
+    "note": "confidence 0.65; image right of the sawn face over the last ~95 px before the free end, up to 15 px wide"
+   },
+   {
+    "name": "p09_visible_chord_px",
+    "value": "289.6",
+    "note": "arc 294.4 px; free end (519.2, 765.6), last visible point at fingers (475.6, 479.7)"
+   },
+   {
+    "name": "p09_max_camber",
+    "value": "0.067",
+    "note": "fraction of visible chord, sigma 0.008, at x = 0.37 from the free end; alternative silhouette trace 0.061 at 0.32"
+   },
+   {
+    "name": "p09_reflex_camber",
+    "value": "-0.003",
+    "note": "at x ~ 0, from the hooked last 15 px of the end-zone trace, not robust; finger half nearly straight"
+   },
+   {
+    "name": "p09_end_slopes_deg",
+    "value": "5.0 / -0.6",
+    "note": "free end / finger end, relative to the visible chord; free-end slope depends strongly on the end-zone reading (21.6 in the silhouette alternative)"
+   },
+   {
+    "name": "p09_curvature_sign_changes",
+    "value": "2",
+    "note": "inflections at x = 0.15 and 0.55; only 0.55 is robust"
+   },
+   {
+    "name": "p09_thickness_px",
+    "value": "12.5",
+    "note": "sigma 2.5 (bracket 10-15); tapered to 4 px at the free end as an assumption"
+   },
+   {
+    "name": "p09_thickness_over_visible_chord",
+    "value": "0.043",
+    "note": ""
+   },
+   {
+    "name": "p09_px_per_mm",
+    "value": "6.92",
+    "note": "range 6.44-8.11; from the chord over the 44 mm extent of piece 7 with 5 % hidden"
+   },
+   {
+    "name": "p09_blade_thickness_mm",
+    "value": "1.81",
+    "note": "sigma 0.42; may include root-fillet material if the near edge is the root cut; not 1.1 mm"
+   },
+   {
+    "name": "p09_hidden_fraction",
+    "value": "0.05",
+    "note": "range 0-0.15; judged from the grip, no independent scale"
+   },
+   {
+    "name": "p09_view_quality",
+    "value": "0.6",
+    "note": "sharp (edge blur sigma 1.2 px), edge-on in the body, ~15 deg oblique at the free end"
+   },
+   {
+    "name": "p09_crisp_edge_fit_sigma_px",
+    "value": "0.24",
+    "note": "robust sigma of the silhouette-edge spline; ink-line points rms 0.75 px"
+   },
+   {
+    "name": "p09_vs_p10_rms",
+    "value": "0.010",
+    "note": "normalised camber vs photo 10 (read by its agent as cut 6|7); 0.037 if reversed"
+   },
+   {
+    "name": "p06_strip",
+    "value": "2",
+    "note": "confidence 0.8; strip 4 not excluded (0.17); bench labels 7,6,5,3,1 legible, sixth piece hidden behind the held strip"
+   },
+   {
+    "name": "p06_edge_facing_camera",
+    "value": "root",
+    "note": "cut 2|3, confidence 0.4; a prior from consistency with the sharp photos, not read from this image"
+   },
+   {
+    "name": "p06_free_end",
+    "value": "null",
+    "note": "indeterminable; 'right' would follow from the prior at ~0.4"
+   },
+   {
+    "name": "p06_visible_broad_face",
+    "value": "labelled",
+    "note": "confidence 0.45; image right over the lower ~30 % (piece 40 px wide near the free end vs 21-27 px above)"
+   },
+   {
+    "name": "p06_visible_chord_px",
+    "value": "470.9",
+    "note": "arc 478.0 px; free end (488.5, 874.4) +-5 px, last visible point (360.0, 422.3)"
+   },
+   {
+    "name": "p06_max_camber",
+    "value": "0.056",
+    "note": "sigma 0.015, at x = 0.255 from the free end; lies in the weakly measured part"
+   },
+   {
+    "name": "p06_reflex_camber",
+    "value": "-0.017",
+    "note": "at x = 0.77"
+   },
+   {
+    "name": "p06_end_slopes_deg",
+    "value": "21.7 / 7.9",
+    "note": "free end / finger end"
+   },
+   {
+    "name": "p06_curvature_sign_changes",
+    "value": "1",
+    "note": "inflection at x = 0.47"
+   },
+   {
+    "name": "p06_band_fwhm_px",
+    "value": "24.0",
+    "note": "blur-limited (p10 21.5, p90 26.6), not the blade thickness"
+   },
+   {
+    "name": "p06_blade_thickness_mm",
+    "value": "null",
+    "note": "not measurable; upper bound 2.6 mm; deconvolved guess 1.4 +- 0.7, do not use"
+   },
+   {
+    "name": "p06_px_per_mm",
+    "value": "9.05",
+    "note": "range 8.23-10.39; assumes strip 2 (57.8 mm) with 10 % hidden; 8.40 if strip 4"
+   },
+   {
+    "name": "p06_hidden_fraction",
+    "value": "0.10",
+    "note": "range 0.03-0.20; judgement only"
+   },
+   {
+    "name": "p06_view_quality",
+    "value": "0.2",
+    "note": "strip defocused by a 15-20 px blur disc; 43 % of the arc measured, the rest bridged"
+   },
+   {
+    "name": "p06_centerline_sigma_px",
+    "value": "3 / 6 / 4",
+    "note": "measured zone / over white bench strips / free-end zone"
+   },
+   {
+    "name": "p06_vs_p09_rms",
+    "value": "0.023",
+    "note": "different strips (2 vs 7); 0.046 if one trace is reversed"
+   },
+   {
+    "name": "convex_side_both_photos",
+    "value": "image right",
+    "note": "+y direction in image (u,v): 09 = (0.989, -0.151), 06 = (0.962, -0.274)"
+   }
+  ],
+  "concerns": [
+   "Photo 09, edge and end not settled (root cut + right end free 0.5 vs cut 6|7 + left end free 0.4). For root: every strip photo shows the same S handedness and strip 1 can only be a root-side view. For cut 6|7: a continuous black ink line borders the smooth face on the near side, and marker ink exists only along marker cuts. The normalised shape barely depends on the choice; the mirror sense does.",
+   "Photo 09, end zone (last ~35 % of the arc): the grey smooth face may be the broad face (primary trace, inked corner) or the moulded end face (alternative A, silhouette). The centre line moves 5-11 px between them and the free-end slope by ~15 deg; max camber only 0.067 vs 0.061. Both traces are in p09.json.",
+   "If the near edge in photo 09 is the root cut, it is not a 10 mm marker station: the hub-side cut is concave and ragged in plan view (photos 02/05) and may include root-fillet thickness.",
+   "Photo 09 body thickness is a bracket (10-15 px), not a traced boundary: the burr side is buried under 5-18 px of saw burr. The taper to 4 px at the free end is an assumption.",
+   "Photo 06 is strongly defocused: only the finger-side 43 % of the centre line is measured. The hump lies entirely in the part bridged over white bench strips and the free-end zone, which rest on weak cues and an assumed 12 px body. Blade thickness is null.",
+   "Photo 06 strip identity (2 vs 4) rests on bench order alone; the label of the hidden bench piece cannot be read.",
+   "Cross-agent inconsistency worth resolving globally: p10/p11 call the broad face seen on the hump side 'back', p07/p08 call it 'labelled'. If the strips lie label-up as arches (scene02 note), the hump side is the labelled face in every photo, and then all photos must share one viewing side (root, since strip 1 has no other sawn edge).",
+   "Briefing check: the photos are not in strip order (09 = piece 7, while 10 = 6 and 11 = 5 per the other agents).",
+   "Scale in both photos comes only from strip lengths in photos 02/05 and a guessed hidden fraction; mm values carry 10-15 % uncertainty.",
+   "Nothing in either photo measures 1.1 mm or 11 mm: the photo 09 section is 1.8 +- 0.4 mm, and only the thin edge at its free end (~0.6 mm) is below 1.1 mm.",
+   "The previous agent's scratch files (p06_p09_allphotos_*, p06_p09_bench*, p09_bench_deconv.*, p09_maps.*, p09_trace1.py, p09_trace2.py, p09_rows.npy, p09_edge_init.npy, p09_straight1_*) and my superseded p06_s3.py remain in the directory but are not used by the final result."
+  ]
+ }
+}

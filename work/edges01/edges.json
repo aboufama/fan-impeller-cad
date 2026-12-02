@@ -5,7 +5,7 @@
   "width": 1144,
   "height": 1572
  },
- "generated": "2026-12-02 20:04:20",
+ "generated": "2026-12-02 20:04:49",
  "inputs": {
   "mask_fan.png": {
    "path": "/home/user/fan-cad/work/scene01/mask_fan.png",
@@ -3728,11 +3728,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.502,
-    0.865
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 4.33,
    "contrast_signed_L": -4.33,
@@ -3882,7 +3879,8 @@
     392,
     513
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_4b_weak",
@@ -3969,11 +3967,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.415,
-    0.91
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 1.39,
    "contrast_signed_L": -1.39,
@@ -4016,7 +4011,8 @@
     514,
     532
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_4c_weak",
@@ -4107,11 +4103,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.273,
-    0.962
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 1.18,
    "contrast_signed_L": -1.18,
@@ -4155,7 +4148,8 @@
     544,
     564
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_5a",
@@ -4322,11 +4316,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    -0.42,
-    0.908
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 4.46,
    "contrast_signed_L": -4.46,
@@ -4389,7 +4380,8 @@
     1027,
     1063
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_5b",
@@ -4964,11 +4956,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    -0.54,
-    0.842
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 2.59,
    "contrast_signed_L": -2.59,
@@ -5133,7 +5122,8 @@
     1072,
     1214
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_0a",
@@ -5652,11 +5642,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    -0.993,
-    0.12
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 2.49,
    "contrast_signed_L": -2.49,
@@ -5807,7 +5794,8 @@
     1569,
     1695
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_2a",
@@ -6450,11 +6438,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.326,
-    -0.945
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 5.2,
    "contrast_signed_L": -5.2,
@@ -6636,7 +6621,8 @@
     2615,
     2773
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_2b",
@@ -6707,11 +6693,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.899,
-    -0.438
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 2.06,
    "contrast_signed_L": -2.06,
@@ -6750,7 +6733,8 @@
     2789,
     2804
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_3a",
@@ -6857,11 +6841,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.991,
-    -0.132
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 5.26,
    "contrast_signed_L": -5.26,
@@ -6909,7 +6890,8 @@
     3330,
     3353
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_3b",
@@ -7032,11 +7014,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.981,
-    0.192
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 5.52,
    "contrast_signed_L": -5.52,
@@ -7088,7 +7067,8 @@
     3365,
     3394
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_3c",
@@ -7151,11 +7131,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.885,
-    0.466
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 6.22,
    "contrast_signed_L": -6.22,
@@ -7192,7 +7169,8 @@
     3407,
     3419
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_3d",
@@ -7275,11 +7253,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.776,
-    0.631
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 1.22,
    "contrast_signed_L": -1.22,
@@ -7321,7 +7296,8 @@
     3425,
     3442
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_3e",
@@ -7468,11 +7444,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.446,
-    0.895
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 2.7,
    "contrast_signed_L": -2.7,
@@ -7530,7 +7503,8 @@
     3467,
     3500
    ],
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion"
   },
   {
    "name": "rim_face_inner_2_root",
@@ -7617,11 +7591,8 @@
     ]
    ],
    "trace_mode": "step edge (gradient maximum along normal, DP-linked)",
-   "nearer_side": "-n",
-   "nearer_side_dir_uv": [
-    0.071,
-    -0.997
-   ],
+   "nearer_side": null,
+   "nearer_side_dir_uv": null,
    "normal_convention": "+n = polyline tangent rotated from +u toward +v (clockwise on screen)",
    "contrast_L": 5.04,
    "contrast_signed_L": -5.04,
@@ -7635,7 +7606,8 @@
     "mean": 4.5,
     "note": "distance to blade2_high_edge_over_blade1, approx."
    },
-   "rim_side": "ccw (high) edge"
+   "rim_side": "ccw (high) edge",
+   "band_side": "-n (toward smaller v)"
   },
   {
    "name": "marker_line_1",
