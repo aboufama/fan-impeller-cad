@@ -10,6 +10,11 @@
   counter-clockwise (raised) end and descends clockwise at ≈ 40–45° to the bottom rim ≈ 33° of azimuth later; no pad
   or thick fillet at the root; bright rim-face bands appear only on the raised (ccw) edges; two mould witness lines on
   the wall repeat at 60°.
+- **Open conflict to resolve with the 3D model**: photo 01's interior edges put the raised-end root corner of blades 3
+  and 4 only ≈ 9–14 px above the bottom rim (about two thirds of the way DOWN the wall), whereas photo 05's analysis
+  put it ≈ 8.7–10.7 ± 3.5 mm below the top of the wall (about one third down; model-dependent). Also in photo 01 the
+  true hub outline beside blade 5 lies up to 5 px outside the `wall_silhouette_far` ellipse of scene01/hub.json
+  (that ellipse follows a shading edge there). The review lens "hub" must check both.
 - **Strip photos**: 03+04 = strip 1; 06 ≈ strip 2 (defocused, low weight); 09 = strip 7; 10 ≈ strip 6; 11 ≈ strip 5;
   12+13 = strip 7; 07/08 see `reports/profiles_07+08.json`. Orientation (which sawn edge / which end) is uncertain in
   several; `work/profiles/sections.json` settles it globally once the reconciliation finishes.
