@@ -87,8 +87,14 @@ Reported metrics (`compare`):
 * model -> image: |SDF_I| at the sub-pixel model-outline points Q; image -> model: |SDF_M| at P,
   SDF_M from the rendered model mask. `boundary_*` = statistics over both sets pooled
   (mean, median, p90, p95, max), also in mm. Signed means tell which side is too large.
-* `cost_px` = 0.5 mean(min(|d_m2i|, 30)) + 0.5 mean(min(|d_i2m|, 30)): the robust symmetric chamfer
-  distance used to rank candidate cameras.
+* `cost_px` = 0.5 mean(min(|d_m2i|, 30)) + 0.5 mean(min(|d_i2m|, 30)): robust symmetric chamfer
+  distance.
+* Candidate cameras (starts, polish steps) are RANKED by
+  `rank_cost = cost_px + (1 - IoU) * mask_area / boundary_length + 0.5 * feature_cost`, where
+  feature_cost is the confidence-weighted mean capped |reprojection residual| of the feature circles
+  used in the fit. The area term is the mean outline displacement implied by the area mismatch; it
+  keeps growing for gross errors (a blade where the image has none) where the capped chamfer
+  saturates. Without it the wrong adjacent pair of missing blades can win in photos 02/05.
 
 Fit (`fit_camera`), 7 dof in a decoupled parametrisation (log f, projection (u0, v0) of the fan
 origin, log magnification f/Zc, rotation relative to the viewing ray):
@@ -110,8 +116,9 @@ origin, log magnification f/Zc, rotation relative to the viewing ray):
    D) focal prior: log f ~ N(log f0, sigma): video f0 = 1.0 W, sigma 0.15, bounds [0.7, 1.3] W;
       photos f0 = 1.0 x long side, sigma 0.30, bounds [0.5, 2.0] x long side.
    Coarse levels use a vertex-clustered copy of the mesh (error below half a pixel of that level).
-3. Optional derivative-free polish (Nelder-Mead, 40 evaluations) of the rendered capped chamfer
-   cost; accepted only if `cost_px` at full resolution improves.
+3. Derivative-free polish (Nelder-Mead, 40 evaluations; photos at 1/2 resolution) of the rendered
+   rank_cost; accepted only if rank_cost at full resolution improves. On by default in the CLI and
+   in `fit_camera`, off in `score_model` (pass polish=True) and with `--fast` / `--no-polish`.
 
 ## Checks
 

@@ -1,0 +1,6 @@
+{
+ "run_cad_default": {
+  "passed": false,
+  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 401, in run_cad_default\n    s, bi = cad.build_blade(p, m)\n            ~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/user/fan-cad/model/cad.py\", line 306, in build_blade\n    raise RuntimeError(\"all blade construction routes failed: \" + json.dumps(info[\"fallbacks\"]))\nRuntimeError: all blade construction routes failed: [{\"method\": \"prism\", \"error\": \"RuntimeError: blade/prism: volume 5311.62 differs from mesh volume 5476.75\"}]\n"
+ }
+}

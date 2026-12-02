@@ -23,7 +23,7 @@ KEYS = ['R_out', 'r_bot', 'rho', 'draft_deg', 'z_bot', 'r_annulus_outer', 'r_rt'
 def mm(sol, gap=G_NOM):
     s = 0.5 * (scale_at(sol, 4) + scale_at(sol, 8)) if gap == G_NOM else scale_at(sol, gap)
     d = derived(sol['g']); return {k: (d[k] if k == 'draft_deg' else d[k] * s) for k in KEYS}, s
-tags = ['nominal', 'free_noprior', 'f0.8H', 'f1.0H', 'f1.3H', 'v_rf_gneg', 'v_rf_min', 'v_rim1.0', 'v_nopts', 'v_ptsx3']
+tags = ['nominal', 'free_noprior', 'f0.8H', 'f1.0H', 'f1.3H', 'v_rf_gneg', 'v_rf_min', 'v_rim1.0', 'v_nopts', 'v_ptsx3', 'v_scene_sets']
 allmm = {}; allscale = {}
 for t in tags:
     allmm[t], allscale[t] = mm(load(t))
@@ -73,7 +73,8 @@ for p, pairs in (('02', SS.strips02()), ('05', SS.strips05())):
                     mm_per_unit_if_pitch_as_laid_10mm=round(float(10 / pu.mean()), 4), mm_per_unit_if_strips_abut_kerf_0p5mm=round(float(9.5 / pu.mean()), 4),
                     mm_per_unit_if_strips_abut_kerf_1mm=round(float(9.0 / pu.mean()), 4),
                     hub_OD_mm_if_pitch_10mm=round(float(2 * g['R_out'] * 10 / pu.mean()), 2), hub_OD_mm_if_kerf_0p5mm=round(float(2 * g['R_out'] * 9.5 / pu.mean()), 2))
-pickle.dump(dict(s_nom=s_nom, allmm=allmm, allscale=allscale, sig_formal=sig_formal, sig_f_formal=sig_f_formal, chi2red=chi2red, bore=bore, r_bore_c=r_bore_c, d_flat=d_flat, az_flat=az_flat, strip=strip), open(f'{OUT}/assemble_tmp.pkl', 'wb'))
+SIGS = {k: sig(k, k != 'draft_deg') for k in KEYS}
+pickle.dump(dict(SIGS=SIGS, KEYS=KEYS, tags=tags, G_NOM=G_NOM, SIG_SCALE=SIG_SCALE, s_nom=s_nom, allmm=allmm, allscale=allscale, sig_formal=sig_formal, sig_f_formal=sig_f_formal, chi2red=chi2red, bore=bore, r_bore_c=r_bore_c, d_flat=d_flat, az_flat=az_flat, strip=strip), open(f'{OUT}/assemble_tmp.pkl', 'wb'))
 print('s_nom %.4f chi2red %.2f' % (s_nom, chi2red)); print('formal sig (units)', {k: round(v, 3) for k, v in sig_formal.items()}); print('formal sig ln f', sig_f_formal)
 print('bore', bore, r_bore_c, d_flat, az_flat); print('strips', strip)
 for t in tags: print('%-14s s=%.4f ' % (t, allscale[t]) + ' '.join('%s=%.2f' % (k, allmm[t][k]) for k in KEYS))
