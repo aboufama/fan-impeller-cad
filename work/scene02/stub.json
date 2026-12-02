@@ -1,0 +1,376 @@
+{
+ "photo": "02",
+ "removed_blades": [
+  {
+   "index": 2,
+   "position": "3:30 o'clock",
+   "description": "No distinct protruding stub is resolved: the blade was cut almost flush with the wall on the right-hand silhouette of the hub. The wall there appears as a smooth grey shaded band (u 505-525, v 365-445).",
+   "cut_face_polyline": null,
+   "cut_face_candidates": {
+    "right_silhouette_segment": [
+     [
+      523.3,
+      363.2
+     ],
+     [
+      523.8,
+      379.0
+     ],
+     [
+      524.6,
+      394.9
+     ]
+    ],
+    "thin_dark_line": [
+     [
+      503.6,
+      436.4
+     ],
+     [
+      504.3,
+      448.6
+     ]
+    ],
+    "kerf_wedge_next_to_blade1": [
+     [
+      521,
+      318
+     ],
+     [
+      526.7,
+      356.3
+     ],
+     [
+      534.9,
+      355.0
+     ]
+    ]
+   },
+   "upper_end_on_wall": null,
+   "upper_end_note": "hidden on the far right of the hub (behind the shoulder), presumably where the kerf wedge beside blade 1 ends (~(521,318))",
+   "lower_end_on_wall": {
+    "u": 504.3,
+    "v": 448.6,
+    "confidence": 0.3,
+    "note": "end of the thin dark line just above the squared end of the blade-3 stub"
+   },
+   "protrusion_px": {
+    "value": null,
+    "upper_bound": 2.0,
+    "note": "the right silhouette between v=364 and v=398 is straight (rms 0.23 px) and could be offset outward by a residual stub of <= ~2 px (0.6 mm); not separable from the wall",
+    "verify_note": "verifier: relative to an outline model fitted without this zone the right silhouette (v 360-446) lies 0..2.5 px (mean 1.8 px at f = 1.0 H; ~0 at f = 0.7 H) INSIDE the intact wall: no protruding stub; the wall is more likely sawn slightly flat here (a lighter flat facet is visible at u 505-522, v 380-448)."
+   }
+  },
+  {
+   "index": 3,
+   "position": "5:30 o'clock",
+   "description": "Long thin root sliver left on the lower-right hub wall: a bright ribbon 4-5 px wide (cut/top face catching light) with a 2-4 px rough dark-grey lower lip (sawn face with burrs), running from a squared upper end at ~4 o'clock diagonally down the wall to the bottom rim at ~5:45 o'clock and continuing ~23 px beyond the rim as a free, drooping tip.",
+   "cut_face_polyline": [
+    [
+     496.3,
+     451.0
+    ],
+    [
+     490,
+     460
+    ],
+    [
+     484,
+     467
+    ],
+    [
+     476,
+     474
+    ],
+    [
+     468,
+     480.5
+    ],
+    [
+     460,
+     486
+    ],
+    [
+     450,
+     491.5
+    ],
+    [
+     440,
+     497
+    ],
+    [
+     432,
+     501.5
+    ],
+    [
+     425,
+     506
+    ],
+    [
+     418,
+     511
+    ],
+    [
+     412,
+     517
+    ],
+    [
+     409.0,
+     522.0
+    ]
+   ],
+   "cut_face_note": "centreline of the bright ribbon, manual readings from 14x zooms, +-1 px",
+   "ribbon_hub_side_edge": [
+    [
+     493,
+     448
+    ],
+    [
+     480,
+     463
+    ],
+    [
+     470,
+     474
+    ],
+    [
+     458,
+     484
+    ],
+    [
+     445,
+     491.5
+    ],
+    [
+     432,
+     499
+    ],
+    [
+     423,
+     504.5
+    ]
+   ],
+   "ribbon_outer_edge": [
+    [
+     500,
+     454
+    ],
+    [
+     492,
+     463
+    ],
+    [
+     484,
+     470
+    ],
+    [
+     474,
+     478.5
+    ],
+    [
+     462,
+     487.5
+    ],
+    [
+     450,
+     494
+    ],
+    [
+     438,
+     500.5
+    ],
+    [
+     428,
+     507
+    ]
+   ],
+   "squared_upper_end": [
+    [
+     492.9,
+     447.9
+    ],
+    [
+     499.6,
+     453.9
+    ]
+   ],
+   "upper_end_on_wall": {
+    "u": 496.3,
+    "v": 451.0,
+    "confidence": 0.7,
+    "note": "middle of the squared upper end (two black dots at (496.5,454.5)); lies roughly at mid-height of the wall"
+   },
+   "lower_end_on_wall": {
+    "u": 424.5,
+    "v": 505.5,
+    "confidence": 0.7,
+    "note": "where the sliver crosses the bottom rim of the wall"
+   },
+   "free_tip": {
+    "u": 409.0,
+    "v": 522.0,
+    "confidence": 0.7
+   },
+   "protrusion_px": {
+    "ribbon_width": 4.5,
+    "ribbon_plus_rough_lip": 8.0,
+    "free_tip_beyond_rim": 22.7,
+    "note": "radial protrusion and thickness cannot be separated; the sliver stands off the wall by roughly 1-2 mm and its tip hangs ~6.5 mm past the rim (3.5 px/mm)"
+   },
+   "implied_root_geometry": "root line of a blade descends from about mid-wall height at its counter-clockwise end to the open rim at its clockwise end over ~55-60 deg of circumference (same sense as the visible root of blade 4)",
+   "verify_note": "verifier: polylines checked on an 8x contrast-stretched crop, all within ~1 px. The outer edge of the sliver lies 1-3 px INSIDE the intact rim outline of the verifier model between u 430 and 505 (the saw also removed a little of the wall/rim there); the free tip hangs outside it."
+  }
+ ],
+ "blade1_integrity": {
+  "index": 1,
+  "position": "1:30 o'clock",
+  "fully_intact": false,
+  "attached": "probably still attached along the hidden upper (counter-clockwise) part of its root, but NOT verifiable in this photo",
+  "confidence_attached": 0.5,
+  "statement": "The 1:30 blade is NOT intact along its whole root. Its lower (clockwise, low) root corner is a free corner at (534.9,355.0), separated from the hub outline by a dark-grey, speckled wedge that opens to 8.3 px at (526.7,356.3)-(534.9,355.0) and tapers to nothing near (521,318), i.e. a ~39 px long saw kerf running up along the hub side from the corner; the edge of the blade facing the wedge is straight, like a saw cut. The lower edge of the blade carries black burr/ink specks from the corner out to about (580,333). The upper (counter-clockwise) junction with the hub at (468.2,260.5) looks normal. Whether the kerf continues around the hidden part of the root (blade completely detached and merely lying in place) cannot be decided here; in photo 05 the same gap is visible along the whole exposed length of the root, so a blade-1 silhouette that deviates from the 6-fold pattern should be expected and the blade should be down-weighted in pose/shape fitting.",
+  "wedge_polygon": [
+   [
+    521,
+    318
+   ],
+   [
+    524,
+    335
+   ],
+   [
+    526.7,
+    356.3
+   ],
+   [
+    531,
+    358.5
+   ],
+   [
+    534.9,
+    355.0
+   ],
+   [
+    530,
+    340
+   ],
+   [
+    524,
+    325
+   ]
+  ],
+  "wedge_note": "manual readings +-1.5 px; the wedge is INCLUDED in mask_fan (grey, low-chroma = cut plastic faces in shadow, not bench) and covered by mask_ignore",
+  "saw_marks_on_lower_edge": [
+   [
+    534.9,
+    355.0
+   ],
+   [
+    545,
+    350
+   ],
+   [
+    560,
+    343
+   ],
+   [
+    580,
+    333
+   ]
+  ],
+  "verify_note": "verifier: confirmed. In photo 05 the gap between hub and blade 1 shows bench-coloured background, so the wedge is a real gap (kerf), not a shadow on an intact root; it lies entirely OUTSIDE the hub outline model. mask_fan still includes the wedge (as the author left it); it is covered by mask_ignore."
+ },
+ "ignore_polygons": {
+  "stub_blade3_sliver": [
+   [
+    396,
+    498
+   ],
+   [
+    430,
+    497
+   ],
+   [
+    470,
+    468
+   ],
+   [
+    494,
+    440
+   ],
+   [
+    512,
+    440
+   ],
+   [
+    513,
+    458
+   ],
+   [
+    482,
+    492
+   ],
+   [
+    442,
+    516
+   ],
+   [
+    416,
+    531
+   ],
+   [
+    400,
+    531
+   ]
+  ],
+  "blade2_scar_and_blade1_root_corner": [
+   [
+    513,
+    305
+   ],
+   [
+    527,
+    305
+   ],
+   [
+    545,
+    338
+   ],
+   [
+    582,
+    322
+   ],
+   [
+    592,
+    338
+   ],
+   [
+    548,
+    363
+   ],
+   [
+    533,
+    367
+   ],
+   [
+    532,
+    400
+   ],
+   [
+    522,
+    444
+   ],
+   [
+    494,
+    440
+   ],
+   [
+    512,
+    400
+   ],
+   [
+    515,
+    360
+   ]
+  ]
+ }
+}

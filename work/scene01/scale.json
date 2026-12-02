@@ -1,0 +1,3474 @@
+{
+ "photo": "01",
+ "method": "(1) Rule: 108 graduation lines (32nds 0-1 in and 16ths 3-6 in on the top edge, 10ths 3-6 in and whole-inch lines on the bottom edge / interior) and both long edges give a homography from rule coordinates (inch along, fraction across) to pixels (tick rms 0.29 px). (2) For an assumed focal length f (pinhole, principal point at the image centre) the homography is decomposed into the pose of the rule plane = bench plane (graduated face taken 0.8 mm above the bench): metric scale from the inch pitch; the across-rule column gives the rule width and an orthogonality check. (3) Hub: a 3D solid of revolution (outer radius, wall height, shoulder fillet radius, recess top-edge radius, step depth, floor-edge radius, boss top radius, boss height, boss base radius) is placed with its bottom rim at height g above the bench and its axis either along the bench normal (the requested assumption 'top face parallel to bench') or free (2 extra tilt parameters). Its circles are projected and compared (geometric distance) with the traced edge points of recess_top_edge, recess_floor_edge, boss_top_edge, boss_base; the convex hull of the projected shoulder/wall circles is compared with the far silhouette, the left wall limb and the two visible bottom-rim arcs. Robust least squares (soft-L1) over all points. (4) Tip circle: every contour point of each blade is back-projected onto planes perpendicular to the axis 5/13/21 mm below the top face; the largest radius per blade is the tip radius. (5) Marker lines: mid-points of the 6 lines back-projected onto planes 3 and 12 mm above the bottom rim; consecutive distances compared with the stated 10 mm.",
+ "focal_length_evidence": {
+  "rule": [
+   {
+    "f_px": 1100.4,
+    "rule_width_mm": 19.23,
+    "rule_width_in": 0.7572,
+    "rule_axes_non_orthogonality_deg": 0.07,
+    "camera_centre_bench_frame_mm": [
+     65.2,
+     -46.7,
+     307.2
+    ],
+    "optical_axis_tilt_from_bench_normal_deg": 21.14
+   },
+   {
+    "f_px": 1000.0,
+    "rule_width_mm": 19.04,
+    "rule_width_in": 0.7495,
+    "rule_axes_non_orthogonality_deg": 0.37,
+    "camera_centre_bench_frame_mm": [
+     69.6,
+     -28.5,
+     282.5
+    ],
+    "optical_axis_tilt_from_bench_normal_deg": 19.36
+   },
+   {
+    "f_px": 1122.8,
+    "rule_width_mm": 19.28,
+    "rule_width_in": 0.759,
+    "rule_axes_non_orthogonality_deg": 0.0,
+    "camera_centre_bench_frame_mm": [
+     64.1,
+     -51.0,
+     312.5
+    ],
+    "optical_axis_tilt_from_bench_normal_deg": 21.53
+   },
+   {
+    "f_px": 1572.0,
+    "rule_width_mm": 20.35,
+    "rule_width_in": 0.8013,
+    "rule_axes_non_orthogonality_deg": -1.58,
+    "camera_centre_bench_frame_mm": [
+     39.0,
+     -146.9,
+     410.3
+    ],
+    "optical_axis_tilt_from_bench_normal_deg": 28.91
+   },
+   {
+    "f_px": 2200.8,
+    "rule_width_mm": 22.27,
+    "rule_width_in": 0.8768,
+    "rule_axes_non_orthogonality_deg": -4.21,
+    "camera_centre_bench_frame_mm": [
+     -9.3,
+     -304.4,
+     515.7
+    ],
+    "optical_axis_tilt_from_bench_normal_deg": 37.71
+   }
+  ],
+  "f_making_rule_axes_orthogonal_px": 1122.8,
+  "conclusion": "If the rule is the common 3/4 in (19.05 mm) width, f ~ 1000 px; orthogonality of the rule axes gives f ~ 1123 px. Both say f ~ 1000-1150 px (0.64-0.73 x image height) for this photo, PROVIDED the principal point is at the image centre (the photo is a crop, so this is not guaranteed). f = 1.0 and 1.4 x image height make the rule 20.4 and 22.3 mm wide and non-orthogonal by 1.6 and 4.2 deg."
+ },
+ "grid": [
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 78.73,
+   "wall_height_top_face_to_bottom_rim_mm": 26.56,
+   "shoulder_radius_mm": 1.79,
+   "recess_top_edge_diameter_mm": 54.7,
+   "recess_step_depth_mm": 2.91,
+   "recess_floor_edge_diameter_mm": 53.75,
+   "boss_top_edge_diameter_mm": 24.94,
+   "boss_height_above_floor_mm": 3.64,
+   "boss_top_above_annular_face_mm": 0.73,
+   "boss_base_diameter_mm": 29.95,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.111,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.21,
+    "recess_floor_edge": 2.04,
+    "boss_top_edge": 0.87,
+    "boss_base": 2.7,
+    "wall_silhouette_far": 3.16,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 1.38,
+    "wall_bottom_rim_right": 2.66
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.77,
+   "camera_distance_to_hub_top_centre_mm": 327.5,
+   "px_per_mm_along_projected_Z_at_hub": 1.834,
+   "projected_plusZ_screen_direction": [
+    0.0122,
+    -0.9999
+   ],
+   "hub_top_centre_px": [
+    480.68,
+    586.3
+   ],
+   "bore_round_diameter_mm": 5.06,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      107.1,
+      109.7,
+      106.1,
+      107.3,
+      103.9,
+      99.1
+     ],
+     "tip_circle_diameter_mm_mean": 211.1,
+     "tip_circle_diameter_mm_max": 219.4
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      114.7,
+      114.6,
+      106.3,
+      105.7,
+      104.9,
+      104.7
+     ],
+     "tip_circle_diameter_mm_mean": 217.0,
+     "tip_circle_diameter_mm_max": 229.4
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      122.3,
+      119.9,
+      106.8,
+      104.1,
+      106.1,
+      110.5
+     ],
+     "tip_circle_diameter_mm_mean": 223.2,
+     "tip_circle_diameter_mm_max": 244.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.73,
+     9.5,
+     8.54,
+     10.06,
+     10.81
+    ],
+    "mean": 9.93
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.42,
+     9.22,
+     8.29,
+     9.76,
+     10.49
+    ],
+    "mean": 9.64
+   }
+  },
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 79.95,
+   "wall_height_top_face_to_bottom_rim_mm": 26.22,
+   "shoulder_radius_mm": 5.22,
+   "recess_top_edge_diameter_mm": 53.76,
+   "recess_step_depth_mm": 3.04,
+   "recess_floor_edge_diameter_mm": 53.15,
+   "boss_top_edge_diameter_mm": 24.63,
+   "boss_height_above_floor_mm": 4.2,
+   "boss_top_above_annular_face_mm": 1.16,
+   "boss_base_diameter_mm": 29.59,
+   "axis_tilt_from_bench_normal_deg": 5.46,
+   "rms_px_all": 1.076,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 0.37,
+    "wall_bottom_rim_right": 1.25
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.35,
+   "camera_distance_to_hub_top_centre_mm": 327.8,
+   "px_per_mm_along_projected_Z_at_hub": 1.705,
+   "projected_plusZ_screen_direction": [
+    -0.1599,
+    -0.9871
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.8
+   ],
+   "bore_round_diameter_mm": 5.07,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      101.3,
+      104.3,
+      106.1,
+      106.4,
+      106.0,
+      102.0
+     ],
+     "tip_circle_diameter_mm_mean": 208.8,
+     "tip_circle_diameter_mm_max": 212.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      108.1,
+      108.0,
+      105.9,
+      105.3,
+      108.0,
+      107.9
+     ],
+     "tip_circle_diameter_mm_mean": 214.4,
+     "tip_circle_diameter_mm_max": 216.2
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      114.9,
+      111.8,
+      105.8,
+      104.2,
+      110.2,
+      113.8
+     ],
+     "tip_circle_diameter_mm_mean": 220.3,
+     "tip_circle_diameter_mm_max": 229.8
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.62,
+     9.41,
+     8.5,
+     10.04,
+     10.84
+    ],
+    "mean": 9.88
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.31,
+     9.14,
+     8.26,
+     9.75,
+     10.53
+    ],
+    "mean": 9.6
+   }
+  },
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 77.45,
+   "wall_height_top_face_to_bottom_rim_mm": 26.13,
+   "shoulder_radius_mm": 1.76,
+   "recess_top_edge_diameter_mm": 53.81,
+   "recess_step_depth_mm": 2.86,
+   "recess_floor_edge_diameter_mm": 52.88,
+   "boss_top_edge_diameter_mm": 24.53,
+   "boss_height_above_floor_mm": 3.58,
+   "boss_top_above_annular_face_mm": 0.72,
+   "boss_base_diameter_mm": 29.46,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.111,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.21,
+    "recess_floor_edge": 2.04,
+    "boss_top_edge": 0.87,
+    "boss_base": 2.71,
+    "wall_silhouette_far": 3.16,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 1.38,
+    "wall_bottom_rim_right": 2.66
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.77,
+   "camera_distance_to_hub_top_centre_mm": 322.2,
+   "px_per_mm_along_projected_Z_at_hub": 1.865,
+   "projected_plusZ_screen_direction": [
+    0.0122,
+    -0.9999
+   ],
+   "hub_top_centre_px": [
+    480.68,
+    586.3
+   ],
+   "bore_round_diameter_mm": 4.98,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.4,
+      107.9,
+      104.4,
+      105.6,
+      102.2,
+      97.6
+     ],
+     "tip_circle_diameter_mm_mean": 207.7,
+     "tip_circle_diameter_mm_max": 215.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.0,
+      112.9,
+      104.5,
+      103.9,
+      103.2,
+      103.2
+     ],
+     "tip_circle_diameter_mm_mean": 213.6,
+     "tip_circle_diameter_mm_max": 226.1
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      120.7,
+      118.2,
+      105.1,
+      102.3,
+      104.4,
+      108.9
+     ],
+     "tip_circle_diameter_mm_mean": 219.9,
+     "tip_circle_diameter_mm_max": 241.3
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.56,
+     9.34,
+     8.4,
+     9.9,
+     10.63
+    ],
+    "mean": 9.77
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.24,
+     9.06,
+     8.15,
+     9.6,
+     10.32
+    ],
+    "mean": 9.47
+   }
+  },
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 78.65,
+   "wall_height_top_face_to_bottom_rim_mm": 25.79,
+   "shoulder_radius_mm": 5.13,
+   "recess_top_edge_diameter_mm": 52.89,
+   "recess_step_depth_mm": 2.99,
+   "recess_floor_edge_diameter_mm": 52.28,
+   "boss_top_edge_diameter_mm": 24.23,
+   "boss_height_above_floor_mm": 4.13,
+   "boss_top_above_annular_face_mm": 1.14,
+   "boss_base_diameter_mm": 29.11,
+   "axis_tilt_from_bench_normal_deg": 5.46,
+   "rms_px_all": 1.076,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 0.37,
+    "wall_bottom_rim_right": 1.25
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.35,
+   "camera_distance_to_hub_top_centre_mm": 322.5,
+   "px_per_mm_along_projected_Z_at_hub": 1.734,
+   "projected_plusZ_screen_direction": [
+    -0.1599,
+    -0.9871
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.8
+   ],
+   "bore_round_diameter_mm": 4.99,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.8,
+      102.6,
+      104.4,
+      104.7,
+      104.3,
+      100.4
+     ],
+     "tip_circle_diameter_mm_mean": 205.4,
+     "tip_circle_diameter_mm_max": 209.4
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      106.5,
+      106.3,
+      104.2,
+      103.6,
+      106.3,
+      106.3
+     ],
+     "tip_circle_diameter_mm_mean": 211.1,
+     "tip_circle_diameter_mm_max": 213.1
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.3,
+      110.2,
+      104.1,
+      102.5,
+      108.6,
+      112.2
+     ],
+     "tip_circle_diameter_mm_mean": 217.0,
+     "tip_circle_diameter_mm_max": 226.7
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.44,
+     9.26,
+     8.36,
+     9.88,
+     10.67
+    ],
+    "mean": 9.72
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.14,
+     8.99,
+     8.12,
+     9.59,
+     10.35
+    ],
+    "mean": 9.44
+   }
+  },
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 76.17,
+   "wall_height_top_face_to_bottom_rim_mm": 25.7,
+   "shoulder_radius_mm": 1.73,
+   "recess_top_edge_diameter_mm": 52.92,
+   "recess_step_depth_mm": 2.82,
+   "recess_floor_edge_diameter_mm": 52.0,
+   "boss_top_edge_diameter_mm": 24.13,
+   "boss_height_above_floor_mm": 3.52,
+   "boss_top_above_annular_face_mm": 0.71,
+   "boss_base_diameter_mm": 28.97,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.111,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.21,
+    "recess_floor_edge": 2.04,
+    "boss_top_edge": 0.87,
+    "boss_base": 2.71,
+    "wall_silhouette_far": 3.16,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 1.38,
+    "wall_bottom_rim_right": 2.66
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.77,
+   "camera_distance_to_hub_top_centre_mm": 316.8,
+   "px_per_mm_along_projected_Z_at_hub": 1.897,
+   "projected_plusZ_screen_direction": [
+    0.0122,
+    -0.9999
+   ],
+   "hub_top_centre_px": [
+    480.68,
+    586.3
+   ],
+   "bore_round_diameter_mm": 4.9,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      103.8,
+      106.2,
+      102.7,
+      103.8,
+      100.6,
+      96.0
+     ],
+     "tip_circle_diameter_mm_mean": 204.3,
+     "tip_circle_diameter_mm_max": 212.4
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.4,
+      111.2,
+      102.8,
+      102.2,
+      101.5,
+      101.6
+     ],
+     "tip_circle_diameter_mm_mean": 210.2,
+     "tip_circle_diameter_mm_max": 222.8
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      119.0,
+      116.5,
+      103.4,
+      100.6,
+      102.8,
+      107.4
+     ],
+     "tip_circle_diameter_mm_mean": 216.5,
+     "tip_circle_diameter_mm_max": 238.0
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.38,
+     9.19,
+     8.26,
+     9.73,
+     10.46
+    ],
+    "mean": 9.6
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.07,
+     8.91,
+     8.01,
+     9.43,
+     10.14
+    ],
+    "mean": 9.31
+   }
+  },
+  {
+   "f_px": 1100.4,
+   "f_over_image_height": 0.7,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 77.35,
+   "wall_height_top_face_to_bottom_rim_mm": 25.37,
+   "shoulder_radius_mm": 5.05,
+   "recess_top_edge_diameter_mm": 52.01,
+   "recess_step_depth_mm": 2.94,
+   "recess_floor_edge_diameter_mm": 51.42,
+   "boss_top_edge_diameter_mm": 23.83,
+   "boss_height_above_floor_mm": 4.06,
+   "boss_top_above_annular_face_mm": 1.12,
+   "boss_base_diameter_mm": 28.63,
+   "axis_tilt_from_bench_normal_deg": 5.46,
+   "rms_px_all": 1.076,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 0.37,
+    "wall_bottom_rim_right": 1.25
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.35,
+   "camera_distance_to_hub_top_centre_mm": 317.1,
+   "px_per_mm_along_projected_Z_at_hub": 1.764,
+   "projected_plusZ_screen_direction": [
+    -0.1599,
+    -0.9871
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.8
+   ],
+   "bore_round_diameter_mm": 4.91,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      98.2,
+      101.0,
+      102.7,
+      103.0,
+      102.6,
+      98.8
+     ],
+     "tip_circle_diameter_mm_mean": 202.1,
+     "tip_circle_diameter_mm_max": 205.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.0,
+      104.7,
+      102.5,
+      101.8,
+      104.6,
+      104.7
+     ],
+     "tip_circle_diameter_mm_mean": 207.8,
+     "tip_circle_diameter_mm_max": 209.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.8,
+      108.6,
+      102.4,
+      100.7,
+      106.9,
+      110.6
+     ],
+     "tip_circle_diameter_mm_mean": 213.7,
+     "tip_circle_diameter_mm_max": 223.5
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.27,
+     9.11,
+     8.22,
+     9.71,
+     10.49
+    ],
+    "mean": 9.56
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     9.96,
+     8.83,
+     7.98,
+     9.42,
+     10.18
+    ],
+    "mean": 9.27
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 80.48,
+   "wall_height_top_face_to_bottom_rim_mm": 25.71,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 58.84,
+   "recess_step_depth_mm": 4.13,
+   "recess_floor_edge_diameter_mm": 58.38,
+   "boss_top_edge_diameter_mm": 26.42,
+   "boss_height_above_floor_mm": 3.8,
+   "boss_top_above_annular_face_mm": -0.33,
+   "boss_base_diameter_mm": 31.1,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 3.439,
+   "rms_px_by_feature": {
+    "recess_top_edge": 4.47,
+    "recess_floor_edge": 4.19,
+    "boss_top_edge": 1.83,
+    "boss_base": 3.14,
+    "wall_silhouette_far": 4.1,
+    "wall_side_left_gap45": 3.81,
+    "wall_bottom_rim_left": 1.09,
+    "wall_bottom_rim_right": 2.32
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 35.53,
+   "camera_distance_to_hub_top_centre_mm": 473.6,
+   "px_per_mm_along_projected_Z_at_hub": 1.999,
+   "projected_plusZ_screen_direction": [
+    0.1052,
+    -0.9944
+   ],
+   "hub_top_centre_px": [
+    481.47,
+    584.9
+   ],
+   "bore_round_diameter_mm": 5.2,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      115.8,
+      114.1,
+      109.3,
+      116.4,
+      109.1,
+      101.7
+     ],
+     "tip_circle_diameter_mm_mean": 222.1,
+     "tip_circle_diameter_mm_max": 232.8
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      123.8,
+      120.0,
+      108.4,
+      113.2,
+      107.9,
+      107.0
+     ],
+     "tip_circle_diameter_mm_mean": 226.7,
+     "tip_circle_diameter_mm_max": 247.6
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      131.8,
+      126.0,
+      107.8,
+      109.9,
+      107.3,
+      112.6
+     ],
+     "tip_circle_diameter_mm_mean": 231.8,
+     "tip_circle_diameter_mm_max": 263.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     11.4,
+     10.1,
+     9.08,
+     10.7,
+     11.5
+    ],
+    "mean": 10.56
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     11.15,
+     9.88,
+     8.88,
+     10.46,
+     11.24
+    ],
+    "mean": 10.32
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 81.35,
+   "wall_height_top_face_to_bottom_rim_mm": 25.6,
+   "shoulder_radius_mm": 5.64,
+   "recess_top_edge_diameter_mm": 54.91,
+   "recess_step_depth_mm": 3.11,
+   "recess_floor_edge_diameter_mm": 54.07,
+   "boss_top_edge_diameter_mm": 25.17,
+   "boss_height_above_floor_mm": 4.56,
+   "boss_top_above_annular_face_mm": 1.45,
+   "boss_base_diameter_mm": 30.13,
+   "axis_tilt_from_bench_normal_deg": 10.76,
+   "rms_px_all": 1.058,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.8,
+    "recess_floor_edge": 0.49,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.16,
+    "wall_silhouette_far": 0.96,
+    "wall_side_left_gap45": 0.57,
+    "wall_bottom_rim_left": 0.67,
+    "wall_bottom_rim_right": 1.44
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.46,
+   "camera_distance_to_hub_top_centre_mm": 473.2,
+   "px_per_mm_along_projected_Z_at_hub": 1.592,
+   "projected_plusZ_screen_direction": [
+    -0.1373,
+    -0.9905
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.24
+   ],
+   "bore_round_diameter_mm": 5.19,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      101.0,
+      105.1,
+      109.2,
+      110.6,
+      108.9,
+      102.7
+     ],
+     "tip_circle_diameter_mm_mean": 212.5,
+     "tip_circle_diameter_mm_max": 221.2
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      106.8,
+      107.9,
+      108.3,
+      108.8,
+      110.0,
+      107.6
+     ],
+     "tip_circle_diameter_mm_mean": 216.4,
+     "tip_circle_diameter_mm_max": 219.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      112.7,
+      110.9,
+      107.5,
+      106.9,
+      111.3,
+      112.5
+     ],
+     "tip_circle_diameter_mm_mean": 220.6,
+     "tip_circle_diameter_mm_max": 225.3
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.84,
+     9.65,
+     8.74,
+     10.36,
+     11.23
+    ],
+    "mean": 10.16
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.62,
+     9.45,
+     8.56,
+     10.15,
+     11.01
+    ],
+    "mean": 9.96
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 79.5,
+   "wall_height_top_face_to_bottom_rim_mm": 25.4,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 58.13,
+   "recess_step_depth_mm": 4.08,
+   "recess_floor_edge_diameter_mm": 57.67,
+   "boss_top_edge_diameter_mm": 26.09,
+   "boss_height_above_floor_mm": 3.76,
+   "boss_top_above_annular_face_mm": -0.33,
+   "boss_base_diameter_mm": 30.72,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 3.44,
+   "rms_px_by_feature": {
+    "recess_top_edge": 4.47,
+    "recess_floor_edge": 4.19,
+    "boss_top_edge": 1.83,
+    "boss_base": 3.14,
+    "wall_silhouette_far": 4.1,
+    "wall_side_left_gap45": 3.81,
+    "wall_bottom_rim_left": 1.09,
+    "wall_bottom_rim_right": 2.32
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 35.53,
+   "camera_distance_to_hub_top_centre_mm": 467.8,
+   "px_per_mm_along_projected_Z_at_hub": 2.024,
+   "projected_plusZ_screen_direction": [
+    0.1052,
+    -0.9944
+   ],
+   "hub_top_centre_px": [
+    481.47,
+    584.9
+   ],
+   "bore_round_diameter_mm": 5.14,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      114.5,
+      112.8,
+      108.0,
+      115.0,
+      107.8,
+      100.5
+     ],
+     "tip_circle_diameter_mm_mean": 219.5,
+     "tip_circle_diameter_mm_max": 229.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      122.5,
+      118.6,
+      107.1,
+      111.7,
+      106.5,
+      105.8
+     ],
+     "tip_circle_diameter_mm_mean": 224.1,
+     "tip_circle_diameter_mm_max": 244.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      130.5,
+      124.7,
+      106.5,
+      108.5,
+      106.0,
+      111.4
+     ],
+     "tip_circle_diameter_mm_mean": 229.2,
+     "tip_circle_diameter_mm_max": 260.9
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     11.26,
+     9.97,
+     8.97,
+     10.57,
+     11.35
+    ],
+    "mean": 10.43
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     11.01,
+     9.75,
+     8.77,
+     10.33,
+     11.1
+    ],
+    "mean": 10.19
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 80.36,
+   "wall_height_top_face_to_bottom_rim_mm": 25.29,
+   "shoulder_radius_mm": 5.57,
+   "recess_top_edge_diameter_mm": 54.25,
+   "recess_step_depth_mm": 3.07,
+   "recess_floor_edge_diameter_mm": 53.41,
+   "boss_top_edge_diameter_mm": 24.86,
+   "boss_height_above_floor_mm": 4.5,
+   "boss_top_above_annular_face_mm": 1.43,
+   "boss_base_diameter_mm": 29.76,
+   "axis_tilt_from_bench_normal_deg": 10.76,
+   "rms_px_all": 1.058,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.8,
+    "recess_floor_edge": 0.49,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.16,
+    "wall_silhouette_far": 0.96,
+    "wall_side_left_gap45": 0.57,
+    "wall_bottom_rim_left": 0.67,
+    "wall_bottom_rim_right": 1.44
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.46,
+   "camera_distance_to_hub_top_centre_mm": 467.4,
+   "px_per_mm_along_projected_Z_at_hub": 1.612,
+   "projected_plusZ_screen_direction": [
+    -0.1373,
+    -0.9905
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.24
+   ],
+   "bore_round_diameter_mm": 5.12,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.8,
+      103.8,
+      107.8,
+      109.3,
+      107.6,
+      101.5
+     ],
+     "tip_circle_diameter_mm_mean": 209.9,
+     "tip_circle_diameter_mm_max": 218.5
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.7,
+      106.6,
+      106.9,
+      107.4,
+      108.7,
+      106.4
+     ],
+     "tip_circle_diameter_mm_mean": 213.9,
+     "tip_circle_diameter_mm_max": 217.3
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.5,
+      109.7,
+      106.1,
+      105.6,
+      109.9,
+      111.3
+     ],
+     "tip_circle_diameter_mm_mean": 218.0,
+     "tip_circle_diameter_mm_max": 223.0
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.71,
+     9.53,
+     8.63,
+     10.23,
+     11.1
+    ],
+    "mean": 10.04
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.49,
+     9.33,
+     8.46,
+     10.02,
+     10.87
+    ],
+    "mean": 9.83
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 78.52,
+   "wall_height_top_face_to_bottom_rim_mm": 25.09,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 57.41,
+   "recess_step_depth_mm": 4.03,
+   "recess_floor_edge_diameter_mm": 56.96,
+   "boss_top_edge_diameter_mm": 25.77,
+   "boss_height_above_floor_mm": 3.71,
+   "boss_top_above_annular_face_mm": -0.32,
+   "boss_base_diameter_mm": 30.35,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 3.44,
+   "rms_px_by_feature": {
+    "recess_top_edge": 4.47,
+    "recess_floor_edge": 4.19,
+    "boss_top_edge": 1.83,
+    "boss_base": 3.14,
+    "wall_silhouette_far": 4.1,
+    "wall_side_left_gap45": 3.81,
+    "wall_bottom_rim_left": 1.09,
+    "wall_bottom_rim_right": 2.32
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 35.53,
+   "camera_distance_to_hub_top_centre_mm": 462.0,
+   "px_per_mm_along_projected_Z_at_hub": 2.05,
+   "projected_plusZ_screen_direction": [
+    0.1052,
+    -0.9944
+   ],
+   "hub_top_centre_px": [
+    481.47,
+    584.9
+   ],
+   "bore_round_diameter_mm": 5.07,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.1,
+      111.4,
+      106.7,
+      113.5,
+      106.4,
+      99.3
+     ],
+     "tip_circle_diameter_mm_mean": 216.8,
+     "tip_circle_diameter_mm_max": 227.0
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      121.1,
+      117.3,
+      105.8,
+      110.3,
+      105.2,
+      104.6
+     ],
+     "tip_circle_diameter_mm_mean": 221.4,
+     "tip_circle_diameter_mm_max": 242.2
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      129.1,
+      123.3,
+      105.2,
+      107.0,
+      104.7,
+      110.2
+     ],
+     "tip_circle_diameter_mm_mean": 226.5,
+     "tip_circle_diameter_mm_max": 258.2
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     11.12,
+     9.85,
+     8.86,
+     10.44,
+     11.21
+    ],
+    "mean": 10.3
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.87,
+     9.63,
+     8.66,
+     10.2,
+     10.96
+    ],
+    "mean": 10.06
+   }
+  },
+  {
+   "f_px": 1572.0,
+   "f_over_image_height": 1.0,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 79.37,
+   "wall_height_top_face_to_bottom_rim_mm": 24.98,
+   "shoulder_radius_mm": 5.5,
+   "recess_top_edge_diameter_mm": 53.58,
+   "recess_step_depth_mm": 3.03,
+   "recess_floor_edge_diameter_mm": 52.76,
+   "boss_top_edge_diameter_mm": 24.55,
+   "boss_height_above_floor_mm": 4.45,
+   "boss_top_above_annular_face_mm": 1.41,
+   "boss_base_diameter_mm": 29.4,
+   "axis_tilt_from_bench_normal_deg": 10.76,
+   "rms_px_all": 1.058,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.8,
+    "recess_floor_edge": 0.49,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.16,
+    "wall_silhouette_far": 0.96,
+    "wall_side_left_gap45": 0.57,
+    "wall_bottom_rim_left": 0.67,
+    "wall_bottom_rim_right": 1.44
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.46,
+   "camera_distance_to_hub_top_centre_mm": 461.7,
+   "px_per_mm_along_projected_Z_at_hub": 1.633,
+   "projected_plusZ_screen_direction": [
+    -0.1373,
+    -0.9905
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.24
+   ],
+   "bore_round_diameter_mm": 5.06,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      98.6,
+      102.6,
+      106.5,
+      107.9,
+      106.2,
+      100.3
+     ],
+     "tip_circle_diameter_mm_mean": 207.4,
+     "tip_circle_diameter_mm_max": 215.8
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      104.5,
+      105.4,
+      105.6,
+      106.1,
+      107.3,
+      105.1
+     ],
+     "tip_circle_diameter_mm_mean": 211.3,
+     "tip_circle_diameter_mm_max": 214.7
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      110.3,
+      108.4,
+      104.8,
+      104.2,
+      108.6,
+      110.1
+     ],
+     "tip_circle_diameter_mm_mean": 215.5,
+     "tip_circle_diameter_mm_max": 220.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.57,
+     9.41,
+     8.53,
+     10.11,
+     10.96
+    ],
+    "mean": 9.92
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.35,
+     9.21,
+     8.35,
+     9.9,
+     10.73
+    ],
+    "mean": 9.71
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 81.08,
+   "wall_height_top_face_to_bottom_rim_mm": 26.75,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 63.47,
+   "recess_step_depth_mm": 5.95,
+   "recess_floor_edge_diameter_mm": 64.26,
+   "boss_top_edge_diameter_mm": 27.87,
+   "boss_height_above_floor_mm": 4.1,
+   "boss_top_above_annular_face_mm": -1.85,
+   "boss_base_diameter_mm": 32.12,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 6.01,
+   "rms_px_by_feature": {
+    "recess_top_edge": 8.22,
+    "recess_floor_edge": 7.89,
+    "boss_top_edge": 3.26,
+    "boss_base": 3.92,
+    "wall_silhouette_far": 7.21,
+    "wall_side_left_gap45": 6.91,
+    "wall_bottom_rim_left": 0.51,
+    "wall_bottom_rim_right": 0.84
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 42.43,
+   "camera_distance_to_hub_top_centre_mm": 663.4,
+   "px_per_mm_along_projected_Z_at_hub": 2.285,
+   "projected_plusZ_screen_direction": [
+    0.1617,
+    -0.9868
+   ],
+   "hub_top_centre_px": [
+    482.87,
+    582.27
+   ],
+   "bore_round_diameter_mm": 5.24,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      127.8,
+      120.3,
+      112.5,
+      129.4,
+      116.4,
+      103.8
+     ],
+     "tip_circle_diameter_mm_mean": 236.7,
+     "tip_circle_diameter_mm_max": 258.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      137.1,
+      127.4,
+      110.1,
+      124.3,
+      113.1,
+      109.7
+     ],
+     "tip_circle_diameter_mm_mean": 240.6,
+     "tip_circle_diameter_mm_max": 274.2
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      146.4,
+      134.8,
+      108.2,
+      119.2,
+      110.1,
+      116.0
+     ],
+     "tip_circle_diameter_mm_mean": 244.9,
+     "tip_circle_diameter_mm_max": 292.8
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     12.52,
+     11.11,
+     9.98,
+     11.77,
+     12.64
+    ],
+    "mean": 11.61
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     12.3,
+     10.91,
+     9.81,
+     11.57,
+     12.42
+    ],
+    "mean": 11.4
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 81.68,
+   "wall_height_top_face_to_bottom_rim_mm": 25.18,
+   "shoulder_radius_mm": 5.83,
+   "recess_top_edge_diameter_mm": 55.34,
+   "recess_step_depth_mm": 3.08,
+   "recess_floor_edge_diameter_mm": 54.32,
+   "boss_top_edge_diameter_mm": 25.37,
+   "boss_height_above_floor_mm": 4.75,
+   "boss_top_above_annular_face_mm": 1.68,
+   "boss_base_diameter_mm": 30.29,
+   "axis_tilt_from_bench_normal_deg": 17.79,
+   "rms_px_all": 1.054,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.79,
+    "recess_floor_edge": 0.5,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.11,
+    "wall_silhouette_far": 0.94,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 0.85,
+    "wall_bottom_rim_right": 1.5
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.05,
+   "camera_distance_to_hub_top_centre_mm": 664.0,
+   "px_per_mm_along_projected_Z_at_hub": 1.543,
+   "projected_plusZ_screen_direction": [
+    -0.1269,
+    -0.9919
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.6
+   ],
+   "bore_round_diameter_mm": 5.23,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.9,
+      104.9,
+      110.9,
+      113.2,
+      110.2,
+      102.4
+     ],
+     "tip_circle_diameter_mm_mean": 213.8,
+     "tip_circle_diameter_mm_max": 226.3
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.2,
+      107.2,
+      109.4,
+      110.8,
+      110.7,
+      106.6
+     ],
+     "tip_circle_diameter_mm_mean": 216.6,
+     "tip_circle_diameter_mm_max": 221.6
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      110.4,
+      109.6,
+      108.1,
+      108.4,
+      111.4,
+      110.9
+     ],
+     "tip_circle_diameter_mm_mean": 219.6,
+     "tip_circle_diameter_mm_max": 222.7
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.98,
+     9.8,
+     8.9,
+     10.59,
+     11.52
+    ],
+    "mean": 10.36
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.82,
+     9.65,
+     8.77,
+     10.43,
+     11.35
+    ],
+    "mean": 10.21
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 80.3,
+   "wall_height_top_face_to_bottom_rim_mm": 26.49,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 62.86,
+   "recess_step_depth_mm": 5.89,
+   "recess_floor_edge_diameter_mm": 63.64,
+   "boss_top_edge_diameter_mm": 27.6,
+   "boss_height_above_floor_mm": 4.06,
+   "boss_top_above_annular_face_mm": -1.83,
+   "boss_base_diameter_mm": 31.8,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 6.01,
+   "rms_px_by_feature": {
+    "recess_top_edge": 8.22,
+    "recess_floor_edge": 7.89,
+    "boss_top_edge": 3.26,
+    "boss_base": 3.92,
+    "wall_silhouette_far": 7.21,
+    "wall_side_left_gap45": 6.91,
+    "wall_bottom_rim_left": 0.51,
+    "wall_bottom_rim_right": 0.84
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 42.43,
+   "camera_distance_to_hub_top_centre_mm": 657.0,
+   "px_per_mm_along_projected_Z_at_hub": 2.307,
+   "projected_plusZ_screen_direction": [
+    0.1617,
+    -0.9868
+   ],
+   "hub_top_centre_px": [
+    482.87,
+    582.27
+   ],
+   "bore_round_diameter_mm": 5.19,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      126.6,
+      119.2,
+      111.4,
+      128.2,
+      115.2,
+      102.8
+     ],
+     "tip_circle_diameter_mm_mean": 234.5,
+     "tip_circle_diameter_mm_max": 256.3
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      135.9,
+      126.3,
+      109.0,
+      123.0,
+      111.9,
+      108.7
+     ],
+     "tip_circle_diameter_mm_mean": 238.3,
+     "tip_circle_diameter_mm_max": 271.8
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      145.2,
+      133.7,
+      107.1,
+      117.9,
+      109.0,
+      115.0
+     ],
+     "tip_circle_diameter_mm_mean": 242.6,
+     "tip_circle_diameter_mm_max": 290.4
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     12.4,
+     11.0,
+     9.89,
+     11.66,
+     12.52
+    ],
+    "mean": 11.49
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     12.18,
+     10.8,
+     9.71,
+     11.45,
+     12.3
+    ],
+    "mean": 11.29
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 80.89,
+   "wall_height_top_face_to_bottom_rim_mm": 24.94,
+   "shoulder_radius_mm": 5.78,
+   "recess_top_edge_diameter_mm": 54.8,
+   "recess_step_depth_mm": 3.05,
+   "recess_floor_edge_diameter_mm": 53.79,
+   "boss_top_edge_diameter_mm": 25.12,
+   "boss_height_above_floor_mm": 4.71,
+   "boss_top_above_annular_face_mm": 1.66,
+   "boss_base_diameter_mm": 30.0,
+   "axis_tilt_from_bench_normal_deg": 17.79,
+   "rms_px_all": 1.054,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.79,
+    "recess_floor_edge": 0.5,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.11,
+    "wall_silhouette_far": 0.94,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 0.85,
+    "wall_bottom_rim_right": 1.5
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.05,
+   "camera_distance_to_hub_top_centre_mm": 657.6,
+   "px_per_mm_along_projected_Z_at_hub": 1.559,
+   "projected_plusZ_screen_direction": [
+    -0.1269,
+    -0.9919
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.6
+   ],
+   "bore_round_diameter_mm": 5.18,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.0,
+      103.9,
+      109.8,
+      112.1,
+      109.1,
+      101.4
+     ],
+     "tip_circle_diameter_mm_mean": 211.8,
+     "tip_circle_diameter_mm_max": 224.1
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      104.2,
+      106.2,
+      108.3,
+      109.7,
+      109.6,
+      105.6
+     ],
+     "tip_circle_diameter_mm_mean": 214.5,
+     "tip_circle_diameter_mm_max": 219.4
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      109.5,
+      108.6,
+      107.0,
+      107.3,
+      110.3,
+      109.9
+     ],
+     "tip_circle_diameter_mm_mean": 217.5,
+     "tip_circle_diameter_mm_max": 220.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.87,
+     9.7,
+     8.82,
+     10.48,
+     11.41
+    ],
+    "mean": 10.26
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.71,
+     9.56,
+     8.69,
+     10.33,
+     11.24
+    ],
+    "mean": 10.1
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 79.51,
+   "wall_height_top_face_to_bottom_rim_mm": 26.23,
+   "shoulder_radius_mm": 0.05,
+   "recess_top_edge_diameter_mm": 62.24,
+   "recess_step_depth_mm": 5.84,
+   "recess_floor_edge_diameter_mm": 63.02,
+   "boss_top_edge_diameter_mm": 27.33,
+   "boss_height_above_floor_mm": 4.02,
+   "boss_top_above_annular_face_mm": -1.82,
+   "boss_base_diameter_mm": 31.49,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 6.01,
+   "rms_px_by_feature": {
+    "recess_top_edge": 8.22,
+    "recess_floor_edge": 7.89,
+    "boss_top_edge": 3.26,
+    "boss_base": 3.92,
+    "wall_silhouette_far": 7.21,
+    "wall_side_left_gap45": 6.91,
+    "wall_bottom_rim_left": 0.51,
+    "wall_bottom_rim_right": 0.84
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 42.43,
+   "camera_distance_to_hub_top_centre_mm": 650.6,
+   "px_per_mm_along_projected_Z_at_hub": 2.33,
+   "projected_plusZ_screen_direction": [
+    0.1617,
+    -0.9868
+   ],
+   "hub_top_centre_px": [
+    482.87,
+    582.27
+   ],
+   "bore_round_diameter_mm": 5.14,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      125.4,
+      118.1,
+      110.3,
+      126.9,
+      114.1,
+      101.9
+     ],
+     "tip_circle_diameter_mm_mean": 232.2,
+     "tip_circle_diameter_mm_max": 253.7
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      134.7,
+      125.2,
+      107.9,
+      121.7,
+      110.8,
+      107.8
+     ],
+     "tip_circle_diameter_mm_mean": 236.0,
+     "tip_circle_diameter_mm_max": 269.4
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      144.0,
+      132.6,
+      106.0,
+      116.6,
+      107.8,
+      114.0
+     ],
+     "tip_circle_diameter_mm_mean": 240.4,
+     "tip_circle_diameter_mm_max": 288.0
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     12.28,
+     10.89,
+     9.79,
+     11.54,
+     12.4
+    ],
+    "mean": 11.38
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     12.06,
+     10.7,
+     9.62,
+     11.34,
+     12.17
+    ],
+    "mean": 11.18
+   }
+  },
+  {
+   "f_px": 2200.8,
+   "f_over_image_height": 1.4,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 80.1,
+   "wall_height_top_face_to_bottom_rim_mm": 24.69,
+   "shoulder_radius_mm": 5.72,
+   "recess_top_edge_diameter_mm": 54.27,
+   "recess_step_depth_mm": 3.02,
+   "recess_floor_edge_diameter_mm": 53.27,
+   "boss_top_edge_diameter_mm": 24.88,
+   "boss_height_above_floor_mm": 4.66,
+   "boss_top_above_annular_face_mm": 1.64,
+   "boss_base_diameter_mm": 29.71,
+   "axis_tilt_from_bench_normal_deg": 17.79,
+   "rms_px_all": 1.054,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.79,
+    "recess_floor_edge": 0.5,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.11,
+    "wall_silhouette_far": 0.94,
+    "wall_side_left_gap45": 0.79,
+    "wall_bottom_rim_left": 0.85,
+    "wall_bottom_rim_right": 1.5
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 27.05,
+   "camera_distance_to_hub_top_centre_mm": 651.1,
+   "px_per_mm_along_projected_Z_at_hub": 1.574,
+   "projected_plusZ_screen_direction": [
+    -0.1269,
+    -0.9919
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    587.6
+   ],
+   "bore_round_diameter_mm": 5.13,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      98.1,
+      102.9,
+      108.7,
+      110.9,
+      108.1,
+      100.4
+     ],
+     "tip_circle_diameter_mm_mean": 209.7,
+     "tip_circle_diameter_mm_max": 221.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      103.3,
+      105.2,
+      107.3,
+      108.6,
+      108.6,
+      104.6
+     ],
+     "tip_circle_diameter_mm_mean": 212.5,
+     "tip_circle_diameter_mm_max": 217.2
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      108.5,
+      107.6,
+      105.9,
+      106.2,
+      109.2,
+      108.9
+     ],
+     "tip_circle_diameter_mm_mean": 215.5,
+     "tip_circle_diameter_mm_max": 218.5
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.76,
+     9.61,
+     8.73,
+     10.38,
+     11.3
+    ],
+    "mean": 10.16
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.6,
+     9.46,
+     8.6,
+     10.23,
+     11.13
+    ],
+    "mean": 10.0
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 78.35,
+   "wall_height_top_face_to_bottom_rim_mm": 26.81,
+   "shoulder_radius_mm": 2.93,
+   "recess_top_edge_diameter_mm": 53.78,
+   "recess_step_depth_mm": 2.85,
+   "recess_floor_edge_diameter_mm": 52.84,
+   "boss_top_edge_diameter_mm": 24.58,
+   "boss_height_above_floor_mm": 3.66,
+   "boss_top_above_annular_face_mm": 0.8,
+   "boss_base_diameter_mm": 29.56,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 1.918,
+   "rms_px_by_feature": {
+    "recess_top_edge": 1.87,
+    "recess_floor_edge": 1.71,
+    "boss_top_edge": 0.75,
+    "boss_base": 2.7,
+    "wall_silhouette_far": 2.89,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 1.15,
+    "wall_bottom_rim_right": 2.47
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.04,
+   "camera_distance_to_hub_top_centre_mm": 296.3,
+   "px_per_mm_along_projected_Z_at_hub": 1.823,
+   "projected_plusZ_screen_direction": [
+    -0.0178,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.65,
+    586.33
+   ],
+   "bore_round_diameter_mm": 5.02,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.1,
+      108.5,
+      105.2,
+      105.4,
+      102.8,
+      98.3
+     ],
+     "tip_circle_diameter_mm_mean": 208.5,
+     "tip_circle_diameter_mm_max": 216.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      112.8,
+      113.5,
+      105.6,
+      104.2,
+      104.3,
+      104.2
+     ],
+     "tip_circle_diameter_mm_mean": 214.8,
+     "tip_circle_diameter_mm_max": 226.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      120.5,
+      118.6,
+      106.4,
+      103.0,
+      105.9,
+      110.1
+     ],
+     "tip_circle_diameter_mm_mean": 221.5,
+     "tip_circle_diameter_mm_max": 241.0
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.61,
+     9.39,
+     8.44,
+     9.95,
+     10.69
+    ],
+    "mean": 9.82
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.27,
+     9.09,
+     8.17,
+     9.63,
+     10.35
+    ],
+    "mean": 9.5
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 79.37,
+   "wall_height_top_face_to_bottom_rim_mm": 26.43,
+   "shoulder_radius_mm": 5.08,
+   "recess_top_edge_diameter_mm": 53.31,
+   "recess_step_depth_mm": 3.0,
+   "recess_floor_edge_diameter_mm": 52.76,
+   "boss_top_edge_diameter_mm": 24.42,
+   "boss_height_above_floor_mm": 4.07,
+   "boss_top_above_annular_face_mm": 1.07,
+   "boss_base_diameter_mm": 29.37,
+   "axis_tilt_from_bench_normal_deg": 4.48,
+   "rms_px_all": 1.085,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.83,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.27,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.46,
+    "wall_bottom_rim_left": 0.3,
+    "wall_bottom_rim_right": 1.2
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.72,
+   "camera_distance_to_hub_top_centre_mm": 296.7,
+   "px_per_mm_along_projected_Z_at_hub": 1.752,
+   "projected_plusZ_screen_direction": [
+    -0.1684,
+    -0.9857
+   ],
+   "hub_top_centre_px": [
+    479.99,
+    586.68
+   ],
+   "bore_round_diameter_mm": 5.03,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      101.2,
+      103.9,
+      105.1,
+      105.1,
+      104.9,
+      101.6
+     ],
+     "tip_circle_diameter_mm_mean": 207.3,
+     "tip_circle_diameter_mm_max": 210.2
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      108.4,
+      107.9,
+      105.1,
+      104.2,
+      107.3,
+      107.8
+     ],
+     "tip_circle_diameter_mm_mean": 213.5,
+     "tip_circle_diameter_mm_max": 216.7
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      115.5,
+      112.0,
+      105.3,
+      103.3,
+      109.8,
+      114.1
+     ],
+     "tip_circle_diameter_mm_mean": 220.0,
+     "tip_circle_diameter_mm_max": 231.0
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.55,
+     9.35,
+     8.43,
+     9.95,
+     10.73
+    ],
+    "mean": 9.8
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.22,
+     9.05,
+     8.16,
+     9.64,
+     10.39
+    ],
+    "mean": 9.49
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 76.97,
+   "wall_height_top_face_to_bottom_rim_mm": 26.33,
+   "shoulder_radius_mm": 2.87,
+   "recess_top_edge_diameter_mm": 52.83,
+   "recess_step_depth_mm": 2.8,
+   "recess_floor_edge_diameter_mm": 51.91,
+   "boss_top_edge_diameter_mm": 24.14,
+   "boss_height_above_floor_mm": 3.59,
+   "boss_top_above_annular_face_mm": 0.79,
+   "boss_base_diameter_mm": 29.04,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 1.918,
+   "rms_px_by_feature": {
+    "recess_top_edge": 1.87,
+    "recess_floor_edge": 1.71,
+    "boss_top_edge": 0.75,
+    "boss_base": 2.7,
+    "wall_silhouette_far": 2.89,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 1.15,
+    "wall_bottom_rim_right": 2.47
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.04,
+   "camera_distance_to_hub_top_centre_mm": 291.1,
+   "px_per_mm_along_projected_Z_at_hub": 1.857,
+   "projected_plusZ_screen_direction": [
+    -0.0178,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.65,
+    586.33
+   ],
+   "bore_round_diameter_mm": 4.93,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      103.4,
+      106.6,
+      103.3,
+      103.6,
+      101.0,
+      96.7
+     ],
+     "tip_circle_diameter_mm_mean": 204.8,
+     "tip_circle_diameter_mm_max": 213.2
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.0,
+      111.6,
+      103.7,
+      102.3,
+      102.5,
+      102.5
+     ],
+     "tip_circle_diameter_mm_mean": 211.2,
+     "tip_circle_diameter_mm_max": 223.2
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      118.7,
+      116.8,
+      104.5,
+      101.1,
+      104.2,
+      108.5
+     ],
+     "tip_circle_diameter_mm_mean": 217.9,
+     "tip_circle_diameter_mm_max": 237.4
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.43,
+     9.22,
+     8.29,
+     9.77,
+     10.5
+    ],
+    "mean": 9.64
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.08,
+     8.92,
+     8.02,
+     9.45,
+     10.16
+    ],
+    "mean": 9.33
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 77.96,
+   "wall_height_top_face_to_bottom_rim_mm": 25.96,
+   "shoulder_radius_mm": 4.99,
+   "recess_top_edge_diameter_mm": 52.37,
+   "recess_step_depth_mm": 2.94,
+   "recess_floor_edge_diameter_mm": 51.83,
+   "boss_top_edge_diameter_mm": 23.99,
+   "boss_height_above_floor_mm": 4.0,
+   "boss_top_above_annular_face_mm": 1.05,
+   "boss_base_diameter_mm": 28.85,
+   "axis_tilt_from_bench_normal_deg": 4.48,
+   "rms_px_all": 1.085,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.83,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.27,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.46,
+    "wall_bottom_rim_left": 0.3,
+    "wall_bottom_rim_right": 1.2
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.72,
+   "camera_distance_to_hub_top_centre_mm": 291.4,
+   "px_per_mm_along_projected_Z_at_hub": 1.785,
+   "projected_plusZ_screen_direction": [
+    -0.1684,
+    -0.9857
+   ],
+   "hub_top_centre_px": [
+    479.99,
+    586.68
+   ],
+   "bore_round_diameter_mm": 4.94,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.5,
+      102.1,
+      103.3,
+      103.2,
+      103.1,
+      99.9
+     ],
+     "tip_circle_diameter_mm_mean": 203.7,
+     "tip_circle_diameter_mm_max": 206.5
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      106.7,
+      106.1,
+      103.3,
+      102.3,
+      105.5,
+      106.1
+     ],
+     "tip_circle_diameter_mm_mean": 210.0,
+     "tip_circle_diameter_mm_max": 213.3
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.8,
+      110.2,
+      103.4,
+      101.4,
+      108.0,
+      112.4
+     ],
+     "tip_circle_diameter_mm_mean": 216.4,
+     "tip_circle_diameter_mm_max": 227.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.36,
+     9.18,
+     8.28,
+     9.77,
+     10.54
+    ],
+    "mean": 9.63
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.03,
+     8.88,
+     8.01,
+     9.46,
+     10.2
+    ],
+    "mean": 9.32
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 75.58,
+   "wall_height_top_face_to_bottom_rim_mm": 25.86,
+   "shoulder_radius_mm": 2.82,
+   "recess_top_edge_diameter_mm": 51.88,
+   "recess_step_depth_mm": 2.75,
+   "recess_floor_edge_diameter_mm": 50.98,
+   "boss_top_edge_diameter_mm": 23.71,
+   "boss_height_above_floor_mm": 3.53,
+   "boss_top_above_annular_face_mm": 0.77,
+   "boss_base_diameter_mm": 28.52,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 1.918,
+   "rms_px_by_feature": {
+    "recess_top_edge": 1.87,
+    "recess_floor_edge": 1.71,
+    "boss_top_edge": 0.75,
+    "boss_base": 2.7,
+    "wall_silhouette_far": 2.89,
+    "wall_side_left_gap45": 0.47,
+    "wall_bottom_rim_left": 1.15,
+    "wall_bottom_rim_right": 2.47
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.04,
+   "camera_distance_to_hub_top_centre_mm": 285.8,
+   "px_per_mm_along_projected_Z_at_hub": 1.892,
+   "projected_plusZ_screen_direction": [
+    -0.0178,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.65,
+    586.33
+   ],
+   "bore_round_diameter_mm": 4.84,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      101.6,
+      104.7,
+      101.5,
+      101.7,
+      99.2,
+      95.0
+     ],
+     "tip_circle_diameter_mm_mean": 201.2,
+     "tip_circle_diameter_mm_max": 209.5
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      109.3,
+      109.7,
+      101.9,
+      100.5,
+      100.7,
+      100.8
+     ],
+     "tip_circle_diameter_mm_mean": 207.6,
+     "tip_circle_diameter_mm_max": 219.5
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      116.9,
+      114.9,
+      102.7,
+      99.2,
+      102.4,
+      106.8
+     ],
+     "tip_circle_diameter_mm_mean": 214.3,
+     "tip_circle_diameter_mm_max": 233.9
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.24,
+     9.05,
+     8.14,
+     9.59,
+     10.31
+    ],
+    "mean": 9.47
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     9.9,
+     8.75,
+     7.87,
+     9.27,
+     9.96
+    ],
+    "mean": 9.15
+   }
+  },
+  {
+   "f_px": 1000.0,
+   "f_over_image_height": 0.636,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 76.56,
+   "wall_height_top_face_to_bottom_rim_mm": 25.5,
+   "shoulder_radius_mm": 4.9,
+   "recess_top_edge_diameter_mm": 51.43,
+   "recess_step_depth_mm": 2.89,
+   "recess_floor_edge_diameter_mm": 50.9,
+   "boss_top_edge_diameter_mm": 23.56,
+   "boss_height_above_floor_mm": 3.93,
+   "boss_top_above_annular_face_mm": 1.03,
+   "boss_base_diameter_mm": 28.33,
+   "axis_tilt_from_bench_normal_deg": 4.48,
+   "rms_px_all": 1.085,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.83,
+    "recess_floor_edge": 0.47,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.27,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.46,
+    "wall_bottom_rim_left": 0.3,
+    "wall_bottom_rim_right": 1.2
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.72,
+   "camera_distance_to_hub_top_centre_mm": 286.2,
+   "px_per_mm_along_projected_Z_at_hub": 1.819,
+   "projected_plusZ_screen_direction": [
+    -0.1684,
+    -0.9857
+   ],
+   "hub_top_centre_px": [
+    479.99,
+    586.68
+   ],
+   "bore_round_diameter_mm": 4.85,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      97.8,
+      100.3,
+      101.4,
+      101.3,
+      101.3,
+      98.2
+     ],
+     "tip_circle_diameter_mm_mean": 200.1,
+     "tip_circle_diameter_mm_max": 202.8
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      104.9,
+      104.3,
+      101.4,
+      100.4,
+      103.6,
+      104.4
+     ],
+     "tip_circle_diameter_mm_mean": 206.4,
+     "tip_circle_diameter_mm_max": 209.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      112.1,
+      108.5,
+      101.6,
+      99.6,
+      106.2,
+      110.7
+     ],
+     "tip_circle_diameter_mm_mean": 212.8,
+     "tip_circle_diameter_mm_max": 224.2
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.18,
+     9.01,
+     8.13,
+     9.6,
+     10.35
+    ],
+    "mean": 9.45
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     9.84,
+     8.72,
+     7.86,
+     9.28,
+     10.01
+    ],
+    "mean": 9.14
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 78.79,
+   "wall_height_top_face_to_bottom_rim_mm": 26.52,
+   "shoulder_radius_mm": 1.52,
+   "recess_top_edge_diameter_mm": 54.89,
+   "recess_step_depth_mm": 2.93,
+   "recess_floor_edge_diameter_mm": 53.96,
+   "boss_top_edge_diameter_mm": 25.01,
+   "boss_height_above_floor_mm": 3.65,
+   "boss_top_above_annular_face_mm": 0.71,
+   "boss_base_diameter_mm": 30.02,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.158,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.29,
+    "recess_floor_edge": 2.13,
+    "boss_top_edge": 0.91,
+    "boss_base": 2.71,
+    "wall_silhouette_far": 3.22,
+    "wall_side_left_gap45": 0.88,
+    "wall_bottom_rim_left": 1.42,
+    "wall_bottom_rim_right": 2.7
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.95,
+   "camera_distance_to_hub_top_centre_mm": 334.4,
+   "px_per_mm_along_projected_Z_at_hub": 1.838,
+   "projected_plusZ_screen_direction": [
+    0.0183,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.69,
+    586.3
+   ],
+   "bore_round_diameter_mm": 5.07,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      107.5,
+      109.9,
+      106.3,
+      107.7,
+      104.1,
+      99.3
+     ],
+     "tip_circle_diameter_mm_mean": 211.6,
+     "tip_circle_diameter_mm_max": 219.9
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      115.1,
+      114.9,
+      106.4,
+      106.0,
+      105.0,
+      104.8
+     ],
+     "tip_circle_diameter_mm_mean": 217.4,
+     "tip_circle_diameter_mm_max": 230.3
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      122.7,
+      120.2,
+      106.9,
+      104.3,
+      106.2,
+      110.6
+     ],
+     "tip_circle_diameter_mm_mean": 223.6,
+     "tip_circle_diameter_mm_max": 245.5
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.76,
+     9.52,
+     8.56,
+     10.09,
+     10.84
+    ],
+    "mean": 9.96
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.45,
+     9.25,
+     8.32,
+     9.79,
+     10.53
+    ],
+    "mean": 9.67
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 0.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 80.06,
+   "wall_height_top_face_to_bottom_rim_mm": 26.17,
+   "shoulder_radius_mm": 5.26,
+   "recess_top_edge_diameter_mm": 53.84,
+   "recess_step_depth_mm": 3.05,
+   "recess_floor_edge_diameter_mm": 53.22,
+   "boss_top_edge_diameter_mm": 24.67,
+   "boss_height_above_floor_mm": 4.23,
+   "boss_top_above_annular_face_mm": 1.17,
+   "boss_base_diameter_mm": 29.63,
+   "axis_tilt_from_bench_normal_deg": 5.7,
+   "rms_px_all": 1.074,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.48,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.48,
+    "wall_bottom_rim_left": 0.39,
+    "wall_bottom_rim_right": 1.26
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.27,
+   "camera_distance_to_hub_top_centre_mm": 334.7,
+   "px_per_mm_along_projected_Z_at_hub": 1.696,
+   "projected_plusZ_screen_direction": [
+    -0.1583,
+    -0.9874
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.82
+   ],
+   "bore_round_diameter_mm": 5.08,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      101.3,
+      104.4,
+      106.4,
+      106.7,
+      106.2,
+      102.1
+     ],
+     "tip_circle_diameter_mm_mean": 209.0,
+     "tip_circle_diameter_mm_max": 213.4
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      108.1,
+      108.0,
+      106.1,
+      105.5,
+      108.2,
+      107.9
+     ],
+     "tip_circle_diameter_mm_mean": 214.6,
+     "tip_circle_diameter_mm_max": 216.3
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      114.8,
+      111.8,
+      106.0,
+      104.4,
+      110.3,
+      113.8
+     ],
+     "tip_circle_diameter_mm_mean": 220.3,
+     "tip_circle_diameter_mm_max": 229.6
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.63,
+     9.43,
+     8.52,
+     10.06,
+     10.87
+    ],
+    "mean": 9.9
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.33,
+     9.16,
+     8.27,
+     9.78,
+     10.56
+    ],
+    "mean": 9.62
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 77.53,
+   "wall_height_top_face_to_bottom_rim_mm": 26.1,
+   "shoulder_radius_mm": 1.5,
+   "recess_top_edge_diameter_mm": 54.02,
+   "recess_step_depth_mm": 2.88,
+   "recess_floor_edge_diameter_mm": 53.1,
+   "boss_top_edge_diameter_mm": 24.61,
+   "boss_height_above_floor_mm": 3.59,
+   "boss_top_above_annular_face_mm": 0.7,
+   "boss_base_diameter_mm": 29.54,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.158,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.29,
+    "recess_floor_edge": 2.13,
+    "boss_top_edge": 0.91,
+    "boss_base": 2.71,
+    "wall_silhouette_far": 3.22,
+    "wall_side_left_gap45": 0.88,
+    "wall_bottom_rim_left": 1.42,
+    "wall_bottom_rim_right": 2.7
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.95,
+   "camera_distance_to_hub_top_centre_mm": 329.1,
+   "px_per_mm_along_projected_Z_at_hub": 1.869,
+   "projected_plusZ_screen_direction": [
+    0.0183,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.69,
+    586.3
+   ],
+   "bore_round_diameter_mm": 4.99,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.9,
+      108.2,
+      104.6,
+      106.0,
+      102.5,
+      97.8
+     ],
+     "tip_circle_diameter_mm_mean": 208.3,
+     "tip_circle_diameter_mm_max": 216.5
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.5,
+      113.2,
+      104.7,
+      104.3,
+      103.4,
+      103.3
+     ],
+     "tip_circle_diameter_mm_mean": 214.1,
+     "tip_circle_diameter_mm_max": 227.0
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      121.1,
+      118.5,
+      105.2,
+      102.6,
+      104.5,
+      109.0
+     ],
+     "tip_circle_diameter_mm_mean": 220.3,
+     "tip_circle_diameter_mm_max": 242.2
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.59,
+     9.37,
+     8.43,
+     9.92,
+     10.67
+    ],
+    "mean": 9.79
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.28,
+     9.09,
+     8.18,
+     9.63,
+     10.35
+    ],
+    "mean": 9.51
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 5.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 78.79,
+   "wall_height_top_face_to_bottom_rim_mm": 25.75,
+   "shoulder_radius_mm": 5.17,
+   "recess_top_edge_diameter_mm": 52.99,
+   "recess_step_depth_mm": 3.0,
+   "recess_floor_edge_diameter_mm": 52.37,
+   "boss_top_edge_diameter_mm": 24.27,
+   "boss_height_above_floor_mm": 4.16,
+   "boss_top_above_annular_face_mm": 1.16,
+   "boss_base_diameter_mm": 29.16,
+   "axis_tilt_from_bench_normal_deg": 5.7,
+   "rms_px_all": 1.074,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.48,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.48,
+    "wall_bottom_rim_left": 0.39,
+    "wall_bottom_rim_right": 1.26
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.27,
+   "camera_distance_to_hub_top_centre_mm": 329.4,
+   "px_per_mm_along_projected_Z_at_hub": 1.724,
+   "projected_plusZ_screen_direction": [
+    -0.1583,
+    -0.9874
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.82
+   ],
+   "bore_round_diameter_mm": 5.0,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      99.8,
+      102.7,
+      104.7,
+      105.0,
+      104.5,
+      100.5
+     ],
+     "tip_circle_diameter_mm_mean": 205.7,
+     "tip_circle_diameter_mm_max": 210.0
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      106.5,
+      106.4,
+      104.4,
+      103.8,
+      106.5,
+      106.3
+     ],
+     "tip_circle_diameter_mm_mean": 211.3,
+     "tip_circle_diameter_mm_max": 213.0
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      113.2,
+      110.2,
+      104.3,
+      102.7,
+      108.7,
+      112.2
+     ],
+     "tip_circle_diameter_mm_mean": 217.1,
+     "tip_circle_diameter_mm_max": 226.5
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.46,
+     9.28,
+     8.38,
+     9.9,
+     10.69
+    ],
+    "mean": 9.74
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.16,
+     9.01,
+     8.14,
+     9.62,
+     10.38
+    ],
+    "mean": 9.46
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": false,
+   "hub_outer_diameter_mm": 76.27,
+   "wall_height_top_face_to_bottom_rim_mm": 25.68,
+   "shoulder_radius_mm": 1.48,
+   "recess_top_edge_diameter_mm": 53.14,
+   "recess_step_depth_mm": 2.84,
+   "recess_floor_edge_diameter_mm": 52.24,
+   "boss_top_edge_diameter_mm": 24.21,
+   "boss_height_above_floor_mm": 3.53,
+   "boss_top_above_annular_face_mm": 0.69,
+   "boss_base_diameter_mm": 29.06,
+   "axis_tilt_from_bench_normal_deg": 0.0,
+   "rms_px_all": 2.158,
+   "rms_px_by_feature": {
+    "recess_top_edge": 2.29,
+    "recess_floor_edge": 2.13,
+    "boss_top_edge": 0.91,
+    "boss_base": 2.71,
+    "wall_silhouette_far": 3.22,
+    "wall_side_left_gap45": 0.88,
+    "wall_bottom_rim_left": 1.42,
+    "wall_bottom_rim_right": 2.7
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 30.95,
+   "camera_distance_to_hub_top_centre_mm": 323.7,
+   "px_per_mm_along_projected_Z_at_hub": 1.901,
+   "projected_plusZ_screen_direction": [
+    0.0183,
+    -0.9998
+   ],
+   "hub_top_centre_px": [
+    480.69,
+    586.3
+   ],
+   "bore_round_diameter_mm": 4.91,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      104.3,
+      106.5,
+      102.9,
+      104.3,
+      100.8,
+      96.2
+     ],
+     "tip_circle_diameter_mm_mean": 205.0,
+     "tip_circle_diameter_mm_max": 213.0
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.9,
+      111.5,
+      103.0,
+      102.5,
+      101.7,
+      101.8
+     ],
+     "tip_circle_diameter_mm_mean": 210.8,
+     "tip_circle_diameter_mm_max": 223.7
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      119.5,
+      116.8,
+      103.5,
+      100.8,
+      102.9,
+      107.5
+     ],
+     "tip_circle_diameter_mm_mean": 217.0,
+     "tip_circle_diameter_mm_max": 238.9
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.42,
+     9.22,
+     8.29,
+     9.76,
+     10.49
+    ],
+    "mean": 9.63
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.1,
+     8.94,
+     8.04,
+     9.47,
+     10.18
+    ],
+    "mean": 9.35
+   }
+  },
+  {
+   "f_px": 1122.8,
+   "f_over_image_height": 0.714,
+   "hub_bottom_height_above_bench_mm": 10.0,
+   "axis_free": true,
+   "hub_outer_diameter_mm": 77.51,
+   "wall_height_top_face_to_bottom_rim_mm": 25.34,
+   "shoulder_radius_mm": 5.09,
+   "recess_top_edge_diameter_mm": 52.13,
+   "recess_step_depth_mm": 2.95,
+   "recess_floor_edge_diameter_mm": 51.52,
+   "boss_top_edge_diameter_mm": 23.88,
+   "boss_height_above_floor_mm": 4.09,
+   "boss_top_above_annular_face_mm": 1.14,
+   "boss_base_diameter_mm": 28.68,
+   "axis_tilt_from_bench_normal_deg": 5.7,
+   "rms_px_all": 1.074,
+   "rms_px_by_feature": {
+    "recess_top_edge": 0.82,
+    "recess_floor_edge": 0.48,
+    "boss_top_edge": 0.43,
+    "boss_base": 2.24,
+    "wall_silhouette_far": 0.97,
+    "wall_side_left_gap45": 0.48,
+    "wall_bottom_rim_left": 0.39,
+    "wall_bottom_rim_right": 1.26
+   },
+   "angle_axis_to_viewing_ray_at_hub_deg": 28.27,
+   "camera_distance_to_hub_top_centre_mm": 324.1,
+   "px_per_mm_along_projected_Z_at_hub": 1.754,
+   "projected_plusZ_screen_direction": [
+    -0.1583,
+    -0.9874
+   ],
+   "hub_top_centre_px": [
+    479.98,
+    586.82
+   ],
+   "bore_round_diameter_mm": 4.92,
+   "tip_circle": {
+    "z_5mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      98.2,
+      101.1,
+      103.0,
+      103.3,
+      102.8,
+      99.0
+     ],
+     "tip_circle_diameter_mm_mean": 202.5,
+     "tip_circle_diameter_mm_max": 206.6
+    },
+    "z_13mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      105.0,
+      104.7,
+      102.7,
+      102.1,
+      104.8,
+      104.8
+     ],
+     "tip_circle_diameter_mm_mean": 208.0,
+     "tip_circle_diameter_mm_max": 209.9
+    },
+    "z_21mm_below_top": {
+     "tip_radius_mm_per_blade": [
+      111.7,
+      108.6,
+      102.6,
+      101.0,
+      107.0,
+      110.6
+     ],
+     "tip_circle_diameter_mm_mean": 213.8,
+     "tip_circle_diameter_mm_max": 223.4
+    }
+   },
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.29,
+     9.12,
+     8.24,
+     9.74,
+     10.52
+    ],
+    "mean": 9.58
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     9.99,
+     8.86,
+     8.0,
+     9.45,
+     10.21
+    ],
+    "mean": 9.3
+   }
+  }
+ ],
+ "grid_note": "every combination of f in {0.7, 1.0, 1.4} x image height (1100, 1572, 2201 px) plus f=1000 and f=1123 px, hub-bottom height g in {0, 5, 10} mm, axis fixed to the bench normal / free. rms_px_all is the residual of the hub model against the traced edge points.",
+ "spread_over_requested_grid_axis_fixed": {
+  "hub_outer_diameter_mm": {
+   "min": 76.17,
+   "max": 81.08,
+   "mean": 78.69
+  },
+  "wall_height_top_face_to_bottom_rim_mm": {
+   "min": 25.09,
+   "max": 26.75,
+   "mean": 26.03
+  },
+  "shoulder_radius_mm": {
+   "min": 0.05,
+   "max": 1.79,
+   "mean": 0.84
+  },
+  "recess_top_edge_diameter_mm": {
+   "min": 52.92,
+   "max": 63.47,
+   "mean": 57.2
+  },
+  "recess_step_depth_mm": {
+   "min": 2.82,
+   "max": 5.95,
+   "mean": 3.93
+  },
+  "recess_floor_edge_diameter_mm": {
+   "min": 52.0,
+   "max": 64.26,
+   "mean": 56.82
+  },
+  "boss_top_edge_diameter_mm": {
+   "min": 24.13,
+   "max": 27.87,
+   "mean": 25.71
+  },
+  "boss_height_above_floor_mm": {
+   "min": 3.52,
+   "max": 4.1,
+   "mean": 3.75
+  },
+  "boss_top_above_annular_face_mm": {
+   "min": -1.85,
+   "max": 0.73,
+   "mean": -0.19
+  },
+  "boss_base_diameter_mm": {
+   "min": 28.97,
+   "max": 32.12,
+   "mean": 30.38
+  },
+  "bore_round_diameter_mm": {
+   "min": 4.9,
+   "max": 5.24,
+   "mean": 5.07
+  },
+  "angle_axis_to_viewing_ray_at_hub_deg": {
+   "min": 30.77,
+   "max": 42.43,
+   "mean": 34.92
+  }
+ },
+ "spread_over_requested_grid_axis_free": {
+  "hub_outer_diameter_mm": {
+   "min": 77.35,
+   "max": 81.68,
+   "mean": 79.67
+  },
+  "wall_height_top_face_to_bottom_rim_mm": {
+   "min": 24.69,
+   "max": 26.22,
+   "mean": 25.44
+  },
+  "shoulder_radius_mm": {
+   "min": 5.05,
+   "max": 5.83,
+   "mean": 5.41
+  },
+  "recess_top_edge_diameter_mm": {
+   "min": 52.01,
+   "max": 55.34,
+   "mean": 53.73
+  },
+  "recess_step_depth_mm": {
+   "min": 2.94,
+   "max": 3.11,
+   "mean": 3.03
+  },
+  "recess_floor_edge_diameter_mm": {
+   "min": 51.42,
+   "max": 54.32,
+   "mean": 52.96
+  },
+  "boss_top_edge_diameter_mm": {
+   "min": 23.83,
+   "max": 25.37,
+   "mean": 24.62
+  },
+  "boss_height_above_floor_mm": {
+   "min": 4.06,
+   "max": 4.75,
+   "mean": 4.38
+  },
+  "boss_top_above_annular_face_mm": {
+   "min": 1.12,
+   "max": 1.68,
+   "mean": 1.35
+  },
+  "boss_base_diameter_mm": {
+   "min": 28.63,
+   "max": 30.29,
+   "mean": 29.51
+  },
+  "bore_round_diameter_mm": {
+   "min": 4.91,
+   "max": 5.23,
+   "mean": 5.07
+  },
+  "angle_axis_to_viewing_ray_at_hub_deg": {
+   "min": 27.05,
+   "max": 28.35,
+   "mean": 27.78
+  }
+ },
+ "spread_at_f_1000_to_1123_all_g_both_axis_modes": {
+  "hub_outer_diameter_mm": {
+   "min": 75.58,
+   "max": 80.06,
+   "mean": 77.81
+  },
+  "wall_height_top_face_to_bottom_rim_mm": {
+   "min": 25.34,
+   "max": 26.81,
+   "mean": 26.04
+  },
+  "shoulder_radius_mm": {
+   "min": 1.48,
+   "max": 5.26,
+   "mean": 3.63
+  },
+  "recess_top_edge_diameter_mm": {
+   "min": 51.43,
+   "max": 54.89,
+   "mean": 53.05
+  },
+  "recess_step_depth_mm": {
+   "min": 2.75,
+   "max": 3.05,
+   "mean": 2.91
+  },
+  "recess_floor_edge_diameter_mm": {
+   "min": 50.9,
+   "max": 53.96,
+   "mean": 52.3
+  },
+  "boss_top_edge_diameter_mm": {
+   "min": 23.56,
+   "max": 25.01,
+   "mean": 24.25
+  },
+  "boss_height_above_floor_mm": {
+   "min": 3.53,
+   "max": 4.23,
+   "mean": 3.84
+  },
+  "boss_top_above_annular_face_mm": {
+   "min": 0.69,
+   "max": 1.17,
+   "mean": 0.92
+  },
+  "boss_base_diameter_mm": {
+   "min": 28.33,
+   "max": 30.02,
+   "mean": 29.15
+  },
+  "bore_round_diameter_mm": {
+   "min": 4.84,
+   "max": 5.08,
+   "mean": 4.97
+  },
+  "angle_axis_to_viewing_ray_at_hub_deg": {
+   "min": 28.27,
+   "max": 30.95,
+   "mean": 29.49
+  }
+ },
+ "tip_circle_diameter_mm": {
+  "at_f_1000_to_1123": {
+   "z_5mm_below_top": {
+    "min": 200.1,
+    "max": 211.6,
+    "mean": 205.64
+   },
+   "z_13mm_below_top": {
+    "min": 206.4,
+    "max": 217.4,
+    "mean": 211.64
+   },
+   "z_21mm_below_top": {
+    "min": 212.8,
+    "max": 223.6,
+    "mean": 217.92
+   }
+  },
+  "requested_grid": {
+   "z_5mm_below_top": {
+    "min": 202.1,
+    "max": 236.7,
+    "mean": 212.85
+   },
+   "z_13mm_below_top": {
+    "min": 207.8,
+    "max": 240.6,
+    "mean": 217.61
+   },
+   "z_21mm_below_top": {
+    "min": 213.7,
+    "max": 244.9,
+    "mean": 222.7
+   }
+  },
+  "best_estimate_mm": 213.0,
+  "uncertainty_mm": 9,
+  "note": "depends on the unknown height of the tip points (about +0.8 mm of diameter per mm of extra depth below the top face), on g (-0.7 mm per mm) and on the tilt; per-blade tip radii differ by up to 10 mm in the fixed-axis solutions and by 3-10 mm in the free-axis ones, because the tips of different blades are seen at different heights",
+  "verifier_recheck": {
+   "note": "per-blade maximum radius of the blade contour back-projected onto planes z below the top face, verifier model, f=1000/1123, g=0/5/10, axis free",
+   "z_5mm_below_top": {
+    "min": 196.7,
+    "max": 214.3,
+    "mean": 206.9
+   },
+   "z_13mm_below_top": {
+    "min": 201.8,
+    "max": 224.0,
+    "mean": 213.0
+   },
+   "z_21mm_below_top": {
+    "min": 199.6,
+    "max": 239.2,
+    "mean": 219.2
+   },
+   "per_blade_mean_dia_at_z13": [
+    220.4,
+    215.6,
+    208.0,
+    206.9,
+    211.4,
+    215.4
+   ]
+  }
+ },
+ "best_estimate": {
+  "hub_outer_diameter_mm": 78.5,
+  "hub_outer_diameter_uncertainty_mm": 2.0,
+  "wall_height_top_face_to_bottom_rim_mm": 24.9,
+  "wall_height_uncertainty_mm": 1.3,
+  "shoulder_fillet_radius_mm": 3.8,
+  "shoulder_fillet_radius_uncertainty_mm": 1.5,
+  "recess_top_edge_diameter_mm": 54.5,
+  "recess_top_edge_diameter_uncertainty_mm": 1.5,
+  "recess_step_depth_mm": 1.85,
+  "recess_step_depth_uncertainty_mm": 0.45,
+  "recess_floor_edge_diameter_mm": 51.8,
+  "recess_floor_edge_diameter_uncertainty_mm": 1.3,
+  "boss_top_edge_diameter_mm": 24.4,
+  "boss_top_edge_diameter_uncertainty_mm": 0.7,
+  "boss_height_above_recess_floor_mm": 3.0,
+  "boss_height_uncertainty_mm": 0.5,
+  "boss_top_above_annular_top_face_mm": 1.2,
+  "boss_top_above_annular_top_face_uncertainty_mm": 0.45,
+  "boss_base_diameter_mm": 30.5,
+  "boss_base_diameter_uncertainty_mm": 1.5,
+  "bore_diameter_round_part_mm": 6.0,
+  "bore_diameter_uncertainty_mm": 0.35,
+  "bore_flat_depth_mm": 1.4,
+  "bore_across_flat_mm": 4.5,
+  "dimple_pitch_radius_mm": 20.0,
+  "dimple_pitch_radius_uncertainty_mm": 1.5,
+  "tip_circle_diameter_mm": 213.0,
+  "tip_circle_diameter_uncertainty_mm": 9,
+  "camera_tilt_axis_to_viewing_ray_at_hub_deg": 30.0,
+  "camera_tilt_uncertainty_deg": 1.5,
+  "basis": "VERIFIED/UPDATED by the adversarial verifier: f = 1000-1123 px, bottom-rim lift g = 0-10 mm, hub axis free, independent coaxial-circle model fitted to re-traced edges with the corrected recess identification (verify_scale.py, verify_scale_grid.json; rms 0.7 px). OD rises ~+0.35 mm per +100 px of f and falls ~0.26 mm per mm of g; all lengths scale together with those two unknowns. Values before verification are in scale.json.orig and under verification.best_estimate_before.",
+  "recess_wall_radial_run_mm": 1.36
+ },
+ "fan_not_parallel_to_bench": {
+  "evidence": "With the axis fixed to the bench normal the hub model cannot reproduce the hub ellipses (rms 1.9-2.2 px at f=1000-1123, 3.4 px at f=1572, 6.0 px at f=2201) whereas a free axis fits to 1.05-1.09 px at any f, with a tilt of 4.5 deg (f=1000), 5.7 deg (f=1123), 10.8 deg (f=1572), 17.8 deg (f=2201) leaning toward the camera and to the screen-left. Hub ellipses are rounder (b/a 0.89-0.91, i.e. 24-27 deg) than the bench-plane view angle at the hub (31-33 deg) predicts. The photo shows a physical cause: blade 5 lies ON the caliper jaws (and the tip of blade 1 reaches the edge of the steel flat bar), so the far side of the fan is lifted. Alternatives that would mimic it: a principal point away from the image centre (cropped photo) or a shorter focal length.",
+  "consequence": "the assumption \"hub top face parallel to the bench\" is doubtful for photo 01; the later fit should leave the fan attitude free (a few degrees) rather than tie it to the rule plane",
+  "verifier": "Confirmed with corrected features: axis fixed to the rule-plane normal leaves rms 1.7-1.9 px (f=1000-1123), free axis 0.7 px with a tilt of 2.8-4.9 deg; alternatively a principal-point offset of the cropped photo."
+ },
+ "marker_line_cross_check": {
+  "spacing_mid_px": [
+   34.0,
+   30.8,
+   28.3,
+   34.1,
+   37.4
+  ],
+  "mean_px": 32.9,
+  "back_projected_spacing_mm_at_f1123_g5": {
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.46,
+     9.28,
+     8.38,
+     9.9,
+     10.69
+    ],
+    "mean": 9.74
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.16,
+     9.01,
+     8.14,
+     9.62,
+     10.38
+    ],
+    "mean": 9.46
+   }
+  },
+  "back_projected_spacing_mm_at_f1000_g5": {
+   "marker_mid_spacing_mm_on_plane_3mm_above_bottom_rim": {
+    "each": [
+     10.36,
+     9.18,
+     8.28,
+     9.77,
+     10.54
+    ],
+    "mean": 9.63
+   },
+   "marker_mid_spacing_mm_on_plane_12mm_above_bottom_rim": {
+    "each": [
+     10.03,
+     8.88,
+     8.01,
+     9.46,
+     10.2
+    ],
+    "mean": 9.32
+   }
+  },
+  "conclusion": "With the rule-derived scale the 5 intervals measure 10.4, 9.2, 8.3, 9.8, 10.6 mm (mean 9.5-9.8 mm) in a plane perpendicular to the axis: the stated 10 mm pitch is confirmed to 2-5 % on average (individual hand-drawn lines scatter +-1 mm). Read the other way, forcing the mean to exactly 10 mm would scale the hub OD up by 2-5 % to 80-82 mm; since the blade surface is inclined (true spacing along the surface is longer than its horizontal projection) part of that deficit is expected, hence OD 78.5 +- 2.5 mm."
+ },
+ "handwriting": {
+  "reading": "\"1.1 mm\" or \"11 mm\" after a scribbled-out mark (not resolvable here)",
+  "candidates": "UPDATED BY VERIFIER. ~1.1 mm candidates: (a) height of the boss top above the annular top face, 1.2 +- 0.45 mm; (b) blade thickness (visible edge faces ~3 px ~ 1 mm, +-0.4 mm). ~11 mm candidates: (c) radial width of the flat recess-floor ring between boss base and recess floor edge, (51.8-30.5)/2 = 10.6 mm; (d) width of the annular top band incl. shoulder, (OD-recess top)/2 = 12.0 mm. Recess depth is 1.9 mm and boss height above the floor 3.0 mm (not 1.1). Not decidable from this photo."
+ },
+ "rule_scale": {
+  "px_per_inch_along_rule": {
+   "at_inch_1": 95.79,
+   "at_inch_3": 93.09,
+   "at_inch_5": 90.51
+  },
+  "px_per_mm_at_hub_top_plane_perpendicular_to_view": 3.41
+ },
+ "verification": {
+  "by": "verify_scale.py / verify_apply_scale.py (adversarial verifier)",
+  "summary": "Rule homography, inch labelling and tick positions confirmed independently (see verify_report.json). Hub OD re-derived with an independent implementation: 78.5 mm mean (76.8-79.9) for f=1000-1123, g=0-10, axis free; 74.3-79.8 with the axis fixed to the rule-plane normal. The original best estimate 78.5 mm is confirmed. CHANGED: recess depth (2.9 -> 1.85 mm), recess diameters, boss height above floor, bore diameter (5.0 -> 6.0 mm) because the recess/bore features had been mis-identified/mis-fitted (see hub.json verification). The keys grid and spread_* still hold the ORIGINAL model grid (old feature identification): do not take recess/boss/bore values from them.",
+  "verifier_grid_axis_free_f1000_1123": {
+   "OD": {
+    "min": 76.85,
+    "max": 79.87,
+    "mean": 78.48
+   },
+   "Hw": {
+    "min": 23.72,
+    "max": 25.78,
+    "mean": 24.87
+   },
+   "rho": {
+    "min": 2.4,
+    "max": 5.21,
+    "mean": 3.82
+   },
+   "D_recess_top": {
+    "min": 53.13,
+    "max": 55.66,
+    "mean": 54.49
+   },
+   "D_recess_floor": {
+    "min": 50.55,
+    "max": 52.78,
+    "mean": 51.78
+   },
+   "recess_depth": {
+    "min": 1.6,
+    "max": 2.23,
+    "mean": 1.85
+   },
+   "D_boss_top": {
+    "min": 23.81,
+    "max": 24.85,
+    "mean": 24.38
+   },
+   "boss_top_z": {
+    "min": 0.75,
+    "max": 1.5,
+    "mean": 1.19
+   },
+   "tilt_from_bench_normal": {
+    "min": 2.82,
+    "max": 4.9,
+    "mean": 4.08
+   },
+   "view_angle_axis_to_ray": {
+    "min": 29.62,
+    "max": 30.42,
+    "mean": 30.01
+   },
+   "px_per_mm_at_hub": {
+    "min": 3.35,
+    "max": 3.48,
+    "mean": 3.41
+   },
+   "rms_all": {
+    "min": 0.69,
+    "max": 1.05,
+    "mean": 0.78
+   }
+  },
+  "best_estimate_before": {
+   "hub_outer_diameter_mm": 78.5,
+   "hub_outer_diameter_uncertainty_mm": 2.5,
+   "wall_height_top_face_to_bottom_rim_mm": 26.0,
+   "wall_height_uncertainty_mm": 1.2,
+   "shoulder_fillet_radius_mm": 3.5,
+   "shoulder_fillet_radius_uncertainty_mm": 2.0,
+   "recess_top_edge_diameter_mm": 53.2,
+   "recess_top_edge_diameter_uncertainty_mm": 1.6,
+   "recess_step_depth_mm": 2.9,
+   "recess_step_depth_uncertainty_mm": 0.4,
+   "recess_floor_edge_diameter_mm": 52.5,
+   "recess_floor_edge_diameter_uncertainty_mm": 1.6,
+   "boss_top_edge_diameter_mm": 24.3,
+   "boss_top_edge_diameter_uncertainty_mm": 0.9,
+   "boss_height_above_recess_floor_mm": 3.9,
+   "boss_height_uncertainty_mm": 0.5,
+   "boss_top_above_annular_top_face_mm": 1.0,
+   "boss_top_above_annular_top_face_uncertainty_mm": 0.4,
+   "boss_base_diameter_mm": 29.2,
+   "boss_base_diameter_uncertainty_mm": 1.3,
+   "bore_diameter_round_part_mm": 5.0,
+   "bore_diameter_uncertainty_mm": 0.4,
+   "bore_flat_depth_mm": 0.6,
+   "bore_across_flat_mm": 4.4,
+   "dimple_pitch_radius_mm": 20.0,
+   "dimple_pitch_radius_uncertainty_mm": 1.5,
+   "tip_circle_diameter_mm": 211,
+   "tip_circle_diameter_uncertainty_mm": 9,
+   "camera_tilt_axis_to_viewing_ray_at_hub_deg": 29.5,
+   "camera_tilt_uncertainty_deg": 2.5,
+   "basis": "f = 1000-1123 px, g = 5 +- 5 mm, mean of axis-fixed and axis-free solutions; OD rises ~+1 mm per +250 px of f and falls 0.26 mm per mm of g"
+  },
+  "sensitivity": {
+   "OD_mm_per_100px_f": 0.35,
+   "OD_mm_per_mm_g": -0.26,
+   "note": "f range 1000-1300; beyond f~1300 the axis tilt needed grows to 6-10 deg"
+  }
+ }
+}

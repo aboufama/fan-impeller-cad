@@ -1,0 +1,119 @@
+{
+ "test_import_time": {
+  "passed": true,
+  "seconds": 0.345,
+  "result": {
+   "import_s": 0.06526969800142979
+  }
+ },
+ "test_params_roundtrip_and_pack": {
+  "passed": true,
+  "seconds": 0.039,
+  "result": null
+ },
+ "test_bspline_basis": {
+  "passed": true,
+  "seconds": 0.264,
+  "result": null
+ },
+ "test_meshes_watertight_outward": {
+  "passed": true,
+  "seconds": 0.489,
+  "result": {
+   "blade_vol": 5473.463733746315,
+   "blade_cut_vol": 5076.265552525091,
+   "hub_solid_vol": 121244.77288918725,
+   "hub_cup_bodies": 20
+  }
+ },
+ "test_default_chirality": {
+  "passed": true,
+  "seconds": 0.025,
+  "result": {
+   "z_min": -29.03872448520112,
+   "blade_z_max": 0.7266083764966269,
+   "tip_radius": 105.95630563383453
+  }
+ },
+ "test_linear_basis_exact_jacobian": {
+  "passed": true,
+  "seconds": 0.018,
+  "result": {
+   "max_jacobian_error": 7.46156608721904e-14
+  }
+ },
+ "test_cylinder_patch_isometry_and_section": {
+  "passed": true,
+  "seconds": 0.042,
+  "result": {
+   "fit_max_mm": 1.034334498427899e-05,
+   "E_minus_1_max": 7.460214070942328e-07,
+   "radius_fit_y0": 89.99993226612287,
+   "radius_fit_y20": 89.99991307109016,
+   "radius_fit_y40": 90.00001827809325,
+   "radius_fit_y60": 89.99981358113105
+  }
+ },
+ "test_design_layer": {
+  "passed": true,
+  "seconds": 0.028,
+  "result": {
+   "fit": {
+    "rms_mm": 0.049080737002542896,
+    "max_mm": 0.2196559152318621
+   },
+   "isometry": {
+    "E_minus_1": {
+     "mean": 2.973289491533817e-05,
+     "rms": 0.0012526036951156165,
+     "max_abs": 0.004082556814478444
+    },
+    "F": {
+     "mean": 0.0027837013957319767,
+     "rms": 0.016005694207764563,
+     "max_abs": 0.03394973796382494
+    },
+    "G_minus_1": {
+     "mean": 0.025967983732980503,
+     "rms": 0.026234074886631698,
+     "max_abs": 0.04275300712572783
+    },
+    "n_samples": 1092,
+    "y_min": 0.0
+   }
+  }
+ },
+ "test_outline_and_flat_pattern": {
+  "passed": false,
+  "error": "Traceback (most recent call last):\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 491, in _run\n    r = t()\n  File \"/home/user/fan-cad/model/tests/test_model.py\", line 253, in test_outline_and_flat_pattern\n    assert fit[\"max_mm\"] < 0.15, {k: v for k, v in fit.items() if k != \"ctrl\"}\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'rms_mm': 0.15008349715909636, 'max_mm': 0.5305095652584187}\n"
+ },
+ "test_rim_root_section_curves": {
+  "passed": true,
+  "seconds": 0.024,
+  "result": {
+   "root_z_range": [
+    -24.091808811209138,
+    -1.7385269348548735
+   ],
+   "root_width_mm": 37.24846412509231
+  }
+ },
+ "test_hub_profile_features_export": {
+  "passed": true,
+  "seconds": 0.037,
+  "result": {
+   "hub_solid_volume_mm3": 121291.97235709346
+  }
+ },
+ "test_timings": {
+  "passed": true,
+  "seconds": 0.159,
+  "result": {
+   "fan_mesh_ms": 2.010172200001155,
+   "rim_curves_ms": 0.17657012499512348,
+   "fan_mesh_plus_rim_new_outline_ms": 5.7595435000621364,
+   "triangles": 32256,
+   "triangles_per_blade": 4608
+  }
+ }
+}

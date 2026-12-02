@@ -1,0 +1,36 @@
+{
+ "hub": {
+  "R": 39.4,
+  "height": 25.75,
+  "wall": 2.0,
+  "top": 2.0,
+  "fillet": 3.0,
+  "nseg": 96
+ },
+ "blade": {
+  "R_root": 38.4,
+  "R_tip": 106.0,
+  "half_width": 30.0,
+  "pitch_deg": 25.0,
+  "twist_deg": 0.0,
+  "camber": 6.0,
+  "thickness": 1.5,
+  "z_mid": -13.5,
+  "nr": 40,
+  "nc": 24
+ },
+ "features": {
+  "circles": [
+   {
+    "name": "recess_top_edge",
+    "r": 26.5,
+    "z": 0.0
+   },
+   {
+    "name": "boss_top_edge",
+    "r": 12.1,
+    "z": 1.2
+   }
+  ]
+ }
+}

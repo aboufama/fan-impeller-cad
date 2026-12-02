@@ -1,0 +1,94 @@
+{
+ "id": "v0350",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0350.png",
+ "frame_number": 350,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "open",
+ "support": "bench",
+ "approx_elevation_deg": 15,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 1559.1,
+ "edge_sharpness": 0.212,
+ "fully_in_frame": true,
+ "blur_px_estimate": 7.0,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.4,
+ "mask_confidence": 0.55,
+ "mask_area_px": 54042,
+ "mask_bbox": [
+  212,
+  39,
+  685,
+  258
+ ],
+ "boundary_ignored_fraction": 0.199,
+ "ignore_area_px": 39570,
+ "in_core_subset": false,
+ "hints_used": {
+  "exclude": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     700,
+     0
+    ],
+    [
+     660,
+     8
+    ],
+    [
+     120,
+     28
+    ],
+    [
+     0,
+     30
+    ]
+   ]
+  ],
+  "ignore": [
+   [
+    [
+     25,
+     150
+    ],
+    [
+     140,
+     60
+    ],
+    [
+     320,
+     50
+    ],
+    [
+     320,
+     130
+    ],
+    [
+     250,
+     170
+    ],
+    [
+     120,
+     240
+    ],
+    [
+     25,
+     240
+    ]
+   ]
+  ],
+  "no_survey": true,
+  "near": 0
+ },
+ "notes": "underside up, low oblique, whole fan in frame; left blades ignored. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

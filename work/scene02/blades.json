@@ -1,0 +1,378 @@
+{
+ "photo": "02",
+ "indexing": "0..5 clockwise on screen starting from the blade whose tip is nearest the image top",
+ "hub_centre_used_for_tip": [
+  395.18,
+  356.18
+ ],
+ "visible_face": "the +Z faces of the blades (closed-hub side) are seen; evidence from the strips (numbered face = +Z face, strips lie as arches) suggests this face is the CONVEX side (confidence 0.6)",
+ "blades": [
+  {
+   "index": 0,
+   "position": "11:30 o'clock (up)",
+   "removed": false,
+   "contour_index_range": [
+    2187,
+    166
+   ],
+   "contour_index_note": "indices into contour_fan.json points, clockwise; range wraps past the end if first>last",
+   "tip_point": {
+    "u": 305.06,
+    "v": 117.77,
+    "contour_index": 2419,
+    "distance_from_hub_centre_px": 254.87,
+    "hub_centre_used": [
+     395.18,
+     356.18
+    ]
+   },
+   "junction_first": {
+    "u": 300.64,
+    "v": 291.24,
+    "contour_index": 2187
+   },
+   "junction_last": {
+    "u": 399.14,
+    "v": 245.3,
+    "contour_index": 166
+   },
+   "axis_dir": [
+    -0.2855,
+    -0.9584
+   ],
+   "length_junction_mid_to_tip_px": 157.03,
+   "max_width_perp_axis_px": 157.69,
+   "junction_first_note": "LEFT edge of blade (counter-clockwise side) meets the hub far-silhouette (top shoulder) - this edge is the HIGH edge (+Z side, near hub top)",
+   "junction_last_note": "RIGHT edge (clockwise side) disappears behind the hub far silhouette - LOW edge (its root is on the far wall near the open rim, hidden)",
+   "higher_edge": "left (counter-clockwise) edge",
+   "higher_edge_evidence": "by 6-fold symmetry with blades 4/5 and the blade-3 stub (root lines run from high at the counter-clockwise end to low at the clockwise end); the strip along the right edge is dark (surface turning steeply down toward the low edge)",
+   "higher_edge_confidence": 0.6,
+   "root_attachment": "hidden behind the hub (far wall); not visible",
+   "highlight_lines": [
+    {
+     "polyline": [
+      [
+       312.8,
+       189.2
+      ],
+      [
+       312.4,
+       181.1
+      ],
+      [
+       307.8,
+       174.3
+      ],
+      [
+       307.5,
+       166.2
+      ],
+      [
+       294.7,
+       161.8
+      ],
+      [
+       283.4,
+       157.0
+      ],
+      [
+       276.8,
+       150.8
+      ]
+     ],
+     "mean_prominence_Lstar": 4.8,
+     "chord_fraction_from_first_junction_side": 0.44
+    }
+   ],
+   "highlight_note": "brightness ridges (max of L* along sections perpendicular to the blade axis, sigma 2 px): specular/shading features, NOT creases; position depends on lighting. Low confidence (0.3)."
+  },
+  {
+   "index": 1,
+   "position": "1:30 o'clock (upper right)",
+   "removed": false,
+   "contour_index_range": [
+    238,
+    719
+   ],
+   "contour_index_note": "indices into contour_fan.json points, clockwise; range wraps past the end if first>last",
+   "tip_point": {
+    "u": 667.72,
+    "v": 200.9,
+    "contour_index": 485,
+    "distance_from_hub_centre_px": 313.66,
+    "hub_centre_used": [
+     395.18,
+     356.18
+    ]
+   },
+   "junction_first": {
+    "u": 468.21,
+    "v": 260.53,
+    "contour_index": 238
+   },
+   "junction_last": {
+    "u": 534.87,
+    "v": 354.96,
+    "contour_index": 719
+   },
+   "axis_dir": [
+    0.8411,
+    -0.5408
+   ],
+   "length_junction_mid_to_tip_px": 197.56,
+   "max_width_perp_axis_px": 159.02,
+   "junction_first_note": "UPPER edge (counter-clockwise side, HIGH) emerges from behind the hub far silhouette",
+   "junction_last_note": "free LOWER-ROOT CORNER of the blade at (534.9,355.0): NOT a junction with the hub. A dark wedge (saw kerf / cut faces, 8 px wide at its open end, apex near (521,318)) separates this corner from the hub outline; contour indices 719-736 run around the bottom of that wedge. Lower edge within ~50 px of the corner carries black burr/ink specks.",
+   "higher_edge": "upper (counter-clockwise) edge",
+   "higher_edge_evidence": "symmetry; lower-right part of the blade is darker (turning down)",
+   "higher_edge_confidence": 0.6,
+   "root_attachment": "hidden behind the hub; lower (clockwise, low) end of the root is saw-damaged / cut free - see stub.json",
+   "damaged": true,
+   "highlight_lines": [
+    {
+     "polyline": [
+      [
+       507.5,
+       262.3
+      ],
+      [
+       514.0,
+       254.0
+      ],
+      [
+       520.9,
+       246.5
+      ],
+      [
+       528.4,
+       239.9
+      ],
+      [
+       536.2,
+       233.8
+      ]
+     ],
+     "mean_prominence_Lstar": 6.3,
+     "chord_fraction_from_first_junction_side": 0.29
+    },
+    {
+     "polyline": [
+      [
+       568.0,
+       265.0
+      ],
+      [
+       576.6,
+       260.1
+      ],
+      [
+       584.9,
+       254.7
+      ],
+      [
+       593.5,
+       249.8
+      ],
+      [
+       602.6,
+       245.7
+      ],
+      [
+       610.9,
+       240.4
+      ],
+      [
+       620.6,
+       237.2
+      ],
+      [
+       628.6,
+       231.4
+      ],
+      [
+       636.9,
+       226.1
+      ],
+      [
+       644.7,
+       219.9
+      ]
+     ],
+     "mean_prominence_Lstar": 4.0,
+     "chord_fraction_from_first_junction_side": 0.55
+    }
+   ],
+   "highlight_note": "brightness ridges (max of L* along sections perpendicular to the blade axis, sigma 2 px): specular/shading features, NOT creases; position depends on lighting. Low confidence (0.3)."
+  },
+  {
+   "index": 2,
+   "position": "3:30 o'clock (removed)",
+   "removed": true,
+   "note": "sawn off at the root; see stub.json"
+  },
+  {
+   "index": 3,
+   "position": "5:30 o'clock (removed)",
+   "removed": true,
+   "note": "sawn off at the root; see stub.json"
+  },
+  {
+   "index": 4,
+   "position": "7:30 o'clock (lower left)",
+   "removed": false,
+   "contour_index_range": [
+    1059,
+    1588
+   ],
+   "contour_index_note": "indices into contour_fan.json points, clockwise; range wraps past the end if first>last",
+   "tip_point": {
+    "u": 165.16,
+    "v": 614.45,
+    "contour_index": 1338,
+    "distance_from_hub_centre_px": 345.85,
+    "hub_centre_used": [
+     395.18,
+     356.18
+    ]
+   },
+   "junction_first": {
+    "u": 364.31,
+    "v": 499.34,
+    "contour_index": 1059
+   },
+   "junction_last": {
+    "u": 310.26,
+    "v": 468.74,
+    "contour_index": 1588
+   },
+   "axis_dir": [
+    -0.7971,
+    0.6039
+   ],
+   "length_junction_mid_to_tip_px": 215.95,
+   "max_width_perp_axis_px": 129.79,
+   "junction_first_note": "LOWER-RIGHT edge (counter-clockwise side, HIGH edge) meets the hub near its bottom outline at (364.3,499.3); this edge casts a 10-15 px wide shadow on the bench to its lower right, i.e. it is raised above the bench",
+   "junction_last_note": "UPPER-LEFT edge (clockwise side, LOW edge) crosses the hub left silhouette at (310.3,468.7) at the very bottom of the wall",
+   "higher_edge": "lower-right (counter-clockwise) edge",
+   "higher_edge_evidence": "visible root line on the near wall rises from the wall bottom at the left (8:30) to mid/upper wall at the right (6:00); cast shadow under the lower-right edge",
+   "higher_edge_confidence": 0.8,
+   "root_attachment": {
+    "visible_root_line": [
+     [
+      309,
+      469
+     ],
+     [
+      320,
+      478
+     ],
+     [
+      335,
+      485
+     ],
+     [
+      350,
+      489
+     ],
+     [
+      368,
+      488.5
+     ]
+    ],
+    "upper_end_on_wall": [
+     368,
+     488.5
+    ],
+    "lower_end_on_wall": [
+     309,
+     469
+    ],
+    "note": "junction of the blade top surface with the near hub wall, read manually from an 8x zoom (+-1.5 px); the wall top (shoulder) is at v~478 and the rim at v~501 at u=368, so the high end is at roughly 40-50% of wall height below the shoulder; a dirt band lies on the blade along the root"
+   },
+   "highlight_lines": [
+    {
+     "polyline": [
+      [
+       246.5,
+       596.7
+      ],
+      [
+       239.7,
+       605.6
+      ],
+      [
+       233.3,
+       614.9
+      ]
+     ],
+     "mean_prominence_Lstar": 2.9,
+     "chord_fraction_from_first_junction_side": 0.28
+    }
+   ],
+   "highlight_note": "brightness ridges (max of L* along sections perpendicular to the blade axis, sigma 2 px): specular/shading features, NOT creases; position depends on lighting. Low confidence (0.3)."
+  },
+  {
+   "index": 5,
+   "position": "9:30 o'clock (left)",
+   "removed": false,
+   "contour_index_range": [
+    1652,
+    2127
+   ],
+   "contour_index_note": "indices into contour_fan.json points, clockwise; range wraps past the end if first>last",
+   "tip_point": {
+    "u": 84.51,
+    "v": 369.72,
+    "contour_index": 1871,
+    "distance_from_hub_centre_px": 310.96,
+    "hub_centre_used": [
+     395.18,
+     356.18
+    ]
+   },
+   "junction_first": {
+    "u": 279.82,
+    "v": 413.76,
+    "contour_index": 1652
+   },
+   "junction_last": {
+    "u": 272.88,
+    "v": 343.41,
+    "contour_index": 2127
+   },
+   "axis_dir": [
+    -0.9989,
+    -0.0462
+   ],
+   "length_junction_mid_to_tip_px": 192.04,
+   "max_width_perp_axis_px": 125.15,
+   "junction_first_note": "LOWER edge (counter-clockwise side, HIGH edge) meets the hub left silhouette at (279.8,413.8) = top of the side wall; this edge casts a wide (up to 40 px) shadow on the bench below it",
+   "junction_last_note": "UPPER edge (clockwise side, LOW edge) meets the hub far silhouette at (272.9,343.4)",
+   "higher_edge": "lower (counter-clockwise) edge",
+   "higher_edge_evidence": "wide cast shadow below the lower edge; junction at the top of the wall silhouette",
+   "higher_edge_confidence": 0.75,
+   "root_attachment": "on the far-left wall, hidden behind the hub top",
+   "highlight_lines": [
+    {
+     "polyline": [
+      [
+       218.6,
+       380.9
+      ],
+      [
+       209.0,
+       381.0
+      ],
+      [
+       199.3,
+       382.0
+      ]
+     ],
+     "mean_prominence_Lstar": 2.9,
+     "chord_fraction_from_first_junction_side": 0.34
+    }
+   ],
+   "highlight_note": "brightness ridges (max of L* along sections perpendicular to the blade axis, sigma 2 px): specular/shading features, NOT creases; position depends on lighting. Low confidence (0.3)."
+  }
+ ]
+}

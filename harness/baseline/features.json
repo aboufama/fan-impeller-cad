@@ -1,0 +1,14 @@
+{
+ "circles": [
+  {
+   "name": "recess_top_edge",
+   "r": 26.5,
+   "z": 0.0
+  },
+  {
+   "name": "boss_top_edge",
+   "r": 12.1,
+   "z": 1.2
+  }
+ ]
+}

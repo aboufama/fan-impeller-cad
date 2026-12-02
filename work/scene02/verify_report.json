@@ -1,0 +1,230 @@
+{
+ "photo": "02",
+ "verifier": "adversarial verification pass, independent methods (scripts verify_*.py in this directory, crops in verify_tiles/)",
+ "checks": [
+  {
+   "item": "mask_fan / contour_fan: visual audit of the whole boundary",
+   "verdict": "ok",
+   "before": "contour_fan.json (2445 pts, 1 px spacing), mask_fan.png 138253 px",
+   "after": "contour unchanged",
+   "evidence": "26 tiles at 6x covering the complete contour (verify_tiles/orig_00..25.png), 6 contrast-stretched zooms at 7-12x of the difficult zones (z_wedge, z_rwall, z_sliver, z_rim, z_j4, z_lwall) and 8 junction zooms at 12x (j_0..3). The contour sits on the plastic/bench edge everywhere; cast shadows (below blade 5, right of blade 4, under the hub) are excluded; shaded grey plastic (left and near hub wall, bright edge lips of blades 0 and 4) is included; no holes, 1 component, polygon valid. Colour test 2-3 px inside/outside every contour point: no brown-inside or white-outside runs; dark-inside runs only in the ignore zone and on the shaded near wall above the bottom rim."
+  },
+  {
+   "item": "mask boundary bias vs independent sub-pixel edge",
+   "verdict": "ok",
+   "before": "n/a",
+   "after": "signed offset of the gradient maximum along the outward normal relative to the contour (negative = edge inside contour): blue channel sigma 0.6 px: mean -0.015, std 0.130 (MAD-sd 0.075), n=2033 of 2445 (contrast>40, outside mask_ignore); gray: -0.028/0.129; sigma 1.0 px: -0.03..-0.06/0.16-0.17; half-level crossing: -0.07..-0.18; gradient in LINEAR light: -0.12..-0.16/0.21-0.24. Direction regression off = sx*nx+sy*ny+c gives |sx|,|sy| < 0.03 px: no half-pixel convention error. Edge blur sigma ~0.5 px.",
+   "evidence": "verify_edge.py, verify_mask_checks.py"
+  },
+  {
+   "item": "mask_fan.png rasterisation rule",
+   "verdict": "fixed",
+   "before": "author raster = 8x supersampled cv2.fillPoly + >=50 % coverage: 114 boundary pixels more than the polygon (mean outward bias 0.05 px) although the note says \"pixel centre inside polygon\"",
+   "after": "mask_fan.png = exact pixel-centre-inside-polygon raster of contour_fan.json (138139 px, 114 removed, 0 added); original kept as mask_fan.png.orig",
+   "evidence": "verify_mask_checks.py, verify_apply.py"
+  },
+  {
+   "item": "mask_fan: dark wedge beside the blade-1 root (u 521-536, v 318-360)",
+   "verdict": "unresolved",
+   "before": "included in mask_fan as \"cut plastic faces in shadow\", covered by mask_ignore",
+   "after": "unchanged (kept inside the mask so that contour indices used by blades.json stay valid); documented",
+   "evidence": "In photo 05 the same gap shows bench-coloured background and the verifier outline model puts the wedge entirely outside the hub: it is a real gap (saw kerf), about 150 px2, not plastic. Harmless only if consumers apply mask_ignore."
+  },
+  {
+   "item": "mask_ignore",
+   "verdict": "ok",
+   "before": "2 polygons (blade-3 sliver; blade-2 scar + blade-1 root corner) + 3 px discs at low-contrast points, 8174 px, covers contour indices 658-1025 and the blade-4/hub junction speck",
+   "after": "unchanged",
+   "evidence": "verify_tiles/ign_lr.png: band >= 8 px outside the contour along the right wall and sliver, which is enough to hide the 0-3 px difference between the cut hub and the intact outline model; covers the wedge and the ragged first 50 px of the blade-1 lower edge. The faint trapezoid on the near wall beside the blade-4 root is on the wall (also visible in photo 05) and correctly not ignored."
+  },
+  {
+   "item": "hub ellipse recess_floor_edge",
+   "verdict": "ok",
+   "before": "cx 395.773 cy 358.461 a 84.194 b 75.031 th -18.819",
+   "after": "unchanged; independent: 395.74 358.38 84.11 74.91 -18.82 (648 pts, 350 deg, rms 0.18); max separation 0.21 px",
+   "evidence": "verify_ell_run.py (gradient extrema along 720 rays, Taubin + soft-L1 geometric fit)"
+  },
+  {
+   "item": "hub ellipse boss_base",
+   "verdict": "ok",
+   "before": "395.348 357.737 48.088 43.107 -18.236",
+   "after": "unchanged; independent: 395.34 357.73 48.13 43.14 -18.34 (715 pts, rms 0.21); max separation 0.05 px",
+   "evidence": "verify_ell_run.py"
+  },
+  {
+   "item": "hub ellipse recess_top_edge",
+   "verdict": "ok",
+   "before": "395.178 356.175 90.863 81.212 -18.527 (constrained, far 185 deg)",
+   "after": "unchanged, verify block added. Far arc: separation <= 0.27 px. Near side has no edge; a highlight ridge 0.5-1.5 px outside the extrapolated ellipse suggests the near side is good to -0.5/+1.5 px. Joint perspective model: 395.14 355.94 90.82 80.92 -18.28.",
+   "evidence": "verify_ell_run.py, verify_prof.py, verify_tiles/recessNear_ov.png"
+  },
+  {
+   "item": "hub ellipse boss_top_edge",
+   "verdict": "unresolved",
+   "before": "393.642 351.143 40.35 36.065 -18.527 (constrained, near/side 225 deg)",
+   "after": "unchanged, verify block added. Near/side arc agrees to +-0.2 px; a weak far-side edge lies 0.4-1.6 px inside it (free fit over 290 deg: 393.75 351.79 40.39 35.30 -17.95, b/a 0.874, not consistent with the common 0.893; joint perspective model: 393.56 351.43 40.28 35.84). Discrepancy <= 0.7 px in cy/b: boss-top height 1.8-2.1 mm.",
+   "evidence": "verify_tiles/boss_ov.png, bossfar.png, verify_bossfar.py"
+  },
+  {
+   "item": "hub ellipse wall_silhouette_far",
+   "verdict": "ok",
+   "before": "397.004 361.419 128.097 114.492 -18.527",
+   "after": "unchanged; residual of the two far contour arcs 0.07 / 0.11 px rms; reproduced by the outline model (rounded shoulder, residual means +-0.03 px)",
+   "evidence": "verify_sil_run.py"
+  },
+  {
+   "item": "hub ellipse wall_bottom_rim",
+   "verdict": "fixed",
+   "before": "408.788 401.101 114.881 102.68 -18.527 (confidence 0.4)",
+   "after": "406.566 394.844 120.746 108.944 -18.009 (confidence 0.5); original kept in fit_author_orig; f-dependence given",
+   "evidence": "The author ellipse fitted the visible bottom arc but was 5 % too small for a rim of the hub radius (it used the lower-right arc in the scar zone): up to 13 px from the physically consistent rim on the hidden side, 2-3 px at the left wall foot, and its centre implied a wall height of 29.8 mm. Outline model (cylinder + rounded shoulder + rim; verify_sil_run.py) fitted to far arcs + left wall + bottom arc: Ro/r_recess_top = 1.4255, shoulder radius 0.126, wall height 0.947 units (rms 0.37 px), wall height / hub radius 0.664 vs 0.662 in photo 01. verify_tiles/sil_bottom.png, verify_overlay_hub_final_4x.png"
+  },
+  {
+   "item": "hub ellipses: physical consistency",
+   "verdict": "ok",
+   "before": "n/a",
+   "after": "major-axis directions -18.0..-18.8 deg, b/a 0.891-0.902 (free/joint fits), centres collinear along the minor axis within 0.35 px (new rim ellipse: 0.6 px)",
+   "evidence": "joint perspective fit of 4 coaxial circles (verify_pose_run.py): rms 0.24 px, tilt 28.6 deg (author 28.55), axis vanishing point (553,908) (author (553.4,907.5)), radii and heights within 1 % / 0.1 mm of scale.json"
+  },
+  {
+   "item": "feature names and step directions",
+   "verdict": "ok",
+   "before": "annular face -> DOWN into recess -> floor -> UP conical boss, top above the annular face",
+   "after": "confirmed",
+   "evidence": "The far step wall is visible and shaded, the near one is reduced to a crevice line (a raised plateau would show the opposite); floor centre displaced toward projected -Z (z = -0.064 units = -1.8 mm); boss cone wall visible and shaded on the near side, top centre displaced 4.6-5.3 px toward +Z (+1.8..2.1 mm). verify_tiles/hub_clahe.png, polar_ov.png"
+  },
+  {
+   "item": "bore shape and ellipse",
+   "verdict": "ok",
+   "before": "393.555 351.111 9.963 8.905, D-shaped (flat toward camera), confidence 0.5",
+   "after": "ellipse unchanged, confidence 0.6, verify block added. Round arc refit: half-level 393.53 351.06 a 10.09; gradient max 393.47 350.46 a 10.09. Chord 0.43-0.53 b below the centre.",
+   "evidence": "D-flat is real: in photo 01 the flat is on the screen-left side and keeps its azimuth relative to the handwriting (about 100-110 deg clockwise seen from +Z). Its depth is inconsistent between photos (0.43-0.53 R here and in 05, 0.76 R in 01). verify_tiles/bore_ov.png"
+  },
+  {
+   "item": "side wall tangent lines / focal-length hint",
+   "verdict": "fixed",
+   "before": "f = 1.0 H, plausible 0.9-1.15 from the convergence of both wall lines",
+   "after": "best value kept at 1.0, plausible range widened to 0.8-1.4; left_verify line and verify_note added to hub.json",
+   "evidence": "Left line re-fitted: angle -118.43 deg vs -119.05 (lines < 0.4 px apart). The right line is in the blade-2 scar zone and lies 0..2.5 px inside the intact outline; with the left wall only, a straight cylinder gives left-wall residual std 0.90/0.66/0.46/0.31/0.23/0.23/0.36 px at f = 0.7/0.8/0.9/1.0/1.1/1.2/1.4 H, and with free draft every f fits (rms 0.36-0.40)."
+  },
+  {
+   "item": "strips: labels, contours, long edges",
+   "verdict": "ok",
+   "before": "7 strips labelled 1 (tip cap) .. 7 (root piece)",
+   "after": "unchanged",
+   "evidence": "Handwritten numerals 1-7 read on the 4x overlay; label image vs contour raster differ by 17-41 boundary px per strip; outer boundary points on the gradient maximum (mean -0.10..+0.18, std <= 0.66 px); stored cut-centreline lengths reproduced to 0.1 px (root cut of strip 7: 147.35 vs 148.37 stored). Strip 6 is 18 % wider than strips 2-5 (41.0 vs 34.1 px pitch): real."
+  },
+  {
+   "item": "loose blade mask / contour",
+   "verdict": "ok",
+   "before": "770 pts, mask 40930 px",
+   "after": "unchanged",
+   "evidence": "gradient-maximum offset mean -0.03, std 0.24 px on all 770 points; mask vs polygon raster 37 px; 4 tiles at 6x (tip, right side, both root corners) checked; root corners and tip markers on the corners. Rectified outline reproduced with own back-projection to 0.1 mm rms, no reflection."
+  },
+  {
+   "item": "stub polylines and blade-1 statement",
+   "verdict": "ok",
+   "before": "blade 3: sliver polylines; blade 2: no stub resolved; blade 1: lower root corner cut free",
+   "after": "verify notes added to stub.json",
+   "evidence": "verify_tiles/stub3.png: ribbon edges, centreline, squared upper end, rim crossing and free tip all within ~1 px. Blade 2: right silhouette 0..2.5 px inside the intact outline model (no protruding stub). Blade 1: gap confirmed in photo 05 (bench visible through it)."
+  },
+  {
+   "item": "scale: bench plane height",
+   "verdict": "fixed",
+   "before": "bench plane at the free bottom-rim circle fit: 27.06 / 29.75 / 30.97 mm below the top face for f = 0.7 / 1.0 / 1.4 H; mm_per_unit 28.656 / 27.795 / 27.044",
+   "after": "bench plane at the outline-model rim: 27.09 / 26.64 / 25.90 mm; mm_per_unit 28.656 / 28.135 / 27.378; scale.json, loose_blade_outline_mm.json and strips_outline_mm.json regenerated with the author pipeline (scale2.py patched, original kept as scale2.py.orig)",
+   "evidence": "verify_tiles/sil_bottom.png: the rim predicted for the author bench height (magenta) runs 3 px below the visible rim. Unpatched pipeline reproduced the original files bit-for-bit before the patch."
+  },
+  {
+   "item": "scale: hub outer diameter",
+   "verdict": "fixed",
+   "before": "78.72 mm at f = 1.0 H (81.63 / 76.32 at 0.7 / 1.4 H) = diameter of the far-silhouette circle, which sits on the shoulder roundover",
+   "after": "80.21 mm at f = 1.0 H (82.41 / 77.39) = cylinder-wall diameter; far-silhouette circle kept as far_silhouette_circle_diameter_mm (79.69). Independent re-derivation: 80.91 mm (83.16 / 78.12).",
+   "evidence": "own implementation (verify_scale.py): pose from 4 coaxial circles, outline model for Ro and wall height, cut centrelines back-projected to a plane 3 mm above the bench, regression slope of 6 cut positions = 10 mm. Of the +2.8 % against the old value, +0.7 % is the definition, +1.0 % the bench height and +0.9 % pitch-sampling noise. Sensitivities: -0.24 mm per mm of bench height; +-0.7 mm for strip height 0-6 mm; -6 % from f = 0.7 to 1.4 H. Photo 01 (steel rule): 78.5 +-2.5 mm."
+  },
+  {
+   "item": "rectified outlines",
+   "verdict": "ok",
+   "before": "loose_blade_outline_mm.json, strips_outline_mm.json",
+   "after": "regenerated with the new bench height (dimensions +0.2 % at f = 1.0 H)",
+   "evidence": "own back-projection matches the files to 0.07-0.11 mm rms after a rigid rotation, determinant +1"
+  },
+  {
+   "item": "blade count, indexing, tips, junctions, root line",
+   "verdict": "ok",
+   "before": "6 positions; present 0 (11:30), 1 (1:30), 4 (7:30), 5 (9:30); removed 2, 3",
+   "after": "unchanged",
+   "evidence": "Indexing clockwise from the tip nearest the image top is right. Tip points recomputed as farthest contour point from the hub centre: identical indices (2419, 485, 1338, 1871). All 8 junction points sit on the contour corners at 12x (corner rounding <= 1.5 px at blade 0 left). Blade-4 root line within ~1.5 px of the wall/blade boundary (verify_tiles/b4root.png). No creases exist on the blades: highlight_lines are shading ridges, as the author states."
+  },
+  {
+   "item": "handwriting",
+   "verdict": "ok",
+   "before": "candidates 11.0 / 11.6 mm",
+   "after": "with the corrected scale: floor ring width (boss base to recess floor edge) 11.2 mm, annular rim width 12.0 mm",
+   "evidence": "scale.json handwriting_11mm; 1.1 mm would fit the blade thickness, not measurable here"
+  }
+ ],
+ "mask_bias_px": {
+  "mean": -0.03,
+  "std": 0.13,
+  "definition": "offset of an independent gradient-maximum edge estimate (blue and gray channels, Gaussian 0.6 px along the normal) relative to contour_fan.json, positive outward; 2033 points outside mask_ignore with step contrast > 40 grey levels",
+  "range_over_methods": {
+   "gamma_domain_mean": [
+    -0.06,
+    -0.015
+   ],
+   "linear_light_mean": [
+    -0.16,
+    -0.12
+   ],
+   "std": [
+    0.13,
+    0.24
+   ]
+  },
+  "mask_png_vs_contour_px": 0.0
+ },
+ "files_changed": {
+  "replaced": [
+   "mask_fan.png",
+   "hub.json",
+   "scale.json",
+   "loose_blade_outline_mm.json",
+   "strips_outline_mm.json",
+   "stub.json",
+   "scene.json",
+   "scale2.py"
+  ],
+  "originals": "<name>.orig",
+  "unchanged": [
+   "contour_fan.json",
+   "mask_ignore.png",
+   "ignore_polys.json",
+   "blades.json",
+   "strips.json",
+   "strips_label.png",
+   "loose_blade.json",
+   "mask_loose_blade.png",
+   "hub_edges.npz"
+  ],
+  "added": [
+   "verify_report.json",
+   "verify_overlay_hub_final_4x.png",
+   "verify_*.py",
+   "verify_*.pkl / .npy / .npz",
+   "verify_tiles/"
+  ]
+ },
+ "remaining_risks": [
+  "Absolute scale rests on \"10 mm per strip pitch\" (gap between laid-out strips = kerf; strip 6 is 12-18 % wider than the rest): +-2.5 % (1 sigma). Hub OD here 80.2-80.9 mm against 78.5 +-2.5 mm from the rule in photo 01.",
+  "Focal length is not determined by this photo (0.8-1.4 x image height); hub dimensions change by -6 % from 0.7 to 1.4 H.",
+  "The bench plane assumes the hub stands on its open rim; if the fan rests on blade edges the bench is lower and mm values drop by 0.3 % per mm.",
+  "The hub silhouette between contour indices ~740 and ~1000 (right wall, blade-3 sliver) belongs to a hub that was sawn: it is 0-3 px INSIDE the intact outline. mask_ignore must be applied.",
+  "The wedge beside the blade-1 root is a gap but is inside mask_fan (covered by mask_ignore). Blade 1 is cut free at its lower root corner and may be displaced.",
+  "boss_top_edge far side (0.4-1.6 px) and recess_top_edge near side (-0.5/+1.5 px) are not directly measurable; heights derived from their centres carry +-0.3 mm.",
+  "D-flat of the bore: real, but its depth differs between photos (0.43-0.53 R here, 0.76 R in photo 01).",
+  "Edge definition: the contour is the gradient maximum of the gamma-encoded image; in linear light the edge is 0.10-0.15 px further in.",
+  "final_scale.py now reproduces the corrected numbers, but re-running final_scale.py / final_scene.py would drop the verifier notes and the verification block; final_hub.py would restore the old wall_bottom_rim ellipse.",
+  "The trapezoid outline on the near wall right of the blade-4 root (u 366-392, v 488-503) is a physical mark on the wall of unknown nature (visible in photos 02 and 05)."
+ ]
+}

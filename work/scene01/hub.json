@@ -1,0 +1,562 @@
+{
+ "photo": "01",
+ "conventions": "ellipse: a>=b semi-axes px, theta_deg = major-axis direction from +u toward +v in (-90,90]; full-resolution pixels",
+ "features": [
+  {
+   "name": "wall_silhouette_far",
+   "description": "Occluding outline of the hub outer body (rounded shoulder + top of the wall) on the far side and both flanks, traced as the strongest luminance edge against blades 5/0/1 and the two bench gaps (ellipse parameter range 185..355 deg). It is the envelope of the shoulder torus and the wall, NOT the projection of a single circle; a free ellipse nevertheless fits to 0.63 px rms. VERIFIED: an independent polar/dynamic-programming trace (331 points) lies on this ellipse to 0.62 px rms (mean +0.03 px).",
+   "cx": 482.86,
+   "cy": 591.68,
+   "a": 132.41,
+   "b": 115.93,
+   "theta_deg": 0.89,
+   "axis_ratio": 0.876,
+   "n_points": 153,
+   "rms_px": 0.63,
+   "arc_coverage_deg": 175.0,
+   "confidence": 0.8,
+   "is_sharp_edge": false,
+   "source": "free ellipse fit"
+  },
+  {
+   "name": "wall_bottom_rim",
+   "description": "Lower edge of the hub outer wall on the near side. Only two short arcs are visible as fan silhouette (contour indices 317..342 between blades 3 and 4, and 3209..3242 between blades 2 and 3), too short for a free ellipse fit: the ellipse given is the projection of the bottom-rim circle of the best 3D hub model (f=1123 px, axis free); rms is the distance of the 60 contour points to it. The fixed-axis (axis = bench normal) model gives cx=478.62 cy=634.74 a=125.92 b=111.03 theta=3.91. Left of the kink at (418.4,728.1) the visible lower wall edge (contour 348..376) deviates outward/below this ellipse (blade-4 root pad / fillet, see marks). VERIFIER: an independent model (corrected recess features) projects the bottom rim to cx=485.52 cy=632.02 a=127.23 b=113.85 theta=-5.26 (rms 1.04 px to the same 60 points); the difference between the two ellipses shows the real uncertainty of this extrapolated feature.",
+   "cx": 486.2,
+   "cy": 630.41,
+   "a": 127.44,
+   "b": 115.44,
+   "theta_deg": -6.63,
+   "axis_ratio": 0.906,
+   "n_points": 60,
+   "rms_px": 0.98,
+   "arc_coverage_deg": 35.0,
+   "confidence": 0.5,
+   "is_sharp_edge": true,
+   "source": "projection of fitted 3D model (not a free 2D fit)",
+   "also_on_rim_points": [
+    [
+     356.34,
+     651.81
+    ],
+    [
+     573.53,
+     716.23
+    ],
+    [
+     445.14,
+     742.69
+    ]
+   ]
+  },
+  {
+   "name": "shoulder_inner",
+   "description": "Soft feature: where the rounded outer shoulder begins to shade (far side: darkening; near side: brightening toward the specular highlight). Points = first place, going outward from the flat annular face, where smoothed L departs by >3 grey levels from the face plateau; ellipse fitted with the axis ratio and orientation of recess_top_edge fixed. This is an UPPER bound for the outer radius of the flat annular face (the geometric tangent line of the fillet lies further in, a~112-120 px). Handwriting sector (48..102 deg) excluded.",
+   "cx": 479.19,
+   "cy": 590.37,
+   "a": 126.81,
+   "b": 112.29,
+   "theta_deg": -4.37,
+   "axis_ratio": 0.885,
+   "n_points": 109,
+   "rms_px": 1.7,
+   "arc_coverage_deg": 240.0,
+   "confidence": 0.25,
+   "is_sharp_edge": false,
+   "source": "shape-constrained fit (ratio 0.8855, theta -4.37; re-fitted by verifier to the original points)"
+  },
+  {
+   "name": "shoulder_highlight_near",
+   "description": "Extra: thin bright specular ridge running along the rounded shoulder on the near side (15..165 deg). A highlight, not a geometric edge; it lies on the shoulder fillet between the flat face and the wall. Shape constrained to recess_top_edge.",
+   "cx": 481.24,
+   "cy": 594.01,
+   "a": 125.84,
+   "b": 111.43,
+   "theta_deg": -4.37,
+   "axis_ratio": 0.885,
+   "n_points": 87,
+   "rms_px": 0.47,
+   "arc_coverage_deg": 105.0,
+   "confidence": 0.3,
+   "is_sharp_edge": false,
+   "source": "shape-constrained fit (ratio 0.8855, theta -4.37; re-fitted by verifier to the original points)"
+  },
+  {
+   "name": "recess_top_edge",
+   "description": "CORRECTED BY VERIFIER. Inner edge of the flat annular top face = top of the recess wall = OUTER boundary of the grey wall band (gradient maximum, brighter outside), traced over 150..390 deg (far side and both lateral extremes) in the image straightened along the floor-edge ellipse. The band is 7-8 px wide on the far side, still ~5 px wide at BOTH lateral extremes (a vertical wall would have zero width there) and shrinks to ~2 px on the near side (not resolved there; a bright ridge 1.5-3 px outside the dark line marks it). Hence the recess wall is SLOPED (cone or large fillet): top-edge radius exceeds floor-edge radius by ~5.2 px (~1.4 mm), floor ~1.9 mm below the annular face. Free 5-parameter fit of the same points: cx=480.40 cy=588.93 a=95.35 b=82.40 theta=-6.94 (b poorly constrained without near-side data). Soft edge: +-1 px (b, cy), +-0.5 px (a).",
+   "cx": 480.69,
+   "cy": 589.86,
+   "a": 95.04,
+   "b": 83.78,
+   "theta_deg": -5.22,
+   "axis_ratio": 0.882,
+   "n_points": 447,
+   "rms_px": 0.66,
+   "arc_coverage_deg": 240.0,
+   "confidence": 0.6,
+   "is_sharp_edge": true,
+   "source": "shape-constrained fit (ratio, theta from recess_floor_edge)"
+  },
+  {
+   "name": "recess_floor_edge",
+   "description": "CORRECTED BY VERIFIER. Bottom corner of the recess wall = outer edge of the recessed floor = the thin dark line that is visible ALL ROUND (354 deg): one single ellipse fits it to 0.26 px rms with no near/far offset (-0.03/+0.04 px). (Originally only its far half was assigned to this feature and its near half was taken for recess_top_edge.) Sharp, high-contrast: the best-defined hub circle after boss_top_edge.",
+   "cx": 480.52,
+   "cy": 592.45,
+   "a": 89.82,
+   "b": 79.19,
+   "theta_deg": -5.22,
+   "axis_ratio": 0.882,
+   "n_points": 704,
+   "rms_px": 0.26,
+   "arc_coverage_deg": 354.0,
+   "confidence": 0.9,
+   "is_sharp_edge": true,
+   "source": "free ellipse fit (verifier: one dynamic-programming trace of the dark line over the full circle)"
+  },
+  {
+   "name": "boss_base",
+   "description": "Where the central boss rises (UP, toward the camera) from the recessed floor: outer boundary of the dark, shaded band that surrounds the boss top; traced on the near half only (0..180 deg, brighter floor outside), shape constrained. The band is ~9 px wide even at the left/right extremes, so the boss flank is conical or carries a large fillet/chamfer (base radius exceeds top radius by ~2.5 mm), not a vertical cylinder. Soft edge: +-1.5 px. RE-FITTED BY VERIFIER with the corrected common ellipse shape (the original used ratio 0.910/theta -9.45 of the mis-merged recess ellipse).",
+   "cx": 477.84,
+   "cy": 592.03,
+   "a": 51.92,
+   "b": 45.97,
+   "theta_deg": -4.37,
+   "axis_ratio": 0.885,
+   "n_points": 361,
+   "rms_px": 0.73,
+   "arc_coverage_deg": 175.0,
+   "confidence": 0.4,
+   "is_sharp_edge": false,
+   "source": "shape-constrained fit (ratio 0.8855, theta -4.37 = mean of recess_floor_edge and boss_top_edge)"
+  },
+  {
+   "name": "boss_top_edge",
+   "description": "Outer edge of the top face of the central boss (bright rim on the near side, darker flank outside); traced all round as a gradient maximum (brighter inside). Its centre lies 11.2 px up-screen of the recess floor centre and 3.6 px up-screen of the annular-face centre: the boss top stands ~1 mm PROUD of the annular top face. No separate chamfer or inner step resolved on the boss top; faint irregular blotches on the top face are surface marks.",
+   "cx": 479.91,
+   "cy": 585.33,
+   "a": 42.45,
+   "b": 37.79,
+   "theta_deg": -3.98,
+   "axis_ratio": 0.89,
+   "n_points": 321,
+   "rms_px": 0.36,
+   "arc_coverage_deg": 335.0,
+   "confidence": 0.85,
+   "is_sharp_edge": true,
+   "source": "free ellipse fit"
+  },
+  {
+   "name": "bore",
+   "description": "CORRECTED BY VERIFIER. Shaft hole at the top of the boss: D-shaped (confirmed on a contrast-stretched 20x crop; no circular rim is visible left of the flat). Ellipse = rim circle fitted with the common hub-ellipse shape to the round part (right side, top and bottom) of the half-level contour (level midway between hole interior 119 and boss top 228); the original near-circular fit (a=8.73,b=8.34,theta=-21.7) did not reach the top and bottom of the hole. The flat is on the screen-left side, nearly vertical on screen (direction (0.21,0.98)), and cuts up to 4.84 px inside the ellipse. Interior neutral dark grey: one cannot see through to the bench. Rim slightly bevelled/blurred: +-0.5 px.",
+   "cx": 479.71,
+   "cy": 585.12,
+   "a": 10.17,
+   "b": 9.01,
+   "theta_deg": -4.37,
+   "axis_ratio": 0.885,
+   "n_points": 108,
+   "rms_px": 0.25,
+   "arc_coverage_deg": 200.0,
+   "confidence": 0.6,
+   "is_sharp_edge": true,
+   "source": "shape-constrained fit (common ratio/theta) to the round part of the half-level contour",
+   "shape": "D-shaped (one flat, on the screen-left side)",
+   "see_through": false,
+   "flat_depth_inside_ellipse_px": 4.84,
+   "flat_points": [
+    [
+     473.03,
+     579.19
+    ],
+    [
+     473.42,
+     580.31
+    ],
+    [
+     473.54,
+     581.69
+    ],
+    [
+     473.76,
+     582.94
+    ],
+    [
+     474.02,
+     584.19
+    ],
+    [
+     474.26,
+     585.44
+    ],
+    [
+     474.58,
+     586.56
+    ],
+    [
+     474.72,
+     587.94
+    ],
+    [
+     474.97,
+     589.19
+    ],
+    [
+     475.23,
+     590.44
+    ],
+    [
+     475.62,
+     591.56
+    ],
+    [
+     476.19,
+     592.44
+    ]
+   ]
+  }
+ ],
+ "omitted": {
+  "wall_bottom_lip": "no flange or lip visible at the bottom of the wall in this photo",
+  "floor_line": "CORRECTED BY VERIFIER: the thin dark circular line seen all round is ONE circle (single-ellipse fit 0.26 px rms over 354 deg) = recess_floor_edge (bottom corner of a sloped recess wall). The recess top edge is the outer boundary of the grey band outside it (resolved on the far side and at both lateral extremes)."
+ },
+ "step_directions": {
+  "recess": "DOWN toward the centre via a SLOPED wall (cone/large fillet, ~1.4 mm radial run): floor ~1.9 mm (1.6-2.3) below the annular top face; wall band exposed on the far side (7-8 px), ~5 px at the lateral extremes, ~2 px on the near side; floor-edge centre shifted down-screen",
+  "boss": "UP from the recess floor (~3.0 mm), top ~1.2 mm (0.75-1.5) above the annular face; shaded conical flank visible on the near side"
+ },
+ "model_projected_ellipses": {
+  "note": "REPLACED BY VERIFIER: projections of the circles of the verifier's coaxial hub model (pinhole f=1123 px, principal point at image centre, hub axis free (tilt 4.6 deg from the rule-plane normal), bottom rim on the bench; rms 0.69 px against the re-traced edges; see verify_scale_grid.json); for cross-checking only. projected_fan_origin_px = projection of the fan-frame origin (axis point in the top-face plane); it is NOT the centre of the recess_top_edge ellipse (perspective shifts ellipse centres down-screen by ~f R^2 sin cos / Z^2).",
+  "ellipses": {
+   "recess_top_edge": {
+    "cx": 480.22,
+    "cy": 589.82,
+    "a": 95.11,
+    "b": 83.94,
+    "theta_deg": -4.93,
+    "radius_mm": 27.83,
+    "z_mm": 0.0
+   },
+   "recess_floor_edge": {
+    "cx": 480.62,
+    "cy": 592.42,
+    "a": 89.73,
+    "b": 79.27,
+    "theta_deg": -4.95,
+    "radius_mm": 26.39,
+    "z_mm": -1.69
+   },
+   "boss_base": {
+    "cx": 480.71,
+    "cy": 591.04,
+    "a": 52.49,
+    "b": 46.36,
+    "theta_deg": -4.94,
+    "radius_mm": 15.44,
+    "z_mm": -1.69
+   },
+   "boss_top_edge": {
+    "cx": 480.0,
+    "cy": 585.38,
+    "a": 42.64,
+    "b": 37.59,
+    "theta_deg": -4.9,
+    "radius_mm": 12.43,
+    "z_mm": 1.5
+   },
+   "outer_radius_at_top_face_plane": {
+    "cx": 480.07,
+    "cy": 592.32,
+    "a": 136.53,
+    "b": 120.55,
+    "theta_deg": -4.96,
+    "radius_mm": 39.94,
+    "z_mm": 0.0
+   },
+   "shoulder_tangent_on_wall": {
+    "cx": 480.81,
+    "cy": 597.75,
+    "a": 135.26,
+    "b": 119.65,
+    "theta_deg": -5.0,
+    "radius_mm": 39.94,
+    "z_mm": -3.28
+   },
+   "wall_bottom_rim": {
+    "cx": 485.52,
+    "cy": 632.02,
+    "a": 127.23,
+    "b": 113.85,
+    "theta_deg": -5.26,
+    "radius_mm": 39.94,
+    "z_mm": -25.45
+   }
+  },
+  "projected_fan_origin_px": [
+   480.37,
+   587.46
+  ],
+  "projected_axis_direction_plusZ": [
+   -0.1329,
+   -0.9911
+  ]
+ },
+ "dimples": {
+  "description": "3 small round dark dimples (ejector-pin-like marks) on the recessed floor at ~120 deg spacing (screen angles about the floor centre -146.8, -28.5, 95.2 deg), at ~0.75 of the floor radius",
+  "centres": [
+   {
+    "u": 420.84,
+    "v": 557.51,
+    "confidence": 0.9
+   },
+   {
+    "u": 543.2,
+    "v": 562.5,
+    "confidence": 0.8,
+    "note": "double dark spot (542.1,562.8)+(545.7,561.8)"
+   },
+   {
+    "u": 475.06,
+    "v": 656.94,
+    "confidence": 0.9
+   }
+  ],
+  "rejected_candidates": [
+   [
+    530.99,
+    555.49
+   ],
+   [
+    443.47,
+    663.9
+   ]
+  ]
+ },
+ "marks": {
+  "handwriting": {
+   "bbox_text": [
+    468,
+    679,
+    523,
+    696
+   ],
+   "bbox_scribble": [
+    526,
+    668,
+    548,
+    688
+   ],
+   "location": "on the near-side rounded shoulder/top face between the recess and the wall, written upside-down relative to the image; reads as a scribbled-out mark followed by \"1.1 mm\" or \"11 mm\" (not resolvable at this resolution)"
+  },
+  "small_black_dot_on_wall": [
+   480.0,
+   701.4
+  ],
+  "outline_patches_on_wall": [
+   {
+    "near": "blade 3 high (ccw) root, between blades 3 and 2",
+    "corners_px": [
+     [
+      534.2,
+      717.5
+     ],
+     [
+      547.5,
+      712.5
+     ],
+     [
+      550.0,
+      730.0
+     ],
+     [
+      536.7,
+      734.2
+     ]
+    ],
+    "uncertainty_px": 2.0
+   },
+   {
+    "near": "blade 4 high (ccw) root, between blades 4 and 3",
+    "faint_line_px": [
+     [
+      400.0,
+      705.0
+     ],
+     [
+      411.3,
+      712.5
+     ],
+     [
+      417.5,
+      728.8
+     ]
+    ],
+    "uncertainty_px": 2.0,
+    "note": "meets the bottom rim at the contour kink (418.4,728.1)"
+   }
+  ],
+  "note": "the faint thin dark outlines enclose a roughly rectangular patch at the bottom of the wall next to the high-edge root of each near-side blade (mould insert witness / pad); only these two are visible"
+ },
+ "hub_wall_tangent_lines": [
+  {
+   "side": "right limb (seen against the upper surface of blade 1)",
+   "points": [
+    [
+     615.53,
+     588.0
+    ],
+    [
+     614.97,
+     612.0
+    ]
+   ],
+   "n_points": 25,
+   "rms_px": 0.12,
+   "confidence": 0.7
+  },
+  {
+   "side": "left limb (bench gap between blades 4 and 5, contour 963..1020)",
+   "points": [
+    [
+     352.12,
+     636.79
+    ],
+    [
+     345.48,
+     604.67
+    ]
+   ],
+   "confidence": 0.5,
+   "note": "this silhouette segment is gently curved over its whole length (sag 2.3 px over 56 px: shoulder above, bottom rim below); the pair is the chord of its central part; full point set in hub_edges.npz/wall_side_left_gap45"
+  }
+ ],
+ "edge_point_file": "hub_edges.npz (arrays named by feature, Nx2 full-res px; extra arrays: wall_bottom_rim_left/right, wall_bottom_rim_left_beyond_kink, wall_side_left_gap45, silhouette_gap50_contour, silhouette_gap01_contour, bore_flat) [verifier replaced the arrays recess_top_edge, recess_floor_edge, boss_base, bore, bore_flat with the re-traced points; originals in hub_edges.npz.orig]",
+ "verification": {
+  "by": "verify_apply_hub.py (adversarial verifier)",
+  "changed": [
+   "recess_top_edge",
+   "recess_floor_edge",
+   "boss_base",
+   "shoulder_inner",
+   "shoulder_highlight_near",
+   "bore",
+   "model_projected_ellipses",
+   "omitted.floor_line",
+   "step_directions"
+  ],
+  "unchanged_confirmed": [
+   "boss_top_edge",
+   "wall_silhouette_far",
+   "dimples",
+   "marks",
+   "hub_wall_tangent_lines"
+  ],
+  "before": {
+   "recess_top_edge": [
+    481.02,
+    588.89,
+    91.02,
+    82.83,
+    -9.45
+   ],
+   "recess_floor_edge": [
+    480.53,
+    596.54,
+    91.68,
+    83.43,
+    -9.45
+   ],
+   "boss_base": [
+    477.48,
+    589.04,
+    53.49,
+    48.67,
+    -9.45
+   ],
+   "shoulder_inner": [
+    479.83,
+    590.54,
+    125.26,
+    113.98,
+    -9.45
+   ],
+   "shoulder_highlight_near": [
+    481.68,
+    589.65,
+    126.94,
+    115.52,
+    -9.45
+   ],
+   "bore": [
+    481.16,
+    585.27,
+    8.73,
+    8.34,
+    -21.7
+   ]
+  },
+  "original_file": "hub.json.orig",
+  "old_model_projected_ellipses": {
+   "recess_top_edge": {
+    "cx": 479.91,
+    "cy": 588.91,
+    "a": 92.18,
+    "b": 82.47,
+    "theta_deg": -6.31,
+    "radius_mm": 26.49,
+    "z_mm": 0.0
+   },
+   "recess_floor_edge": {
+    "cx": 480.71,
+    "cy": 593.74,
+    "a": 90.31,
+    "b": 80.92,
+    "theta_deg": -6.34,
+    "radius_mm": 26.18,
+    "z_mm": -3.0
+   },
+   "boss_base": {
+    "cx": 480.75,
+    "cy": 592.36,
+    "a": 50.27,
+    "b": 45.03,
+    "theta_deg": -6.33,
+    "radius_mm": 14.58,
+    "z_mm": -3.0
+   },
+   "boss_top_edge": {
+    "cx": 479.66,
+    "cy": 585.35,
+    "a": 42.36,
+    "b": 37.87,
+    "theta_deg": -6.28,
+    "radius_mm": 12.14,
+    "z_mm": 1.16
+   },
+   "outer_radius_at_top_face_plane": {
+    "cx": 479.83,
+    "cy": 591.43,
+    "a": 137.12,
+    "b": 122.72,
+    "theta_deg": -6.34,
+    "radius_mm": 39.39,
+    "z_mm": 0.0
+   },
+   "shoulder_tangent_on_wall": {
+    "cx": 481.19,
+    "cy": 599.73,
+    "a": 135.06,
+    "b": 121.19,
+    "theta_deg": -6.39,
+    "radius_mm": 39.39,
+    "z_mm": -5.17
+   },
+   "wall_bottom_rim": {
+    "cx": 486.2,
+    "cy": 630.41,
+    "a": 127.44,
+    "b": 115.44,
+    "theta_deg": -6.63,
+    "radius_mm": 39.39,
+    "z_mm": -25.75
+   }
+  }
+ }
+}

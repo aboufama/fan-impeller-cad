@@ -1,0 +1,38 @@
+{
+ "id": "v0415",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0415.png",
+ "frame_number": 415,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "open",
+ "support": "bench",
+ "approx_elevation_deg": 40,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 2368.3,
+ "edge_sharpness": 0.331,
+ "fully_in_frame": true,
+ "blur_px_estimate": 6.5,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.3,
+ "mask_confidence": 0.85,
+ "mask_area_px": 92720,
+ "mask_bbox": [
+  127,
+  122,
+  691,
+  448
+ ],
+ "boundary_ignored_fraction": 0.034,
+ "ignore_area_px": 897,
+ "in_core_subset": true,
+ "hints_used": {
+  "fill_all_holes": true,
+  "seal": 14
+ },
+ "notes": "underside up, oblique from another azimuth. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

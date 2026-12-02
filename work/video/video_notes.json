@@ -1,0 +1,117 @@
+{
+ "method_note": "Values below were read from gridded/zoomed 4x crops of individual video frames (224x128 source) by eye plus mask geometry; they are NOT sub-pixel code fits. Treat every number as a low-precision prior; the fitted 3D model + the silhouette masks should supersede them.",
+ "a_blade_count": {
+  "value": 6,
+  "confidence": 0.99,
+  "evidence": "6 blades at even spacing in every top/underside view (v0002, v0186, v0229, v0239, v0463, v0655)."
+ },
+ "b_underside": {
+  "frames_used": [
+   "f0583 (crops/underside_f0583_4x.png, crops/underside_f0583_zoom.png)",
+   "v0606",
+   "v0229",
+   "v0239"
+  ],
+  "description": "Thin-walled cup, open at the bottom. Flat floor (underside of the closed face) with a central sleeve/boss around the shaft bore, one raised concentric inner ring close to the sleeve, a faint larger concentric circle (step in the floor, probably the back of the recess seen on the top face), and 6 thin radial ribs/spokes at 60 deg spacing running from the sleeve to small round posts standing near (not on) the wall.",
+  "n_radial_ribs": {
+   "value": 6,
+   "confidence": 0.8,
+   "note": "4 diagonal ribs are sharp in f0583; the 2 near-vertical ones are faint there but visible in v0606/f0590-f0600."
+  },
+  "n_posts": {
+   "value": 6,
+   "confidence": 0.7,
+   "note": "one post at the outer end of each rib"
+  },
+  "post_radius_over_hub_outer_radius": {
+   "value": 0.76,
+   "uncertainty": 0.06
+  },
+  "post_diameter_over_hub_outer_diameter": {
+   "value": 0.035,
+   "uncertainty": 0.015
+  },
+  "sleeve_outer_diameter_over_hub_outer_diameter": {
+   "value": 0.15,
+   "uncertainty": 0.03
+  },
+  "bore_diameter_over_hub_outer_diameter": {
+   "value": 0.065,
+   "uncertainty": 0.02
+  },
+  "inner_ring_diameter_over_hub_outer_diameter": {
+   "value": 0.25,
+   "uncertainty": 0.05
+  },
+  "floor_step_circle_diameter_over_hub_outer_diameter": {
+   "value": 0.58,
+   "uncertainty": 0.08,
+   "confidence": 0.4
+  },
+  "wall_thickness_over_hub_outer_diameter": {
+   "value": 0.03,
+   "uncertainty": 0.015,
+   "note": "impression only: rim looks thin (about 1 native px)"
+  },
+  "rib_height": null,
+  "rib_height_note": "not measurable; ribs look low (a small fraction of the cup depth), posts look taller than the ribs",
+  "ribs_vs_blades_angular_phase": null,
+  "ribs_vs_blades_note": "not determined",
+  "hub_outer_radius_px_4x_in_f0583": {
+   "value": 157,
+   "uncertainty": 8,
+   "bore_centre_4x": [
+    390,
+    351
+   ]
+  }
+ },
+ "c_side_views": {
+  "frames_used": [
+   "v0086 (crops/side_v0086_hub_zoom.png)",
+   "v0077",
+   "v0069",
+   "v0094",
+   "v0490-v0510 hand-held edge-on"
+  ],
+  "hub_height_over_hub_diameter": {
+   "value": 0.36,
+   "uncertainty": 0.05,
+   "note": "v0086: hub silhouette width 248+-8 px (4x), silhouette height 103+-6 px = H*cos(e)+D*sin(e) with camera elevation e about 3-5 deg (top-face ellipse minor axis about 11-16 px)."
+  },
+  "rests_on_blades": {
+   "value": true,
+   "confidence": 0.85,
+   "note": "closed face up: the fan stands on the low (clockwise, seen from the closed face) edges/corners of the blades; a dark shadow gap is visible under the hub's bottom rim in v0077/v0086/v0094, i.e. the rim is off the bench."
+  },
+  "hub_rim_clearance_over_hub_height": null,
+  "hub_rim_clearance_note": "not separable from perspective in single frames; visually of order 0.1-0.3 of the hub height. Fit it from the masks.",
+  "blade_below_hub_rim_over_hub_height": {
+   "value": null,
+   "upper_bound": 0.44,
+   "note": "v0086: lowest point of the front blade silhouette is 39 px (4x) below the hub bottom rim = 0.44 of the projected hub height, but that blade is nearer the camera so perspective inflates it; true value is smaller."
+  },
+  "blade_above_hub_top_over_hub_height": {
+   "value": 0.0,
+   "uncertainty": 0.2,
+   "note": "raised (counter-clockwise) blade edges come up to about the level of the hub top face; no blade clearly rises above it in v0069/v0077/v0086. With the open side up (v0291-v0320) the blade edges clearly rise above the cup rim, consistent with blades extending below the rim when the closed face is up."
+  },
+  "blade_side_shape": "Strongly cambered thin sheet. Closed face up, each blade leaves the hub wall on a diagonal root line (high at the counter-clockwise end, low at the clockwise end). In side view (front blade of v0069-v0094) the blade section is a shallow S: the high edge near the hub top is slightly flattened/curled up and the low edge curls down to touch the bench. Which side is concave was not established from the video.",
+  "which_edge_is_down": "clockwise edge (seen from the closed face) is the low one, counter-clockwise edge is the raised one",
+  "tip_height_relative_to_hub_top": "tips span roughly from the bench level (low corner) up to about the hub top level (high corner); not measurable more precisely here"
+ },
+ "d_chirality": {
+  "video_mirrored_relative_to_photo01": false,
+  "confidence": 0.75,
+  "twist_sense_video": "seen from the closed face the counter-clockwise edge of each blade is the raised one (near the closed face) and the clockwise edge is the low one (v0077/v0094: blade pointing at the camera has its left edge on the bench, right edge high).",
+  "twist_sense_photo01": "same: e.g. the 4 o'clock blade joins the hub high at its upper (counter-clockwise) edge and low at its lower (clockwise) edge.",
+  "text_check": "Hub-top handwriting sits next to the marked blade's root in both; in v0463/v0186/v0002 the dark scribble comes first and the text follows to its right when the marked blade points up, the same order as photo 01 rotated 180 deg. Text itself is unreadable at 224 px."
+ },
+ "e_other": {
+  "marked_blade": "The 6 marker lines of the marked blade are visible as dark dashes along its centreline in v0002, v0022, v0186(dots), v0463, v0655 and on the front blade edge in v0094 - usable to identify blade index across views.",
+  "dark_dots": "small dark dots on two other blades (v0186, v0463) - dirt or marker dots, could serve as weak landmarks.",
+  "damage": "none seen; the video shows the intact 6-blade fan (before sawing).",
+  "handwriting_11mm": "nothing in the video explains it (no measurable 11 mm / 1.1 mm feature at this resolution).",
+  "segmentation_limits": "Undersides of blades in shade take the bench colour (video chroma is useless there, only lightness differs), so in low views the left/shaded blades could not be segmented and are covered by mask_ignore; where the fan is in front of the white wall the mask is cut at the bench horizon and the zone is ignored."
+ }
+}

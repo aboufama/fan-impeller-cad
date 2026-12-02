@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'/home/user/fan-cad/work/profiles')
+from p10_p11_crops import gridcrop
+gridcrop('03.png',420,460,800,800,3,'p10_seq03.png')
+gridcrop('04.png',540,560,1000,960,3,'p10_seq04.png')
+gridcrop('06.png',300,600,680,900,3,'p10_seq06.png')
+gridcrop('07.png',580,280,1050,600,3,'p10_seq07.png')
+gridcrop('08.png',540,200,1000,480,3,'p10_seq08.png')
+gridcrop('09.png',470,600,800,930,3,'p10_seq09.png')
+gridcrop('12.png',680,470,1016,800,3,'p10_seq12.png')
+gridcrop('13.png',700,520,960,830,3,'p10_seq13.png')

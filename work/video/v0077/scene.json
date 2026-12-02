@@ -1,0 +1,87 @@
+{
+ "id": "v0077",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0077.png",
+ "frame_number": 77,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "closed",
+ "support": "bench",
+ "approx_elevation_deg": 8,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 1732.2,
+ "edge_sharpness": 0.381,
+ "fully_in_frame": true,
+ "blur_px_estimate": 7.75,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.7,
+ "mask_confidence": 0.6,
+ "mask_area_px": 52817,
+ "mask_bbox": [
+  305,
+  87,
+  825,
+  237
+ ],
+ "boundary_ignored_fraction": 0.564,
+ "ignore_area_px": 88828,
+ "in_core_subset": true,
+ "hints_used": {
+  "hull": true,
+  "ignore": [
+   [
+    [
+     90,
+     138
+    ],
+    [
+     330,
+     126
+    ],
+    [
+     402,
+     180
+    ],
+    [
+     402,
+     227
+    ],
+    [
+     150,
+     224
+    ],
+    [
+     90,
+     182
+    ]
+   ],
+   [
+    [
+     170,
+     93
+    ],
+    [
+     262,
+     96
+    ],
+    [
+     347,
+     133
+    ],
+    [
+     337,
+     162
+    ],
+    [
+     170,
+     122
+    ]
+   ]
+  ]
+ },
+ "notes": "very low side view; left blades ignored; hub top / far blades lie at the bench far edge against wall -> ignore zone along the top. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

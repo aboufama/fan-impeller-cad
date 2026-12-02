@@ -1,0 +1,150 @@
+{
+ "photo_id": "01",
+ "image_path": "/home/user/fan-cad/photos/01.png",
+ "image_size": {
+  "width": 1144,
+  "height": 1572
+ },
+ "files": [
+  "blades.json",
+  "contour_fan.json",
+  "hub.json",
+  "hub_edges.npz",
+  "mask_fan.png",
+  "mask_ignore.png",
+  "overlay_bore_16x.png",
+  "overlay_hub_4x.png",
+  "overlay_hub_4x_bottom.png",
+  "overlay_hub_4x_top.png",
+  "overlay_marker_lines_5x.png",
+  "overlay_mask_outline_1x.png",
+  "overlay_mask_outline_4x.png",
+  "overlay_mask_tile_b0b1.png",
+  "overlay_mask_tile_b1tip.png",
+  "overlay_mask_tile_b2.png",
+  "overlay_mask_tile_b3.png",
+  "overlay_mask_tile_b4.png",
+  "overlay_mask_tile_b5.png",
+  "overlay_ruler_4x_left.png",
+  "overlay_ruler_4x_right.png",
+  "ruler.json",
+  "scale.json",
+  "scene.json"
+ ],
+ "scripts": "seg3.py seg6.py refine.py finalize_mask.py (mask/contour); ell.py hubtrace.py hubtrace2.py hub_collect.py hub_extra.py bore.py (hub); ruler1.py ruler2.py ruler4.py ruler5.py (rule); marker.py marker2.py blades_extra.py (blades); scale_fit.py final1.py final2.py final3.py final4.py final5.py (assembly), run in that order",
+ "hub_ellipse_centre": {
+  "recess_top_edge": [
+   481.02,
+   588.89
+  ],
+  "boss_top_edge": [
+   479.91,
+   585.33
+  ],
+  "wall_silhouette_far": [
+   482.86,
+   591.68
+  ],
+  "bore": [
+   481.16,
+   585.27
+  ],
+  "note": "recess_top_edge centre = projection of (approximately) the fan-frame origin; it was used as the hub centre for tips and angles"
+ },
+ "approx_tilt_deg": {
+  "angle_between_fan_axis_and_viewing_ray_at_hub": 29.5,
+  "uncertainty": 2.5,
+  "from_ellipse_axis_ratios_weak_perspective": {
+   "recess_top_edge": 24.5,
+   "boss_top_edge": 27.1,
+   "wall_silhouette_far": 28.9
+  },
+  "optical_axis_to_bench_normal_at_f1000_to_1123": [
+   19.4,
+   21.5
+  ]
+ },
+ "projected_plusZ_screen_direction": {
+  "best": [
+   -0.05,
+   -1.0
+  ],
+  "uncertainty_deg": 9,
+  "alternatives": {
+   "axis_fixed_to_bench_normal": [
+    0.018,
+    -1.0
+   ],
+   "axis_free_fit": [
+    -0.158,
+    -0.987
+   ],
+   "recess_top_to_floor_centre_offset": [
+    0.064,
+    -0.998
+   ],
+   "minor_axis_of_recess_top_edge": [
+    -0.164,
+    -0.986
+   ]
+  },
+  "note": "+Z (out of the closed hub face) projects UP the screen; a raised feature is displaced toward smaller v"
+ },
+ "blade_tips": [
+  {
+   "index": 0,
+   "u": 540.11,
+   "v": 317.61,
+   "r_px": 277.64
+  },
+  {
+   "index": 1,
+   "u": 808.99,
+   "v": 503.16,
+   "r_px": 338.99
+  },
+  {
+   "index": 2,
+   "u": 776.14,
+   "v": 805.69,
+   "r_px": 366.19
+  },
+  {
+   "index": 3,
+   "u": 414.07,
+   "v": 949.29,
+   "r_px": 366.56
+  },
+  {
+   "index": 4,
+   "u": 137.48,
+   "v": 731.64,
+   "r_px": 372.02
+  },
+  {
+   "index": 5,
+   "u": 191.99,
+   "v": 461.85,
+   "r_px": 315.71
+  }
+ ],
+ "marked_blade_index": 3,
+ "contour": {
+  "n_points": 3513,
+  "orientation": "clockwise on screen",
+  "spacing_px": 1.0
+ },
+ "notes": [
+  "Scene: intact 6-blade fan, closed hub face up, on a light wooden bench; General 6 in rule flat on the bench below the fan (zero end at left under a thumb, 6.000 in end at right).",
+  "Clutter touching the fan: blade 5 (upper left) lies ON the jaws of a caliper (grey steel, bright engraved scale next to the blade edge); the tip of blade 1 (right) overlaps the edge of a steel flat bar with a round hole; steel rods pass above blade 0 without touching its outline. Contrast along all these boundaries is high; the contour there is good to <1 px.",
+  "The fan is probably NOT parallel to the bench in this photo (lifted on the far side by the caliper): see scale.json/fan_not_parallel_to_bench.",
+  "Blade attitude: for every blade the ccw-side edge (facing blade index-1) is the HIGH edge (nearer the hub top / camera, its edge face is visible on blades 2, 3, 4) and the cw-side edge is the LOW edge that meets the hub at the bottom rim. Seen from the closed face the blades descend clockwise.",
+  "mask_fan is the filled silhouette (bore filled); marker ink on blade 3 is inside the mask; where marker lines reach the blade outline the contour was bridged with a chord (13 short runs, flagged in mask_ignore).",
+  "mask_ignore: 12 hub/blade junction corners (+-2 px, some hidden in ink or shadow crevices), the ink-bridged spots on blade 3, and the short stretch near (640,620) where the low edge of blade 1 runs against blade 2 (plastic on both sides).",
+  "Between blades 1 and 2 no hub outline is exposed: the two blades meet at (635.8,622.8). Between blades 0 and 1 only 20 contour points of hub silhouette are exposed.",
+  "Hub: recess goes DOWN (about 2.9 mm), central boss goes UP from the recess floor (about 3.9 mm, i.e. about 1 mm proud of the annular face) with a conical/filleted flank; D-shaped bore of about 5 mm, flat on the screen-left side; 3 ejector-like dimples on the recess floor at 120 deg; handwriting on the near side of the annular face.",
+  "No shoulder_inner edge exists as a sharp feature (soft shading only). wall_bottom_rim is exposed only on two short near-side arcs; its ellipse in hub.json is a model projection.",
+  "Highlight lines in blades.json are automatic bright-ridge detections of low reliability (none for the marked blade).",
+  "Ruler-based focal length hint: f ~ 1000-1150 px for this photo if the principal point is central and the rule is 3/4 in wide."
+ ]
+}

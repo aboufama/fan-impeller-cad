@@ -1,0 +1,35 @@
+{
+ "id": "v0186",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0186.png",
+ "frame_number": 186,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "closed",
+ "support": "bench",
+ "approx_elevation_deg": 80,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 3156.3,
+ "edge_sharpness": 0.33,
+ "fully_in_frame": false,
+ "blur_px_estimate": 6.5,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.3,
+ "mask_confidence": 0.9,
+ "mask_area_px": 169021,
+ "mask_bbox": [
+  266,
+  0,
+  895,
+  478
+ ],
+ "boundary_ignored_fraction": 0.039,
+ "ignore_area_px": 3329,
+ "in_core_subset": true,
+ "hints_used": {},
+ "notes": "near top view, one blade clipped by the top border; marker dots on blades visible. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

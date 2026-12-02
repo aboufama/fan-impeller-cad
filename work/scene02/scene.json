@@ -1,0 +1,130 @@
+{
+ "photo": "02",
+ "source": "/home/user/fan-cad/photos/02.png",
+ "image_size": [
+  800,
+  1124
+ ],
+ "files": [
+  "blades.json",
+  "contour_fan.json",
+  "hub.json",
+  "hub_edges.npz",
+  "ignore_polys.json",
+  "loose_blade.json",
+  "loose_blade_outline_mm.json",
+  "mask_fan.png",
+  "mask_ignore.png",
+  "mask_loose_blade.png",
+  "overlay_all_2x.png",
+  "overlay_boss_bore_10x.png",
+  "overlay_fan_tile_281_104.png",
+  "overlay_fan_tile_281_309.png",
+  "overlay_fan_tile_281_514.png",
+  "overlay_fan_tile_486_104.png",
+  "overlay_fan_tile_486_309.png",
+  "overlay_fan_tile_76_104.png",
+  "overlay_fan_tile_76_309.png",
+  "overlay_fan_tile_76_514.png",
+  "overlay_hub_ellipses_4x.png",
+  "overlay_loose_blade_4x.png",
+  "overlay_mask_fan_2x.png",
+  "overlay_strips_4x.png",
+  "overlay_stub_6x.png",
+  "scale.json",
+  "scene.json",
+  "strips.json",
+  "strips_label.png",
+  "strips_outline_mm.json",
+  "stub.json",
+  "verify_report.json"
+ ],
+ "hub_ellipse_centre": {
+  "u": 395.178,
+  "v": 356.175,
+  "of": "recess_top_edge (circle in the plane of the flat annular top face = fan-frame z=0); other centres: recess_floor_edge (395.77,358.46), boss_base (395.35,357.74), boss_top_edge (393.64,351.14), wall_silhouette_far (397.00,361.42), wall_bottom_rim (406.57,394.84; verifier model)"
+ },
+ "approx_tilt_deg": {
+  "from_axis_ratio": 26.65,
+  "perspective_fit_f1p0_view_ray_vs_axis": 28.5508,
+  "perspective_fit_f1p0_optical_axis_vs_axis": 18.6185
+ },
+ "projected_plus_Z_screen_direction": [
+  -0.3178,
+  -0.9482
+ ],
+ "ellipse_major_axis_theta_deg": -18.527,
+ "axis_vanishing_point_px_f1p0": [
+  553.3663,
+  907.502
+ ],
+ "focal_length_hint_over_image_height": 1.0000000000000004,
+ "blade_tip_points": {
+  "0": [
+   305.06,
+   117.77
+  ],
+  "1": [
+   667.72,
+   200.9
+  ],
+  "4": [
+   165.16,
+   614.45
+  ],
+  "5": [
+   84.51,
+   369.72
+  ]
+ },
+ "removed_blade_positions": [
+  2,
+  3
+ ],
+ "present_blade_positions": [
+  0,
+  1,
+  4,
+  5
+ ],
+ "blade_position_clock": {
+  "0": "11:30",
+  "1": "1:30",
+  "2": "3:30 (removed)",
+  "3": "5:30 (removed)",
+  "4": "7:30",
+  "5": "9:30"
+ },
+ "bench_scale_px_per_mm": {
+  "image_at_strips": 3.503,
+  "rectified_f1p0_u_v": [
+   3.2759,
+   3.5188
+  ],
+  "hub_top_plane_f1p0_u_v": [
+   3.1907,
+   2.9109
+  ]
+ },
+ "key_dimensions_mm_f1p0": {
+  "hub_outer_diameter": 80.213,
+  "fan_tip_diameter": 214.6714,
+  "loose_blade_length": 66.5264,
+  "loose_blade_max_width": 60.799
+ },
+ "notes": [
+  "Image looks like a re-compressed video/phone frame: 8x8 block artefacts and chroma blur; bright plastic/bench edges are located to ~0.3 px, edges of shaded plastic (lower hub wall, stub) to ~1-1.5 px.",
+  "Light from the top/upper-left; cast shadows fall toward +v and slightly +u. Shadows on the bench are grey (low chroma) and were excluded from mask_fan; the widest are below blade 5 and to the lower right of blade 4 and the hub.",
+  "mask_ignore covers: the blade-3 root sliver on the lower-right wall, the right-hand wall silhouette (blade-2 cut scar zone), the kerf wedge and the saw-marked lower root corner of blade 1, and 3-px discs at the few contour points with Lab contrast < 9.",
+  "Blade 1 (1:30) is NOT intact: its lower root corner is cut free (kerf wedge between hub and blade). It may be partly or wholly detached and displaced; down-weight or exclude it in pose/shape fitting.",
+  "Hub outline = far shoulder silhouette (ellipse) + two straight side tangents converging downward by 25.6 deg + near bottom rim; the convergence implies f ~ 1.0 x image height (0.9-1.15) if the wall is a straight cylinder. [verifier: only the left tangent is trustworthy; the right one is in the blade-2 scar zone and lies 0-2.5 px inside the intact outline; f is constrained only to about 0.8-1.4 x image height.]",
+  "Camera nadir (vanishing point of the bench normal) is near (553,908) for f = 1.0 H, i.e. the camera is almost directly above the loose blade; the hub is viewed ~28.5 deg off its axis.",
+  "Step directions on the hub top: annular face -> DOWN ~1.8 mm into a recess with a sloping wall -> flat floor with 3 dimples at r ~21 mm, 120 deg apart -> UP a conical boss (base dia ~29.7 mm, top dia ~24.5 mm) whose flat top is ~2 mm ABOVE the annular face -> D-shaped bore ~6 mm. [verifier: confirmed; boss top +1.8..2.1 mm; D-flat confirmed by its fixed azimuth relative to the handwriting in photo 01.]",
+  "Root lines of the blades on the hub wall descend clockwise (seen from +Z): the counter-clockwise edge of every blade is the high (+Z) edge.",
+  "The strips and the loose blade are cambered and stand 0-8 mm above the bench: plan-view positions carry parallax of up to ~1 mm per 3 mm of height near the strips (camera nadir is ~100 mm away), widths/pitches are robust.",
+  "Briefing check: blade tips/positions, two removed neighbours and the strip numbering agree with the briefing. The strips are NOT separated by clear gaps: they abut/overlap slightly and are separated only by dark inked cut bands 3-6 px wide. Strip 6 is ~20 % wider than strips 2-5.",
+  "VERIFIED (adversarial pass): mask_fan/contour_fan checked on 26 tiles at 6x plus 12x junction zooms and against an independent gradient-maximum estimate along normals: signed bias -0.03 px (std 0.13 px; -0.14 px if the gradient is taken in linear light). No shadow leaks, no excluded shaded plastic, no holes. mask_fan.png was re-rasterised with the exact pixel-centre rule (114 boundary pixels removed, 0.05 px); contour_fan.json is unchanged.",
+  "VERIFIED: hub ellipses re-fitted independently; all agree to <=0.3 px except wall_bottom_rim, which was replaced by a physically consistent rim ellipse (hub.json). scale.json and the rectified outlines were regenerated with the bench plane at the outline-model rim (26.6 mm below the top face instead of 29.8 mm): mm values grew by 1.2 % at f = 1.0 H; hub_outer_diameter is now the cylinder-wall diameter (80.2 mm; verifier re-derivation 80.9 mm; photo 01 says 78.5 +-2.5 mm).",
+  "VERIFIED: the dark wedge beside blade 1 is a real gap (bench visible through it in photo 05) lying outside the hub outline; it is still inside mask_fan but covered by mask_ignore. Originals of every changed file are kept as <name>.orig; details in verify_report.json."
+ ]
+}

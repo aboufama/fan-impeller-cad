@@ -1,0 +1,69 @@
+{
+ "id": "v0086",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0086.png",
+ "frame_number": 86,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "closed",
+ "support": "bench",
+ "approx_elevation_deg": 5,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 2040.4,
+ "edge_sharpness": 0.393,
+ "fully_in_frame": true,
+ "blur_px_estimate": 13.5,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 4.7,
+ "mask_confidence": 0.6,
+ "mask_area_px": 41259,
+ "mask_bbox": [
+  267,
+  69,
+  747,
+  206
+ ],
+ "boundary_ignored_fraction": 0.57,
+ "ignore_area_px": 97094,
+ "in_core_subset": true,
+ "hints_used": {
+  "hull": true,
+  "ignore": [
+   [
+    [
+     8,
+     68
+    ],
+    [
+     272,
+     58
+    ],
+    [
+     288,
+     120
+    ],
+    [
+     342,
+     150
+    ],
+    [
+     352,
+     202
+    ],
+    [
+     100,
+     202
+    ],
+    [
+     8,
+     167
+    ]
+   ]
+  ]
+ },
+ "notes": "lowest side view (camera almost at bench level); left blades ignored; top outline in ignore zone. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

@@ -1,0 +1,180 @@
+{
+ "photo_id": "01",
+ "image_path": "/home/user/fan-cad/photos/01.png",
+ "image_size": {
+  "width": 1144,
+  "height": 1572
+ },
+ "files": [
+  "blades.json",
+  "contour_fan.json",
+  "hub.json",
+  "hub.json.orig",
+  "hub_edges.npz",
+  "hub_edges.npz.orig",
+  "mask_fan.png",
+  "mask_ignore.png",
+  "overlay_bore_16x.png",
+  "overlay_hub_4x.png",
+  "overlay_hub_4x_bottom.png",
+  "overlay_hub_4x_top.png",
+  "overlay_marker_lines_5x.png",
+  "overlay_mask_outline_1x.png",
+  "overlay_mask_outline_4x.png",
+  "overlay_mask_tile_b0b1.png",
+  "overlay_mask_tile_b1tip.png",
+  "overlay_mask_tile_b2.png",
+  "overlay_mask_tile_b3.png",
+  "overlay_mask_tile_b4.png",
+  "overlay_mask_tile_b5.png",
+  "overlay_ruler_4x_left.png",
+  "overlay_ruler_4x_right.png",
+  "ruler.json",
+  "scale.json",
+  "scale.json.orig",
+  "scene.json",
+  "scene.json.orig",
+  "verify_contour_quality.json",
+  "verify_report.json",
+  "verify_scale_grid.json"
+ ],
+ "scripts": "seg3.py seg6.py refine.py finalize_mask.py (mask/contour); ell.py hubtrace.py hubtrace2.py hub_collect.py hub_extra.py bore.py (hub); ruler1.py ruler2.py ruler4.py ruler5.py (rule); marker.py marker2.py blades_extra.py (blades); scale_fit.py final1.py final2.py final3.py final4.py final5.py (assembly), run in that order ; verifier: verify_common.py verify_tiles.py verify_edge.py verify_outer.py verify_ell.py verify_ell4.py verify_ell5.py verify_ell6.py verify_ell7.py verify_ruler.py verify_scale.py verify_apply_hub.py verify_apply_scale.py verify_finish.py",
+ "hub_ellipse_centre": {
+  "recess_top_edge": [
+   480.69,
+   589.86
+  ],
+  "recess_floor_edge": [
+   480.52,
+   592.45
+  ],
+  "boss_top_edge": [
+   479.91,
+   585.33
+  ],
+  "wall_silhouette_far": [
+   482.86,
+   591.68
+  ],
+  "bore": [
+   479.71,
+   585.12
+  ],
+  "projected_fan_origin_model": [
+   480.37,
+   587.46
+  ],
+  "note": "UPDATED BY VERIFIER. Ellipse centres are NOT projections of circle centres (perspective moves them down-screen, more for larger circles). projected_fan_origin_model = projection of the fan-frame origin from the verifier hub model (f=1123, +-1.5 px). blades.json tip radii/angles still use the ORIGINAL centre [481.02, 588.89] (kept as reference point hub_centre_used)."
+ },
+ "approx_tilt_deg": {
+  "angle_between_fan_axis_and_viewing_ray_at_hub": 30.0,
+  "uncertainty": 1.5,
+  "from_ellipse_axis_ratios_weak_perspective": {
+   "recess_top_edge": 28.1,
+   "recess_floor_edge": 28.1,
+   "boss_top_edge": 27.1,
+   "wall_silhouette_far": 28.8
+  },
+  "optical_axis_to_bench_normal_at_f1000_to_1123": [
+   19.4,
+   21.5
+  ],
+  "fan_axis_tilt_from_rule_plane_normal_deg": [
+   2.82,
+   4.9
+  ]
+ },
+ "projected_plusZ_screen_direction": {
+  "best": [
+   -0.11,
+   -0.994
+  ],
+  "uncertainty_deg": 6,
+  "alternatives": {
+   "axis_fixed_to_bench_normal": [
+    0.018,
+    -1.0
+   ],
+   "axis_free_fit": [
+    -0.158,
+    -0.987
+   ],
+   "recess_top_to_floor_centre_offset": [
+    0.064,
+    -0.998
+   ],
+   "minor_axis_of_recess_top_edge": [
+    -0.164,
+    -0.986
+   ],
+   "verifier_model_axis_free_f1123": [
+    -0.1329,
+    -0.9911
+   ],
+   "minor_axis_of_recess_floor_edge": [
+    -0.091,
+    -0.996
+   ]
+  },
+  "note": "+Z (out of the closed hub face) projects UP the screen; a raised feature is displaced toward smaller v VERIFIER: best = mean of the verifier free-axis model (-0.133,-0.991) and the minor-axis direction of the full-circle floor-edge ellipse (-0.091,-0.996); the old minor-axis alternative of the mis-merged recess_top_edge (-0.164,-0.986) is obsolete."
+ },
+ "blade_tips": [
+  {
+   "index": 0,
+   "u": 540.11,
+   "v": 317.61,
+   "r_px": 277.64
+  },
+  {
+   "index": 1,
+   "u": 808.99,
+   "v": 503.16,
+   "r_px": 338.99
+  },
+  {
+   "index": 2,
+   "u": 776.14,
+   "v": 805.69,
+   "r_px": 366.19
+  },
+  {
+   "index": 3,
+   "u": 414.07,
+   "v": 949.29,
+   "r_px": 366.56
+  },
+  {
+   "index": 4,
+   "u": 137.48,
+   "v": 731.64,
+   "r_px": 372.02
+  },
+  {
+   "index": 5,
+   "u": 191.99,
+   "v": 461.85,
+   "r_px": 315.71
+  }
+ ],
+ "marked_blade_index": 3,
+ "contour": {
+  "n_points": 3513,
+  "orientation": "clockwise on screen",
+  "spacing_px": 1.0
+ },
+ "notes": [
+  "Scene: intact 6-blade fan, closed hub face up, on a light wooden bench; General 6 in rule flat on the bench below the fan (zero end at left under a thumb, 6.000 in end at right).",
+  "Clutter touching the fan: blade 5 (upper left) lies ON the jaws of a caliper (grey steel, bright engraved scale next to the blade edge); the tip of blade 1 (right) overlaps the edge of a steel flat bar with a round hole; steel rods pass above blade 0 without touching its outline. Contrast along all these boundaries is high; the contour there is good to <1 px.",
+  "The fan is probably NOT parallel to the bench in this photo (lifted on the far side by the caliper): see scale.json/fan_not_parallel_to_bench.",
+  "Blade attitude: for every blade the ccw-side edge (facing blade index-1) is the HIGH edge (nearer the hub top / camera, its edge face is visible on blades 2, 3, 4) and the cw-side edge is the LOW edge that meets the hub at the bottom rim. Seen from the closed face the blades descend clockwise.",
+  "mask_fan is the filled silhouette (bore filled); marker ink on blade 3 is inside the mask; where marker lines reach the blade outline the contour was bridged with a chord (13 short runs, flagged in mask_ignore).",
+  "mask_ignore: 12 hub/blade junction corners (+-2 px, some hidden in ink or shadow crevices), the ink-bridged spots on blade 3, and the short stretch near (640,620) where the low edge of blade 1 runs against blade 2 (plastic on both sides).",
+  "Between blades 1 and 2 no hub outline is exposed: the two blades meet at (635.8,622.8). Between blades 0 and 1 only 20 contour points of hub silhouette are exposed.",
+  "Hub (CORRECTED BY VERIFIER): recess goes DOWN about 1.9 mm via a SLOPED wall (top-edge dia ~54.5 mm, floor-edge dia ~51.8 mm; the thin dark line visible all round is the floor edge), central boss goes UP about 3.0 mm from the recess floor (about 1.2 mm proud of the annular face) with a conical/filleted flank; D-shaped bore of about 6.0 mm (rim), flat on the screen-left side, 4.5 mm across the flat; 3 ejector-like dimples on the recess floor at 120 deg; handwriting on the near side of the annular face.",
+  "No shoulder_inner edge exists as a sharp feature (soft shading only). wall_bottom_rim is exposed only on two short near-side arcs; its ellipse in hub.json is a model projection.",
+  "Highlight lines in blades.json are automatic bright-ridge detections of low reliability (none for the marked blade).",
+  "Ruler-based focal length hint: f ~ 1000-1150 px for this photo if the principal point is central and the rule is 3/4 in wide.",
+  "VERIFICATION (see verify_report.json): mask_fan/contour_fan/mask_ignore, blades.json and ruler.json were audited and left UNCHANGED (contour vs independent sub-pixel edges: 0.00 +- 0.20 px in gamma space, -0.10 +- 0.24 px in linear light; no semantic errors). hub.json, hub_edges.npz, scale.json and this file were corrected (originals kept as *.orig): recess edges re-identified (sloped wall, 1.9 mm deep instead of 2.9 mm vertical), boss_base and bore re-fitted, model projections replaced, scale best estimates updated. Hub OD 78.5 mm confirmed.",
+  "Per-point contour reliability from the verifier is in verify_contour_quality.json (independent edge offsets; stretches where the outline is a two-step/soft edge, +-1 px)."
+ ]
+}

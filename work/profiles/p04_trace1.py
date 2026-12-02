@@ -1,0 +1,28 @@
+import cv2, numpy as np, json
+from p03_p04_lib import *
+im,L,C,a,b=load('04')
+roi=(300,580,640,900)
+c0,mm,(x0,y0)=initial_centerline(C,L,roi,c_thr=13,seed=(470,740))
+print('init len',len(c0),c0[0],c0[-1])
+c0=extend_curve(c0,40,30)
+c,s=resample_arclen(c0,0.5)
+t,n=tangents_normals(c,sm=10)
+SL,offs=straighten(L,c,n,half=22,dn=0.25)
+SC,_=straighten(C,c,n,half=22,dn=0.25)
+Sb,_=straighten(im[...,0].astype(np.float32),c,n,half=22,dn=0.25)
+Sg,_=straighten(im[...,1].astype(np.float32),c,n,half=22,dn=0.25)
+Sr,_=straighten(im[...,2].astype(np.float32),c,n,half=22,dn=0.25)
+np.savez(O+'p04_straight1.npz',c=c,s=s,t=t,n=n,SL=SL,SC=SC,offs=offs)
+# straightened colour image: rows = offset, columns = s  (2 px per source px along s, 4 px per px across)
+rgb=np.dstack([Sb,Sg,Sr]).clip(0,255).astype(np.uint8)   # shape (len(s), noffs, 3)
+rgb=np.transpose(rgb,(1,0,2))
+rgb=cv2.resize(rgb,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
+cv2.imwrite(O+'p04_straight1.png',rgb)
+print(rgb.shape, 'x scale: 4 px per src px along s; y scale: 8 px per src px across; s range',s[0],s[-1])
+# mask overlay
+ov=im[y0:roi[3],x0:roi[2]].copy()
+ov[mm]=(0.5*ov[mm]+0.5*np.array([0,255,0])).astype(np.uint8)
+ov=cv2.resize(ov,None,fx=4,fy=4,interpolation=cv2.INTER_LANCZOS4)
+for p in c[::4]:
+    cv2.circle(ov,(int(round((p[0]-x0)*4+1.5)),int(round((p[1]-y0)*4+1.5))),1,(0,0,255),-1)
+cv2.imwrite(O+'p04_init.png',ov)

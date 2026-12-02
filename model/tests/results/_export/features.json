@@ -1,0 +1,141 @@
+{
+ "circles": [
+  {
+   "name": "boss_top_edge",
+   "r": 12.2,
+   "z": 1.2,
+   "virtual": false
+  },
+  {
+   "name": "boss_base",
+   "r": 14.75,
+   "z": -2.5,
+   "virtual": false
+  },
+  {
+   "name": "recess_floor_edge",
+   "r": 26.0,
+   "z": -2.5,
+   "virtual": false
+  },
+  {
+   "name": "recess_top_edge",
+   "r": 27.0,
+   "z": 0.0,
+   "virtual": false
+  },
+  {
+   "name": "wall_bottom_rim",
+   "r": 39.25,
+   "z": -26.0,
+   "virtual": false
+  },
+  {
+   "name": "bore",
+   "r": 2.5,
+   "z": 1.2,
+   "virtual": false
+  },
+  {
+   "name": "outer_radius_at_top_face_plane",
+   "r": 39.25,
+   "z": 0.0,
+   "virtual": true
+  },
+  {
+   "name": "shoulder_tangent_on_top",
+   "r": 35.75,
+   "z": 0.0,
+   "virtual": false
+  },
+  {
+   "name": "shoulder_tangent_on_wall",
+   "r": 39.25,
+   "z": -3.5000000000000004,
+   "virtual": false
+  },
+  {
+   "name": "wall_widest",
+   "r": 39.25,
+   "z": -3.5000000000000004,
+   "virtual": false
+  },
+  {
+   "name": "wall_bottom_rim_inner",
+   "r": 37.25,
+   "z": -26.0,
+   "virtual": false
+  },
+  {
+   "name": "sleeve_end_outer",
+   "r": 5.9,
+   "z": -16.0,
+   "virtual": false
+  }
+ ],
+ "dimples": [
+  {
+   "x": 18.186533479473212,
+   "y": 10.499999999999998,
+   "z": -2.5,
+   "d": 2.0,
+   "depth": 0.3
+  },
+  {
+   "x": -18.18653347947321,
+   "y": 10.500000000000007,
+   "z": -2.5,
+   "d": 2.0,
+   "depth": 0.3
+  },
+  {
+   "x": -3.857637417314163e-15,
+   "y": -21.0,
+   "z": -2.5,
+   "d": 2.0,
+   "depth": 0.3
+  }
+ ],
+ "bore": {
+  "d": 5.0,
+  "across_flat": 4.4,
+  "flat_angle_deg": 0.0,
+  "flat_distance_from_axis": 1.9000000000000004,
+  "through": true,
+  "depth": null
+ },
+ "n_blades": 6,
+ "azimuth_deg": 0.0,
+ "lowest_point": {
+  "z": -29.03872448520112,
+  "point": [
+   70.61015184363335,
+   -25.80096563738799,
+   -29.03872448520112
+  ],
+  "pattern_xy": [
+   29.845877217036726,
+   30.935079079336415
+  ],
+  "part": "blade",
+  "hub_bottom_z": -26.0
+ },
+ "axial_extent": {
+  "z_min": -29.03872448520112,
+  "z_max": 1.2,
+  "blade_z": [
+   -29.03872448520112,
+   0.7266083764966269
+  ],
+  "hub_z": [
+   -26.0,
+   1.2
+  ],
+  "tip_radius": 105.95630563383453
+ },
+ "blade": {
+  "thickness": 1.5,
+  "y_cut": 0.0
+ },
+ "frame": "fan frame, mm: +Z out of the closed hub face, origin on the axis in the annular top-face plane"
+}

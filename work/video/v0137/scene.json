@@ -1,0 +1,61 @@
+{
+ "id": "v0137",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0137.png",
+ "frame_number": 137,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "closed",
+ "support": "bench",
+ "approx_elevation_deg": 18,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 3770.8,
+ "edge_sharpness": 0.299,
+ "fully_in_frame": true,
+ "blur_px_estimate": 7.0,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.4,
+ "mask_confidence": 0.5,
+ "mask_area_px": 54249,
+ "mask_bbox": [
+  299,
+  138,
+  830,
+  375
+ ],
+ "boundary_ignored_fraction": 0.56,
+ "ignore_area_px": 85416,
+ "in_core_subset": false,
+ "hints_used": {
+  "hull": true,
+  "ignore": [
+   [
+    [
+     173,
+     193
+    ],
+    [
+     300,
+     198
+    ],
+    [
+     402,
+     213
+    ],
+    [
+     402,
+     252
+    ],
+    [
+     173,
+     237
+    ]
+   ]
+  ]
+ },
+ "notes": "low view, other azimuth; upper part against wall/dark objects -> ignore zone. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

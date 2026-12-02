@@ -1,0 +1,35 @@
+{
+ "id": "v0498",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0498.png",
+ "frame_number": 498,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "open",
+ "support": "hand",
+ "approx_elevation_deg": 5,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 2279.0,
+ "edge_sharpness": 0.333,
+ "fully_in_frame": false,
+ "blur_px_estimate": 5.0,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.0,
+ "mask_confidence": 0.6,
+ "mask_area_px": 50374,
+ "mask_bbox": [
+  314,
+  87,
+  770,
+  511
+ ],
+ "boundary_ignored_fraction": 0.322,
+ "ignore_area_px": 27381,
+ "in_core_subset": false,
+ "hints_used": {},
+ "notes": "hand-held, near edge-on; fingers cover the lower-left end -> ignore; visible face uncertain. Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

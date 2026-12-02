@@ -1,0 +1,166 @@
+{
+ "photo": "05",
+ "image_size": {
+  "width": 954,
+  "height": 1360
+ },
+ "files": [
+  "blades.json",
+  "contour_fan.json",
+  "hub.json",
+  "hub_edges.npz",
+  "loose_blade.json",
+  "loose_blade_outline_mm.json",
+  "mask_fan.png",
+  "mask_ignore.png",
+  "mask_ignore_polygons.json",
+  "mask_loose_blade.png",
+  "overlay_blade1_wedge_14x.png",
+  "overlay_blades_2x.png",
+  "overlay_bore_24x.png",
+  "overlay_boss_10x.png",
+  "overlay_hub_4x.png",
+  "overlay_hub_4x_nopts.png",
+  "overlay_hub_model_f1p0_4x.png",
+  "overlay_loose_blade_4x.png",
+  "overlay_mask_outline_1x.png",
+  "overlay_mask_outline_4x.png",
+  "overlay_mask_tile_b0.png",
+  "overlay_mask_tile_b1.png",
+  "overlay_mask_tile_b4.png",
+  "overlay_mask_tile_b5.png",
+  "overlay_mask_tile_hub_bottom.png",
+  "overlay_mask_tile_hub_right.png",
+  "overlay_strips_5x.png",
+  "overlay_stub_8x.png",
+  "scale.json",
+  "scene.json",
+  "strips.json",
+  "strips_label.png",
+  "strips_outline_mm.json",
+  "strips_raw.json",
+  "stub.json",
+  "tmp_pts1.npz",
+  "tmp_pts2.npz",
+  "verify_report.json"
+ ],
+ "hub_ellipse_centre": {
+  "recess_floor_edge": [
+   499.53,
+   468.47
+  ],
+  "boss_top_edge": [
+   496.02,
+   462.62
+  ],
+  "wall_silhouette_far": [
+   502.48,
+   471.06
+  ],
+  "note": "recess_floor_edge centre is used as \"the\" hub centre for tip distances"
+ },
+ "approximate_tilt_deg": {
+  "angle_between_fan_axis_and_viewing_ray_at_hub": 17.41,
+  "range_over_f": [
+   16.67,
+   19.25
+  ],
+  "hub_plane_vs_image_plane": 10.99,
+  "naive_arccos_b_over_a_of_boss_top": 18.8
+ },
+ "projected_plusZ_axis_screen_direction": {
+  "angle_deg": -117.3,
+  "unit_vector_uv": [
+   -0.459,
+   -0.889
+  ],
+  "range_deg_over_f": [
+   -118.95,
+   -113.75
+  ],
+  "px_per_mm_height": 1.17,
+  "note": "up-left on screen; the visible outer wall is on the opposite (lower-right) side"
+ },
+ "baseline_pose": {
+  "f_px": 1360.0,
+  "rotation_fan_to_camera": [
+   [
+    0.988322,
+    0.0,
+    -0.152378
+   ],
+   [
+    -0.01732,
+    -0.993519,
+    -0.112336
+   ],
+   [
+    -0.151391,
+    0.113663,
+    -0.981917
+   ]
+  ],
+  "translation_model_units": [
+   5.5355,
+   -57.2486,
+   363.0901
+  ],
+  "mm_per_model_unit": 0.9709,
+  "translation_mm": [
+   5.37,
+   -55.58,
+   352.52
+  ],
+  "ellipses": null
+ },
+ "blade_tips": {
+  "0": [
+   379.59,
+   152.91
+  ],
+  "1": [
+   805.51,
+   235.91
+  ],
+  "4": [
+   263.49,
+   779.44
+  ],
+  "5": [
+   140.52,
+   489.6
+  ]
+ },
+ "removed_blade_positions": [
+  2,
+  3
+ ],
+ "blade_position_clock": {
+  "0": "11:30",
+  "1": "1:30",
+  "2": "3:30 (removed, marked blade -> strips)",
+  "3": "5:30 (removed, loose whole blade)",
+  "4": "7:30",
+  "5": "9:30"
+ },
+ "bench_scale": {
+  "px_per_mm_at_strips": 3.63,
+  "px_per_mm_hub_top_face": 3.81,
+  "uncertainty_fraction": 0.05
+ },
+ "notes": [
+  "Camera looks almost straight down; the fan is in the upper half of the frame, the strips (bottom-left) and the loose blade (bottom-right) in the lower half. Hub wall visible on the screen lower-right only.",
+  "Recess: step DOWN toward the centre (drafted/rounded step wall), boss: truncated cone UP; bore opening D-like with the chord on the screen-lower side (ambiguous).",
+  "Blade 1 (1:30): clockwise root corner detached from the hub by a saw kerf/gap and its adjacent lower edge is ragged; contour 850..977 unreliable (mask_ignore).",
+  "Blade 3 stub: bright tapered band along the bottom-rim line from (624.5,572) to (550.8,630.6) plus a sliver to (529.3,649.6); blade 2 cut flush (2 px bump at (652.3,496.7)). Both in mask_ignore.",
+  "Cast shadows: light from the screen top / upper-left; wide detached shadows right of blade 4 and below blade 5, hub shadow on the bench to the right of the hub. mask_fan excludes all shadows (checked at 4-28x).",
+  "Shaded near-side wall (L 50-75) was segmented with a local L>50 threshold inside a hand-drawn ROI, then snapped to the gradient maximum; the small patch (477..491, 621..628) at the blade-4 ccw root corner was added by hand (shaded wall, moderate confidence).",
+  "The loose blade appears to lie with the opposite face up compared with the strips (mirror-image outline).",
+  "Strip-based absolute scale has a +-5 % systematic uncertainty (kerf/ink margin); ratios between hub features are good to ~1-2 %.",
+  "Root-line geometry at the stub of blade 3 is not understood (band at the rim level also at its ccw end); do not use it to constrain the root height.",
+  "Absolute scale of the FAN (not of the strips/loose blade) additionally depends on the hub top face being parallel to the bench: +-4 % for a 5 deg violation; total about +-7 %.",
+  "Reproduce: seg0.py (features) -> mask2.py -> finalize_mask.py -> hub_trace.py -> bore.py -> hub_trace2.py -> fit3d.py -> hub_final.py -> bottom1.py -> strips1.py -> strips2.py -> strips3.py -> ridges.py -> stub1.py -> final_a.py -> final_b.py -> final_c.py -> final_d.py -> final_e.py -> final_f.py (libs: lib.py, ell.py, strip.py, tiles.py, scale.py, azim.py).",
+  "VERIFIED (adversarial audit, see verify_report.json). Changes: (1) contour_fan.json refined to the gradient maximum of LINEAR luminance: every point moved along its normal by <=0.25 px (mean 0.07 px inward), same 3048 points / same indexing; the L-based original sat 0.09 px (std 0.08) outside. (2) mask_fan.png re-rasterised from the refined contour (pixel-centre rule): 350 boundary pixels removed, none added; mask boundary bias vs an independent sub-pixel edge +0.15 px outward before, +0.02 px after (std 0.20). (3) mask_ignore extended by polygon blade2_sawn_root_scar_right_flank (u 639..659, v 444..512): on the right hub flank the silhouette is the sawn-flush root scar of removed blade 2 (flush to about +-1 px). Ignored contour index runs are now 841..1123, 1176..1360, 1398..1416, 2009..2028. (4) blades.json: one highlight line that lies on the blade-3 stub removed from blade 4. (5) hub.json / stub.json: verifier remarks appended to descriptions, confidence of wall_bottom_rim 0.45 -> 0.3 and of the right-flank tangent line 0.6 -> 0.4; no ellipse parameter changed (all independent refits agree within 1 px on the observed arcs). Originals kept as *.orig.",
+  "VERIFIER findings without a fix: wall_bottom_rim is a degenerate fit (rim radius trades against wall height; a 134..143 px): use the contour arcs 1124..1175 and 1361..1397, not the ellipse. With the wall height of photo 01 (26 mm) and rim radius = outer radius the bottom arc lies 2.4-4.3 px outside the prediction (f = 1.0-1.4 x H): rim flare/lip of 1-3 % or taller wall, undecided. Boss height here is 4.8-5.3 mm (two independent cues) against 3.9 mm in photo 01. Bore measured in linear light is 0.4 px (3.5 %) larger in radius (~6.0 mm) and D-shaped with the flat at 0.47 R. An independent re-implementation of the pinhole/bench geometry reproduces the rectified outlines exactly with the author's pose (loose blade 38.21 / 66.76 / 60.53 mm) and the strip pitch within 0.5 %, but gives hub OD 75.7 mm instead of 77.3 mm under identical assumptions (my un-inked strip widths are 0.6 px larger per strip): inside the stated +-7 %."
+ ]
+}

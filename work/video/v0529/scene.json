@@ -1,0 +1,96 @@
+{
+ "id": "v0529",
+ "kind": "video",
+ "source_frame": "/home/user/fan-cad/video/frames/f0529.png",
+ "frame_number": 529,
+ "image": "frame_4x.png",
+ "image_size": [
+  896,
+  512
+ ],
+ "upscale": 4,
+ "face_up": "open",
+ "support": "hand",
+ "approx_elevation_deg": 35,
+ "approx_elevation_uncertainty_deg": 10,
+ "sharpness": 1922.8,
+ "edge_sharpness": 0.265,
+ "fully_in_frame": false,
+ "blur_px_estimate": 6.5,
+ "blur_px_note": "median 10-90 percent edge width (px at 4x) across the mask boundary on high-contrast segments; includes the Lanczos upscale (about 4-5 px for a perfectly sharp frame)",
+ "boundary_uncertainty_px_4x": 2.3,
+ "mask_confidence": 0.6,
+ "mask_area_px": 188851,
+ "mask_bbox": [
+  0,
+  0,
+  766,
+  492
+ ],
+ "boundary_ignored_fraction": 0.329,
+ "ignore_area_px": 62967,
+ "in_core_subset": false,
+ "hints_used": {
+  "fill_all_holes": true,
+  "seal": 14,
+  "exclude": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     150,
+     0
+    ],
+    [
+     150,
+     120
+    ],
+    [
+     0,
+     128
+    ]
+   ],
+   [
+    [
+     200,
+     0
+    ],
+    [
+     255,
+     0
+    ],
+    [
+     255,
+     60
+    ],
+    [
+     200,
+     60
+    ]
+   ]
+  ],
+  "ignore": [
+   [
+    [
+     0,
+     120
+    ],
+    [
+     150,
+     120
+    ],
+    [
+     150,
+     200
+    ],
+    [
+     0,
+     200
+    ]
+   ]
+  ]
+ },
+ "notes": "hand-held, open side toward camera; one blade lies over the white background at the left border (ignored); fingers at lower left (ignored). Mask boundary = 50 percent transition of a local fan/background colour matte at 4x. Honour mask_ignore: inside it the mask is NOT a valid silhouette."
+}

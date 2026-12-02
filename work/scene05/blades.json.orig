@@ -1,0 +1,1239 @@
+{
+ "photo": "05",
+ "hub_centre_used": [
+  499.53,
+  468.47
+ ],
+ "indexing": "0..5 clockwise on screen from the blade whose tip is nearest the image top (blade 0 at ~11:30); contour_fan.json runs clockwise on screen, so each blade segment starts at its ccw-side junction and ends at its cw-side junction",
+ "removed": [
+  2,
+  3
+ ],
+ "blades": [
+  {
+   "index": 0,
+   "removed": false,
+   "tip": {
+    "u": 379.59,
+    "v": 152.91,
+    "contour_index": 3028,
+    "r_px_from_hub_centre": 337.58,
+    "screen_angle_deg": -110.81,
+    "note": "contour point farthest from the hub centre (recess_floor_edge ellipse centre); blunt maximum: +-10 contour points move r by <0.3 px"
+   },
+   "junctions": {
+    "ccw_side": {
+     "u": 385.61,
+     "v": 387.27,
+     "contour_index": 2720,
+     "azimuth_fan_deg": 142.3
+    },
+    "cw_side": {
+     "u": 497.3,
+     "v": 326.46,
+     "contour_index": 225,
+     "azimuth_fan_deg": 90.7
+    }
+   },
+   "contour_index_range": [
+    2720,
+    225
+   ],
+   "contour_wraps": true,
+   "n_contour_points": 554,
+   "highlight_lines": [
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       325.0,
+       306.2
+      ],
+      [
+       326.4,
+       308.1
+      ],
+      [
+       328.6,
+       311.0
+      ],
+      [
+       330.7,
+       314.0
+      ],
+      [
+       333.0,
+       317.0
+      ],
+      [
+       335.4,
+       320.0
+      ],
+      [
+       337.8,
+       323.0
+      ],
+      [
+       340.1,
+       326.0
+      ],
+      [
+       342.4,
+       329.0
+      ],
+      [
+       344.8,
+       332.0
+      ],
+      [
+       347.2,
+       335.0
+      ],
+      [
+       349.6,
+       338.0
+      ],
+      [
+       352.1,
+       341.0
+      ],
+      [
+       354.8,
+       344.0
+      ],
+      [
+       357.2,
+       347.0
+      ],
+      [
+       360.0,
+       350.0
+      ],
+      [
+       363.0,
+       353.0
+      ],
+      [
+       365.6,
+       356.0
+      ],
+      [
+       368.1,
+       359.0
+      ],
+      [
+       371.0,
+       362.0
+      ],
+      [
+       374.0,
+       365.0
+      ],
+      [
+       376.6,
+       368.0
+      ],
+      [
+       379.1,
+       371.0
+      ],
+      [
+       381.5,
+       373.5
+      ]
+     ],
+     "length_px": 88.5
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       333.8,
+       187.0
+      ],
+      [
+       331.9,
+       188.4
+      ],
+      [
+       329.0,
+       190.6
+      ],
+      [
+       326.0,
+       193.1
+      ],
+      [
+       323.2,
+       196.0
+      ],
+      [
+       320.8,
+       199.0
+      ],
+      [
+       318.1,
+       202.0
+      ],
+      [
+       315.7,
+       204.9
+      ],
+      [
+       314.1,
+       206.8
+      ]
+     ],
+     "length_px": 28.1
+    }
+   ],
+   "higher_edge": "undetermined in this photo (both edges emerge from behind the far hub silhouette; no detached shadow visible). By analogy with blades 4/5 the counter-clockwise (screen-left) edge is the raised one.",
+   "higher_edge_confidence": 0.3,
+   "root_attachment": {
+    "description": "hidden: the blade passes behind the far-side hub silhouette; the two junctions are where its edges cross the hub outline, not root end points",
+    "upper_end": null,
+    "lower_end": null
+   }
+  },
+  {
+   "index": 1,
+   "removed": false,
+   "tip": {
+    "u": 805.51,
+    "v": 235.91,
+    "contour_index": 616,
+    "r_px_from_hub_centre": 384.33,
+    "screen_angle_deg": -37.24,
+    "note": "contour point farthest from the hub centre (recess_floor_edge ellipse centre); blunt maximum: +-10 contour points move r by <0.3 px"
+   },
+   "junctions": {
+    "ccw_side": {
+     "u": 571.0,
+     "v": 340.76,
+     "contour_index": 301,
+     "azimuth_fan_deg": 60.5
+    },
+    "cw_side": {
+     "u": 620.52,
+     "v": 374.9,
+     "contour_index": 977,
+     "azimuth_fan_deg": 36.7,
+     "note": "apex of the wedge-shaped gap between hub and blade (not an intact junction)"
+    },
+    "cw_corner_of_blade": {
+     "u": 665.5,
+     "v": 438.3,
+     "contour_index": 896,
+     "note": "clockwise root corner of the blade (ragged, detached)"
+    }
+   },
+   "contour_index_range": [
+    301,
+    977
+   ],
+   "contour_wraps": false,
+   "n_contour_points": 677,
+   "highlight_lines": [
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       808.5,
+       287.9
+      ],
+      [
+       806.0,
+       287.7
+      ],
+      [
+       803.6,
+       287.4
+      ],
+      [
+       803.0,
+       287.8
+      ],
+      [
+       802.6,
+       288.6
+      ],
+      [
+       803.1,
+       290.0
+      ],
+      [
+       804.1,
+       291.7
+      ],
+      [
+       806.3,
+       294.6
+      ],
+      [
+       805.4,
+       294.7
+      ],
+      [
+       804.0,
+       294.7
+      ],
+      [
+       802.4,
+       294.6
+      ],
+      [
+       801.9,
+       295.2
+      ],
+      [
+       801.5,
+       295.6
+      ],
+      [
+       801.2,
+       296.1
+      ],
+      [
+       800.8,
+       296.5
+      ],
+      [
+       799.1,
+       295.7
+      ],
+      [
+       797.7,
+       295.1
+      ],
+      [
+       799.2,
+       297.2
+      ],
+      [
+       803.5,
+       302.3
+      ],
+      [
+       804.4,
+       304.7
+      ],
+      [
+       804.1,
+       306.2
+      ],
+      [
+       803.5,
+       307.8
+      ],
+      [
+       802.9,
+       309.2
+      ],
+      [
+       802.4,
+       310.7
+      ],
+      [
+       802.1,
+       312.2
+      ],
+      [
+       802.8,
+       315.5
+      ],
+      [
+       802.6,
+       319.0
+      ],
+      [
+       801.6,
+       322.0
+      ],
+      [
+       800.1,
+       325.0
+      ],
+      [
+       798.0,
+       328.0
+      ],
+      [
+       796.1,
+       331.0
+      ],
+      [
+       794.6,
+       334.0
+      ],
+      [
+       793.0,
+       337.0
+      ],
+      [
+       790.9,
+       340.0
+      ],
+      [
+       788.7,
+       343.0
+      ],
+      [
+       787.7,
+       345.3
+      ],
+      [
+       786.7,
+       346.0
+      ],
+      [
+       785.4,
+       346.8
+      ],
+      [
+       782.2,
+       348.3
+      ],
+      [
+       779.0,
+       351.0
+      ],
+      [
+       776.6,
+       353.9
+      ],
+      [
+       775.0,
+       355.8
+      ],
+      [
+       772.2,
+       357.3
+      ],
+      [
+       769.8,
+       359.9
+      ],
+      [
+       768.6,
+       362.1
+      ],
+      [
+       766.8,
+       363.1
+      ],
+      [
+       764.0,
+       363.6
+      ],
+      [
+       761.0,
+       364.9
+      ],
+      [
+       758.0,
+       367.0
+      ],
+      [
+       755.0,
+       369.3
+      ],
+      [
+       752.0,
+       371.3
+      ],
+      [
+       749.0,
+       373.4
+      ],
+      [
+       746.0,
+       375.9
+      ],
+      [
+       743.0,
+       378.3
+      ],
+      [
+       740.0,
+       380.3
+      ],
+      [
+       737.0,
+       382.3
+      ],
+      [
+       734.0,
+       384.3
+      ],
+      [
+       731.0,
+       386.4
+      ],
+      [
+       728.0,
+       388.6
+      ],
+      [
+       725.0,
+       390.9
+      ],
+      [
+       722.0,
+       393.1
+      ],
+      [
+       719.0,
+       395.3
+      ],
+      [
+       716.0,
+       397.3
+      ],
+      [
+       713.0,
+       399.3
+      ],
+      [
+       710.0,
+       401.2
+      ],
+      [
+       707.0,
+       402.7
+      ],
+      [
+       704.0,
+       404.3
+      ],
+      [
+       701.0,
+       406.2
+      ],
+      [
+       698.0,
+       408.3
+      ],
+      [
+       695.0,
+       410.1
+      ],
+      [
+       692.0,
+       411.6
+      ],
+      [
+       689.0,
+       413.5
+      ],
+      [
+       686.0,
+       415.5
+      ],
+      [
+       683.0,
+       417.6
+      ],
+      [
+       680.1,
+       420.1
+      ],
+      [
+       677.7,
+       422.9
+      ],
+      [
+       676.7,
+       424.8
+      ]
+     ],
+     "length_px": 220.2
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       658.3,
+       256.3
+      ],
+      [
+       658.6,
+       256.7
+      ],
+      [
+       658.8,
+       257.5
+      ],
+      [
+       658.5,
+       259.0
+      ],
+      [
+       658.7,
+       260.6
+      ],
+      [
+       660.4,
+       261.6
+      ],
+      [
+       661.2,
+       263.0
+      ],
+      [
+       661.3,
+       264.7
+      ],
+      [
+       662.5,
+       266.0
+      ],
+      [
+       662.9,
+       267.6
+      ],
+      [
+       662.8,
+       269.0
+      ],
+      [
+       663.6,
+       269.5
+      ]
+     ],
+     "length_px": 16.3
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       671.9,
+       424.3
+      ],
+      [
+       670.1,
+       425.0
+      ],
+      [
+       669.0,
+       424.6
+      ],
+      [
+       667.2,
+       425.0
+      ],
+      [
+       664.9,
+       424.8
+      ],
+      [
+       662.4,
+       422.9
+      ],
+      [
+       660.2,
+       420.0
+      ],
+      [
+       658.2,
+       417.0
+      ],
+      [
+       656.4,
+       414.0
+      ],
+      [
+       654.9,
+       411.2
+      ]
+     ],
+     "length_px": 25.6
+    }
+   ],
+   "higher_edge": "counter-clockwise edge (screen upper-left, from junction (571.0,340.8) to the tip) is the raised one; the clockwise edge (screen lower-right) lies on/near the bench: only a thin contact shadow runs along it.",
+   "higher_edge_confidence": 0.6,
+   "root_attachment": {
+    "description": "root-side (hub-facing) edge of the blade is visible as a STRAIGHT edge from the wedge apex (620.5,374.9) to the corner (665.5,438.3) (contour 977 back to 896); between it and the hub shoulder lies a wedge-shaped gap 0..12 px wide, grey (shaded wall / kerf) in its upper part and bench-brown below v~408. The clockwise root corner sits 17-21 px OUTSIDE the hub outline. Interpreted as a saw kerf (made while blade 2 was removed) that has freed the clockwise ~1/3 of the root; see stub.json.",
+    "upper_end": null,
+    "lower_end": {
+     "u": 665.5,
+     "v": 438.3,
+     "note": "clockwise (low) corner of the blade, detached from the wall; ragged"
+    },
+    "visible_root_side_edge": [
+     [
+      620.5,
+      374.9
+     ],
+     [
+      665.5,
+      438.3
+     ]
+    ]
+   },
+   "contour_index_range_moulded_edges": [
+    301,
+    850
+   ],
+   "contour_index_range_ragged_edge": [
+    850,
+    896
+   ],
+   "contour_index_range_root_side_cut_edge": [
+    896,
+    977
+   ],
+   "damage": "clockwise root corner region sawn/ragged: lower edge ragged with dark specks from (665.5,438.3) to about (702,414) (contour 850..896); root-side edge straight (896..977) with a gap to the hub. Treat contour 850..977 and the blade surface within ~15 px of it as unreliable."
+  },
+  {
+   "index": 2,
+   "removed": true,
+   "note": "blade 2 = the MARKED blade (cut into the 7 numbered strips): the hub-top handwriting sits next to its counter-clockwise root end, as in photo 01; sawn off nearly flush, see stub.json",
+   "nominal_tip_screen_angle_deg": null,
+   "expected_root_azimuth_fan_deg": {
+    "ccw_edge": 18.0,
+    "note": "fan-frame azimuth (ccw on screen, 0 = +u) of the blade ccw edge at the hub, from the 60 deg pattern (blade 4: 258, blade 3 stub end: 323, blade 1 cw corner: 19)"
+   }
+  },
+  {
+   "index": 3,
+   "removed": true,
+   "note": "blade 3 = the whole loose blade lying bottom-right; a tapered stub band + sliver remains on the hub, see stub.json",
+   "nominal_tip_screen_angle_deg": null,
+   "expected_root_azimuth_fan_deg": {
+    "ccw_edge": 323.0,
+    "note": "fan-frame azimuth (ccw on screen, 0 = +u) of the blade ccw edge at the hub, from the 60 deg pattern (blade 4: 258, blade 3 stub end: 323, blade 1 cw corner: 19)"
+   }
+  },
+  {
+   "index": 4,
+   "removed": false,
+   "tip": {
+    "u": 263.49,
+    "v": 779.44,
+    "contour_index": 1737,
+    "r_px_from_hub_centre": 390.4,
+    "screen_angle_deg": 127.2,
+    "note": "contour point farthest from the hub centre (recess_floor_edge ellipse centre); blunt maximum: +-10 contour points move r by <0.3 px"
+   },
+   "junctions": {
+    "ccw_side": {
+     "u": 479.88,
+     "v": 628.22,
+     "contour_index": 1411,
+     "azimuth_fan_deg": 256.2,
+     "note": "crossing of the blade ccw edge with the bottom-rim line of the wall (azimuth evaluated on the rim circle); the root itself starts higher, see root_attachment"
+    },
+    "cw_side": {
+     "u": 410.94,
+     "v": 590.69,
+     "contour_index": 2023,
+     "azimuth_fan_deg": 233.5
+    }
+   },
+   "contour_index_range": [
+    1411,
+    2023
+   ],
+   "contour_wraps": false,
+   "n_contour_points": 613,
+   "highlight_lines": [
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       440.5,
+       701.2
+      ],
+      [
+       439.4,
+       703.1
+      ],
+      [
+       437.8,
+       706.0
+      ],
+      [
+       436.3,
+       709.0
+      ],
+      [
+       434.8,
+       712.0
+      ],
+      [
+       433.2,
+       715.0
+      ],
+      [
+       431.8,
+       718.0
+      ],
+      [
+       430.2,
+       721.0
+      ],
+      [
+       428.7,
+       724.0
+      ],
+      [
+       427.2,
+       727.0
+      ],
+      [
+       425.6,
+       730.0
+      ],
+      [
+       423.8,
+       733.0
+      ],
+      [
+       422.3,
+       736.0
+      ],
+      [
+       420.8,
+       739.0
+      ],
+      [
+       419.2,
+       742.0
+      ],
+      [
+       417.7,
+       745.0
+      ],
+      [
+       416.2,
+       748.0
+      ],
+      [
+       414.4,
+       751.0
+      ],
+      [
+       412.6,
+       754.0
+      ],
+      [
+       410.8,
+       757.0
+      ],
+      [
+       409.0,
+       760.0
+      ],
+      [
+       407.0,
+       763.0
+      ],
+      [
+       404.9,
+       766.0
+      ],
+      [
+       402.6,
+       769.0
+      ],
+      [
+       400.4,
+       772.0
+      ],
+      [
+       397.9,
+       775.0
+      ],
+      [
+       395.0,
+       777.9
+      ],
+      [
+       392.0,
+       780.4
+      ],
+      [
+       389.0,
+       782.6
+      ],
+      [
+       386.0,
+       784.9
+      ],
+      [
+       383.0,
+       787.0
+      ],
+      [
+       380.0,
+       788.8
+      ],
+      [
+       377.0,
+       790.6
+      ],
+      [
+       374.0,
+       792.2
+      ],
+      [
+       371.0,
+       793.7
+      ],
+      [
+       368.0,
+       795.2
+      ],
+      [
+       365.5,
+       796.4
+      ]
+     ],
+     "length_px": 124.9
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       617.2,
+       571.2
+      ],
+      [
+       616.1,
+       573.1
+      ],
+      [
+       614.0,
+       576.0
+      ],
+      [
+       611.6,
+       579.0
+      ],
+      [
+       609.0,
+       581.6
+      ],
+      [
+       606.0,
+       584.1
+      ],
+      [
+       603.0,
+       587.0
+      ],
+      [
+       600.0,
+       589.8
+      ],
+      [
+       597.0,
+       592.2
+      ],
+      [
+       594.0,
+       594.6
+      ],
+      [
+       591.0,
+       596.9
+      ],
+      [
+       588.0,
+       599.2
+      ],
+      [
+       585.2,
+       601.4
+      ]
+     ],
+     "length_px": 45.6
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       474.9,
+       625.2
+      ],
+      [
+       473.4,
+       626.4
+      ],
+      [
+       471.6,
+       629.0
+      ],
+      [
+       469.8,
+       632.0
+      ],
+      [
+       468.3,
+       635.0
+      ],
+      [
+       466.8,
+       638.0
+      ],
+      [
+       465.6,
+       641.0
+      ],
+      [
+       464.4,
+       644.0
+      ],
+      [
+       463.3,
+       647.0
+      ],
+      [
+       462.5,
+       649.5
+      ]
+     ],
+     "length_px": 27.9
+    }
+   ],
+   "higher_edge": "counter-clockwise edge (screen right, running from (479.9,628.2) to the tip) is the raised one: it crosses in front of the lower part of the hub wall (boundary u~478..480, v 612..628) and throws a 25-30 px wide detached shadow on the bench to its right; the clockwise edge (screen upper-left) emerges from behind the hub at (410.9,590.7).",
+   "higher_edge_confidence": 0.75,
+   "root_attachment": {
+    "description": "counter-clockwise root end is high on the wall: the blade edge meets the wall near the top-of-wall line at about (478,612) (+-3 px) and the hub/blade crease then follows the shoulder line to the cw junction (410.9,590.7), where the root disappears behind the hub; the low (clockwise) root end is hidden.",
+    "upper_end": {
+     "u": 478.0,
+     "v": 612.0,
+     "uncertainty_px": 3.0
+    },
+    "lower_end": null
+   }
+  },
+  {
+   "index": 5,
+   "removed": false,
+   "tip": {
+    "u": 140.52,
+    "v": 489.6,
+    "contour_index": 2356,
+    "r_px_from_hub_centre": 359.63,
+    "screen_angle_deg": 176.63,
+    "note": "contour point farthest from the hub centre (recess_floor_edge ellipse centre); blunt maximum: +-10 contour points move r by <0.3 px"
+   },
+   "junctions": {
+    "ccw_side": {
+     "u": 368.62,
+     "v": 536.64,
+     "contour_index": 2093,
+     "azimuth_fan_deg": 205.8
+    },
+    "cw_side": {
+     "u": 359.47,
+     "v": 440.75,
+     "contour_index": 2660,
+     "azimuth_fan_deg": 166.1
+    }
+   },
+   "contour_index_range": [
+    2093,
+    2660
+   ],
+   "contour_wraps": false,
+   "n_contour_points": 568,
+   "highlight_lines": [
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       186.8,
+       541.6
+      ],
+      [
+       184.9,
+       540.7
+      ],
+      [
+       182.0,
+       539.2
+      ],
+      [
+       179.0,
+       537.7
+      ],
+      [
+       176.0,
+       536.2
+      ],
+      [
+       173.0,
+       534.3
+      ],
+      [
+       170.0,
+       532.0
+      ],
+      [
+       167.0,
+       529.6
+      ],
+      [
+       164.1,
+       527.0
+      ],
+      [
+       161.6,
+       524.0
+      ],
+      [
+       159.4,
+       521.0
+      ],
+      [
+       157.4,
+       518.0
+      ],
+      [
+       155.7,
+       515.5
+      ]
+     ],
+     "length_px": 41.8
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       243.2,
+       459.5
+      ],
+      [
+       245.1,
+       460.9
+      ],
+      [
+       248.0,
+       463.2
+      ],
+      [
+       251.0,
+       466.0
+      ],
+      [
+       254.0,
+       468.9
+      ],
+      [
+       257.0,
+       471.3
+      ],
+      [
+       260.0,
+       473.4
+      ],
+      [
+       262.9,
+       476.0
+      ],
+      [
+       265.3,
+       479.0
+      ],
+      [
+       267.3,
+       482.0
+      ],
+      [
+       269.3,
+       485.0
+      ],
+      [
+       271.2,
+       487.9
+      ],
+      [
+       272.7,
+       490.2
+      ]
+     ],
+     "length_px": 43.4
+    },
+    {
+     "kind": "automatic bright-ridge detection (Hessian, sigma 2.5 px); mostly rim/edge highlights, see description",
+     "polyline": [
+      [
+       260.2,
+       458.8
+      ],
+      [
+       262.1,
+       460.1
+      ],
+      [
+       265.0,
+       462.2
+      ],
+      [
+       268.0,
+       465.0
+      ],
+      [
+       271.0,
+       468.0
+      ],
+      [
+       273.8,
+       471.0
+      ],
+      [
+       276.0,
+       474.0
+      ],
+      [
+       277.7,
+       477.0
+      ],
+      [
+       279.5,
+       480.0
+      ],
+      [
+       281.6,
+       483.0
+      ],
+      [
+       283.9,
+       485.6
+      ]
+     ],
+     "length_px": 37.4
+    }
+   ],
+   "higher_edge": "counter-clockwise edge (screen lower edge, from (368.6,536.6) to the tip) is the raised one: a ~20 px wide shadow band lies below it on the bench; the clockwise (upper) edge emerges from behind the hub.",
+   "higher_edge_confidence": 0.6,
+   "root_attachment": {
+    "description": "hidden behind the far-side hub silhouette (junctions are edge/outline crossings)",
+    "upper_end": null,
+    "lower_end": null
+   }
+  }
+ ],
+ "gaps": {
+  "between_0_and_1": [
+   226,
+   300
+  ],
+  "between_4_and_5": [
+   2024,
+   2092
+  ],
+  "between_5_and_0": [
+   2661,
+   2719
+  ],
+  "near_side_wall_and_stubs": [
+   978,
+   1410
+  ],
+  "note": "contour index ranges where the hub (or the stubs) forms the silhouette; 978..1058 = hub shoulder side of the wedge gap, 1059..1185 right flank of the wall (bottom rim), 1186..1346 stub of blade 3 with sliver, 1347..1410 bottom rim"
+ },
+ "notes": "Junctions of blades 0, 4(cw), 5 are crossings of a blade edge with the hub outline (the root itself is hidden behind the far side of the hub). Highlight lines were found automatically; only blade 5 shows clear interior specular streaks (two parallel ~40 px streaks around (265,462)), the other entries are bright rims along blade edges. Azimuths are in the fan frame of the baseline 3D hub fit (f = 1.0 x image height), counter-clockwise on screen, 0 deg = +u."
+}
