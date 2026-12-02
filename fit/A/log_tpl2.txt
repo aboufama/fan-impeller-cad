@@ -1,0 +1,49 @@
+template coeffs [ 0.0573  0.074  -0.0094] rms 0.0025 half chords [20.4 22.2 25.1 27.5 29.2 27.4 20.6 20.2]
+01 screen index of model blades {1: 0, 0: 1, 5: 2, 4: 3, 3: 4, 2: 5} missing ()
+02 screen index of model blades {0: 0, 5: 1, 4: 2, 3: 3, 2: 4, 1: 5} missing (3, 4, 5)
+05 screen index of model blades {0: 0, 5: 1, 4: 2, 3: 3, 2: 4, 1: 5} missing (3, 4, 5)
+  tpl20 it 0: cost 6132.3385 (rel 8.92e-01, lam 2.5e-03, 3.1s)
+  tpl20 it 1: cost 5416.8374 (rel 1.17e-01, lam 6.3e-04, 3.0s)
+  tpl20 it 2: cost 5283.8661 (rel 2.45e-02, lam 1.6e-04, 3.0s)
+== tpl20: 01: mean 0.71 p95 2.03  02: mean 0.51 p95 1.27  05: mean 0.58 p95 1.41
+     01: hubA 0.84(103) blA 0.71 hubB 1.23(80) blB 0.67 nA 1633  02: hubA 0.75(227) blA 0.50 hubB 0.56(106) blB 0.44 nA 1010  05: hubA 0.87(185) blA 0.57 hubB 0.74(129) blB 0.50 nA 980
+  tpl21 it 0: cost 5165.5901 (rel 2.19e-02, lam 2.5e-03, 3.1s)
+  tpl21 it 1: cost 5117.9990 (rel 9.21e-03, lam 6.3e-04, 3.0s)
+  tpl21 it 2: cost 5096.7348 (rel 4.15e-03, lam 1.6e-04, 3.0s)
+== tpl21: 01: mean 0.70 p95 2.05  02: mean 0.48 p95 1.27  05: mean 0.57 p95 1.37
+     01: hubA 0.86(100) blA 0.69 hubB 1.29(80) blB 0.67 nA 1569  02: hubA 0.74(230) blA 0.46 hubB 0.58(103) blB 0.41 nA 990  05: hubA 0.87(183) blA 0.55 hubB 0.75(129) blB 0.49 nA 968
+  tpl22 it 0: cost 4940.1880 (rel 7.10e-03, lam 2.5e-03, 3.1s)
+  tpl22 it 1: cost 4922.9108 (rel 3.50e-03, lam 6.3e-04, 2.9s)
+  tpl22 it 2: cost 4916.5620 (rel 1.29e-03, lam 1.6e-04, 3.1s)
+== tpl22: 01: mean 0.70 p95 2.04  02: mean 0.48 p95 1.25  05: mean 0.55 p95 1.35
+     01: hubA 0.89(98) blA 0.68 hubB 1.29(80) blB 0.67 nA 1549  02: hubA 0.73(229) blA 0.45 hubB 0.57(103) blB 0.41 nA 977  05: hubA 0.87(184) blA 0.53 hubB 0.73(129) blB 0.48 nA 962
+  tpl23 it 0: cost 4808.8701 (rel 1.93e-03, lam 2.5e-03, 2.8s)
+  tpl23 it 1: cost 4805.4413 (rel 7.13e-04, lam 6.3e-04, 2.8s)
+  tpl23 it 2: cost 4805.0304 (rel 8.55e-05, lam 1.6e-04, 3.0s)
+== tpl23: 01: mean 0.70 p95 2.04  02: mean 0.48 p95 1.25  05: mean 0.55 p95 1.31
+     01: hubA 0.89(102) blA 0.68 hubB 1.30(80) blB 0.68 nA 1540  02: hubA 0.72(235) blA 0.45 hubB 0.57(102) blB 0.42 nA 971  05: hubA 0.87(183) blA 0.52 hubB 0.72(127) blB 0.48 nA 961
+  tpl24 it 0: cost 4798.5468 (rel 7.05e-04, lam 2.5e-03, 3.0s)
+  tpl24 it 1: cost 4796.9803 (rel 3.26e-04, lam 6.3e-04, 3.0s)
+  tpl24 it 2: cost 4796.6642 (rel 6.59e-05, lam 5.6e-03, 3.0s)
+== tpl24: 01: mean 0.70 p95 2.05  02: mean 0.48 p95 1.24  05: mean 0.55 p95 1.33
+     01: hubA 0.90(102) blA 0.68 hubB 1.31(80) blB 0.68 nA 1530  02: hubA 0.74(232) blA 0.45 hubB 0.57(103) blB 0.42 nA 966  05: hubA 0.86(183) blA 0.52 hubB 0.73(127) blB 0.48 nA 960
+  tpl25 it 0: cost 4803.0772 (rel 2.33e-04, lam 2.5e-03, 2.9s)
+  tpl25 it 1: cost 4802.6025 (rel 9.88e-05, lam 3.7e-03, 2.8s)
+== tpl25: 01: mean 0.71 p95 2.05  02: mean 0.48 p95 1.21  05: mean 0.55 p95 1.32
+     01: hubA 0.91(102) blA 0.68 hubB 1.32(80) blB 0.69 nA 1524  02: hubA 0.73(231) blA 0.45 hubB 0.57(103) blB 0.42 nA 964  05: hubA 0.86(182) blA 0.52 hubB 0.75(127) blB 0.48 nA 960
+  tpl26 it 0: cost 4811.8432 (rel 1.94e-04, lam 2.5e-03, 3.0s)
+  tpl26 it 1: cost 4811.4064 (rel 9.08e-05, lam 3.7e-03, 2.8s)
+== tpl26: 01: mean 0.70 p95 2.04  02: mean 0.48 p95 1.21  05: mean 0.55 p95 1.33
+     01: hubA 0.90(102) blA 0.67 hubB 1.30(80) blB 0.69 nA 1526  02: hubA 0.74(231) blA 0.45 hubB 0.58(103) blB 0.42 nA 963  05: hubA 0.86(183) blA 0.52 hubB 0.75(127) blB 0.48 nA 958
+  tpl27 it 0: cost 4805.4315 (rel 1.03e-04, lam 2.5e-03, 2.9s)
+  tpl27 it 1: cost 4805.3423 (rel 1.86e-05, lam 3.7e-03, 2.9s)
+== tpl27: 01: mean 0.71 p95 2.05  02: mean 0.48 p95 1.21  05: mean 0.55 p95 1.32
+     01: hubA 0.91(102) blA 0.67 hubB 1.31(80) blB 0.69 nA 1530  02: hubA 0.73(230) blA 0.45 hubB 0.58(103) blB 0.41 nA 959  05: hubA 0.86(183) blA 0.52 hubB 0.74(127) blB 0.48 nA 957
+  tpl28 it 0: cost 4800.2512 (rel 1.80e-04, lam 2.5e-03, 3.2s)
+  tpl28 it 1: cost 4800.1915 (rel 1.24e-05, lam 3.7e-03, 3.2s)
+== tpl28: 01: mean 0.71 p95 2.05  02: mean 0.48 p95 1.21  05: mean 0.54 p95 1.32
+     01: hubA 0.91(102) blA 0.67 hubB 1.32(80) blB 0.70 nA 1523  02: hubA 0.74(230) blA 0.45 hubB 0.61(103) blB 0.42 nA 959  05: hubA 0.86(183) blA 0.52 hubB 0.74(127) blB 0.47 nA 956
+  tpl29 it 0: cost 4766.7498 (rel 8.65e-04, lam 2.5e-03, 2.8s)
+  tpl29 it 1: cost 4766.7248 (rel 5.25e-06, lam 6.3e-04, 2.9s)
+== tpl29: 01: mean 0.71 p95 2.00  02: mean 0.48 p95 1.20  05: mean 0.54 p95 1.33
+     01: hubA 0.86(100) blA 0.68 hubB 1.36(80) blB 0.70 nA 1526  02: hubA 0.73(232) blA 0.45 hubB 0.57(103) blB 0.42 nA 957  05: hubA 0.86(183) blA 0.52 hubB 0.74(127) blB 0.47 nA 956

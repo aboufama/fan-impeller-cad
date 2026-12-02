@@ -1,0 +1,62 @@
+[
+ {
+  "n": 0,
+  "params": "000_params.json",
+  "cams": "000_cams.json",
+  "stage": "final",
+  "iteration": 0,
+  "loss": 3872.5445827546514,
+  "note": "",
+  "time": "20:48:32"
+ },
+ {
+  "n": 1,
+  "params": "001_params.json",
+  "cams": "001_cams.json",
+  "stage": "final",
+  "iteration": 1,
+  "loss": 3888.6019015246984,
+  "note": "",
+  "time": "20:48:39"
+ },
+ {
+  "n": 2,
+  "params": "002_params.json",
+  "cams": "002_cams.json",
+  "stage": "final",
+  "iteration": 2,
+  "loss": 3881.6582125144278,
+  "note": "",
+  "time": "20:48:46"
+ },
+ {
+  "n": 3,
+  "params": "003_params.json",
+  "cams": "003_cams.json",
+  "stage": "final",
+  "iteration": 3,
+  "loss": 3882.669468325055,
+  "note": "",
+  "time": "20:48:50"
+ },
+ {
+  "n": 4,
+  "params": "004_params.json",
+  "cams": "004_cams.json",
+  "stage": "final",
+  "iteration": 4,
+  "loss": 3887.5849960974656,
+  "note": "",
+  "time": "20:48:53"
+ },
+ {
+  "n": 5,
+  "params": "005_params.json",
+  "cams": "005_cams.json",
+  "stage": "final",
+  "iteration": 5,
+  "loss": 3874.143429474193,
+  "note": "",
+  "time": "20:48:57"
+ }
+]

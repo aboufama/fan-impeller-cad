@@ -1,0 +1,64 @@
+{
+ "edge_details_mm": {
+  "blade_rim_round": 0.6,
+  "boss_top_fillet": 0.6,
+  "boss_base_fillet": 0.8,
+  "root_blend": 0.5,
+  "bore_chamfer": 0.4,
+  "bottom_rim_round": 0.4,
+  "outline_compensation": 0.22
+ },
+ "bottom_rim_edges": 1,
+ "bottom_rim_round": "applied",
+ "blade_method": "shell",
+ "blade_rim_round": "applied by construction, R0.60",
+ "root_blend": "applied by construction, 0.50 high x 1.00 wide",
+ "offset_fit": {
+  "offset_fit_top": {
+   "n_ctrl": [
+    146,
+    59
+   ],
+   "max_err_mm_in_outline_bbox": 0.019294267777656717,
+   "p99_err_mm": 0.010481439938619391
+  },
+  "offset_fit_bottom": {
+   "n_ctrl": [
+    146,
+    59
+   ],
+   "max_err_mm_in_outline_bbox": 0.01929426777736264,
+   "p99_err_mm": 0.010481439938692478
+  }
+ },
+ "blade_fallbacks": [],
+ "blade_volume_mm3": 6164.743576424061,
+ "blade_volume_square_edged_mesh_mm3": 6060.009895336363,
+ "fuse_attempts": [
+  {
+   "fuzzy_tol": null,
+   "solids": 1,
+   "valid": true,
+   "cleaned": true
+  }
+ ],
+ "bore_chamfer_edges": 2,
+ "bore_chamfer": "applied",
+ "valid": true,
+ "n_faces": 157,
+ "volume_mm3": 61611.503642368276,
+ "stl_triangles": 264298,
+ "stl_watertight": true,
+ "bbox_mm": [
+  [
+   -96.85,
+   -103.12,
+   -33.83
+  ],
+  [
+   96.85,
+   103.12,
+   0.71
+  ]
+ ]
+}

@@ -1,0 +1,552 @@
+[
+ {
+  "n": 0,
+  "params": "000_params.json",
+  "cams": "000_cams.json",
+  "stage": "initial guess",
+  "iteration": 0,
+  "loss": null,
+  "note": "",
+  "time": "20:25:25"
+ },
+ {
+  "n": 1,
+  "params": "001_params.json",
+  "cams": "001_cams.json",
+  "stage": "coarse: blade pose",
+  "iteration": 0,
+  "loss": 209018.86393950108,
+  "note": "",
+  "time": "20:25:26"
+ },
+ {
+  "n": 2,
+  "params": "002_params.json",
+  "cams": "002_cams.json",
+  "stage": "coarse: blade pose",
+  "iteration": 1,
+  "loss": 169550.67011748464,
+  "note": "",
+  "time": "20:25:28"
+ },
+ {
+  "n": 3,
+  "params": "003_params.json",
+  "cams": "003_cams.json",
+  "stage": "coarse: blade pose",
+  "iteration": 2,
+  "loss": 169378.63545212668,
+  "note": "",
+  "time": "20:25:28"
+ },
+ {
+  "n": 4,
+  "params": "004_params.json",
+  "cams": "004_cams.json",
+  "stage": "coarse: blade pose",
+  "iteration": 3,
+  "loss": 169858.00522176657,
+  "note": "",
+  "time": "20:25:29"
+ },
+ {
+  "n": 5,
+  "params": "005_params.json",
+  "cams": "005_cams.json",
+  "stage": "coarse: blade pose + cameras",
+  "iteration": 0,
+  "loss": 110038.9740365395,
+  "note": "",
+  "time": "20:25:32"
+ },
+ {
+  "n": 6,
+  "params": "006_params.json",
+  "cams": "006_cams.json",
+  "stage": "coarse: blade pose + cameras",
+  "iteration": 1,
+  "loss": 103889.10917061155,
+  "note": "",
+  "time": "20:25:36"
+ },
+ {
+  "n": 7,
+  "params": "007_params.json",
+  "cams": "007_cams.json",
+  "stage": "coarse: blade pose + cameras",
+  "iteration": 2,
+  "loss": 103690.94292513338,
+  "note": "",
+  "time": "20:25:37"
+ },
+ {
+  "n": 8,
+  "params": "008_params.json",
+  "cams": "008_cams.json",
+  "stage": "coarse: blade pose + cameras",
+  "iteration": 3,
+  "loss": 104136.25763244144,
+  "note": "",
+  "time": "20:25:38"
+ },
+ {
+  "n": 9,
+  "params": "009_params.json",
+  "cams": "009_cams.json",
+  "stage": "fine",
+  "iteration": 0,
+  "loss": 52973.56380318673,
+  "note": "",
+  "time": "20:25:55"
+ },
+ {
+  "n": 10,
+  "params": "010_params.json",
+  "cams": "010_cams.json",
+  "stage": "fine",
+  "iteration": 1,
+  "loss": 16766.074049474268,
+  "note": "",
+  "time": "20:26:06"
+ },
+ {
+  "n": 11,
+  "params": "011_params.json",
+  "cams": "011_cams.json",
+  "stage": "fine",
+  "iteration": 2,
+  "loss": 53614.564279777216,
+  "note": "",
+  "time": "20:26:18"
+ },
+ {
+  "n": 12,
+  "params": "012_params.json",
+  "cams": "012_cams.json",
+  "stage": "fine",
+  "iteration": 3,
+  "loss": 14317.54919622235,
+  "note": "",
+  "time": "20:26:28"
+ },
+ {
+  "n": 13,
+  "params": "013_params.json",
+  "cams": "013_cams.json",
+  "stage": "fine",
+  "iteration": 4,
+  "loss": 30225.15709488425,
+  "note": "",
+  "time": "20:26:39"
+ },
+ {
+  "n": 14,
+  "params": "014_params.json",
+  "cams": "014_cams.json",
+  "stage": "fine",
+  "iteration": 5,
+  "loss": 14448.862111594015,
+  "note": "",
+  "time": "20:26:49"
+ },
+ {
+  "n": 15,
+  "params": "015_params.json",
+  "cams": "015_cams.json",
+  "stage": "fine",
+  "iteration": 0,
+  "loss": 52973.56380318673,
+  "note": "",
+  "time": "20:27:27"
+ },
+ {
+  "n": 16,
+  "params": "016_params.json",
+  "cams": "016_cams.json",
+  "stage": "fine",
+  "iteration": 1,
+  "loss": 16766.074049474268,
+  "note": "",
+  "time": "20:27:37"
+ },
+ {
+  "n": 17,
+  "params": "017_params.json",
+  "cams": "017_cams.json",
+  "stage": "fine",
+  "iteration": 2,
+  "loss": 53614.564279777216,
+  "note": "",
+  "time": "20:27:47"
+ },
+ {
+  "n": 18,
+  "params": "018_params.json",
+  "cams": "018_cams.json",
+  "stage": "fine",
+  "iteration": 3,
+  "loss": 14317.54919622235,
+  "note": "",
+  "time": "20:27:56"
+ },
+ {
+  "n": 19,
+  "params": "019_params.json",
+  "cams": "019_cams.json",
+  "stage": "fine",
+  "iteration": 4,
+  "loss": 30225.15709488425,
+  "note": "",
+  "time": "20:28:06"
+ },
+ {
+  "n": 20,
+  "params": "020_params.json",
+  "cams": "020_cams.json",
+  "stage": "fine",
+  "iteration": 5,
+  "loss": 14448.862111594015,
+  "note": "",
+  "time": "20:28:16"
+ },
+ {
+  "n": 21,
+  "params": "021_params.json",
+  "cams": "021_cams.json",
+  "stage": "fine",
+  "iteration": 0,
+  "loss": 28439.49963226643,
+  "note": "",
+  "time": "20:28:58"
+ },
+ {
+  "n": 22,
+  "params": "022_params.json",
+  "cams": "022_cams.json",
+  "stage": "fine",
+  "iteration": 1,
+  "loss": 10177.71028788744,
+  "note": "",
+  "time": "20:29:08"
+ },
+ {
+  "n": 23,
+  "params": "023_params.json",
+  "cams": "023_cams.json",
+  "stage": "fine",
+  "iteration": 2,
+  "loss": 10977.132397964422,
+  "note": "",
+  "time": "20:29:20"
+ },
+ {
+  "n": 24,
+  "params": "024_params.json",
+  "cams": "024_cams.json",
+  "stage": "fine",
+  "iteration": 3,
+  "loss": 11433.992963729843,
+  "note": "",
+  "time": "20:29:31"
+ },
+ {
+  "n": 25,
+  "params": "025_params.json",
+  "cams": "025_cams.json",
+  "stage": "fine",
+  "iteration": 4,
+  "loss": 11782.909062611838,
+  "note": "",
+  "time": "20:29:42"
+ },
+ {
+  "n": 26,
+  "params": "026_params.json",
+  "cams": "026_cams.json",
+  "stage": "fine",
+  "iteration": 5,
+  "loss": 12109.915075075998,
+  "note": "",
+  "time": "20:29:53"
+ },
+ {
+  "n": 27,
+  "params": "027_params.json",
+  "cams": "027_cams.json",
+  "stage": "fine2",
+  "iteration": 0,
+  "loss": 5751.548262296301,
+  "note": "",
+  "time": "20:30:48"
+ },
+ {
+  "n": 28,
+  "params": "028_params.json",
+  "cams": "028_cams.json",
+  "stage": "fine2",
+  "iteration": 1,
+  "loss": 4472.025918577126,
+  "note": "",
+  "time": "20:30:53"
+ },
+ {
+  "n": 29,
+  "params": "029_params.json",
+  "cams": "029_cams.json",
+  "stage": "fine2",
+  "iteration": 2,
+  "loss": 4394.227236144479,
+  "note": "",
+  "time": "20:30:58"
+ },
+ {
+  "n": 30,
+  "params": "030_params.json",
+  "cams": "030_cams.json",
+  "stage": "fine2",
+  "iteration": 3,
+  "loss": 4366.793690086065,
+  "note": "",
+  "time": "20:31:02"
+ },
+ {
+  "n": 31,
+  "params": "031_params.json",
+  "cams": "031_cams.json",
+  "stage": "fine2",
+  "iteration": 4,
+  "loss": 4297.805271772314,
+  "note": "",
+  "time": "20:31:07"
+ },
+ {
+  "n": 32,
+  "params": "032_params.json",
+  "cams": "032_cams.json",
+  "stage": "fine2",
+  "iteration": 5,
+  "loss": 4195.543157065313,
+  "note": "",
+  "time": "20:31:11"
+ },
+ {
+  "n": 33,
+  "params": "033_params.json",
+  "cams": "033_cams.json",
+  "stage": "fine2",
+  "iteration": 6,
+  "loss": 4246.013323629765,
+  "note": "",
+  "time": "20:31:16"
+ },
+ {
+  "n": 34,
+  "params": "034_params.json",
+  "cams": "034_cams.json",
+  "stage": "fine2",
+  "iteration": 7,
+  "loss": 4240.157353034415,
+  "note": "",
+  "time": "20:31:21"
+ },
+ {
+  "n": 35,
+  "params": "035_params.json",
+  "cams": "035_cams.json",
+  "stage": "fine2",
+  "iteration": 8,
+  "loss": 4219.6612738516815,
+  "note": "",
+  "time": "20:31:25"
+ },
+ {
+  "n": 36,
+  "params": "036_params.json",
+  "cams": "036_cams.json",
+  "stage": "fine2",
+  "iteration": 9,
+  "loss": 4223.944116193605,
+  "note": "",
+  "time": "20:31:30"
+ },
+ {
+  "n": 37,
+  "params": "037_params.json",
+  "cams": "037_cams.json",
+  "stage": "camber",
+  "iteration": 0,
+  "loss": 4598.2424421766655,
+  "note": "",
+  "time": "20:37:32"
+ },
+ {
+  "n": 38,
+  "params": "038_params.json",
+  "cams": "038_cams.json",
+  "stage": "camber",
+  "iteration": 1,
+  "loss": 4211.972062571544,
+  "note": "",
+  "time": "20:37:43"
+ },
+ {
+  "n": 39,
+  "params": "039_params.json",
+  "cams": "039_cams.json",
+  "stage": "camber",
+  "iteration": 2,
+  "loss": 4184.008364630663,
+  "note": "",
+  "time": "20:37:53"
+ },
+ {
+  "n": 40,
+  "params": "040_params.json",
+  "cams": "040_cams.json",
+  "stage": "camber",
+  "iteration": 3,
+  "loss": 4195.413145086436,
+  "note": "",
+  "time": "20:38:04"
+ },
+ {
+  "n": 41,
+  "params": "041_params.json",
+  "cams": "041_cams.json",
+  "stage": "camber",
+  "iteration": 4,
+  "loss": 4193.2306424440485,
+  "note": "",
+  "time": "20:38:15"
+ },
+ {
+  "n": 42,
+  "params": "042_params.json",
+  "cams": "042_cams.json",
+  "stage": "camber",
+  "iteration": 5,
+  "loss": 4193.748264687288,
+  "note": "",
+  "time": "20:38:26"
+ },
+ {
+  "n": 43,
+  "params": "043_params.json",
+  "cams": "043_cams.json",
+  "stage": "camber",
+  "iteration": 6,
+  "loss": 4193.164594540604,
+  "note": "",
+  "time": "20:38:37"
+ },
+ {
+  "n": 44,
+  "params": "044_params.json",
+  "cams": "044_cams.json",
+  "stage": "camber",
+  "iteration": 7,
+  "loss": 4215.928103859663,
+  "note": "",
+  "time": "20:38:48"
+ },
+ {
+  "n": 45,
+  "params": "045_params.json",
+  "cams": "045_cams.json",
+  "stage": "tpl",
+  "iteration": 0,
+  "loss": 4136.5003953794185,
+  "note": "",
+  "time": "20:41:43"
+ },
+ {
+  "n": 46,
+  "params": "046_params.json",
+  "cams": "046_cams.json",
+  "stage": "tpl",
+  "iteration": 1,
+  "loss": 4009.0605877125245,
+  "note": "",
+  "time": "20:41:56"
+ },
+ {
+  "n": 47,
+  "params": "047_params.json",
+  "cams": "047_cams.json",
+  "stage": "tpl",
+  "iteration": 2,
+  "loss": 4048.2938567176934,
+  "note": "",
+  "time": "20:42:07"
+ },
+ {
+  "n": 48,
+  "params": "048_params.json",
+  "cams": "048_cams.json",
+  "stage": "tpl",
+  "iteration": 3,
+  "loss": 4393.273963007228,
+  "note": "",
+  "time": "20:42:20"
+ },
+ {
+  "n": 49,
+  "params": "049_params.json",
+  "cams": "049_cams.json",
+  "stage": "tpl",
+  "iteration": 4,
+  "loss": 4417.2949559775725,
+  "note": "",
+  "time": "20:42:32"
+ },
+ {
+  "n": 50,
+  "params": "050_params.json",
+  "cams": "050_cams.json",
+  "stage": "tpl",
+  "iteration": 5,
+  "loss": 4208.759990818417,
+  "note": "",
+  "time": "20:42:44"
+ },
+ {
+  "n": 51,
+  "params": "051_params.json",
+  "cams": "051_cams.json",
+  "stage": "tpl",
+  "iteration": 6,
+  "loss": 4375.779059237263,
+  "note": "",
+  "time": "20:42:57"
+ },
+ {
+  "n": 52,
+  "params": "052_params.json",
+  "cams": "052_cams.json",
+  "stage": "tpl",
+  "iteration": 7,
+  "loss": 4148.937386820104,
+  "note": "",
+  "time": "20:43:09"
+ },
+ {
+  "n": 53,
+  "params": "053_params.json",
+  "cams": "053_cams.json",
+  "stage": "tpl",
+  "iteration": 8,
+  "loss": 4302.5497337670795,
+  "note": "",
+  "time": "20:43:21"
+ },
+ {
+  "n": 54,
+  "params": "054_params.json",
+  "cams": "054_cams.json",
+  "stage": "tpl",
+  "iteration": 9,
+  "loss": 4105.879478799711,
+  "note": "",
+  "time": "20:43:31"
+ }
+]

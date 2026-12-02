@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+
+# large intermediates of the blade fit (reproducible with fit/A/fit.py); JPEG copies of the overlays are in fit/A/overlays
+fit/A/state_*.pkl
+fit/A/ov_*.png
+fit/A/diag_*.png
+fit/A/_*.png
+fit/A/score/
+fit/A/score_video/
+deliverables/renders/turn/
