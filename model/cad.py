@@ -96,12 +96,13 @@ def make_outline_curve2d(blade):
     return Geom2d_BSplineCurve(poles, _real_array(np.arange(K + 1)), _int_array(np.ones(K + 1)), 3, True)
 
 
-def _volume(shape):
-    """Volume with controlled accuracy (the default Gauss integration of
-    BRepGProp is ~1 % off on trimmed B-spline faces)."""
-    g = GProp_GProps()
-    BRepGProp.VolumeProperties_s(shape, g, 1e-6, False, False)
-    return g.Mass()
+def _volume(shape, defl=0.01):
+    """Volume (mm^3) from a tessellation with an absolute deflection of 0.01 mm.
+    (BRepGProp's Gauss integration proved unreliable on the trimmed B-spline faces of the
+    blades: errors of 1-3 % were observed, with and without an explicit tolerance.)"""
+    sh = shape if isinstance(shape, cq.Shape) else cq.Shape.cast(shape)
+    V, T = _tess(sh, defl, 0.1)
+    return fm.mesh_volume(V[T])
 
 
 def _is_valid(shape):
@@ -191,9 +192,11 @@ def _finish_solid(shape, vol_ref, what):
     if len(sols) != 1:
         raise RuntimeError(f"{what}: {len(sols)} solids")
     s = sols[0]
+    g = GProp_GProps()
+    BRepGProp.VolumeProperties_s(s, g)
+    if g.Mass() < 0:                                   # inside-out shell
+        s = TopoDS.Solid_s(s.Reversed())
     v = _volume(s)
-    if v < 0:
-        s = TopoDS.Solid_s(s.Reversed()); v = -v
     if not _is_valid(s):
         raise RuntimeError(f"{what}: BRepCheck invalid")
     if vol_ref and abs(v - vol_ref) > 0.02 * vol_ref:

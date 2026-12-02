@@ -252,7 +252,7 @@ def test_outline_and_flat_pattern():
     fit = fm.outline_from_polygon(poly, 20)
     assert fit["max_mm"] < 0.8 and fit["rms_mm"] < 0.25, {k: v for k, v in fit.items() if k != "ctrl"}   # tight root corners
     O = np.array(p["blade"]["outline"]["ctrl"])
-    assert np.abs(np.sort(O[:, 0]) + np.sort(-O[:, 0])).max() < 1e-6      # default outline is mirror-symmetric
+    assert np.abs(np.sort(O[:, 0]) - np.sort(-O[:, 0])).max() < 1e-6      # default outline is mirror-symmetric
     ell = np.column_stack([20 * np.cos(np.linspace(0, 2 * np.pi, 300)), 30 + 35 * np.sin(np.linspace(0, 2 * np.pi, 300))])
     assert fm.outline_from_polygon(ell[::-1], 16)["max_mm"] < 0.05
     return {"area_mm2": fp["area_mm2"], "widths": w}
