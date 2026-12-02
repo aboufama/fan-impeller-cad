@@ -22,5 +22,5 @@
   Synthetic self-test: photo-like boundary mean ≤ 0.12 px. It applies a weak focal prior centred at 1.0 × long side —
   the hub fit prefers lower f, so pass cameras explicitly (`--cams`) rather than trusting fresh fits with a poor model.
   Low video views with large ignore regions can score high IoU without being right.
-- **Running when this was written (20:10 UTC)**: fit A + fit B (`workflows/wf_fit.js`), section reconciliation,
-  harness adversarial test, kernel build/test, planform, interior edges photo 01.
+- **20:10 UTC: all agents stopped** (model usage limit). Planform, sections reconciliation and the fits were cut off
+  before producing their deliverables. See HANDOFF.md §0 and §0a for the lean plan.

@@ -1,6 +1,6 @@
 # Stage status
 
-Generated 2026-12-02 20:08 UTC by `tools/status.py` from the files on disk. "partial" or "in progress" stages may have had an agent running when this was written; re-run the stage if its deliverable never appeared (see HANDOFF.md §6).
+Generated 2026-12-02 20:09 UTC by `tools/status.py` from the files on disk. "partial" or "in progress" stages may have had an agent running when this was written; re-run the stage if its deliverable never appeared (see HANDOFF.md §6).
 
 | Stage | State | Missing deliverables |
 |---|---|---|
@@ -67,5 +67,5 @@ Generated 2026-12-02 20:08 UTC by `tools/status.py` from the files on disk. "par
   Synthetic self-test: photo-like boundary mean ≤ 0.12 px. It applies a weak focal prior centred at 1.0 × long side —
   the hub fit prefers lower f, so pass cameras explicitly (`--cams`) rather than trusting fresh fits with a poor model.
   Low video views with large ignore regions can score high IoU without being right.
-- **Running when this was written (20:10 UTC)**: fit A + fit B (`workflows/wf_fit.js`), section reconciliation,
-  harness adversarial test, kernel build/test, planform, interior edges photo 01.
+- **20:10 UTC: all agents stopped** (model usage limit). Planform, sections reconciliation and the fits were cut off
+  before producing their deliverables. See HANDOFF.md §0 and §0a for the lean plan.

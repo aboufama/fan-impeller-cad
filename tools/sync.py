@@ -84,7 +84,7 @@ def main():
                 fh.write('/' + l.replace('[', '\\[').replace('*', '\\*').replace('?', '\\?') + '\n')
     st = git('status', '--porcelain').stdout.strip()
     if st:
-        full = msg + '\n\nCo-Authored-By: Claude Mythos 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DudL9JcV1MsjmobT5TVgdC\n'
+        full = msg + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DudL9JcV1MsjmobT5TVgdC\n'
         git('commit', '-q', '-m', full)
         print('committed', len(st.splitlines()), 'changes;', len(files), 'tracked candidates')
     else:
