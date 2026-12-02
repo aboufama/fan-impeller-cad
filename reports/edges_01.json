@@ -1,0 +1,153 @@
+{
+ "label": "edges:01",
+ "report": {
+  "summary": "Interior edges of photo 01 are measured and delivered in /home/user/fan-cad/work/edges01/: 33 polylines (2448 points at ~1 px spacing), 360 distractors, an edge map, 15 overlay tiles at 5x and a full overlay. Every tile was looked at, and the accepted traces were checked on 8-20x crops.\n\n**Verifier status:** verify_report.json appeared while I worked. mask_fan.png, contour_fan.json and blades.json are unchanged; hub.json and hub_edges.npz were replaced at 19:49. The final build (20:05) loaded the replaced versions fresh.\n\n**Per blade (scene indexing; 3 = marked blade):**\n\n| Blade | Root line | Hub outline over blade / blade edge over hub | Rim band on ccw (high) rim |\n|---|---|---|---|\n| 0 (far, top) | hidden behind hub | hub_over_blade_0 measured, 126 px, crisp | arris line 7.3 px inside silhouette, 125 px |\n| 1 (far right) | hidden | upper 15 px and lower 66 px measured; 40 px between them interpolated | none visible |\n| 2 (near right) | measured, 99 px, (614.0,627.1) to (575.4,714.8) | no blade-over-hub; its high edge overlaps blade 1 for 21 px | 5.5 px at root widening to 8 px, 155 px |\n| 3 (near, marked) | measured, 92 px, (447.1,743.0) to (532.0,719.7) | high edge over wall measured, 14.4 px, (535.9,734.8) to (532.0,721.3) | 7.1-7.5 px mid-span, about 4 px at tip; root to marker line 3 lost to ink |\n| 4 (near left) | measured, 57 px, lower confidence, (359.2,661.9) to (395.9,702.6) | no blade-over-hub | 5.9-7.0 px, 123 px, plus weak continuation |\n| 5 (far left) | hidden | hub_over_blade_5 measured along the true outline, 85 px, weak contrast | 6-7 px, about 175 px |\n\n**Surprises about how the blades meet the hub:**\n- **Left hub outline differs from hub.json.** Beside blade 5 the true occluding outline lies up to 5 px outside `wall_silhouette_far`, which there follows a shading edge on the shoulder. The outline against the bench just below is at u=345.4; the hub.json ellipse gives 350.45. The verifier marked that ellipse \"ok\".\n- **Roots sit low on the wall.** Blade 3's high-edge root corner is only 14 px above the bottom rim, blade 4's about 9 px. The wall above every root is bare; roots do not reach the shoulder.\n- **Almost no blade-over-hub.** Only blade 3's high edge crosses in front of the wall (14 px). Blades 2 and 4 meet the wall at the limb or wall foot.\n- **No wide fillet.** The root transition is 2.5-4 px (roughly 0.7-1.2 mm).\n- **Outlined patches are wall, not blade.** A tan patch sits on the wall just beyond the high-edge root of blades 3 and 4; three outlines traced as class `other`.\n- **Nothing else moulded is visible:** no parting line, lip, flange, or ribs through gaps.\n\nThe six marker lines are traced as `marker_line` with ink end points. Nothing measured here explains the \"11 mm / 1.1 mm\" handwriting.\n\nFor the requested process clip: this step did not make one, but raw/, cand/, verify/ and the overlay tiles are ready-made frames of the method.",
+  "files": [
+   "/home/user/fan-cad/work/edges01/edges.json",
+   "/home/user/fan-cad/work/edges01/edge_map.png",
+   "/home/user/fan-cad/work/edges01/edge_map_nohub.png",
+   "/home/user/fan-cad/work/edges01/overlay_full.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_0.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_1.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_2.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_3.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_4.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_5.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_6.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_7.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_8.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_9.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_10.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_11.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_12.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_13.png",
+   "/home/user/fan-cad/work/edges01/overlay_tile_14.png",
+   "/home/user/fan-cad/work/edges01/verify/edge_map_view.png",
+   "/home/user/fan-cad/work/edges01/verify/v_hob5.png",
+   "/home/user/fan-cad/work/edges01/verify/v_hob1.png",
+   "/home/user/fan-cad/work/edges01/verify/v_root3.png",
+   "/home/user/fan-cad/work/edges01/verify/v_root4.png",
+   "/home/user/fan-cad/work/edges01/verify/v_patches.png",
+   "/home/user/fan-cad/work/edges01/build.py",
+   "/home/user/fan-cad/work/edges01/build2.py",
+   "/home/user/fan-cad/work/edges01/detect.py",
+   "/home/user/fan-cad/work/edges01/cand_tiles.py",
+   "/home/user/fan-cad/work/edges01/trace.py",
+   "/home/user/fan-cad/work/edges01/ellfit.py",
+   "/home/user/fan-cad/work/edges01/common.py",
+   "/home/user/fan-cad/work/edges01/verify_zoom.py"
+  ],
+  "key_values": [
+   {
+    "name": "polylines_total",
+    "value": "33",
+    "note": "hub_over_blade 5, blade_over_hub 1, root_line 3, blade_over_blade 1, rim_face 14, other 3, marker_line 6; 2448 points at ~1 px spacing"
+   },
+   {
+    "name": "distractors_total",
+    "value": "360",
+    "note": "341 automatic candidate chains classified by location (not individually inspected), 8 region boxes, 4 ink dots, 6 highlight lines from scene01, 1 left-flank shading edge"
+   },
+   {
+    "name": "overlay_tiles",
+    "value": "15 tiles at 5x, 190x180 px each, plus overlay_full.png at 2x",
+    "note": "tile origins and scale are listed in edges.json overlays.tiles"
+   },
+   {
+    "name": "hub_outline_ellipse",
+    "value": "cx 480.39, cy 596.94, a 135.23, b 121.44, theta_deg -4.02",
+    "note": "fitted to bench-gap silhouette points, far outline and right-flank step edge; rms 0.33 px (gaps 0.18, far outline 0.42, right flank 0.32); an envelope, not one circle"
+   },
+   {
+    "name": "hub_left_limb_true_outline_u",
+    "value": "345.4 to 345.5 px at v 592-600",
+    "note": "hub.json wall_silhouette_far gives 350.45 there; hub.json model shoulder_tangent_on_wall gives 345.66"
+   },
+   {
+    "name": "hub_over_blade_5",
+    "value": "85 px, (346.4,586.9) to (383.7,514.0), confidence 0.7, sigma 0.8 px",
+    "note": "weak contrast, snapped within 1.5 px of the outline ellipse"
+   },
+   {
+    "name": "hub_over_blade_0",
+    "value": "126 px, (434.8,482.9) to (555.4,494.7), confidence 0.9, sigma 0.4 px",
+    "note": "crisp far outline"
+   },
+   {
+    "name": "hub_over_blade_1",
+    "value": "upper 15 px (conf 0.75, sigma 0.6), mid 40 px interpolated (conf 0.45, sigma 1.2), lower 66 px (conf 0.75, sigma 0.6)",
+    "note": "runs from (574.2,508.6) to (613.8,615.8); mid part is the ellipse, not snapped"
+   },
+   {
+    "name": "root_line_2",
+    "value": "99 px, (614.0,627.1) to (575.4,714.8), confidence 0.6, sigma 1.2 px",
+    "note": "thin dark crease; parallel bright streak 1.7 px toward the wall; corner band about 3.5 px"
+   },
+   {
+    "name": "root_line_3",
+    "value": "92 px, (447.1,743.0) to (532.0,719.7), confidence 0.65, sigma 1.0 px",
+    "note": "wall/blade tone boundary; left 25 px lie in a dirt/shadow crevice, true junction 0-3 px higher there; transition 2.5 px"
+   },
+   {
+    "name": "root_line_4",
+    "value": "57 px, (359.2,661.9) to (395.9,702.6), confidence 0.55, sigma 1.5 px",
+    "note": "traced on a thin bright streak; diffuse dark crease lies 1.5-3 px toward the blade; corner band about 4 px"
+   },
+   {
+    "name": "blade3_high_edge_over_wall",
+    "value": "14.4 px, (535.9,734.8) to (532.0,721.3), confidence 0.75, sigma 0.5 px",
+    "note": "the only blade_over_hub edge; blade 3 is the nearer surface, to the left of the edge"
+   },
+   {
+    "name": "blade2_high_edge_over_blade1",
+    "value": "20.8 px, (615.0,623.8) to (635.6,625.1), confidence 0.7, sigma 0.5 px",
+    "note": "the only blade_over_blade overlap; blade 2 is nearer"
+   },
+   {
+    "name": "high_edge_root_corners_px",
+    "value": "blade 2 (613.5,626.0); blade 3 (532.5,720.5); blade 4 (396.3,703.8)",
+    "note": "uncertainty 1.5-2.5 px; blade 3 corner is 14 px above the bottom rim, blade 4 about 9 px"
+   },
+   {
+    "name": "rim_band_width_px",
+    "value": "blade 0: 7.3; blade 2: 5.5 to 8.0; blade 3: 7.1-7.5 mid-span, 4.0 at tip; blade 4: 5.9 to 7.0; blade 5: 6.0 to 7.0; blade 1: none",
+    "note": "distance from the traced inner boundary to the silhouette; polylines give the inner boundary; band is 3-5 L brighter than the blade on blades 2, 3, 4"
+   },
+   {
+    "name": "patch_outlines",
+    "value": "patch3_top 14.9 px, patch3_right 16.4 px, patch4_outline 35.2 px",
+    "note": "blade-3 patch corners (532.8,720.5), (545.5,711.6), (550.0,727.5); blade-4 outline from (397.3,703.9) to the bottom rim at (417.8,728.8)"
+   },
+   {
+    "name": "marker_line_ink_ends_px",
+    "value": "1: (418.3,779.9)-(534.8,746.1); 2: (406.3,813.0)-(546.9,780.7); 3: (390.1,841.6)-(549.0,811.1); 4: (369.5,870.7)-(548.0,844.3); 5: (361.1,899.9)-(542.0,880.9); 6: (369.9,926.9)-(513.0,920.3)",
+    "note": "low-edge end first, high-edge end second; stroke width 2.8-4.2 px; ends good to about 2 px; not geometric edges"
+   },
+   {
+    "name": "edge_map",
+    "value": "uint8 1572x1144; value = 255 * confidence * exp(-d^2 / (2*0.8^2))",
+    "note": "zero outside the mask eroded 2 px and inside the handwriting and ink-scribble boxes; edge_map.png also carries the hub rings from hub_edges.npz, edge_map_nohub.png does not"
+   },
+   {
+    "name": "scene01_inputs_used",
+    "value": "mask_fan.png 18:39, contour_fan.json 18:33, blades.json 18:33 (unchanged by verifier); hub.json and hub_edges.npz 19:49 (verifier versions)",
+    "note": "final build at 20:05 on 2026-12-02; verify_report.json present"
+   }
+  ],
+  "concerns": [
+   "hub.json wall_silhouette_far is NOT the occluding outline on the left flank: beside blade 5 it runs up to 5 px inside the true outline, along a shading edge of the shoulder. The verifier marked it ok because it re-traced the same luminance edge. Fit the hub silhouette to hub_over_blade_5 and the outline ellipse in edges.json instead.",
+   "hub_over_blade_1_mid_interpolated (40 px, v 519-552) is not a measurement: a 2-3 px dark line runs along the outline there and changes from hub limb shading to shadow on blade 1, so I used the outline ellipse unsnapped (sigma 1.2 px).",
+   "hub_over_blade_1_lower follows a sharp lit-hub / shadow step. The hub.json 3D model puts the limb 0.5-0.8 px outside it. A dark limb band hidden in the shadow, as on the left flank, cannot be fully excluded and would move the outline up to 3 px outward.",
+   "Root lines are soft features with sigma 1.0-1.5 px. root_line_4 is traced on a bright streak with the true junction possibly 0-3 px toward the blade; root_line_3's left 25 px sit in a dirt crevice; root_line_2 is a crease with the junction possibly 0-2 px toward the wall.",
+   "Rim bands are ambiguous physically: either the edge face of a roughly 2 mm thick high edge or a bevel/rounding. The polylines trace the inner flank of the bright arris line, about 0.7 px inside the ridge. On blades 0 and 5 only the arris line stands out, not a brighter band.",
+   "Low-confidence rim segments: rim_face_inner_2b sits at the specular hot spot and is biased about 1.5 px inward (conf 0.4); the two *_weak segments on blade 4 have conf 0.35. Blade 3's rim between the root and marker line 3 was not traced because of ink smears.",
+   "The briefing expected near-side blade edges to overlap the hub; in this photo only blade 3 does, for 14 px. Blade-over-hub constraints from photo 01 are therefore nearly absent.",
+   "The 341 automatic distractor chains were classified by location and ink/hub proximity rules, not inspected one by one. Region boxes (shadow, highlight) contain accepted polylines; only the handwriting and ink-scribble boxes are zeroed in the edge map.",
+   "edge_map.png includes hub rings copied from the verifier's hub_edges.npz, including the soft boss_base (weight 0.45). Use edge_map_nohub.png if hub rings are handled separately.",
+   "The interpretation of the outlined wall patches as mould shut-off witnesses is a guess; only their 2D outlines are measured. The blade-2 patch, if it exists, is hidden behind the right limb.",
+   "Some sigma_px values are judgment floors (identification uncertainty), not purely statistical; trace roughness was 0.05-0.35 px throughout.",
+   "Marker lines 4 and 5 are double strokes over their right half (up to 6 px wide), so the centre line is uncertain by about 1.5 px there.",
+   "The user asked for a short process clip at the end; this step did not produce one. Frames are available in /home/user/fan-cad/work/edges01/raw, /home/user/fan-cad/work/edges01/cand, /home/user/fan-cad/work/edges01/verify and the overlay tiles."
+  ]
+ }
+}
