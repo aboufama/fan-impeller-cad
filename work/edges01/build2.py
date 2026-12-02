@@ -185,6 +185,8 @@ out = dict(
                   contrast='CIE L* (0..100) differences', sigma_px='1-sigma lateral uncertainty of the polyline as a representation of the named physical edge (includes identification uncertainty, not only localisation noise)',
                   point_spacing_px=1.0),
  classes=['hub_over_blade','blade_over_hub','root_line','blade_over_blade','rim_face','other','marker_line'],
+ scripts='common.py trace.py ellfit.py (helpers); detect.py -> cand_tiles.py (automatic candidates, cand/ tiles); build.py (guided sub-pixel traces of the accepted features -> poly.pkl) -> build2.py (distractors, edge_map, overlays, edges.json); verify_zoom.py, zoom*.py, strip.py, unroll*.py, rimprof.py, rimtest.py (inspection crops in verify/ and raw/)',
+ verification_status='scene01/verify_report.json present at build time; mask_fan.png, contour_fan.json and blades.json were left unchanged by the verifier; hub.json and hub_edges.npz were replaced by the verifier (2026-12-02 19:49) and this file was built from the replaced versions',
  polylines=polys_out,
  distractors=DIS,
  per_blade=per_blade,

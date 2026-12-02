@@ -5111,19 +5111,19 @@
  "comparison_with_p06": {
   "same_strip": false,
   "same_strip_note": "photo 06 = strip 2 (near the tip), photo 09 = piece 7 (root): different strips, so agreement is not expected",
-  "rms_diff_norm": 0.0234,
-  "max_abs_diff_norm": 0.033,
+  "rms_diff_norm": 0.0237,
+  "max_abs_diff_norm": 0.0344,
   "rms_diff_norm_if_one_trace_reversed": 0.0454,
   "max_camber": [
-   0.0579,
+   0.0562,
    0.0673
   ],
   "x_max_camber": [
-   0.26,
+   0.255,
    0.37
   ],
   "reflex_camber": [
-   -0.0162,
+   -0.0168,
    -0.0033
   ],
   "order": [

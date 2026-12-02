@@ -344,8 +344,11 @@ Budget up to about 80 minutes. If you are running out of time, deliver the best 
 `
 }
 
+const LATE = `
+- Timing note: you are being started a few minutes early. At this moment work/hub/hub_profile.json, all three verify_report.json, all ten work/profiles/pNN.json, work/edges02 and the harness and kernel code exist; work/planform/planform.json, work/edges01 and edges05, the kernel's final README/tests and the harness baseline are being finished by their agents right now (minutes away), and work/profiles/sections.json will follow about 25 minutes later. If something you need is not there yet, do first what does not depend on it (read the scene data and the hub cameras, build and time your loss infrastructure, distance transforms, per-blade view bookkeeping) and check again; do not invent a substitute for a file that is about to appear, except a provisional one that you replace as soon as the real one exists (say so in the report).
+`
 const [fitA, fitB] = await parallel([
-  () => agent(fitTask('A') + SHARED, { label: 'fit:A measurement-first', phase: 'Fit', schema: REPORT }),
-  () => agent(fitTask('B') + SHARED, { label: 'fit:B image-first', phase: 'Fit', schema: REPORT }),
+  () => agent(fitTask('A') + SHARED + LATE, { label: 'fit:A measurement-first', phase: 'Fit', schema: REPORT }),
+  () => agent(fitTask('B') + SHARED + LATE, { label: 'fit:B image-first', phase: 'Fit', schema: REPORT }),
 ])
 return { fitA, fitB }

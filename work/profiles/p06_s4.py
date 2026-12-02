@@ -44,7 +44,7 @@ for y in range(640,808,2):
 B=np.array(B)
 # ---- zone C: left chroma edge + W_TRUE/2
 Cs=cv2.GaussianBlur(C,(0,0),1.5); Ce=[]
-for y in range(812,875,2):
+for y in range(822,875,2):   # rows 812-820 are contaminated by the white bottom end of bench strip 5
     xs=np.arange(460,512); prof=Cs[y,xs]
     bg=np.median(prof[:10]); core=prof[(xs>=490)&(xs<=505)].min(); thr=0.5*(bg+core)
     k=np.where(prof<thr)[0][0]
@@ -63,7 +63,7 @@ sAll=np.r_[sA,fB[:,0],fC[:,0]]; cAll=np.r_[cA,fB[:,1],fC[:,1]]
 wAll=np.r_[np.ones(len(sA)),0.25*np.ones(len(fB)),0.35*np.ones(len(fC))]
 o=np.argsort(sAll); sAll=sAll[o]; cAll=cAll[o]; wAll=wAll[o]
 S_END=float(fC[:,0].max())
-knots=[60,110,160,215,270,330,390,440]
+knots=[60,110,160,215,270,330,390]   # no knot inside the free-end zone (avoids a spline end wiggle)
 sp=LSQUnivariateSpline(sAll,cAll,knots,k=3,w=wAll)
 for it in range(3):
     r=cAll-sp(sAll)

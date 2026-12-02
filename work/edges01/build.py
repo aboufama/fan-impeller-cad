@@ -191,7 +191,7 @@ def rim(blade, lo, hi, d0, hw=3.5, min_grad=0.6, conf=0.7, note='', weak=True):
         nn = normals(respace(pts)); cs = float(np.mean(contrast_edge(L, respace(pts), nn)))
         if cs > (-0.8 if sfx=='' else -0.3): continue          # band must be brighter than the blade surface inside it
         nm = 'rim_face_inner_%d%s%s'%(blade, chr(97+k), sfx); k+=1
-        P = finish(nm, 'rim_face', blade, pts, 'edge', r['score'][a:b], r['d'][a:b], '-n', cf, 0.6 if sfx=='' else 1.0,
+        P = finish(nm, 'rim_face', blade, pts, 'edge', r['score'][a:b], r['d'][a:b], None, cf, 0.6 if sfx=='' else 1.0,
                    'inner boundary of the narrow band along the ccw (high) rim of blade %d: step from the band down to the blade top surface (taken at the gradient maximum on the inner flank of the bright arris line; the arris ridge itself lies ~0.7 px further out). The outer boundary of the band is the fan silhouette (contour_fan.json indices %d..%d). %s%s'%(blade, idx[a], idx[b-1], note, ' WEAK continuation (gradient 0.3-0.6 L/px): band barely distinguishable from the blade tone.' if sfx else ''))
         pp = P['_pts']; w = treeC.query(pp)[0]
         P['band_width_px'] = [round(float(x),2) for x in w]
@@ -199,6 +199,7 @@ def rim(blade, lo, hi, d0, hw=3.5, min_grad=0.6, conf=0.7, note='', weak=True):
         P['band_brightness_minus_blade_L'] = round(float(np.mean(samp(Ls, pp-2.0*normals(pp)) - samp(Ls, pp+2.5*normals(pp)))),2)
         P['contour_index_range'] = [int(idx[a]), int(idx[b-1])]
         P['rim_side'] = 'ccw (high) edge'
+        P['band_side'] = '-n (the band lies between this polyline and the fan silhouette); crease between two faces of the same blade, no occlusion'
         out.append(P)
     RIM_INFO[blade] = out
     return out
@@ -214,9 +215,9 @@ for P in RIM_INFO[2]:
     if P['band_width_px_stats']['mean']>9.0:
         P['confidence']=0.4; P['sigma_px']=1.5; P['notes']+=' THIS SEGMENT lies at the specular hot spot: the traced flank is ~1.5 px inside the arris line (arris at ~8.3 px from the silhouette); biased inward.'
 # extension of the blade-2 band between the hub and the start of the silhouette contour (seen against blade 1)
-feat('rim_face_inner_2_root','rim_face',2, [(614.5,627.6),(620,627.6),(626,628.0),(632,628.6)], 'edge',2.0,0.8,-1,'-n',0.6,0.7,
+feat('rim_face_inner_2_root','rim_face',2, [(614.5,627.6),(620,627.6),(626,628.0),(632,628.6)], 'edge',2.0,0.8,-1,None,0.6,0.7,
      'continuation of the blade-2 rim band inner boundary from the start of the silhouette contour back to the hub wall (here the outer boundary of the band is blade2_high_edge_over_blade1, not the fan silhouette)',
-     extra=dict(band_width_px_stats=dict(mean=4.5,note='distance to blade2_high_edge_over_blade1, approx.'), rim_side='ccw (high) edge'))
+     extra=dict(band_width_px_stats=dict(mean=4.5,note='distance to blade2_high_edge_over_blade1, approx.'), rim_side='ccw (high) edge', band_side='-n (toward smaller v)'))
 
 # ---------------- g. marker lines on blade 3
 ML = blades['blades'][3]['marker_lines']['lines']

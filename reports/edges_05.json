@@ -1,0 +1,156 @@
+{
+ "label": "edges:05",
+ "report": {
+  "summary": "Interior edges of the fan in photo 05 are measured and delivered in /home/user/fan-cad/work/edges05/: 17 measured interior polylines, 6 silhouette-reference polylines for the scars and wedge, and 278 listed distractors. All 19 overlay tiles (4x-10x) and the full overlay were inspected. The final run (20:03) used the verifier-updated scene05 data (verify_report.json appeared 19:55; mask and contour moved by at most 0.25 px, ellipses unchanged).\n\nTwo of my own traces were wrong after a first visual check and were corrected:\n- **Hub outline over blades 0/1/5:** the first trace locked onto the shoulder's shading ramp, 2.5-3.8 px inside the true outline. Comparing against the hub.json far-silhouette ellipse exposed it. The retrace accepts only steps steeper than 1.5 L/px within 1.6 px of that ellipse.\n- **Blade-4 edge over the wall:** wrong polarity put it 2.5 px into the dark wall. Row profiles exposed it; it now sits on the 33 L step and meets the contour junction.\n\nPer blade:\n- **Blade 0:** root hidden. Hub outline measurable over only 22 of 132 px (no contrast elsewhere). Rim band on the ccw edge, two segments.\n- **Blade 1:** root hidden. Hub outline 52 of 61 px. Rim band. Kerf wedge given as silhouette references plus a colour analysis of its interior.\n- **Blade 2 (removed):** no interior root line is measurable; the flush scar sits edge-on at the right limb. Silhouette reference only.\n- **Blade 3 (removed):** the stub band's inner outline is the upper-face root line (99 px), plus the square ccw end, outer sawn outline and sliver.\n- **Blade 4:** upper-face root line (78 px) from the cw junction to the ccw root corner, an 8 px blade-edge-over-wall segment, rim band. The low (cw) root end is hidden.\n- **Blade 5:** root hidden. Hub outline 49 of 99 px in two runs of opposite polarity. Rim band.\n- **Blade over blade:** none anywhere.\n\nSurprising findings about how blades meet the hub:\n- **Root starts well below the shoulder.** The ccw (high) root end sits about one third down the wall and the root line descends clockwise at about 40-45 degrees, reaching the bottom rim about 33 degrees later (blade 3). The ccw root ends of blades 3 and 4 are 60.6 degrees apart.\n- **Mould witness lines.** Two axis-parallel lines on the wall are 60.3 degrees apart, each about 8 degrees ccw of a ccw root end, so they are moulded features that repeat with the blade pitch.\n- **Stub-3 open question answered.** Only the stub's outer sawn edge follows the rim line; its inner outline (the root line) is high at the ccw end.\n- **Rim bands only on raised edges.** A bright band 4.7-7.2 px wide runs along every ccw edge and no cw edge, consistent with the edge face being visible from above.\n- **No pad or thickening at the root.** Any fillet is at most about 3 px.\n\nFor the requested process clip, I made a 17.7 s captioned slideshow of this step only (process_clip/edges05_process.mp4, 8 frames from real intermediate outputs). The whole-job clip still has to be assembled.",
+  "files": [
+   "/home/user/fan-cad/work/edges05/edges.json",
+   "/home/user/fan-cad/work/edges05/edge_map.png",
+   "/home/user/fan-cad/work/edges05/edge_map_no_hub_rings.png",
+   "/home/user/fan-cad/work/edges05/overlay_full.png",
+   "/home/user/fan-cad/work/edges05/overlay_tiles_index.json",
+   "/home/user/fan-cad/work/edges05/overlay_tile_00.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_12.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_13.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_14.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_15.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_16.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_17.png",
+   "/home/user/fan-cad/work/edges05/overlay_tile_18.png",
+   "/home/user/fan-cad/work/edges05/z_check_b4edge.png",
+   "/home/user/fan-cad/work/edges05/fillet_meas.json",
+   "/home/user/fan-cad/work/edges05/scar_wedge_meas.json",
+   "/home/user/fan-cad/work/edges05/run_all.sh",
+   "/home/user/fan-cad/work/edges05/build.py",
+   "/home/user/fan-cad/work/edges05/final.py",
+   "/home/user/fan-cad/work/edges05/finalize.py",
+   "/home/user/fan-cad/work/edges05/process_clip/edges05_process.mp4"
+  ],
+  "key_values": [
+   {
+    "name": "polyline_counts",
+    "value": "17 measured interior + 6 silhouette references; 278 distractors",
+    "note": "Silhouette references (on_silhouette=true) are taken from scene05/contour_fan.json and are not in edge_map.png."
+   },
+   {
+    "name": "overlay_tiles",
+    "value": "19 tiles, overlay_tile_00..18.png (12 at 4x covering the whole fan, 7 close-ups at 7-10x) plus overlay_full.png at 2x",
+    "note": "Index and legend in overlay_tiles_index.json."
+   },
+   {
+    "name": "edge_map",
+    "value": "edge_map.png, uint8 954x1360, max 217, zero outside the mask eroded by 2 px",
+    "note": "Value is 255 x confidence. It also contains the five hub rings from hub.json; edge_map_no_hub_rings.png has only this task's edges. Handwriting box and specks are zeroed."
+   },
+   {
+    "name": "hub_over_blade0_a",
+    "value": "(473.8,330.9) to (494.5,327.5), 22 px, contrast 7.4 L, sigma 0.5 px, conf 0.70",
+    "note": "Blade darker than hub. The other 107 px of the outline over blade 0, (386,388) to (473,331), have no measurable step."
+   },
+   {
+    "name": "hub_over_blade5_a_b",
+    "value": "a: (362.4,521.0) to (356.0,488.6), 34 px, 5.2 L, conf 0.73; b: (357.2,457.6) to (359.5,443.8), 15 px, 8.1 L, conf 0.80",
+    "note": "Opposite polarities (a: blade brighter, b: blade darker). 47 px of the outline over blade 5 are not measurable."
+   },
+   {
+    "name": "hub_over_blade1_a",
+    "value": "(573.6,342.1) to (614.1,372.5), 52 px, 4.4 L, sigma 0.5 px, conf 0.66",
+    "note": "Blade brighter than the limb-darkened hub edge. Mean offset from the hub.json ellipse 0.06 px, rms 0.21."
+   },
+   {
+    "name": "hub_outline_vs_hub_json_ellipse_px",
+    "value": "mean offsets -0.28, +0.19, -0.19, +0.06 (rms 0.2-0.3)",
+    "note": "Signed distance from wall_silhouette_far for the four runs. Not independent of the ellipse: the search window was +-1.6 px around it."
+   },
+   {
+    "name": "root_line_blade4",
+    "value": "(411.7,591.3) to (481.7,619.9), 78 px, dark crease FWHM 1.5-2.75 px, sigma 0.8 px, conf 0.70",
+    "note": "Upper face of blade 4 meets the wall. For u > 465 the crease has no distinct minimum and the wall-to-blade step lies about 1 px lower."
+   },
+   {
+    "name": "blade4_edge_over_wall",
+    "value": "(482.2,621.6) to (479.3,628.0), 8 px, contrast 33 L, sigma 0.5 px, conf 0.6",
+    "note": "Only blade_over_hub edge in the photo. Blade is the nearer surface (screen left)."
+   },
+   {
+    "name": "stub3_band_inner",
+    "value": "(616.8,563.9) to (545.6,628.8), 99 px, contrast 11.6 L, scatter 0.05 px, sigma 0.6 px, conf 0.75",
+    "note": "Root line of removed blade 3 (upper face of the remaining stub against the wall). The stub is the nearer surface."
+   },
+   {
+    "name": "stub3_band_width_px",
+    "value": "10.4 at the ccw end, median 5.6, 4.7 at the cw end; square end 12.1 px long from (616.2,564.2) to (624.9,572.5)",
+    "note": "Inner line to outer sawn contour. Outer outline and sliver are silhouette references stub3_band_outer and stub3_sliver."
+   },
+   {
+    "name": "root_high_end_depth_mm",
+    "value": "blade 3: 8.7 mm at azimuth 320.8 deg (0.32 of wall height); blade 4: 10.7 mm at azimuth 260.2 deg (0.39)",
+    "note": "Below the top-of-wall circle. Model dependent: scene05 baseline pose f = 1.0 x H, points assumed on the R_out cylinder, wall height 27.3 mm. Treat as +-3.5 mm."
+   },
+   {
+    "name": "root_line_inclination_deg",
+    "value": "blade 3: 40.1; blade 4: 44.7",
+    "note": "To the plane normal to the axis, from a linear depth-versus-azimuth fit (0.567 and 0.667 mm/deg). Same model dependence."
+   },
+   {
+    "name": "root_azimuth_span_to_rim_deg",
+    "value": "blade 3: 32.8 (observed, rim reached at azimuth 288); blade 4: 25.8 (extrapolated behind the hub)",
+    "note": "Roughly 25-30 deg of bare wall between successive roots."
+   },
+   {
+    "name": "pattern_check_deg",
+    "value": "ccw root ends of blades 3 and 4 are 60.6 apart; witness lines at azimuth 328.4 and 268.2 are 60.3 apart",
+    "note": "Witness lines sit 7.6 and 8.0 deg ccw of the respective ccw root ends."
+   },
+   {
+    "name": "wall_witness_lines",
+    "value": "wall_tick_b3 (627.7,550.0) to (631.0,558.9), 5.5 L, conf 0.6; wall_tick_right_of_b4 (497.7,620.9) to (506.6,627.3), 2.1 L, conf 0.5",
+    "note": "Class other. Axis-parallel dark lines on the wall. Patch top outlines: wall_line_right_of_b4 (conf 0.45) and patch_b3_left (conf 0.25, straight segment, not snapped)."
+   },
+   {
+    "name": "rim_band_width_px",
+    "value": "blade 1: 5.8; blade 4: 7.2; blade 5: 6.9; blade 0: 4.7 and 4.9",
+    "note": "Median width of the bright band along the ccw (raised) edges, about 1.3-1.9 mm at 3.75 px/mm. Inner boundary contrast only 1.7-3.2 L, sigma 0.8 px, conf 0.4-0.6. No band on any cw edge."
+   },
+   {
+    "name": "root_fillet",
+    "value": "stub-3 transition 4.1-5.5 px (10-90 %) against 1.2-3.2 px for nearby sharp edges; blade-4 crease FWHM 1.5-2.75 px",
+    "note": "No pad or thickening outline visible. Fillet at most about 3 px (0.8 mm), or inter-reflection."
+   },
+   {
+    "name": "kerf_wedge_blade1",
+    "value": "apex (620.5,374.9), cw corner (665.6,437.9), width 0 to 17 px",
+    "note": "Left side is the hub shoulder (in front), right side is blade 1's straight root-side edge. Mid-line: v < 390 light grey plastic (closed); v 392-420 dark neutral (ink-blackened or deep shadow, not bench); v > 423 trends to bench colour (open gap)."
+   },
+   {
+    "name": "blade2_scar_interior_line",
+    "value": "null",
+    "note": "Sawn flush and seen edge-on at the right limb. Evidence is only the ragged silhouette with burrs between v 452 and 500 and a 2 px bump at (652.3,496.7); see scar2_flush_cut_outline."
+   },
+   {
+    "name": "scene05_data_state",
+    "value": "final run 20:02:53-20:03:13; newest scene05 file 19:55:11 (verify_report.json present)",
+    "note": "Whole pipeline (run_all.sh) was re-run after the verifier finished."
+   },
+   {
+    "name": "process_clip",
+    "value": "/home/user/fan-cad/work/edges05/process_clip/edges05_process.mp4, 17.7 s, 1280x720, 8 captioned frames",
+    "note": "Covers this step only; frames are also saved as PNGs in the same folder for stitching."
+   }
+  ],
+  "concerns": [
+   "The hub outline over the far-side blades is mostly invisible in this photo: 107 of 132 px over blade 0 and 47 of 99 px over blade 5 have no measurable step. Those gaps are listed in hub_outline_invisible_parts and are not measured; the hub.json ellipse there is a prediction only.",
+   "The measured hub-outline runs were found by searching within 1.6 px of the hub.json far-silhouette ellipse, so they confirm that ellipse rather than test it independently.",
+   "The shoulder's shading ramp sits 2.5-3.8 px inside the true hub outline and is the edge most visible to the eye and to a detector. It is listed as a distractor; nobody should fit to it.",
+   "All root depths, inclinations and azimuth spans depend on the scene05 baseline pose. The near-side wall is foreshortened to about 0.5-0.7 px per mm of height, so 1 px is 1.5-2 mm, and the wall height itself ranges 21.5-29.6 mm over f = 0.7-1.4 x H. Use the pixel polylines for fitting and treat the mm values as +-3.5 mm.",
+   "Blade 2's scar gave no interior root line. Photo 05 therefore constrains the root attachment only through the blade-3 stub and the visible part of the blade-4 root; blade 4's low root end is hidden.",
+   "The rim-band inner boundaries are soft photometric edges (1.7-3.2 L). Reading them as the blade's edge face (thickness times sine of local pitch) is an inference; keep their weight low.",
+   "The top outline of the wall patch next to blade 4 (wall_line_right_of_b4) could be the upper edge of a shadow cast by the blade-4 root corner rather than a moulded step. The grey patch above the blade-4 root was classed as an illumination boundary and put in the distractors; that call is uncertain.",
+   "The root_line_blade4 trace follows the dark crease centre; near its ccw end the brightness step lies about 1 px lower, so sigma was raised to 0.8 px.",
+   "Both corrected traces had passed a first visual check at 7-8x. The remaining small wall features were re-checked numerically against row and column profiles and agree within 0.5 px, but the low-confidence items (conf 0.5 or below) should not carry much weight.",
+   "The explanation offered for the '11 mm' handwriting (drop from the top of the wall to the high root end, 8.7-10.7 mm below the top-of-wall circle) is unconfirmed; the scene05 verifier lists other candidates.",
+   "Briefing versus image: the stub of blade 3 does not hug the bottom rim at its ccw end as scene05/stub.json suggested; only its outer sawn edge does.",
+   "This step took about 35 minutes, over the 20-30 minute budget.",
+   "The clip covers only this step; the whole-process clip the user asked for still needs to be assembled from all steps."
+  ]
+ }
+}

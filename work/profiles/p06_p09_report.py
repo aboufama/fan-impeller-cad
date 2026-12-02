@@ -187,7 +187,7 @@ j6=dict(
  trace=dict(order="free end -> fingers",spacing_px=3.0,n_points=len(P6),
    centerline_px=R(P6),upper_px=[R(p) if z==0 else None for p,z in zip(R6,z6)],lower_px=R(L6),
    thickness_px=[round(float(w),1) if z==0 else None for w,z in zip(fw,z6)],zone=[int(z) for z in z6],centerline_sigma_px=R(sig6,1),
-   zone_legend={"0":"strip against skin / bench (fingers to v~618): midpoint of the chroma dip, measured","1":"strip crossing the in-focus WHITE bench strips (v 620-808): ridge of the blurred dark-grey sawn face after removing the sharp gap lines by a 9 px grey closing; weak, +-6 px","2":"free-end zone (v 810-874): left chroma half-level edge + 6 px (half of an ASSUMED 12 px body); +-4 px"},
+   zone_legend={"0":"strip against skin / bench (fingers to v~618): midpoint of the chroma dip, measured","1":"strip crossing the in-focus WHITE bench strips (v 620-808): ridge of the blurred dark-grey sawn face after removing the sharp gap lines by a 9 px grey closing; weak, +-6 px","2":"free-end zone (v 822-874; rows v > 866 extrapolated straight): left chroma half-level edge + 6 px (half of an ASSUMED 12 px body); +-4 px"},
    upper_is="image-right half-level boundary of the defocused band (zone 0 only; elsewhere the broad face / white bench strips hide it: null)",
    lower_is="image-left boundary: zone 0 = half-level of the chroma dip (blurred); zone 2 = measured left chroma edge of the piece (true edge within ~1.5 px); zone 1 = centre line + 6 px (assumed)",
    centerline_is="zone 0: midpoint of the blurred band (rms 0.5 px about a cubic spline, but the band includes any visible broad face: systematic up to 3 px); zones 1-2: centre of the inked sawn face as described; one cubic least-squares spline through all points (weights 1 / 0.25 / 0.35)",

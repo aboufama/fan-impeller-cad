@@ -5,7 +5,7 @@
   "width": 1144,
   "height": 1572
  },
- "generated": "2026-12-02 20:03:30",
+ "generated": "2026-12-02 20:04:20",
  "inputs": {
   "mask_fan.png": {
    "path": "/home/user/fan-cad/work/scene01/mask_fan.png",
@@ -52,6 +52,8 @@
   "other",
   "marker_line"
  ],
+ "scripts": "common.py trace.py ellfit.py (helpers); detect.py -> cand_tiles.py (automatic candidates, cand/ tiles); build.py (guided sub-pixel traces of the accepted features -> poly.pkl) -> build2.py (distractors, edge_map, overlays, edges.json); verify_zoom.py, zoom*.py, strip.py, unroll*.py, rimprof.py, rimtest.py (inspection crops in verify/ and raw/)",
+ "verification_status": "scene01/verify_report.json present at build time; mask_fan.png, contour_fan.json and blades.json were left unchanged by the verifier; hub.json and hub_edges.npz were replaced by the verifier (2026-12-02 19:49) and this file was built from the replaced versions",
  "polylines": [
   {
    "name": "hub_over_blade_5",
