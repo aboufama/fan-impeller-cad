@@ -1,0 +1,15 @@
+ink-line points: 48 of 90 rows; L at minimum median 63
+corner spline: rms resid ink pts 0.75 px (inliers 0.75, n_out 0); silhouette pts 0.19 px
+broad-face (silhouette - corner) width px at v: [[668.0, 1.5], [680.0, 4.9], [692.0, 7.5], [704.0, 8.1], [716.0, 10.2], [728.0, 14.1], [740.0, 14.7], [752.0, 13.4]]
+B  chord 289.6 arc 294.4 {"max_camber": 0.06730323244282904, "max_camber_x": 0.37, "min_y": -0.003286486348868388, "min_y_x": 0.0025, "slope_free_end_deg": 4.970021337733717, "slope_finger_end_deg": -0.6379473089432279, "n_curvature_sign_changes": 2, "inflection_x": [0.15000000000000002, 0.55125], "rms_fit_resid": 0.002231674628089473}
+   +y dir [0.9885369462728827, -0.15097915701673503] flip False
+B body only chord 190.6 {"max_camber": 0.02228815158270764, "max_camber_x": 0.605, "min_y": -0.007678021818066649, "min_y_x": 0.095, "slope_free_end_deg": -5.367477362892328, "slope_finger_end_deg": -5.262697754315819, "n_curvature_sign_changes": 1, "inflection_x": [0.28125], "rms_fit_resid": 0.00046100035684573535}
+A near chord 240.2 {"max_camber": 0.02542671202753447, "max_camber_x": 0.2425, "min_y": -0.009630328936351917, "min_y_x": 0.7325, "slope_free_end_deg": 9.283182345135168, "slope_finger_end_deg": 4.186775907589273, "n_curvature_sign_changes": 1, "inflection_x": [0.47875], "rms_fit_resid": 0.0006202437726178792}
+A full chord 285.6 {"max_camber": 0.06147854674431928, "max_camber_x": 0.315, "min_y": 0.0008778827691062648, "min_y_x": 0.9425, "slope_free_end_deg": 21.58707985310679, "slope_finger_end_deg": 0.09575636493322011, "n_curvature_sign_changes": 1, "inflection_x": [0.54125], "rms_fit_resid": 0.0011216107350193896}
+ B nseg 3 maxc 0.0675 @0.365 min -0.0068 @0.000 slopes 10.0 -1.5 nchg 2 [0.153 0.57 ]
+ B nseg 4 maxc 0.0663 @0.357 min -0.0037 @0.000 slopes 5.5 -2.9 nchg 3 [0.158 0.592 0.891]
+ B nseg 5 maxc 0.0673 @0.370 min -0.0033 @0.003 slopes 5.0 -0.6 nchg 2 [0.15  0.551]
+ B nseg 7 maxc 0.0674 @0.388 min -0.0028 @0.030 slopes -2.9 -1.7 nchg 3 [0.12  0.53  0.925]
+ B with T0=10.0: maxc 0.0700 @0.370 min -0.0028 @0.010
+ B with T0=15.0: maxc 0.0646 @0.367 min -0.0039 @0.000
+overlays written

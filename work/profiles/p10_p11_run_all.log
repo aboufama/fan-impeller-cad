@@ -1,0 +1,36 @@
+p10_ref02_strips.png (1350, 1200, 3)
+p10_ref05_strips.png (1400, 1250, 3)
+p10_strip.png (1620, 930, 3)
+p11_strip.png (1590, 840, 3)
+p10_bench.png (1560, 1320, 3)
+p10_bench_enh.png (1560, 1320, 3)
+p11_bench.png (1530, 1380, 3)
+p11_bench_enh.png (1530, 1380, 3)
+10 1000 (321, 2000, 3) split at col 960
+11 1005 (321, 2010, 3) split at col 965
+10 done (482, 3000, 3)
+11 done (482, 3015, 3)
+   chord-frame LSQ spline: 6 interior knots, robust sigma 0.20 px, rms resid (w=1) 0.23 px, max |resid| smoothed(10px) 0.79
+10: upper sigma 0.20px | body t: inner 20.4 outer 23.4 mid 21.9 px; slope -0.63+-1.15 px/100px; resid sd 2.18
+   linear model used: False  t at ends: 21.9 21.9 | inked stretch outer width median 27.6
+   chord-frame LSQ spline: 6 interior knots, robust sigma 0.19 px, rms resid (w=1) 0.40 px, max |resid| smoothed(10px) 1.88
+11: upper sigma 0.19px | body t: inner 15.5 outer 21.1 mid 18.3 px; slope -0.72+-0.58 px/100px; resid sd 1.40
+   linear model used: False  t at ends: 18.3 18.3 | inked stretch outer width median 21.4
+10 edge blur sigma px by station: 63:0.68 83:0.63 103:0.73 123:0.68 143:0.73 163:0.93 203:2.15 223:1.27 243:1.71 263:0.63 283:0.34 363:0.88 403:0.73 423:0.83
+   face width px by station: 240:14.6 260:11.4 280:17.2 300:3.3 320:3.3 340:11.8 360:26.0 380:14.8 400:16.3 420:18.1 440:20.3
+11 edge blur sigma px by station: 63:1.12 83:0.88 103:0.98 123:1.12 143:0.88 163:0.78 183:0.98 203:0.83 223:1.41 243:1.12 263:1.56 283:1.51 303:2.10 323:0.59
+   face width px by station: 240:1.6 260:1.6 280:1.8 300:2.7 320:6.5 340:10.2 360:11.4 380:13.5 400:15.0 420:16.3 440:17.7
+10 (2000, 800, 3)
+11 (1960, 800, 3)
+10 chord 392.29 arc 398.7 max 0.0739 @ 0.369 reflex -0.0035 @ 0.923 infl [0.51] 1
+   slopes free 18.02 18.02 fingers 2.01 2.01 mid -14.62 t/c 0.0557
+   scale 10.11 [9.25, 11.62] t_mm 2.16 +- 0.28 [1.76, 2.53] hidden 0.12 [0.06, 0.21] obliq 10.8
+   kap {'0.1': -0.735, '0.3': -0.584, '0.5': -0.235, '0.7': 0.563, '0.9': 0.927} ey [0.9676, -0.2526] vis chord mm 38.8 hump mm 2.87 -0.14
+11 chord 407.16 arc 413.2 max 0.0652 @ 0.316 reflex -0.0092 @ 0.842 infl [0.56] 1
+   slopes free 15.81 15.81 fingers 3.9 3.9 mid -11.79 t/c 0.045
+   scale 9.47 [8.4, 11.13] t_mm 1.93 +- 0.4 [1.39, 2.52] hidden 0.16 [0.08, 0.26] obliq 9.9
+   kap {'0.1': -0.366, '0.3': -1.634, '0.5': -0.465, '0.7': 0.899, '0.9': 0.659} ey [0.9734, -0.2291] vis chord mm 43.0 hump mm 2.8 -0.4
+comparison 0.0076 0.0128 reversed 0.0451
+{"1|2": {"photo02_chord_mm_f0p7_1p0_1p4": [35.9, 34.8, 33.7], "photo05_chord_mm": 36.0, "best_mm": 35.4, "sigma_mm": 1.1}, "2|3": {"photo02_chord_mm_f0p7_1p0_1p4": [60.0, 58.2, 56.5], "photo05_chord_mm": 55.7, "best_mm": 57.0, "sigma_mm": 1.8}, "3|4": {"photo02_chord_mm_f0p7_1p0_1p4": [64.3, 62.4, 60.7], "photo05_chord_mm": 58.8, "best_mm": 60.6, "sigma_mm": 1.8}, "4|5": {"photo02_chord_mm_f0p7_1p0_1p4": [61.1, 59.4, 57.8], "photo05_chord_mm": 58.1, "best_mm": 58.8, "sigma_mm": 1.6}, "5|6": {"photo02_chord_mm_f0p7_1p0_1p4": [55.0, 53.5, 52.1], "photo05_chord_mm": 50.2, "best_mm": 51.9, "sigma_mm": 1.7}, "6|7": {"photo02_chord_mm_f0p7_1p0_1p4": [44.2, 43.1, 42.1], "photo05_chord_mm": 46.0, "best_mm": 44.6, "sigma_mm": 1.4}}
+{"2": {"left_end_tip_side_longer_mm": -13.4, "right_end_tip_side_longer_mm": -8.1, "length_along_axis_px": 189.64, "width_px": 34.25}, "3": {"left_end_tip_side_longer_mm": -2.0, "right_end_tip_side_longer_mm": -2.3, "length_along_axis_px": 205.0, "width_px": 35.4}, "4": {"left_end_tip_side_longer_mm": -0.0, "right_end_tip_side_longer_mm": 2.4, "length_along_axis_px": 204.85, "width_px": 32.03}, "5": {"left_end_tip_side_longer_mm": 0.9, "right_end_tip_side_longer_mm": 4.2, "length_along_axis_px": 194.51, "width_px": 34.82}, "6": {"left_end_tip_side_longer_mm": 4.5, "right_end_tip_side_longer_mm": 4.8, "length_along_axis_px": 181.25, "width_px": 41.01}, "7": {"left_end_tip_side_longer_mm": 2.9, "right_end_tip_side_longer_mm": 2.4, "length_along_axis_px": 147.32, "width_px": 31.85}}
+{'scene01': True, 'scene02': True, 'scene05': True} {'scene02': ['hub.json.orig', 'loose_blade_outline_mm.json.orig', 'mask_fan.png.orig', 'scale.json.orig', 'scale2.py.orig', 'scene.json.orig', 'strips_outline_mm.json.orig', 'stub.json.orig'], 'scene05': ['blades.json.orig', 'contour_fan.json.orig', 'hub.json.orig', 'mask_fan.png.orig', 'mask_ignore.png.orig', 'mask_ignore_polygons.json.orig', 'scene.json.orig', 'stub.json.orig']} {'scene02/strips_outline_mm.json': '19:50:15', 'scene02/strips.json': '18:53:10', 'scene05/strips_outline_mm.json': '19:18:10', 'scene05/strips.json': '19:18:10'}

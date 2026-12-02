@@ -1,0 +1,247 @@
+p03_ref02_strips.png (900, 1500, 3)
+p03_ref05_strips.png (930, 1560, 3)
+p03_bench.png (1040, 1600, 3)
+p03_bench_enh.png (1040, 1600, 3)
+p03_strip.png (1300, 1500, 3)
+p04_bench.png (1320, 1440, 3)
+p04_bench_enh.png (1320, 1440, 3)
+p04_strip.png (1600, 1700, 3)
+p03_ref05_strip1_grid.png (780, 1500, 3)
+p03_ref02_strip1_grid.png (720, 1320, 3)
+04 L range 16.078432 99.60784 C 0.0 38.948685
+03 L range 15.686275 99.60784 C 0.0 38.28838
+init len 627 [350.5084363  642.88232456] [593.94500948 839.95133899]
+(354, 1398, 3) x scale: 4 px per src px along s; y scale: 8 px per src px across; s range 0.0 349.0
+s=  0.0 top=  1.70 topC=   nan botw=  8.07 botg=   nan thick= 6.37 plat=45 bg=43
+s= 10.0 top= -1.35 topC=   nan botw= 10.58 botg=   nan thick=11.93 plat=43 bg=42
+s= 20.0 top= -2.02 topC= -3.53 botw=  5.07 botg=  6.12 thick= 7.09 plat=69 bg=45
+s= 30.0 top= -8.93 topC= -8.26 botw=  7.99 botg= 10.69 thick=16.92 plat=82 bg=47
+s= 40.0 top= -9.70 topC= -9.23 botw= -3.38 botg=  7.75 thick= 6.32 plat=80 bg=48
+s= 50.0 top= -9.30 topC= -9.33 botw=  1.91 botg=  8.53 thick=11.21 plat=88 bg=55
+s= 60.0 top= -9.26 topC= -9.54 botw=  5.42 botg=  8.50 thick=14.67 plat=95 bg=55
+s= 70.0 top= -8.93 topC= -9.30 botw=  6.71 botg=  8.92 thick=15.64 plat=98 bg=56
+s= 80.0 top= -8.52 topC= -8.70 botw=  6.78 botg= 10.18 thick=15.30 plat=92 bg=56
+s= 90.0 top= -8.37 topC= -8.16 botw=  6.82 botg= 10.48 thick=15.18 plat=92 bg=57
+s=100.0 top= -8.02 topC= -9.52 botw=  7.45 botg= 10.64 thick=15.47 plat=99 bg=53
+s=110.0 top= -8.15 topC= -8.89 botw=  6.80 botg= 12.35 thick=14.94 plat=95 bg=51
+s=120.0 top= -8.27 topC= -8.54 botw= -1.22 botg= 11.31 thick= 7.05 plat=84 bg=54
+s=130.0 top= -8.13 topC= -8.22 botw= -1.59 botg= 11.43 thick= 6.54 plat=89 bg=58
+s=140.0 top= -8.07 topC= -8.45 botw=  7.01 botg= 10.44 thick=15.08 plat=93 bg=55
+s=150.0 top= -8.13 topC= -8.74 botw=  7.72 botg= 10.70 thick=15.85 plat=98 bg=54
+s=160.0 top= -8.35 topC= -8.46 botw=  5.95 botg=  9.33 thick=14.30 plat=94 bg=54
+s=170.0 top= -8.58 topC= -8.00 botw=  6.91 botg=  8.01 thick=15.49 plat=85 bg=55
+s=180.0 top= -8.48 topC= -9.33 botw=  7.15 botg= 12.86 thick=15.63 plat=97 bg=55
+s=190.0 top= -8.58 topC= -9.08 botw=  6.71 botg= 10.41 thick=15.28 plat=94 bg=58
+s=200.0 top= -8.79 topC= -9.19 botw=  7.90 botg=  9.44 thick=16.70 plat=97 bg=58
+s=210.0 top= -9.01 topC= -9.64 botw=  7.13 botg= 10.31 thick=16.14 plat=98 bg=61
+s=220.0 top= -9.36 topC= -9.46 botw=  9.55 botg=  9.63 thick=18.91 plat=98 bg=62
+s=230.0 top=-10.05 topC=-10.27 botw= -4.43 botg= 11.22 thick= 5.62 plat=77 bg=60
+s=240.0 top=-10.05 topC= -9.53 botw=  9.06 botg=  8.63 thick=19.11 plat=87 bg=60
+s=250.0 top= -9.97 topC=-10.45 botw=  5.92 botg=  7.26 thick=15.90 plat=95 bg=64
+s=260.0 top=-10.13 topC=-10.67 botw= 16.00 botg= 14.98 thick=26.13 plat=90 bg=65
+s=270.0 top=-10.13 topC=-10.21 botw=  6.62 botg= 15.28 thick=16.75 plat=92 bg=65
+s=280.0 top=-10.05 topC=-10.26 botw= -1.83 botg=  9.05 thick= 8.22 plat=80 bg=66
+s=290.0 top= -9.11 topC= -9.26 botw=  8.67 botg=  9.94 thick=17.79 plat=96 bg=69
+s=300.0 top= -8.98 topC= -8.68 botw=  9.28 botg= 10.05 thick=18.26 plat=89 bg=70
+s=310.0 top= -8.68 topC= -8.82 botw= -1.89 botg= 11.66 thick= 6.79 plat=80 bg=67
+s=320.0 top= -8.17 topC= -7.63 botw= -1.40 botg=  8.41 thick= 6.77 plat=79 bg=66
+s=330.0 top= -6.72 topC= -7.03 botw=  0.06 botg=  9.88 thick= 6.77 plat=90 bg=66
+s=340.0 top=-13.03 topC=   nan botw=   nan botg=   nan thick=  nan plat=70 bg=69
+pass2 curve len 363.5
+s=  0.0 top= -9.06 silT=   nan bot_in=  6.30 bot_out=  6.43 silB=   nan plat=39 bg=43
+s=  8.0 top=-11.18 silT=   nan bot_in= 11.90 bot_out= 13.66 silB=   nan plat=41 bg=43
+s= 16.0 top=   nan silT=   nan bot_in=  2.29 bot_out=   nan silB=  2.74 plat=58 bg=45
+s= 24.0 top= -1.62 silT= -3.32 bot_in=  8.79 bot_out=  8.04 silB= 10.27 plat=79 bg=48
+s= 32.0 top= -6.69 silT= -6.71 bot_in= 10.96 bot_out=  9.86 silB= 13.69 plat=82 bg=48
+s= 40.0 top= -6.91 silT= -6.35 bot_in= -0.68 bot_out= -1.23 silB= 10.13 plat=78 bg=58
+s= 48.0 top= -7.50 silT= -7.32 bot_in=  0.05 bot_out=  9.39 silB= 10.94 plat=89 bg=56
+s= 56.0 top= -7.89 silT= -7.90 bot_in=  4.81 bot_out=  0.09 silB= 10.12 plat=93 bg=55
+s= 64.0 top= -7.90 silT= -8.59 bot_in=  8.96 bot_out=  8.16 silB=  9.58 plat=96 bg=57
+s= 72.0 top= -7.87 silT= -7.92 bot_in=  7.62 bot_out=  7.35 silB= 10.51 plat=98 bg=56
+s= 80.0 top= -7.89 silT= -7.42 bot_in=  7.30 bot_out=  6.58 silB= 11.20 plat=94 bg=56
+s= 88.0 top= -7.97 silT= -7.74 bot_in=  7.40 bot_out=  6.65 silB= 11.41 plat=89 bg=57
+s= 96.0 top= -7.74 silT= -9.07 bot_in=  7.70 bot_out=  6.57 silB= 11.65 plat=98 bg=55
+s=104.0 top= -7.83 silT= -8.58 bot_in=  6.90 bot_out=  6.53 silB= 12.32 plat=98 bg=52
+s=112.0 top= -8.02 silT= -8.48 bot_in=  5.38 bot_out=  4.18 silB= 12.62 plat=93 bg=51
+s=120.0 top= -8.10 silT= -8.04 bot_in= -1.11 bot_out= -2.18 silB= 10.96 plat=85 bg=55
+s=128.0 top= -7.95 silT= -8.13 bot_in= -1.39 bot_out= -1.52 silB= 12.14 plat=87 bg=58
+s=136.0 top= -7.77 silT= -7.63 bot_in= -1.64 bot_out=  5.12 silB= 11.74 plat=89 bg=57
+s=144.0 top= -7.64 silT= -8.23 bot_in=  8.66 bot_out=  8.57 silB= 12.92 plat=98 bg=55
+s=152.0 top= -7.70 silT= -8.19 bot_in=  7.14 bot_out=  6.76 silB= 11.63 plat=97 bg=54
+s=160.0 top= -7.75 silT= -7.22 bot_in=  6.41 bot_out=  6.37 silB= 10.53 plat=95 bg=53
+s=168.0 top= -7.80 silT= -7.13 bot_in=  7.19 bot_out=  5.23 silB=  8.79 plat=87 bg=55
+s=176.0 top= -7.65 silT= -8.68 bot_in= 11.00 bot_out= 10.62 silB= 13.26 plat=97 bg=54
+s=184.0 top= -7.43 silT= -7.70 bot_in= 10.95 bot_out=  3.17 silB= 12.30 plat=96 bg=56
+s=192.0 top= -7.47 silT= -7.74 bot_in=  7.57 bot_out=  6.13 silB= 12.80 plat=97 bg=57
+s=200.0 top= -7.43 silT= -7.98 bot_in=  9.76 bot_out=  8.61 silB= 10.81 plat=97 bg=58
+s=208.0 top= -7.48 silT= -8.01 bot_in=  8.67 bot_out=  5.33 silB= 12.01 plat=98 bg=60
+s=216.0 top= -7.64 silT= -7.91 bot_in=  9.14 bot_out=  6.27 silB= 10.83 plat=95 bg=61
+s=224.0 top= -7.67 silT= -8.14 bot_in=  2.50 bot_out= 10.51 silB= 13.06 plat=97 bg=62
+s=232.0 top= -8.36 silT= -8.19 bot_in= -2.17 bot_out= 11.69 silB= 10.65 plat=73 bg=60
+s=240.0 top= -8.02 silT= -8.56 bot_in= 10.60 bot_out= 10.16 silB= 10.68 plat=93 bg=60
+s=248.0 top= -7.96 silT= -8.45 bot_in=  7.87 bot_out=  6.04 silB=  9.40 plat=98 bg=63
+s=256.0 top= -7.99 silT= -8.48 bot_in= 11.88 bot_out= 15.46 silB= 18.19 plat=98 bg=65
+s=264.0 top= -8.36 silT= -8.10 bot_in= -0.96 bot_out= 15.10 silB= 14.90 plat=85 bg=64
+s=272.0 top= -8.20 silT= -8.51 bot_in=  3.26 bot_out=  9.35 silB= 12.48 plat=94 bg=64
+s=280.0 top= -7.95 silT= -8.15 bot_in=  5.94 bot_out= 15.92 silB= 11.25 plat=92 bg=66
+s=288.0 top= -7.62 silT= -7.58 bot_in= 10.28 bot_out=  9.85 silB= 11.77 plat=97 bg=68
+s=296.0 top= -7.63 silT= -7.95 bot_in= 10.52 bot_out= 10.15 silB= 10.85 plat=91 bg=70
+s=304.0 top= -7.75 silT= -7.44 bot_in=  3.59 bot_out=  9.79 silB= 11.38 plat=85 bg=69
+s=312.0 top= -7.67 silT= -7.19 bot_in= -1.26 bot_out= 14.64 silB= 12.37 plat=81 bg=67
+s=320.0 top= -7.73 silT= -7.44 bot_in= -0.95 bot_out=  8.74 silB=  8.71 plat=78 bg=66
+s=328.0 top= -7.02 silT= -7.27 bot_in= -1.79 bot_out= -2.01 silB=  9.29 plat=89 bg=66
+s=336.0 top= -4.22 silT=   nan bot_in=  2.85 bot_out=  0.99 silB=   nan plat=81 bg=68
+s=344.0 top= -0.99 silT=   nan bot_in=   nan bot_out=   nan silB=   nan plat=70 bg=69
+s=352.0 top=-14.35 silT=   nan bot_in=   nan bot_out=   nan silB=   nan plat=67 bg=65
+s=360.0 top=-19.47 silT=   nan bot_in=   nan bot_out=   nan silB=   nan plat=66 bg=65
+(289, 2184, 3)
+s= 45  edge sigma 0.40 px  (x0 0.06)  lo 55 hi 83
+s= 60  edge sigma 0.45 px  (x0 0.02)  lo 56 hi 93
+s= 75  edge sigma 0.52 px  (x0 0.03)  lo 57 hi 93
+s= 90  edge sigma 0.54 px  (x0 0.07)  lo 56 hi 93
+s=105  edge sigma 0.55 px  (x0 0.01)  lo 52 hi 94
+s=120  edge sigma 0.42 px  (x0 0.20)  lo 58 hi 90
+s=135  edge sigma 0.42 px  (x0 0.03)  lo 57 hi 90
+s=150  edge sigma 0.59 px  (x0 0.05)  lo 55 hi 96
+s=165  edge sigma 0.43 px  (x0 -0.06)  lo 56 hi 88
+s=180  edge sigma 0.74 px  (x0 0.17)  lo 55 hi 95
+s=195  edge sigma 0.59 px  (x0 0.11)  lo 60 hi 96
+s=210  edge sigma 0.55 px  (x0 0.03)  lo 61 hi 94
+s=225  edge sigma 0.57 px  (x0 0.13)  lo 61 hi 97
+s=240  edge sigma 0.50 px  (x0 0.11)  lo 62 hi 92
+s=255  edge sigma 0.57 px  (x0 0.04)  lo 64 hi 96
+s=270  edge sigma 0.76 px  (x0 0.27)  lo 65 hi 94
+s=285  edge sigma 0.54 px  (x0 0.07)  lo 68 hi 94
+s=300  edge sigma 0.29 px  (x0 -0.05)  lo 68 hi 87
+s=315  edge sigma 0.32 px  (x0 0.11)  lo 66 hi 83
+sigma first third 0.48, middle 0.55, last third 0.51
+free end s (centre region half-level) 334.0 bg 66.678894 plateau 83.84615
+finger: top edge clean from s= 32.5
+   s  35- 55 median top-edge residual +0.38
+   s  55- 75 median top-edge residual -0.11
+   s  75- 95 median top-edge residual +0.00
+   s  95-115 median top-edge residual +0.15
+   s 115-135 median top-edge residual -0.10
+   s 135-155 median top-edge residual -0.00
+   s 155-175 median top-edge residual -0.15
+   s 175-195 median top-edge residual +0.12
+   s 195-215 median top-edge residual +0.16
+   s 215-235 median top-edge residual +0.08
+   s 235-255 median top-edge residual -0.05
+   s 255-275 median top-edge residual -0.15
+   s 275-295 median top-edge residual +0.17
+   s 295-315 median top-edge residual +0.05
+   s 315-335 median top-edge residual -0.06
+top-edge residual rms 0.435 px, MAD-sigma 0.180, max 5.49
+white-face thickness s<225: median 15.29 IQR 14.65-16.35 n=134 ; s>=225: median 18.12 IQR 17.67-18.40 n=25
+chroma silhouette thickness median (60..330): 19.38
+gray band width median s 70-170: 3.86 ; 170-230: 1.33
+T_body 15.294335767626762 thick_meas at s=80,150,220,280,320: [15.27 14.63 17.36 18.62 16.84]
+center start (finger side) [361.99300372 650.67999224] end (free) [593.9318793  840.89323379] arc length 301.5
+(313, 1713, 3) s range 285.0
+s=  0.0 topL= -0.53 topC= -4.75 botL=  2.12 botC=  1.49 plat=48 bg=44 cmin=26
+s=  8.0 topL= -0.17 topC= -8.20 botL=  2.71 botC=  3.11 plat=46 bg=45 cmin=24
+s= 16.0 topL= -4.02 topC= -6.04 botL=  4.58 botC=  5.01 plat=73 bg=50 cmin=12
+s= 24.0 topL= -7.80 topC= -7.30 botL=  5.94 botC=  7.70 plat=74 bg=52 cmin=9
+s= 32.0 topL=-13.65 topC= -7.96 botL= -1.38 botC=  6.51 plat=70 bg=55 cmin=12
+s= 40.0 topL= -8.69 topC= -8.68 botL=  1.26 botC=  7.15 plat=83 bg=65 cmin=11
+s= 48.0 topL= -6.78 topC= -7.46 botL=  5.34 botC=  7.64 plat=93 bg=68 cmin=9
+s= 56.0 topL= -8.02 topC= -9.79 botL=  5.31 botC=  7.80 plat=90 bg=58 cmin=11
+s= 64.0 topL= -8.75 topC= -9.17 botL=  5.21 botC=  8.29 plat=83 bg=58 cmin=11
+s= 72.0 topL= -8.75 topC= -9.74 botL=  3.24 botC=  6.06 plat=96 bg=62 cmin=11
+s= 80.0 topL= -9.04 topC= -8.51 botL=  3.98 botC=  7.11 plat=95 bg=58 cmin=8
+s= 88.0 topL= -8.27 topC=-10.52 botL=  4.80 botC=  8.07 plat=88 bg=68 cmin=11
+s= 96.0 topL= -9.68 topC=-11.92 botL= -2.20 botC=  8.44 plat=78 bg=59 cmin=13
+s=104.0 topL=-10.18 topC= -5.43 botL=  0.34 botC=  6.45 plat=81 bg=53 cmin=13
+s=112.0 topL= -9.22 topC= -7.40 botL=  5.19 botC=  9.24 plat=95 bg=52 cmin=11
+s=120.0 topL= -9.48 topC= -7.58 botL=  4.42 botC=  7.58 plat=94 bg=50 cmin=10
+s=128.0 topL= -8.11 topC= -7.50 botL=  3.98 botC=  7.19 plat=89 bg=56 cmin=11
+s=136.0 topL= -8.24 topC= -9.19 botL=  6.23 botC=  9.67 plat=88 bg=60 cmin=10
+s=144.0 topL= -8.52 topC=-10.29 botL=  5.22 botC=  9.81 plat=91 bg=59 cmin=10
+s=152.0 topL= -9.22 topC= -9.22 botL=  4.96 botC=  8.26 plat=92 bg=57 cmin=10
+s=160.0 topL= -9.22 topC= -7.75 botL=  4.30 botC=  8.93 plat=91 bg=58 cmin=10
+s=168.0 topL=-10.10 topC= -9.65 botL=  3.24 botC=  7.58 plat=91 bg=60 cmin=10
+s=176.0 topL=-10.59 topC= -9.90 botL=  7.03 botC= 10.52 plat=90 bg=59 cmin=10
+s=184.0 topL=-10.67 topC= -8.10 botL= -2.52 botC=  8.61 plat=76 bg=61 cmin=9
+s=192.0 topL= -9.54 topC= -8.63 botL=  3.07 botC=  8.80 plat=89 bg=61 cmin=9
+s=200.0 topL= -8.77 topC= -6.61 botL=  4.01 botC= 10.25 plat=93 bg=61 cmin=9
+s=208.0 topL= -8.47 topC= -8.89 botL=  1.46 botC= 14.52 plat=86 bg=63 cmin=10
+s=216.0 topL= -9.72 topC= -8.49 botL= -1.19 botC= 13.51 plat=89 bg=62 cmin=11
+s=224.0 topL=-10.25 topC= -7.35 botL=  0.21 botC= 11.57 plat=91 bg=64 cmin=10
+s=232.0 topL=-10.20 topC=-10.69 botL=  1.57 botC= 10.62 plat=92 bg=65 cmin=10
+s=240.0 topL=-10.71 topC= -8.98 botL=  0.74 botC= 10.05 plat=87 bg=70 cmin=10
+s=248.0 topL=-11.63 topC= -9.73 botL= -2.48 botC=  9.23 plat=81 bg=71 cmin=9
+s=256.0 topL=-11.19 topC= -9.42 botL= -3.81 botC=  7.60 plat=79 bg=72 cmin=11
+s=264.0 topL=-11.70 topC= -7.39 botL= -0.18 botC=  8.91 plat=77 bg=70 cmin=13
+s=272.0 topL= -8.96 topC= -3.82 botL=  8.50 botC=  8.34 plat=74 bg=68 cmin=22
+s=280.0 topL=  0.91 topC= -3.03 botL=  7.81 botC=  1.91 plat=73 bg=67 cmin=26
+s=  0.0 topL= -0.47 topC= -0.85 botC=  3.74 plat=51 cmin=28
+s=  8.0 topL=  2.27 topC= -1.81 botC=  2.28 plat=49 cmin=26
+s= 16.0 topL= -0.02 topC= -5.80 botC=  3.90 plat=51 cmin=21
+s= 24.0 topL= -4.38 topC= -6.19 botC=  7.42 plat=74 cmin=11
+s= 32.0 topL= -7.07 topC= -7.11 botC=  9.86 plat=74 cmin=10
+s= 40.0 topL= -9.69 topC= -6.02 botC=  7.50 plat=74 cmin=11
+s= 48.0 topL= -6.46 topC= -6.66 botC=  9.14 plat=84 cmin=10
+s= 56.0 topL= -5.15 topC= -5.29 botC= 10.10 plat=93 cmin=10
+s= 64.0 topL= -5.98 topC= -6.91 botC= 10.37 plat=87 cmin=11
+s= 72.0 topL= -6.49 topC= -6.08 botC= 11.17 plat=84 cmin=11
+s= 80.0 topL= -6.27 topC= -7.27 botC=  8.85 plat=96 cmin=9
+s= 88.0 topL= -6.34 topC= -6.88 botC= 10.63 plat=93 cmin=10
+s= 96.0 topL= -6.14 topC= -7.97 botC= 11.35 plat=85 cmin=11
+s=104.0 topL= -6.69 topC= -8.69 botC= 10.58 plat=79 cmin=13
+s=112.0 topL= -7.17 topC= -2.06 botC=  9.87 plat=86 cmin=13
+s=120.0 topL= -6.32 topC= -4.15 botC= 10.86 plat=95 cmin=10
+s=128.0 topL= -6.35 topC= -4.34 botC= 10.03 plat=92 cmin=11
+s=136.0 topL= -4.96 topC= -4.76 botC=  9.46 plat=84 cmin=11
+s=144.0 topL= -4.86 topC= -7.32 botC= 13.50 plat=90 cmin=10
+s=152.0 topL= -5.89 topC= -6.19 botC= 12.82 plat=91 cmin=9
+s=160.0 topL= -6.03 topC= -5.27 botC= 11.68 plat=92 cmin=9
+s=168.0 topL= -6.40 topC= -4.29 botC= 11.55 plat=90 cmin=10
+s=176.0 topL= -7.13 topC= -7.15 botC= 10.81 plat=91 cmin=9
+s=184.0 topL= -7.66 topC= -6.05 botC= 13.92 plat=87 cmin=10
+s=192.0 topL= -7.88 topC= -5.35 botC= 12.49 plat=77 cmin=10
+s=200.0 topL= -6.05 topC= -5.44 botC= 12.17 plat=91 cmin=8
+s=208.0 topL= -4.76 topC= -3.21 botC= 13.11 plat=93 cmin=9
+s=216.0 topL= -5.71 topC= -4.91 botC= 16.03 plat=82 cmin=10
+s=224.0 topL= -6.59 topC= -4.59 botC= 14.15 plat=89 cmin=10
+s=232.0 topL= -6.19 topC= -3.63 botC= 14.63 plat=92 cmin=10
+s=240.0 topL= -5.95 topC= -6.59 botC= 14.78 plat=91 cmin=10
+s=248.0 topL= -6.23 topC= -4.84 botC= 14.65 plat=87 cmin=9
+s=256.0 topL= -6.65 topC= -4.89 botC= 14.34 plat=82 cmin=10
+s=264.0 topL= -5.85 topC= -4.52 botC= 12.88 plat=79 cmin=12
+s=272.0 topL= -5.55 topC= -1.31 botC= 13.95 plat=76 cmin=13
+s=280.0 topL= -0.40 topC=  4.36 botC= 12.93 plat=75 cmin=23
+s=288.0 topL= -3.43 topC= -6.41 botC= -2.57 plat=74 cmin=23
+s=296.0 topL= -3.95 topC=-14.08 botC= -3.25 plat=74 cmin=28
+s3= 50.0 -> s4=  57.8  corr 0.990  local a=1.26
+s3= 65.0 -> s4=  76.7  corr 0.993  local a=1.24
+s3= 80.0 -> s4=  95.4  corr 0.991  local a=1.27
+s3= 95.0 -> s4= 114.6  corr 0.993  local a=1.29
+s3=110.0 -> s4= 133.8  corr 0.992  local a=1.29
+s3=125.0 -> s4= 152.8  corr 0.988  local a=1.26
+s3=140.0 -> s4= 171.2  corr 0.990  local a=1.21
+s3=155.0 -> s4= 189.2  corr 0.987  local a=1.19
+s3=170.0 -> s4= 207.3  corr 0.993  local a=1.22
+s3=185.0 -> s4= 225.5  corr 0.993  local a=1.21
+s3=200.0 -> s4= 243.0  corr 0.905  local a=1.11
+s3=215.0 -> s4= 262.2  corr 0.886  local a=1.23
+s3=230.0 -> s4= 280.9  corr 0.899  local a=1.19
+s3=245.0 -> s4= 297.1  corr 0.928  local a=1.14
+linear: s4 = 1.2305*s3 -2.40 ; residual rms 0.96
+quad coeffs [-2.56410256e-04  1.30615385e+00 -7.03809524e+00]  residual rms 0.48
+local scale from quad at s3=40,150,260:  [np.float64(1.286), np.float64(1.229), np.float64(1.173)]
+photo-03 s interval matching the photo-04 trace: 30.5 .. 276.1
+direct free end (chroma dip vanishes) s3= 276.5
+top-edge residual MAD-sigma 0.62 px rms 0.64
+T03 at finger/free ends: 11.85 13.13
+silhouette width (px) at s=60,120,180,240: [15.3 17.  19.1 19.7]  vs T [12.  12.3 12.6 12.9]
+(960, 960, 3)
+(1120, 1120, 3)
+chord 244.5  max camber 0.0228 at 0.217  min -0.0169 at 0.805  flip 1
+   y at x=0.1..0.9: [ 0.0096  0.0225  0.0185  0.0091  0.0006 -0.0072 -0.0138 -0.0169 -0.0133]
+rms diff norm 0.003903876534932938 max 0.008520000000000002 matched 0.0041346786143846605
+{'chord_px': 299.96119626803824, 'arc_px': 301.5090293494682, 'max_camber': 0.0254, 'x_max_camber': 0.225, 'reflex_camber': -0.018, 'x_reflex_camber': 0.811, 'end_slope_free_deg': 11.97, 'end_slope_fingers_deg': 10.79, 'end_slope_free_deg_mean_x003_010': 9.39, 'end_slope_fingers_deg_mean_x090_097': 7.07, 'mid_slope_deg': -6.34, 'slope_convention': 'angle of the camber-line tangent to the visible chord, dy/dx in the normalised frame (x from the free end toward the fingers)', 'n_curvature_sign_changes': 1, 'inflection_x': [0.483], 'turning_angles_deg': [-17.2, 15.3], 'curvature_norm_at_x': {'0.1': -1.083, '0.3': -0.621, '0.5': 0.047, '0.7': 0.443, '0.9': 1.081}, 'shape_class': 'S-shaped (reflexed): single inflection near mid-chord', 'plus_y_dir_image_uv': [0.6341, -0.7732], 'chord_dir_image_uv': [-0.7732, -0.6341]}
+{'chord_px': 244.4960911727501, 'arc_px': 245.49412089921583, 'max_camber': 0.0233, 'x_max_camber': 0.236, 'reflex_camber': -0.0175, 'x_reflex_camber': 0.806, 'end_slope_free_deg': 6.46, 'end_slope_fingers_deg': 14.33, 'end_slope_free_deg_mean_x003_010': 7.72, 'end_slope_fingers_deg_mean_x090_097': 7.64, 'mid_slope_deg': -5.52, 'slope_convention': 'angle of the camber-line tangent to the visible chord, dy/dx in the normalised frame (x from the free end toward the fingers)', 'n_curvature_sign_changes': 1, 'inflection_x': [0.434], 'turning_angles_deg': [-14.0, 16.8], 'curvature_norm_at_x': {'0.1': -0.517, '0.3': -0.744, '0.5': 0.236, '0.7': 0.237, '0.9': 1.411}, 'shape_class': 'S-shaped (reflexed): single inflection near mid-chord', 'plus_y_dir_image_uv': [0.6021, -0.7984], 'chord_dir_image_uv': [-0.7984, -0.6021]}
+px/mm 04 9.710435727841165 t mm 1.5750411409218004 obliq 5.100195317027619
+p04_overlay.png (1280, 1475, 3)
+p03_overlay.png (1025, 1250, 3)

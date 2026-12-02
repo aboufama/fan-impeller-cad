@@ -1,0 +1,9 @@
+visible chord px 470.9  arc px 478.0
+{"max_camber": 0.056213626425554705, "max_camber_x": 0.255, "min_y": -0.01677159900602938, "min_y_x": 0.7725, "slope_free_end_deg": 21.742852236938933, "slope_finger_end_deg": 7.940918307846086, "n_curvature_sign_changes": 1, "inflection_x": [0.47], "rms_fit_resid": 0.0010688063486292072}
+ey (convex side, image u,v): [0.961864060853135, -0.2735279299068314] flipped False
+ nseg 3 maxc 0.0550 @0.250  miny -0.0167 @0.770 slopes 24.8 8.5  nchg 1 [0.5]
+ nseg 4 maxc 0.0562 @0.255  miny -0.0168 @0.772 slopes 21.7 7.9  nchg 1 [0.47]
+ nseg 5 maxc 0.0573 @0.242  miny -0.0181 @0.777 slopes 17.9 4.2  nchg 2 [0.46 0.9 ]
+ nseg 6 maxc 0.0568 @0.242  miny -0.0181 @0.785 slopes 17.1 2.4  nchg 3 [0.066 0.461 0.896]
+measured zone only: chord px 201.1 {"max_camber": 0.048597162956331236, "max_camber_x": 0.465, "min_y": -0.0010123924158113007, "min_y_x": 0.985, "slope_free_end_deg": 9.337396797107834, "slope_finger_end_deg": -0.8414291337207358, "n_curvature_sign_changes": 1, "inflection_x": [0.76625], "rms_fit_resid": 0.00024114502162940655}
+overlay (2020, 1920, 3)
