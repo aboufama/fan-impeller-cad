@@ -1,7 +1,7 @@
 {
  "blade": {
   "fallbacks": [],
-  "mesh_volume_mm3": 5476.754315253274,
+  "mesh_volume_mm3": 5476.766085104365,
   "offset_fit_top": {
    "n_ctrl": [
     11,
@@ -21,10 +21,10 @@
    "max_err_mm_whole_patch": 9.704399444760626e-05
   },
   "method": "shell",
-  "volume_mm3": 5476.970107029593,
-  "seconds": 0.359
+  "volume_mm3": 5475.880548770481,
+  "seconds": 0.474
  },
- "blade_trimmed_volume_mm3": 5258.096090762849,
+ "blade_trimmed_volume_mm3": 5257.594397326679,
  "fuse_attempts": [
   {
    "fuzzy_tol": null,
@@ -33,18 +33,18 @@
    "cleaned": false
   }
  ],
- "volume_mm3": 57039.62254535232,
+ "volume_mm3": 57026.94994800073,
  "valid": true,
  "n_solids": 1,
  "n_faces": 162,
- "seconds": 12.57,
- "hub_volume_mm3": 26179.400416308956,
+ "seconds": 7.84,
+ "hub_volume_mm3": 26174.68920694411,
  "stl": {
-  "triangles": 36008,
+  "triangles": 36916,
   "deflection_mm": 0.02,
   "angular_rad": 0.2,
   "watertight": true,
-  "volume_mm3": 57018.885497691204,
+  "volume_mm3": 57015.86614903264,
   "bodies": 1
  }
 }
