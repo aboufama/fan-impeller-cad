@@ -1,0 +1,154 @@
+{
+ "label": "edges:02",
+ "report": {
+  "summary": "Interior edges of the fan in photo 02 are measured and delivered in /home/user/fan-cad/work/edges02/: 20 classified polylines (19 measured, 1 inferred), 2 auxiliary lines, 45 named distractors and 238 leftover automatic candidates in edges.json, plus edge_map.png, 18 overlay tiles and a full overlay. Every trace was checked on 12-24x crops and all 18 final tiles were looked at; nothing accepted is visibly more than about 1 px off its edge.\n\nScene02 was changed by the verifier at 19:50 UTC while I worked (mask re-rasterised, hub.json and scale.json updated; contour, blades and the far ellipse unchanged). I re-ran detection, tracing, assembly, edge map and overlays on the updated files; the pixel polylines did not change.\n\n**Per blade**\n- **Blade 0 (11:30):** root hidden. The hub outline against it is measurable only for u 374-399; for u 301-373 hub limb and blade have the same brightness, so I supply the hub.json far-ellipse arc flagged `measured=false`. Rim face measured on the left edge.\n- **Blade 1 (1:30):** root hidden. The hub outline is a thin dark crevice line lying on the hub.json far ellipse within \u00b10.5 px; it opens into the kerf wedge, traced on both sides. Rim face measured on the upper edge.\n- **Blade 2 (removed):** no stub or scar outline can be separated from the wall. The only candidate is the sharp inner boundary of the grey band along the right limb (`b2_band_inner`, confidence 0.45).\n- **Blade 3 (removed):** the root stub is fully traced: upper outline (root line on the wall), lower outline (moulded top face against sawn face), squared high end, and the free hanging tip (auxiliary, on the outer contour).\n- **Blade 4 (7:30):** root line measured from the left hub silhouette to the high end; no fillet resolved (under 1.5 px). Its high edge in front of the lower wall is measured, as is the rim face. A trapezoidal patch on the wall under the high edge is outlined (`pad_4_top`, `pad_4_side`).\n- **Blade 5 (9:30):** root hidden. Hub outline measured in two parts (v 343-356 and v 358-413). Rim face measured on the lower edge.\n- No blade overlaps another in this view.\n\n**Surprises about how blades meet the hub**\n- **Root starts at mid wall height.** The high (counter-clockwise) root end sits about 12.5 mm below the top face, not at the top. Blade 4 and the blade-3 stub agree after a 60 degree rotation within about 1.5 mm and 3 degrees, descending clockwise at roughly 30 degrees.\n- **Root probably overhangs the open rim.** The root reaches rim level only 31-37 degrees from its high end, so the attached length is about 25-30 mm against a 38 mm root chord on the loose blade. The blade-3 stub continues 23 px past the rim as a free strip. This would also explain an \"11 mm\" note. The mm and degree values rest on the nominal f = 1.0 H pose and should be checked against the video side views.\n- **Hub silhouette behind white blades is not where the visible step is.** The far ellipse fits the hub/bench edge at 0.00 \u00b10.1 px, but behind blades 0 and 5 the visible soft step lies 2-3.75 px inside it (shoulder limb shading, listed as a distractor).\n- **Rim faces appear only on the high edges.** Blades 0, 1, 4 and 5 show a bright band 3.5-8 px wide there; the low edges show soft dark shading instead.\n\nI also made a 12.5 s clip of this step (process_clip.mp4) for the user's request to see the process; it was not part of the computed task.",
+  "files": [
+   "/home/user/fan-cad/work/edges02/edges.json",
+   "/home/user/fan-cad/work/edges02/edge_map.png",
+   "/home/user/fan-cad/work/edges02/edge_map_no_hub_rings.png",
+   "/home/user/fan-cad/work/edges02/overlay_full.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_0.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_1.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_2.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_3.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_4.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_5.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_6.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_7.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_8.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_9.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_10.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_11.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_12.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_13.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_14.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_15.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_16.png",
+   "/home/user/fan-cad/work/edges02/overlay_tile_17.png",
+   "/home/user/fan-cad/work/edges02/process_clip.mp4",
+   "/home/user/fan-cad/work/edges02/far_offsets.txt",
+   "/home/user/fan-cad/work/edges02/detect.py",
+   "/home/user/fan-cad/work/edges02/trace.py",
+   "/home/user/fan-cad/work/edges02/features2.py",
+   "/home/user/fan-cad/work/edges02/assemble.py",
+   "/home/user/fan-cad/work/edges02/finalize.py",
+   "/home/user/fan-cad/work/edges02/pose.py",
+   "/home/user/fan-cad/work/edges02/lib.py",
+   "/home/user/fan-cad/work/edges02/show.py",
+   "/home/user/fan-cad/work/edges02/chk.py",
+   "/home/user/fan-cad/work/edges02/specks.py",
+   "/home/user/fan-cad/work/edges02/straighten.py",
+   "/home/user/fan-cad/work/edges02/tiles_cand.py",
+   "/home/user/fan-cad/work/edges02/make_clip.py",
+   "/home/user/fan-cad/work/edges02/cands.pkl"
+  ],
+  "key_values": [
+   {
+    "name": "polyline_counts",
+    "value": "20 polylines (19 measured, 1 inferred), 2 auxiliary, 45 named distractors, 238 automatic leftover candidates",
+    "note": "By class: hub_over_blade 5, blade_over_hub 1, root_line 1, rim_face 4, other 3, cut_scar 6, blade_over_blade 0."
+   },
+   {
+    "name": "root_line_4",
+    "value": "66 pts, low end (310.06,469.58) to high end (369.61,487.03) px",
+    "note": "Contrast +9.2 L* (blade brighter than wall), confidence 0.8, sigma 0.5 px. Low end is where it disappears behind the left hub silhouette. Transition is 2 px wide (image blur), so any fillet is under 1.5 px (about 0.5 mm)."
+   },
+   {
+    "name": "blade_over_hub_4",
+    "value": "13 pts, (370.25,488.58) to (364.02,499.14) px",
+    "note": "High edge of blade 4 in front of the lower wall; contrast 34 L*, confidence 0.9, sigma 0.4 px. Nearer surface is the blade."
+   },
+   {
+    "name": "hub_far_ellipse_check",
+    "value": "0.00 +-0.1 px on bench arcs; visible step 2-3.75 px inside behind blades 0 and 5; within +-0.5 px at blade 1 crevice and blade 5 lower part",
+    "note": "Offsets of the measured edge from hub.json wall_silhouette_far, tabulated in far_offsets.txt. The inner step is shading (distractors limb_shading_0 and limb_shading_5)."
+   },
+   {
+    "name": "hub_over_blade_0",
+    "value": "measured (374.23,249.40) to (398.87,245.79), 26 pts; inferred ellipse arc (301.16,291.62) to (369.87,250.10), 82 pts",
+    "note": "Measured part: confidence 0.7, sigma 0.6 px. Inferred part: measured=false, confidence 0.45, sigma 1.0 px."
+   },
+   {
+    "name": "hub_over_blade_1",
+    "value": "71 pts, (469.31,262.67) to (515.82,312.89) px",
+    "note": "Centre of a dark crevice line, depth 4.5 L*; hub edge within +-0.7 px of it. Confidence 0.75, sigma 0.6 px."
+   },
+   {
+    "name": "hub_over_blade_5",
+    "value": "lower (277.45,413.55) to (269.77,358.40), 57 pts; upper (272.10,355.59) to (273.43,343.93), 13 pts",
+    "note": "Lower part: hub limb darker than blade (contrast -3.5 L*), confidence 0.6, sigma 0.7. Upper part: +10.6 L*, confidence 0.7, sigma 0.6."
+   },
+   {
+    "name": "blade3_stub_sliver",
+    "value": "upper outline (491.79,446.99) to rim crossing (423.92,504.36), 91 pts; lower outline (499.69,454.41) to (426.91,505.46); squared end 9.6 px long",
+    "note": "Top-face width 11.0 px at the high end, 3.6 px at the rim, mean 5.9 px. Free tip continues about 23 px past the rim to about (411,519.5). Upper outline confidence 0.85, sigma 0.4 px. Top face is moulded surface; the rough dark lip below is sawn plastic, its outer outline is the fan outer contour."
+   },
+   {
+    "name": "kerf_wedge_blade1",
+    "value": "hub side (516.45,317.85) to (523.59,355.50); blade side (518.46,316.01) to (534.32,349.78)",
+    "note": "Apex about (517.5,317). Width 2.3 px at v 325, 4.3 at 335, 8.0 at 345, 10.1 at 349.5. Left = hub outline (bright side hub), right = sawn edge of blade 1 (bright side blade), interior grey then bench at the bottom. Confidence 0.8, sigma 0.5 px."
+   },
+   {
+    "name": "b2_band_inner",
+    "value": "53 pts, (522.40,363.47) to (506.23,412.60) px",
+    "note": "Sharp inner boundary (80 to 60 L* in 2-3 px) of the uniform grey band on the right limb. Horizontal band width 2.6 px at v 372, 6.5 at 386, 11.3 at 398, 13.4 at 410. Either the edge of the flush-sawn blade-2 surface or the wall shading terminator; confidence 0.45."
+   },
+   {
+    "name": "wall_patch_outline",
+    "value": "pad_4_top (371.50,487.86) to (382.60,487.93); pad_4_side (386.97,490.46) to (392.79,503.57); pad_3_side (502.93,433.48) to (504.24,449.55)",
+    "note": "pad_4_top is a 1 px bright line with a dark line below it; pad_4_side is a faint dotted dark line; pad_3_side is a thin dark line that matches pad_4_side after a 60 degree rotation (nominal pose). Confidence 0.5-0.6."
+   },
+   {
+    "name": "rim_face_band_width_px",
+    "value": "blade 0: mean 5.1 (3.5-6.3); blade 1: mean 4.9 (4.5-5.4); blade 4: mean 6.5 (5.6-8.0); blade 5: mean 5.9 (5.2-7.2)",
+    "note": "Distance from outer contour to the band's inner boundary, per point in edges.json. Contour index ranges 2188-2345, 238-321, 1059-1194, 1672-1809. Band is 3-4 L* brighter than the blade face; brightest line 2.5-4.5 px inside the outline. Confidence 0.6, sigma 0.7 px."
+   },
+   {
+    "name": "root_geometry_nominal_pose",
+    "value": "high end: blade 4 at azimuth -105.9 deg, z -13.3 mm; blade-3 stub at -43.9 deg, z -11.7 mm; inclination about 30 deg; rim level reached 31-37 deg from the high end",
+    "note": "Ray/cylinder mapping with scene02 scale.json f = 1.0 H, wall radius 40.1 mm, wall height 26.6 mm. Interpretation aid only: about +-2 mm, unreliable near the limbs."
+   },
+   {
+    "name": "root_overhang_estimate_mm",
+    "value": "attached root length 25-30 mm vs loose-blade root chord about 38 mm, so 8-13 mm of chord (4-6 mm axially) would hang below the rim",
+    "note": "Hypothesis from the nominal pose plus the free stub tip; not directly measured."
+   },
+   {
+    "name": "handwriting_candidates",
+    "value": "11 mm: overhanging root length (8-13 mm) or, less well, high root end 12.5 +-1.5 mm below the top face; 1.1 mm: blade thickness (rim bands 1.0-2.3 mm in projection)",
+    "note": "None is conclusive."
+   },
+   {
+    "name": "edge_map",
+    "value": "uint8 800x1124, 11677 nonzero px, 0 outside the 2 px eroded mask",
+    "note": "Synthetic, not a raw gradient: Gaussian ridges (sigma 0.8 px) with amplitude 255*min(1,sqrt(|contrast|/25)) on measured polylines plus the hub ring edge points from hub_edges.npz. Zero on the handwriting box and on 3 px discs at specks. edge_map_no_hub_rings.png omits the rings."
+   },
+   {
+    "name": "overlay_tiles",
+    "value": "18 tiles: 0-11 cover the whole fan at 5x, 12-17 cover the hub at 8x; overlay_full.png at 3x",
+    "note": "Tile windows are listed in edges.json under files."
+   },
+   {
+    "name": "scene02_inputs_used",
+    "value": "mask_fan.png, hub.json, scale.json as of 19:50:15 UTC; verify_report.json 19:51:49 UTC; contour_fan.json, blades.json, hub_edges.npz unchanged",
+    "note": "Final run was after the verifier's changes; modification times are recorded in edges.json."
+   }
+  ],
+  "concerns": [
+   "hub_over_blade_0 is mostly not measured: for u 301-373 the polyline is the hub.json far-ellipse arc (measured=false). Do not fit the hub silhouette to the visible soft step 2-3.75 px inside it.",
+   "The root-overhang finding and all azimuth/height values depend on the nominal f = 1.0 H pose from scene02/scale.json. The pixel polylines are independent of it; the mm and degree figures are not.",
+   "The blade-3 stub is a thin remnant with a free tip and may be slightly bent, so its upper outline is a good but not guaranteed proxy for the original root line.",
+   "The wall patch lines (pad_4_top, pad_4_side, pad_3_side) are read as moulded shut-off lines, but pad_4_side and pad_3_side sit exactly where the low root ends of removed blades 3 and 2 would have been, so they could be saw marks instead. Photo 02 cannot decide; photo 01 (intact fan) can. The top edge of the blade-3 patch is not visible.",
+   "No blade-2 scar is resolved. b2_band_inner may be just the wall shading terminator; the scene02 verifier reports the outline there is 0-2.5 px inside the intact hub outline, which favours a sawn surface, but nothing in this photo separates the two readings.",
+   "Blade 1 is probably sawn along more than its lower corner: the dark crevice with specks runs along the whole visible hub/blade-1 boundary up to (468,260). hub_over_blade_1 is therefore a kerf line rather than a moulded junction, and blade 1 may be displaced.",
+   "Rim-face inner boundaries are soft (2-4 L* contrast, sigma about 0.7 px). The band may be a highlight on a rounded edge rather than a flat edge face, so its width is an upper bound for blade thickness, not the thickness itself.",
+   "Root lines of blades 0, 1 and 5 are hidden and were not measured. Blade 4's root is visible only from its high end to the left limb.",
+   "edge_map.png is a synthetic rendering of the accepted polylines and hub rings, not gradient magnitude. Features on the outer contour (sliver lip, hanging tip, wedge bottom) fall outside the eroded mask and are absent from it.",
+   "The kerf wedge is inside mask_fan although it is a real gap (per the verifier), so the two wedge polylines are exterior edges of the hub and blade 1 in a physical sense.",
+   "distractors_auto (238 chains) is classified only coarsely by location; treat every entry as non-geometric.",
+   "The 28 speck positions are mostly automatic detections; small dark dots that are part of hub features were filtered by distance to the hub.json rings and dimples, and a few faint specks may be missing.",
+   "This step took well over the 20-30 minute budget.",
+   "process_clip.mp4 and the clip_*.png stills are an extra I added for the user's request to see the process; they cover this step only and were not asked for by the computed task."
+  ]
+ }
+}

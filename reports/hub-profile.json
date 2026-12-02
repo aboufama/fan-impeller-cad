@@ -1,0 +1,152 @@
+{
+ "label": "hub-profile",
+ "report": {
+  "summary": "Hub cross-section is done: one axisymmetric hub plus three pinhole cameras reprojects onto photos 01, 02 and 05, with every sharp edge within about 0.5 px rms. The exceptions are the soft recess-top edge (~1 px) and the bottom-rim arcs (up to 1.7 px). Overlays were inspected at 4x and 8x. The final run used the verifier-corrected scene data; all three verify_report.json files were present.\n\n**What the fit is built on**\n- Shared (r, z) hub circles, a convex outer body (flat top, fillet torus, drafted wall, bottom rim) fitted through its silhouette, and 17 multi-view point features (ink strokes, specks, dimples, dirt patches). The points fix the rotation about Z, so all three cameras share one fan frame; they reproject to 0.30 px rms.\n- The scene01 `recess_top_edge` originally mixed two features: its near arc is the floor edge. The scene01 verifier later made the same correction independently.\n- For the recess step in all photos (and the boss base in 01) I used my own polar-unwrap traces with one consistent edge definition, not the scene sets. The scene sets are evaluated against the model in the JSON as a check.\n\n**Nominal hub (mm, bench 6 mm below the rim, scale 0.977 mm/unit \u00b1 1.8 %)**\n\n| Feature | Value |\n|---|---|\n| Outer diameter, top of wall | 77.0 \u00b1 1.7 |\n| Outer diameter, bottom rim | 77.9 |\n| Wall height | 26.3 \u00b1 0.8 |\n| Draft | +1.1\u00b0 \u00b1 0.8\u00b0 |\n| Shoulder fillet | R4.2 \u00b1 0.4 |\n| Flat annular face | \u00d853.4 to \u00d868.6 |\n| Recess floor edge | \u00d850.7, z = \u22122.9 \u00b1 0.3 |\n| Step wall | about 25\u00b0 from the axis, rounded top corner |\n| Boss base / top | \u00d828.9 / \u00d823.8 |\n| Boss top height | +0.7 \u00b1 0.35 above the face, 3.6 \u00b1 0.35 above the floor |\n| Bore | D-shaped, \u00d85.9 \u00b1 0.2, flat 1.46 from the axis (4.4 across) |\n| Dimples | 3 ring marks \u00d81.5 at r = 20.6, 120\u00b0 apart |\n\n- **Bore:** the D-flat is real geometry. The opening contours from all three photos coincide in the common fan frame although the cameras are about 80\u00b0 apart in azimuth. It matches a standard 6 mm D-shaft with 4.5 mm across the flat.\n- **Bench gap:** OD is 78.7 / 77.6 / 76.5 / 75.4 mm for the bench 0 / 4 / 8 / 12 mm below the rim. The video side views make 4\u20138 mm most plausible.\n- **Focal length:** the data prefer low f (0.63 / 0.75 / 0.83 \u00d7 image height for 01 / 02 / 05). Cost rises steadily toward 1.3H, where the draft goes negative and the rule comes out 21.8 mm wide.\n- **Strips cross-check:** the 10 mm strip pitch in 02/05 brackets the rule scale (OD 78\u201380 mm if laid at 10 mm pitch, 74\u201376 mm if abutting with 0.5 mm kerf).\n- **Underside:** every dimension is assumed (2 mm shell, sleeve \u00d811.6 to z = \u221214, 6 ribs, 6 posts) and flagged `\"assumed\": true`.\n- **Handwriting:** most likely reads \"11 mm\". Candidates are the recessed floor ring width (10.9 mm), the rim width from recess top to wall (11.8 mm) and the boss top radius (11.9 mm). If it is \"1.1 mm\", the only hub candidate is the boss-top protrusion (0.7\u20131.2 mm).",
+  "files": [
+   "/home/user/fan-cad/work/hub/hub_profile.json",
+   "/home/user/fan-cad/work/hub/hub_overlay_01.png",
+   "/home/user/fan-cad/work/hub/hub_overlay_02.png",
+   "/home/user/fan-cad/work/hub/hub_overlay_05.png",
+   "/home/user/fan-cad/work/hub/hub_overlay_01_points.png",
+   "/home/user/fan-cad/work/hub/hub_overlay_02_points.png",
+   "/home/user/fan-cad/work/hub/hub_overlay_05_points.png",
+   "/home/user/fan-cad/work/hub/hub_section.png",
+   "/home/user/fan-cad/work/hub/bore_fanframe.png",
+   "/home/user/fan-cad/work/hub/dimples_rect.png",
+   "/home/user/fan-cad/work/hub/handwriting.png",
+   "/home/user/fan-cad/work/hub/pb_step_ov.png",
+   "/home/user/fan-cad/work/hub/pb_boss_ov.png",
+   "/home/user/fan-cad/work/hub/pb_shoulder_ov.png",
+   "/home/user/fan-cad/work/hub/fitlib.py",
+   "/home/user/fan-cad/work/hub/fitlib2.py",
+   "/home/user/fan-cad/work/hub/fitlib3.py",
+   "/home/user/fan-cad/work/hub/fitlib4.py",
+   "/home/user/fan-cad/work/hub/trace.py",
+   "/home/user/fan-cad/work/hub/scale.py",
+   "/home/user/fan-cad/work/hub/strips_scale.py",
+   "/home/user/fan-cad/work/hub/run_all.py",
+   "/home/user/fan-cad/work/hub/bore.py",
+   "/home/user/fan-cad/work/hub/gauge_test.py",
+   "/home/user/fan-cad/work/hub/check_scene_pts.py",
+   "/home/user/fan-cad/work/hub/overlay.py",
+   "/home/user/fan-cad/work/hub/assemble.py",
+   "/home/user/fan-cad/work/hub/finalize.py",
+   "/home/user/fan-cad/work/hub/sol_F_nominal.pkl"
+  ],
+  "key_values": [
+   {
+    "name": "scale_mm_per_model_unit",
+    "value": "0.9771",
+    "note": "From the steel rule in photo 01, bench 6 mm below the hub rim centre; 1-sigma 1.8 %. Model unit: boss-top radius = 12.2. At bench gaps 0/4/8/12 mm: 0.9985/0.9842/0.9700/0.9558."
+   },
+   {
+    "name": "hub_OD_top_mm",
+    "value": "77.04",
+    "note": "r = 38.52 \u00b1 0.87 at the top of the wall. By bench gap 0/4/8/12 mm: 78.72/77.60/76.47/75.35. By focal mode: 78.6 (0.8H), 79.4 (1.0H), 80.0 (1.3H)."
+   },
+   {
+    "name": "hub_OD_bottom_rim_mm",
+    "value": "77.90",
+    "note": "r = 38.95 \u00b1 0.78; draft +1.12\u00b0 \u00b1 0.83\u00b0, strongly coupled to focal length (+1.4\u00b0 at 0.8H, -0.1\u00b0 at 1.0H, -1.6\u00b0 at 1.3H)."
+   },
+   {
+    "name": "wall_height_mm",
+    "value": "26.27",
+    "note": "\u00b1 0.84; z_bot = -26.27. Bottom-rim arcs disagree between photos by about \u00b11.5 px."
+   },
+   {
+    "name": "shoulder_fillet_r_mm",
+    "value": "4.21",
+    "note": "\u00b1 0.38; from the torus silhouette. Fillet meets the flat face at r = 34.31 and the wall at z = -4.13."
+   },
+   {
+    "name": "recess_top_edge",
+    "value": "r = 26.69 mm, z = 0",
+    "note": "\u00d853.4; sigma_r 0.70. Soft rounded corner (about 0.8 mm radius, estimated not measured)."
+   },
+   {
+    "name": "recess_floor_edge",
+    "value": "r = 25.36 mm, z = -2.91 mm",
+    "note": "\u00d850.7; sigma_r 0.58, sigma_z 0.30. Depth is 2.8-3.0 in every focal mode but 2.13 if the scene step point sets are used unchanged. Step wall about 25\u00b0 from the axis."
+   },
+   {
+    "name": "boss_base",
+    "value": "r = 14.44 mm, z = -2.91 mm",
+    "note": "\u00d828.9; sigma_r 0.33. Tied to the floor height; a free fit puts it 0.24 lower."
+   },
+   {
+    "name": "boss_top_edge",
+    "value": "r = 11.92 mm, z = +0.70 mm",
+    "note": "\u00d823.8; sigma_r 0.28, sigma_z 0.35. Height above floor 3.61 \u00b1 0.35. z is +0.87 at 0.8H, +1.02 at 1.0H, +1.20 at 1.3H, +1.57 with the scene step sets. Flank 35\u00b0 from the axis."
+   },
+   {
+    "name": "bore",
+    "value": "D-shaped, d = 5.91 mm",
+    "note": "\u00b1 0.2 (circle fit 5.81, half-level contour 6.02). Flat 1.46 \u00b1 0.15 from the axis, 4.42 across. Flat outward normal at azimuth 189\u00b0 in the common fan frame. Suggested nominal: 6.0 mm D-bore, 4.5 across the flat. Through hole assumed."
+   },
+   {
+    "name": "dimples",
+    "value": "3 at r = 20.57 mm",
+    "note": "Azimuths -92.9\u00b0, 28.4\u00b0, 148.7\u00b0 (spacings 121.3/118.4/120.3\u00b0). Ring-shaped marks about \u00d81.5 \u00b1 0.3 on the recess floor, triangulated up to 0.4 mm below the floor plane."
+   },
+   {
+    "name": "camera_01",
+    "value": "f = 989.0 px (0.629 H), t = [-25.91, -56.52, 279.93] mm",
+    "note": "View ray 29.2\u00b0 from the axis; camera azimuth -80.9\u00b0 in the fan frame. R is in hub_profile.json. Hub axis is 3.7\u00b0 off the bench normal; the rule is 19.02 mm wide at this f."
+   },
+   {
+    "name": "camera_02",
+    "value": "f = 849.0 px (0.755 H), t = [-1.71, -62.14, 252.10] mm",
+    "note": "View ray 29.9\u00b0 from the axis; camera azimuth -161.4\u00b0."
+   },
+   {
+    "name": "camera_05",
+    "value": "f = 1131.6 px (0.832 H), t = [5.09, -55.63, 291.53] mm",
+    "note": "View ray 20.4\u00b0 from the axis; camera azimuth -153.7\u00b0."
+   },
+   {
+    "name": "residuals_px_rms",
+    "value": "sharp edges 0.12-0.52; recess top (soft) about 1.0; bottom-rim arcs 0.5-1.9; point features 0.30",
+    "note": "Worst means: photo 05 bottom-rim arc +1.67 px, photo 01 left rim arc -1.02 px. Per photo and feature in residuals_px (fit sets and all scene hub_edges.npz sets)."
+   },
+   {
+    "name": "focal_length_study_cost",
+    "value": "935 nominal; 934 free without prior; 988 at 0.8H; 1033 at 1.0H; 1133 at 1.3H",
+    "note": "Nominal uses a weak prior f01 = 1060 px \u00b1 7.5 % from the rule. At 1.0H/1.3H the rule would be 20.4/21.8 mm wide and the hub axis 10\u00b0/15\u00b0 off the bench normal."
+   },
+   {
+    "name": "strips_cross_check_mm_per_unit",
+    "value": "1.013 (photo 02), 0.989 (photo 05) if laid at 10 mm pitch; 0.963 / 0.940 if abutting with 0.5 mm kerf",
+    "note": "Brackets the rule-based 0.977. The 2.4 % difference between 02 and 05 shows the accuracy of the transfer."
+   },
+   {
+    "name": "handwriting_candidates",
+    "value": "\"11 mm\": floor ring width 10.91, rim width 11.83, boss top radius 11.92; \"1.1 mm\": boss top proud of face 0.70 (1.0-1.2 at f = 1.0-1.3 H)",
+    "note": "Reading is most likely \"11 mm\" (two digit-like strokes then \"mm\"); \"1.1 mm\" cannot be excluded. Blade or wall thickness are not measurable here."
+   },
+   {
+    "name": "underside_assumed",
+    "value": "shell 2.0 mm; sleeve \u00d811.6 down to z = -14; 6 ribs 1.2 x 3 mm; 6 posts \u00d82.7 at r = 29.3, height 8",
+    "note": "All assumed from video proportions and flagged in the JSON. Rib phase relative to the blades is not determined. No flange or lip at the open end is visible in the photos."
+   },
+   {
+    "name": "profile_polyline",
+    "value": "16 vertices, closed half-section",
+    "note": "In hub_profile.json: bore top, visible top surface, outer wall, bottom rim, then assumed inner shell and sleeve. Fillet radius per vertex."
+   }
+  ],
+  "concerns": [
+   "The height of the flat annular face relative to the recess and boss is the weakest quantity. The nominal fit gives recess depth 2.9 mm and boss top +0.7 mm; using the scene recess point sets unchanged gives 2.1 mm and +1.6 mm, and the single-photo analyses give 1.8-2.5 mm and +1.2 to +2.5 mm. I kept the deep value because an independent triangulation of the ink strokes against the floor gives 2.7-2.8 mm, and the shallow solution puts shoulder dots above the top plane and misses the ink by 1.5 px in photo 02. Boss height above the floor (3.6 mm, 3.5-4.2 over variants) is the more robust number.",
+   "One triangulated speck on the boss top sits about 0.9 mm above the fitted boss-top edge plane (single point, about 2 sigma). A slightly domed boss top cannot be excluded.",
+   "Focal lengths are weakly determined and the fitted values are low: 0.63 H for photo 01 is at the edge of the stated plausible range. Fixing f at 1.0-1.3 H raises OD by 2.4-3.0 mm, wall height by 1-2 mm and the boss top by 0.3-0.5 mm. All of this assumes the principal point is at the image centre, which is not guaranteed for crops.",
+   "Absolute scale depends on the unknown gap between the hub rim and the bench in photo 01 (-0.36 % per mm). The fan is also propped on the caliper there, with the hub axis 3.7\u00b0 off the bench normal.",
+   "Bottom-rim arcs are mutually inconsistent at about \u00b11.5 px: the same rim section between blades 3 and 4 is 1.0 px inside the model in photo 01 and 1.7 px outside in photo 05. Wall height is therefore good to about \u00b10.8 mm and the draft sign is not secure; a plain cylinder of r = 38.7 mm fits almost as well.",
+   "For the recess step in all photos and the boss base in photo 01, the fit uses my own traces instead of the scene hub_edges.npz sets. The scene sets mix edge definitions (inner flank versus centre of the dirt line). The verified scene01 boss_base set includes a cast shadow on its left side and sits 1.3 px outside the model.",
+   "The recess top edge is a soft rounded corner; its radius is uncertain by about \u00b10.7 mm, and the 0.8 mm corner radius and the 0.2-0.3 mm fillets in the profile are estimates.",
+   "Bore diameter differs by method (5.81 from the circle fit, 6.02 from the half-level contour). A faint ring at about r = 3.8 mm in photo 02 (possible chamfer or lip) is not modelled, and the through-hole is assumed.",
+   "The fan-frame X axis is an arbitrary gauge (the in-plane direction projecting toward +u in photo 01). Use the cameras or landmarks_mm in hub_profile.json to relate azimuths to other agents' frames.",
+   "The point-feature pixel coordinates were detected by my own blob detector and matched by hand across photos. Dimple centres come from the scene files (about \u00b11 px); five shoulder dots and one speck exist only in photos 02 and 05.",
+   "The briefing's statement that the photo 01 hub top is parallel to the bench does not hold: the fit gives 3.5-4\u00b0 of tilt at the preferred focal length, and more at larger f."
+  ]
+ }
+}

@@ -51,6 +51,11 @@ for y in range(812,875,2):
     xe=xs[k-1]+(thr-prof[k-1])/(prof[k]-prof[k-1])
     Ce.append((xe+W_TRUE/2,y,xe))
 Ce=np.array(Ce)
+# the left edge of the last ~8 px (v > 866) is disturbed by the shadow of the loose blade under the tip:
+# replace those rows by the straight continuation of the rows v = 836..866
+mfit=(Ce[:,1]>=836)&(Ce[:,1]<=866); pl=np.polyfit(Ce[mfit,1],Ce[mfit,0],1)
+mext=Ce[:,1]>866; Ce[mext,0]=np.polyval(pl,Ce[mext,1]); Ce[mext,2]=Ce[mext,0]-W_TRUE/2
+print('free-end rows v>866 extrapolated along slope du/dv = %.3f'%pl[0])
 print('zone B ridge (x,y,deficit):'); print(np.round(B[::8],1))
 print('zone C (centre x, y, left edge x):'); print(np.round(Ce[::4],1))
 fB=to_frame(B[:,:2]); fC=to_frame(Ce[:,:2])
