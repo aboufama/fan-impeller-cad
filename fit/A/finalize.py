@@ -6,7 +6,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fit as F, fitlib as fl
 from fitlib import fm, fv
 
-SCALE = 1.012     # steel-rule check of photo 01 (length 1.0145, width 1.002, free plane 1.018)
+# Metric scale.  The steel rule in photo 01 gave x1.012 +-2 % (length 1.0145, width 1.002, free plane 1.018).
+# The part is the impeller of a Utilitech WDF9-1 twin window fan, whose published blade diameter is 8.3 in
+# (210.8 mm, rounded to 0.1 in = +-0.6 %).  That is the tighter number, so the scale is set to give the
+# delivered CAD a tip diameter of 8.3 in (kernel tip radius 105.21 mm + 0.20 mm rim compensation in the CAD).
+SCALE = 1.0294
 HUB_LEN = ["r_outer", "z_bottom", "shoulder_fillet", "recess_r_top", "recess_r_floor", "recess_depth", "recess_top_fillet",
            "recess_floor_fillet", "boss_r_base", "boss_r_top", "boss_height", "boss_top_fillet", "boss_base_fillet", "bore_d",
            "bore_across_flat", "dimple_r", "dimple_d", "dimple_depth", "wall_t", "top_t", "sleeve_d", "sleeve_z_end", "rib_t",
@@ -30,7 +34,7 @@ b["outline"]["center"] = [v * s for v in b["outline"]["center"]]
 b["thickness"], b["thickness_tip"], b["thickness_y_tip"] = 2.0, 1.6, 66.0 * s
 ab = np.array(p["meta"]["marker_lines_ab"]).reshape(-1, 2); ab[:, 0] *= s
 p["meta"]["marker_lines_ab"] = ab.ravel().tolist()
-p["meta"]["note"] = ("fitted to photos 01/02/05 (silhouettes, hub rings, marker lines); scale x%.3f from the steel rule; "
+p["meta"]["note"] = ("fitted to photos 01/02/05 (silhouettes, hub rings, marker lines); scale x%.4f set by the published 8.3 in blade diameter (steel rule: x1.012 +-2 %%); "
                      "underside (ribs, posts, sleeve) guessed from the video" % s)
 F.rebuild(p)
 for v in st["views"]:

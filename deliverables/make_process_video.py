@@ -78,7 +78,7 @@ def fan_crop(im, sid, cams, half, pad=1.14):
     t = np.asarray(c["tvec"], float)
     s = im.shape[1] / half[sid]
     cx, cy = (c["f"] * t[0] / t[2] + c["cx"]) * s, (c["f"] * t[1] / t[2] + c["cy"]) * s
-    r = 0.5 * pad * 207.0 / cams[sid]["mm_per_px"] * s
+    r = 0.5 * pad * 210.8 / cams[sid]["mm_per_px"] * s
     x0, y0 = int(max(0, cx - r)), int(max(0, cy - r))
     x1, y1 = int(min(im.shape[1], cx + r)), int(min(im.shape[0], cy + r))
     return im[y0:y1, x0:x1]
@@ -116,7 +116,7 @@ def main():
                 "one axisymmetric hub profile + three cameras sharing a single fan frame, fitted to rim / recess / boss / bore edges")
     for i, sid in enumerate(("01", "02", "05")):
         place(cv, rd("work", "hub", f"c{sid}_hub.png"), (40 + i * 405, 110, 390, 560))
-    cv = text(cv, [("hub OD 77.8 mm, wall 26.6 mm high, 6 mm D-bore, 3 dimples; reprojection about 0.5 px rms on sharp edges", 40, 684, 18, GREY, False)])
+    cv = text(cv, [("hub OD 79.1 mm, wall 27.0 mm high, 6 mm D-bore, 3 dimples; reprojection about 0.5 px rms on sharp edges", 40, 684, 18, GREY, False)])
     scenes.append((cv, 90))
 
     # 4 blade fit convergence
@@ -167,7 +167,7 @@ def main():
     # 8 turntable
     turn = sorted(os.listdir(os.path.join(D, "renders", "turn")))
     cap = [("6", 40, 26, 24, ACC, True), ("One valid solid", 70, 22, 30, WHITE, True),
-           (f"{rep['n_faces']} faces, watertight; tip diameter 207 mm, hub 77.8 mm, blades 2.0 -> 1.6 mm, 6 mm D-bore", 40, 64, 19, GREY, False),
+           (f"{rep['n_faces']} faces, watertight; tip diameter 210.8 mm (8.3 in), hub 79.1 mm, blades 2.0 -> 1.6 mm, 6 mm D-bore", 40, 64, 19, GREY, False),
            ("fan.step / fan.stl + parametric source", 40, 676, 20, GREY, False)]
     frames = []
     for f in turn:
@@ -190,8 +190,8 @@ def main():
     cv = place(canvas(), rd("deliverables", "renders", "top.png"), (640, 60, 600, 600))
     cv = text(cv, [("What is measured, what is assumed", 40, 80, 30, WHITE, True),
                    ("Outline, pitch, twist, hub: fitted to 3 photos,", 40, 150, 21, GREY, False),
-                   ("mean silhouette error 0.16-0.25 mm.", 40, 180, 21, GREY, False),
-                   ("Scale: steel rule in photo 01, about +-2 %.", 40, 230, 21, GREY, False),
+                   ("mean silhouette error 0.16-0.26 mm.", 40, 180, 21, GREY, False),
+                   ("Scale: published 8.3 in blade diameter (+-0.6 %).", 40, 230, 21, GREY, False),
                    ("Camber between the edges: pen lines + strips,", 40, 280, 21, GREY, False),
                    ("about +-1 mm.", 40, 310, 21, GREY, False),
                    ("Edge radii: +-0.3 mm.", 40, 360, 21, GREY, False),

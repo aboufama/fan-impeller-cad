@@ -16,24 +16,24 @@
  "offset_fit": {
   "offset_fit_top": {
    "n_ctrl": [
-    146,
-    59
+    148,
+    60
    ],
-   "max_err_mm_in_outline_bbox": 0.019294267777656717,
-   "p99_err_mm": 0.010481439938619391
+   "max_err_mm_in_outline_bbox": 0.019414315996957154,
+   "p99_err_mm": 0.01020584721910113
   },
   "offset_fit_bottom": {
    "n_ctrl": [
-    146,
-    59
+    148,
+    60
    ],
-   "max_err_mm_in_outline_bbox": 0.01929426777736264,
-   "p99_err_mm": 0.010481439938692478
+   "max_err_mm_in_outline_bbox": 0.019414315997043668,
+   "p99_err_mm": 0.010205847219130275
   }
  },
  "blade_fallbacks": [],
- "blade_volume_mm3": 6164.743576424061,
- "blade_volume_square_edged_mesh_mm3": 6060.009895336363,
+ "blade_volume_mm3": 6376.8831766140065,
+ "blade_volume_square_edged_mesh_mm3": 6270.191364593872,
  "fuse_attempts": [
   {
    "fuzzy_tol": null,
@@ -42,23 +42,24 @@
    "cleaned": true
   }
  ],
+ "blade_trim_fuzzy_tol": 0.001,
  "bore_chamfer_edges": 2,
  "bore_chamfer": "applied",
  "valid": true,
  "n_faces": 157,
- "volume_mm3": 61611.503642368276,
- "stl_triangles": 264298,
+ "volume_mm3": 64145.62336155108,
+ "stl_triangles": 254648,
  "stl_watertight": true,
  "bbox_mm": [
   [
-   -96.85,
-   -103.12,
-   -33.83
+   -98.51,
+   -104.88,
+   -34.4
   ],
   [
-   96.85,
-   103.12,
-   0.71
+   98.51,
+   104.88,
+   0.72
   ]
  ]
 }

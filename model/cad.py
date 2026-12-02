@@ -440,6 +440,28 @@ def _fuse(base, tools, tol=None):
     return cq.Shape.cast(op.Shape())
 
 
+def _cut_valid(base, tool):
+    """base - tool as solids sorted by volume, largest first.  The plain boolean can leave a face fragment
+    inside the tool (the result is then an invalid solid), so the cut is retried with a growing fuzzy
+    tolerance until the largest piece is valid.  Returns (solids, fuzzy tolerance used)."""
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+    from OCP.TopTools import TopTools_ListOfShape
+    for tol in (None, 1e-5, 1e-4, 1e-3):
+        args = TopTools_ListOfShape(); args.Append(base.wrapped)
+        tl = TopTools_ListOfShape(); tl.Append(tool.wrapped)
+        op = BRepAlgoAPI_Cut()
+        op.SetArguments(args); op.SetTools(tl)
+        if tol:
+            op.SetFuzzyValue(float(tol))
+        op.Build()
+        if not op.IsDone():
+            continue
+        ts = sorted(cq.Shape.cast(op.Shape()).Solids(), key=lambda s: -_volume(s.wrapped))
+        if ts and ts[0].isValid():
+            return ts, tol
+    raise RuntimeError("blade trim: no valid result for any fuzzy tolerance")
+
+
 def build_cad_info(params, underside=True, dimples=True, missing=(), method="auto", hub=None, cutter=None):
     """Returns (solid, info).  The solid is ONE valid cq.Solid: hub + blades fused, blade
     roots protruding into the cup interior removed."""
@@ -451,11 +473,8 @@ def build_cad_info(params, underside=True, dimples=True, missing=(), method="aut
         hub = build_hub(params, underside, dimples)
     if cutter is None:
         cutter = cavity_cutter(params, underside)
-    trimmed = blade0.cut(cutter)
-    ts = trimmed.Solids()
-    if len(ts) != 1:
-        # keep the largest piece (a sliver may be split off by the cut)
-        ts = sorted(ts, key=lambda s: -_volume(s.wrapped))
+    ts, info["blade_trim_fuzzy_tol"] = _cut_valid(blade0, cutter)
+    if len(ts) != 1:                # the largest piece is kept (a sliver may be split off by the cut)
         info["blade_trim_pieces_dropped"] = len(ts) - 1
     trimmed = ts[0]
     info["blade_trimmed_volume_mm3"] = _volume(trimmed.wrapped)

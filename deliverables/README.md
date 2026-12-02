@@ -5,7 +5,7 @@ A one-piece 6-blade axial fan impeller, modelled from 13 phone photos and one lo
 | File | What it is |
 |---|---|
 | `fan.step` | The CAD: one valid B-rep solid (157 faces), millimetres, Z = rotation axis, +Z out of the closed hub face, z = 0 on the flat annular top face |
-| `fan.stl` | The same solid tessellated (watertight, 264 k triangles) |
+| `fan.stl` | The same solid tessellated (watertight, 255 k triangles) |
 | `fan_params.json` | Every dimension of the parametric model (`model/fanmodel.py`) |
 | `cad_report.json` | Build report: which edge details were applied, validity, volume, bounding box |
 | `process.mp4` | 40-second clip showing how the model was derived |
@@ -19,25 +19,28 @@ A one-piece 6-blade axial fan impeller, modelled from 13 phone photos and one lo
 | | |
 |---|---|
 | Blades | 6, identical, 60° apart |
-| Tip diameter | 207.2 mm |
-| Overall height | 34.5 mm (boss top +0.71 mm, lowest blade point −33.83 mm) |
-| Hub | cup, OD 77.8 mm at the top of the wall, 1.1° draft (≈ 78.7 mm at the bottom rim), wall 26.6 mm high, shoulder R4.3 |
-| Hub top | flat ring, recess Ø54.0 → Ø51.3 floor, 2.9 mm deep; boss Ø29.2 → Ø24.1, 0.7 mm proud |
-| Bore | Ø6.0 mm D-shape, 4.5 mm across the flat; three Ø1.5 dimples on a 41.6 mm circle |
+| Tip diameter | 210.8 mm (8.30 in, the published blade diameter of the Utilitech WDF9-1) |
+| Overall height | 35.1 mm (boss top +0.72 mm, lowest blade point −34.40 mm) |
+| Hub | cup, OD 79.1 mm at the top of the wall, 1.1° draft (80.2 mm at the bottom rim), wall 27.0 mm high, shoulder R4.3 |
+| Hub top | flat ring, recess Ø55.0 → Ø52.2 floor, 3.0 mm deep; boss Ø29.7 → Ø24.5, 0.7 mm proud |
+| Bore | Ø6.0 mm D-shape, 4.5 mm across the flat; three Ø1.5 dimples on a 42.3 mm circle |
 | Blade thickness | 2.0 mm at the root → 1.6 mm at the tip |
-| Blade root | meets the hub wall from z ≈ −16 mm (raised end) down to the bottom rim, over ≈ 27° of azimuth |
+| Blade root | meets the hub wall from z ≈ −16.5 mm (raised end) down to the bottom rim, over ≈ 27° of azimuth |
 
-Blade section along the span (radius from the axis):
+Blade sections on cylinders about the axis (`analysis/sections.json` has 18 of them):
 
-| Radius (mm) | Chord (mm) | Pitch | Max camber |
-|---|---|---|---|
-| 46 | 41.5 | 35° | 1.9 mm (4.5 %) |
-| 60 | 50.2 | 31° | 2.9 mm (5.7 %) |
-| 76 | 57.5 | 27.5° | 4.9 mm (8.5 %) |
-| 90 | 51.9 | 18° | 4.4 mm (8.4 %) |
-| 100 | 33.7 | 6° | 1.7 mm (5.1 %) |
+| Radius (mm) | Chord (mm) | Pitch | Solidity | Camber |
+|---|---|---|---|---|
+| 45.5 | 40.9 | 35.1° | 0.86 | S-shaped, +3.0 % / −4.1 % |
+| 56.5 | 47.6 | 32.6° | 0.81 | 5.5 % (2.6 mm) |
+| 67.4 | 54.1 | 30.5° | 0.77 | 8.2 % (4.4 mm) |
+| 78.4 | 59.2 | 27.9° | 0.72 | 10.1 % (6.0 mm) |
+| 89.3 | 58.5 | 22.5° | 0.63 | 11.1 % (6.5 mm) |
+| 100.2 | 41.5 | 10.1° | 0.40 | 7.3 % (3.0 mm) |
 
-The camber is S-shaped: from mid-span outward the hump sits about 30 % of the chord from the low edge.
+Pitch is the chord angle above the plane of rotation. Each blade's counter-clockwise edge (seen from the closed
+hub face) is the high edge. The camber bulges toward the closed hub face, and from mid-span outward its maximum
+sits about 30 % of the chord from the low edge; near the hub the section is S-shaped.
 
 ## Small edge details
 
@@ -59,13 +62,15 @@ Silhouette of the delivered solid against the hand-checked outline of the part, 
 
 | Photo | IoU | Mean boundary error | 95 % of the boundary within |
 |---|---|---|---|
-| 01 | 0.989 | 0.88 px = 0.25 mm | 2.0 px = 0.57 mm |
-| 02 | 0.993 | 0.52 px = 0.16 mm | 1.1 px = 0.33 mm |
-| 05 | 0.993 | 0.60 px = 0.16 mm | 1.3 px = 0.34 mm |
+| 01 | 0.989 | 0.89 px = 0.26 mm | 2.0 px = 0.58 mm |
+| 02 | 0.993 | 0.54 px = 0.16 mm | 1.1 px = 0.34 mm |
+| 05 | 0.993 | 0.61 px = 0.16 mm | 1.4 px = 0.36 mm |
 
 - The largest local deviations in photo 01 (up to 20 px over a few pixels) are at the hub's lower rim between
   two blade roots, which is in shadow, and where the caliper jaw touches a blade.
-- Steel rule in photo 01 after scaling: model inches measure 1.003× the rule's.
+- Steel rule in photo 01: with the scale set from the published blade diameter, the rule's inch reads 25.77 mm in
+  the model, so the two scale sources differ by 1.4 %. The rule is hand-held at the edge of the photo and that
+  check is only good to about ±2 %.
 - Sawn-off blade lying on the bench in photos 02 / 05 against the model blade: IoU 0.95, mean 0.9 mm. That blade
   was cut by hand, so this is a looser check.
 - Video frames not used in the fit (224 × 128 px, only the camera solved per frame): IoU 0.94–0.98 on 9 of 12
@@ -82,14 +87,17 @@ Silhouette of the delivered solid against the hand-checked outline of the part, 
    (`fit/A/fit.py`). One blade that is bent in photos 02 / 05 (it hangs by a partial saw cut) was left out.
 4. **Camber.** Silhouettes do not see the section shape between the edges. The pen lines drawn across one
    blade at 10 mm steps and the sawn-strip sections supply it.
-5. **Scale.** The steel rule in photo 01 gave a correction of ×1.012 (`fit/A/finalize.py`).
+5. **Scale.** The steel rule in photo 01 gave ×1.012 ± 2 %. The final scale (×1.029, `fit/A/finalize.py`) makes
+   the tip diameter equal the 8.3 in blade diameter published for the Utilitech WDF9-1, which is the tighter
+   number.
 6. **CAD.** Hub = revolved profile with D-bore, dimples and underside; blade = two fitted B-spline faces joined
    by a rounded rim; six copies fused into one solid (`build_cad.py`). The exported solid was then scored
    against the photos again.
 
 ## What is assumed, and how sure each part is
 
-- **Scale: ±2 %.** It rests on the steel rule in one photo.
+- **Scale: ±0.6 %,** the rounding of the published 8.3 in blade diameter, provided that figure is the tip
+  diameter of this impeller. The steel rule in photo 01 suggests a fan 1.4 % smaller (207.8 mm).
 - **Camber between the blade edges: about ±1 mm.** Outline, pitch and twist are much tighter (table above).
 - **Thickness 2.0 → 1.6 mm: ±0.3 mm,** from the strip photos.
 - **Underside (six ribs, posts, shaft sleeve, inner ring) and the 2.0 mm wall thickness are estimates** from

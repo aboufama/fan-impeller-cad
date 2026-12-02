@@ -97,6 +97,7 @@ def main():
     rep["blade_volume_mm3"] = info["blade"].get("volume_mm3")
     rep["blade_volume_square_edged_mesh_mm3"] = info["blade"].get("mesh_volume_mm3")
     rep["fuse_attempts"] = info.get("fuse_attempts")
+    rep["blade_trim_fuzzy_tol"] = info.get("blade_trim_fuzzy_tol")
     # the CAD parts as a model directory for harness/score.py (so the photo overlays score the delivered CAD)
     mdir = os.path.join(OUT, "cad_model")
     p["blade"]["rim_round"] = EDGE["blade_rim_round"]
