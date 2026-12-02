@@ -1,0 +1,88 @@
+== rasteriser
+   ok   pixel-centre convention (square 10..20 covers 11x11 px) 
+   ok   C kernel vs OpenCV fallback IoU 0.9748 (C kernel loaded: True)
+   ok   disc area 11310.9 vs 11309.7
+   ok   sub-pixel boundary of a binary mask radius 60.013 +- 0.149 (true 60)
+   ok   triangles crossing the camera plane 
+   ok   camera JSON round trip 
+   ok   shaded render / edges 
+== photo-like views (hub ellipses available)
+ photoA: IoU 0.9991 bnd mean 0.094 p95 0.40 px, f err 0.3%, rot err 0.09 deg, 5.8s, missing_screen [] (expected [])
+   ok   photoA IoU > 0.98 
+   ok   photoA boundary mean < 0.6 px 
+   ok   photoA f within 10 % (1599.2 vs 1603.4)
+   ok   photoA rotation within 1.5 deg 
+ photoB-missing: IoU 0.9997 bnd mean 0.030 p95 0.18 px, f err 0.7%, rot err 0.08 deg, 3.9s, missing_screen [0, 1] (expected [0, 1])
+   ok   photoB-missing IoU > 0.98 
+   ok   photoB-missing boundary mean < 0.6 px 
+   ok   photoB-missing f within 10 % (1075.4 vs 1067.8)
+   ok   photoB-missing rotation within 1.5 deg 
+   ok   photoB-missing missing blades identified 
+ photoC-missing: IoU 0.9998 bnd mean 0.043 p95 0.25 px, f err 0.6%, rot err 0.04 deg, 4.4s, missing_screen [3, 4] (expected [3, 4])
+   ok   photoC-missing IoU > 0.98 
+   ok   photoC-missing boundary mean < 0.6 px 
+   ok   photoC-missing f within 10 % (1486.6 vs 1496.0)
+   ok   photoC-missing rotation within 1.5 deg 
+   ok   photoC-missing missing blades identified 
+ photoD: IoU 0.9991 bnd mean 0.075 p95 0.39 px, f err 0.1%, rot err 0.06 deg, 4.4s, missing_screen [] (expected [])
+   ok   photoD IoU > 0.98 
+   ok   photoD boundary mean < 0.6 px 
+   ok   photoD f within 10 % (1018.6 vs 1020.0)
+   ok   photoD rotation within 1.5 deg 
+ photoE: IoU 0.9990 bnd mean 0.108 p95 0.43 px, f err 1.8%, rot err 0.13 deg, 5.0s, missing_screen [] (expected [])
+   ok   photoE IoU > 0.98 
+   ok   photoE boundary mean < 0.6 px 
+   ok   photoE f within 10 % (1718.7 vs 1750.0)
+   ok   photoE rotation within 1.5 deg 
+ photoF-missing: IoU 0.9996 bnd mean 0.048 p95 0.33 px, f err 0.5%, rot err 0.04 deg, 4.3s, missing_screen [3, 4] (expected [3, 4])
+   ok   photoF-missing IoU > 0.98 
+   ok   photoF-missing boundary mean < 0.6 px 
+   ok   photoF-missing f within 10 % (1393.0 vs 1400.0)
+   ok   photoF-missing rotation within 1.5 deg 
+   ok   photoF-missing missing blades identified 
+ photoA-no-features: IoU 0.9993 bnd mean 0.084 p95 0.39 px, f err 0.3%, rot err 0.02 deg, 4.0s, missing_screen [] (expected [])
+   ok   photoA-no-features IoU > 0.98 
+   ok   photoA-no-features boundary mean < 0.6 px 
+   ok   photoA-no-features rotation within 1.5 deg 
+== video-like views (no ellipses, global search, 896x512)
+ video-el60: IoU 0.9992 bnd mean 0.051 p95 0.29 px, f err 0.6%, rot err 0.04 deg, 8.0s, missing_screen [] (expected [])
+   ok   video-el60 IoU > 0.96 
+   ok   video-el60 rotation within 4.0 deg 
+ video-el8: IoU 0.9979 bnd mean 0.076 p95 0.38 px, f err 1.4%, rot err 0.09 deg, 7.0s, missing_screen [] (expected [])
+   ok   video-el8 IoU > 0.96 
+   ok   video-el8 rotation within 4.0 deg 
+ video-under45: IoU 0.9991 bnd mean 0.063 p95 0.37 px, f err 0.7%, rot err 0.05 deg, 9.0s, missing_screen [] (expected [])
+   ok   video-under45 IoU > 0.96 
+   ok   video-under45 rotation within 4.0 deg 
+ video-el85: IoU 0.9992 bnd mean 0.053 p95 0.32 px, f err 0.3%, rot err 0.05 deg, 7.5s, missing_screen [] (expected [])
+   ok   video-el85 IoU > 0.96 
+   ok   video-el85 rotation within 4.0 deg 
+ video-el30: IoU 0.9961 bnd mean 0.126 p95 0.54 px, f err 2.3%, rot err 0.08 deg, 6.8s, missing_screen [] (expected [])
+   ok   video-el30 IoU > 0.96 
+   ok   video-el30 rotation within 4.0 deg 
+ video-el5: IoU 0.9946 bnd mean 0.150 p95 0.67 px, f err 6.0%, rot err 0.40 deg, 7.6s, missing_screen [] (expected [])
+   ok   video-el5 IoU > 0.96 
+   ok   video-el5 rotation within 4.0 deg 
+ video-under70: IoU 0.9989 bnd mean 0.082 p95 0.39 px, f err 1.2%, rot err 0.06 deg, 8.4s, missing_screen [] (expected [])
+   ok   video-under70 IoU > 0.96 
+   ok   video-under70 rotation within 4.0 deg 
+ video-under15: IoU 0.9995 bnd mean 0.033 p95 0.18 px, f err 0.2%, rot err 0.02 deg, 7.1s, missing_screen [] (expected [])
+   ok   video-under15 IoU > 0.96 
+   ok   video-under15 rotation within 4.0 deg 
+ video-unknown-face: IoU 0.9991 bnd mean 0.056 p95 0.33 px, f err 0.3%, rot err 0.05 deg, 13.0s, missing_screen [] (expected [])
+   ok   video-unknown-face IoU > 0.96 
+   ok   video-unknown-face rotation within 4.0 deg 
+ video-clipped-ignore: IoU 0.9979 bnd mean 0.137 p95 0.58 px, f err 1.2%, rot err 0.18 deg, 8.1s, missing_screen [] (expected [])
+   ok   video-clipped-ignore IoU > 0.95 
+   ok   video-clipped-ignore rotation within 5.0 deg 
+== ruler check (synthetic ticks on the bench plane)
+   ok   ruler scale_correction (true 1.0) got 1.0000
+   ok   ruler free-plane diagnostic (true 1.0) got 1.000000016637434, tilt 9.697004570245026e-06
+   ok   ruler scale_correction (true 0.93) got 0.9300
+   ok   ruler free-plane diagnostic (true 0.93) got 0.9299999286668147, tilt 9.155702348202485e-06
+== loose-blade check (synthetic blade lying on the bench)
+ loose: IoU 0.9923 mean 0.433 px, face +Z face up, rest height -0.01 mm, 3.3s
+   ok   loose blade IoU > 0.97 
+   ok   loose blade resting height within 1.5 mm 
+
+ALL PASSED  (120s)

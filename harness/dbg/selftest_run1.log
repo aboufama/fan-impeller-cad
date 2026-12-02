@@ -1,0 +1,41 @@
+== rasteriser
+   ok   pixel-centre convention (square 10..20 covers 11x11 px) 
+   ok   C kernel vs OpenCV fallback IoU 0.9748 (C kernel loaded: True)
+   ok   disc area 11310.9 vs 11309.7
+   ok   sub-pixel boundary of a binary mask radius 60.013 +- 0.149 (true 60)
+   ok   triangles crossing the camera plane 
+   ok   camera JSON round trip 
+   ok   shaded render / edges 
+== photo-like views (hub ellipses available)
+ photoA: IoU 0.9993 bnd mean 0.083 p95 0.39 px, f err 0.2%, rot err 0.01 deg, 12.1s, missing_screen [] (expected [])
+   ok   photoA IoU > 0.98 
+   ok   photoA boundary mean < 0.6 px 
+   ok   photoA f within 10 % (1600.0 vs 1603.4)
+   ok   photoA rotation within 1.5 deg 
+ photoB-missing: IoU 0.9996 bnd mean 0.039 p95 0.25 px, f err 0.8%, rot err 0.08 deg, 9.2s, missing_screen [0, 1] (expected [0, 1])
+   ok   photoB-missing IoU > 0.98 
+   ok   photoB-missing boundary mean < 0.6 px 
+   ok   photoB-missing f within 10 % (1059.1 vs 1067.8)
+   ok   photoB-missing rotation within 1.5 deg 
+   ok   photoB-missing missing blades identified 
+== video-like views (no ellipses, global search, 896x512)
+ video-el60: IoU 0.9993 bnd mean 0.045 p95 0.26 px, f err 0.7%, rot err 0.01 deg, 10.3s, missing_screen [] (expected [])
+   ok   video-el60 IoU > 0.96 
+   ok   video-el60 rotation within 4.0 deg 
+ video-el8: IoU 0.9976 bnd mean 0.084 p95 0.39 px, f err 0.8%, rot err 0.13 deg, 10.0s, missing_screen [] (expected [])
+   ok   video-el8 IoU > 0.96 
+   ok   video-el8 rotation within 4.0 deg 
+ video-under45: IoU 0.9995 bnd mean 0.044 p95 0.26 px, f err 0.2%, rot err 0.01 deg, 11.3s, missing_screen [] (expected [])
+   ok   video-under45 IoU > 0.96 
+   ok   video-under45 rotation within 4.0 deg 
+== ruler check (synthetic ticks on the bench plane)
+   ok   ruler scale_correction (true 1.0) got 1.0000
+   ok   ruler free-plane diagnostic (true 1.0) got 1.000000016637434, tilt 9.697004570245026e-06
+   ok   ruler scale_correction (true 0.93) got 0.9300
+   ok   ruler free-plane diagnostic (true 0.93) got 0.9299999286668147, tilt 9.155702348202485e-06
+== loose-blade check (synthetic blade lying on the bench)
+ loose: IoU 0.9951 mean 0.275 px, face +Z face up, rest height 0.04 mm, 4.3s
+   ok   loose blade IoU > 0.97 
+   ok   loose blade resting height within 1.5 mm 
+
+ALL PASSED  (58s)

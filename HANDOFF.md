@@ -109,7 +109,7 @@ photos 01/02/05, an honest statement of the remaining error and assumptions, and
 | Path | Content |
 |---|---|
 | `photos/` | the 13 input photos (PNG) |
-| `video/IMG_7553.mov` | the input video; frames are not committed — regenerate with `mkdir -p video/frames && ffmpeg -i video/IMG_7553.mov video/frames/f%04d.png` |
+| `video/IMG_7553.mov`, `video/frames/` | the input video and all 659 extracted frames (`ffmpeg -i video/IMG_7553.mov video/frames/f%04d.png`) |
 | `work/scene01`, `scene02`, `scene05` | per-photo metrology: `scene.json` (start here), `mask_fan.png`, `mask_ignore.png`, `contour_fan.json`, `hub.json` + `hub_edges.npz`, `blades.json`, `scale.json`, `verify_report.json` (independent audit); 01: `ruler.json`; 02/05: strips, loose blade, stubs |
 | `work/video` | 33 selected video views (`vNNNN/frame_4x.png`, masks, `scene.json`), `video_views.json` (core subset), `video_notes.json` |
 | `work/profiles` | strip cross-section traces `pNN.json` (+ overlays); `sections.json` once reconciled |
@@ -124,7 +124,11 @@ photos 01/02/05, an honest statement of the remaining error and assumptions, and
 | `reports/` | every finished agent's own structured report (summary, key values, concerns) — read these for detail and caveats |
 | `tools/sync.py`, `tools/status.py` | backup/push and stage-status scripts |
 
-Bulky debug crops, `.npy` caches and raw video frames are deliberately not committed (≈ 1 GB).
+Since 2026-12-02 20:15 UTC **everything** in the working tree is committed (≈ 1.3 GB, incl. all agents'
+scratch/debug crops, `.npy` caches, raw video frames `video/frames/`, and the user's original upload
+photos `photos/original/*.webp`), so a cleanup agent can prune what is not needed. Only `__pycache__`
+is ignored. `tools/sync.py` now simply stages everything (`git add -A`). Agent conversation transcripts
+are NOT in the repo; each agent's final structured report is in `reports/`.
 
 ## 5. Pipeline and design decisions
 

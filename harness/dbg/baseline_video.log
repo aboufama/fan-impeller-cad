@@ -1,0 +1,26 @@
+[v0002] 6 coarse candidates, best IoU 0.796 (4.9s)
+  v0002: IoU 0.8406  boundary mean 12.49 px (5.08 mm)  p95 51.58 px  f/L 0.995  7.6s
+[v0037] 6 coarse candidates, best IoU 0.803 (5.0s)
+  v0037: IoU 0.8648  boundary mean 6.84 px (2.59 mm)  p95 21.46 px  f/L 1.123  7.6s
+[v0057] 6 coarse candidates, best IoU 0.874 (5.3s)
+  v0057: IoU 0.8902  boundary mean 6.29 px (2.30 mm)  p95 18.83 px  f/L 1.246  7.3s
+[v0077] 6 coarse candidates, best IoU 0.813 (5.5s)
+  v0077: IoU 0.9365  boundary mean 4.22 px (1.66 mm)  p95 16.48 px  f/L 0.950  8.0s
+[v0086] 6 coarse candidates, best IoU 0.799 (4.7s)
+  v0086: IoU 0.9015  boundary mean 4.94 px (2.43 mm)  p95 19.88 px  f/L 0.708  7.0s
+[v0102] 6 coarse candidates, best IoU 0.844 (6.2s)
+  v0102: IoU 0.8801  boundary mean 11.89 px (3.01 mm)  p95 38.53 px  f/L 0.992  9.8s
+[v0186] 6 coarse candidates, best IoU 0.662 (6.0s)
+  v0186: IoU 0.7287  boundary mean 18.11 px (6.52 mm)  p95 65.30 px  f/L 1.092  8.7s
+[v0229] 6 coarse candidates, best IoU 0.812 (5.4s)
+  v0229: IoU 0.8504  boundary mean 11.59 px (4.67 mm)  p95 35.37 px  f/L 0.722  7.6s
+[v0251] 6 coarse candidates, best IoU 0.776 (5.2s)
+  v0251: IoU 0.8588  boundary mean 9.49 px (3.90 mm)  p95 28.31 px  f/L 0.702  7.4s
+[v0373] 6 coarse candidates, best IoU 0.802 (6.2s)
+  v0373: IoU 0.8600  boundary mean 12.83 px (4.08 mm)  p95 48.29 px  f/L 0.741  9.9s
+[v0415] 6 coarse candidates, best IoU 0.757 (4.9s)
+  v0415: IoU 0.8598  boundary mean 8.36 px (3.42 mm)  p95 26.18 px  f/L 0.700  7.6s
+[v0510] 6 coarse candidates, best IoU 0.804 (6.2s)
+  v0510: IoU 0.8303  boundary mean 9.64 px (2.76 mm)  p95 24.72 px  f/L 0.962  9.0s
+video: n=12 mean IoU 0.8585 (min 0.7287), boundary mean 9.72 px = 3.54 mm, p95 32.91 px
+wrote baseline/score_video_tmp/score.json (100.6s)

@@ -1,0 +1,12 @@
+[01] 12 coarse candidates, best IoU 0.859 (0.1s)
+  01: IoU 0.8608  boundary mean 12.37 px (3.55 mm)  p95 39.33 px  f/L 0.877  7.3s
+[02] 12 coarse candidates, best IoU 0.760 (0.5s)
+  02: IoU 0.8007  boundary mean 15.28 px (4.54 mm)  p95 39.95 px  f/L 1.477  5.7s
+[05] 12 coarse candidates, best IoU 0.770 (0.5s)
+  05: IoU 0.8024  boundary mean 18.25 px (4.81 mm)  p95 49.32 px  f/L 1.834  5.9s
+  ruler_check: 25.315 mm/inch -> scale_correction 1.0034 (free plane 1.0038639509169835)
+  loose_blade_check 02: IoU 0.7813 boundary mean 14.19 px, +Z face up, resting height -0.52 mm
+  loose_blade_check 05: IoU 0.7803 boundary mean 14.82 px, +Z face up, resting height -0.29 mm
+photos: n=3 mean IoU 0.8213 (min 0.8007), boundary mean 15.30 px = 4.30 mm, p95 42.87 px
+ruler_check: scale_correction 1.0034
+wrote baseline/score/score.json (30.7s)
