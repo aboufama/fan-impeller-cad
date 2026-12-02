@@ -9,3 +9,12 @@ fit/A/_*.png
 fit/A/score/
 fit/A/score_video/
 deliverables/renders/turn/
+
+# airflow study: downloaded product pages / manuals and bulk CFD fields stay out of the repository
+analysis/research_*/downloads/
+analysis/cfd/**/processor*/
+analysis/cfd/**/polyMesh/
+analysis/cfd/**/VTK/
+analysis/cfd/**/dynamicCode/
+analysis/cfd/**/[1-9]*/
+analysis/cfd/**/0.[0-9]*/
