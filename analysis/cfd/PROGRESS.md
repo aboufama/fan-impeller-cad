@@ -47,3 +47,54 @@
   TO CONTINUE: touch RUN_TAIL5; nohup scripts/queue5b.sh >> logs/queue5.log 2>&1 &   (takes the CPU lock per job, skips
   finished steps), then python3 scripts/collect.py && python3 scripts/finalize.py && python3 scripts/readme_hand.py &&
   python3 scripts/readme_judgements.py && python3 scripts/readme_notes.py && python3 scripts/readme_fill.py
+
+## 3 December: README brought in line with 22 runs and with the independent review
+
+- The study lead ran the tail of queue 5 (`touch RUN_TAIL5; scripts/queue5b.sh`, queue5.log 02:15-02:34) and `scripts/queue6.sh`
+  (queue6.log): duct_ccw_h102 700 it, duct_cw_h102 800, ring250_ccw_h102 300, ring250_cw_h102 800, ring_ccw_h102_ke 500,
+  ring_cw_h102_lam 200. collect.py was run by the lead: 22 runs, 15 inside the 'settled' criterion. The placeholder
+  runs/ring_ccw_h077_lam is deleted. The DROPPED / TO CONTINUE lines above are history.
+- No CFD in this step, post-processing only. scripts/finalize.py: (1) copies the numbers of analysis/review_cfd that README.md
+  quotes into results.json (key independent_review); (2) new definition of the product estimate: best unchanged; low / high =
+  lowest low / highest high of ring (this study's band and the reviewed band), ringR, ring250 behind a K = 2 / K = 0.5 grille;
+  the duct only as favourable bound (its best value behind a K = 0.5 grille is the least the high end must reach). The old
+  definition is kept under previous_definition. (3) tip-gap cell of the duct mesh is 1.6 mm (level 6), not 3.2 mm; the same
+  line is corrected in scripts/collect.py, which was not run again.
+- scripts/readme_hand.py and readme_hand.json are gone. All hand-written sentences are in scripts/readme_judgements.py with
+  their numbers from results.json; the script stops if a qualitative statement no longer agrees with results.json.
+- README.md: Result block gives the reviewed values of the sharp ring next to this study's own and recommends the reviewed
+  ones; new paragraphs on the duct, the 250 mm opening, the three closure restarts and the review; Setup, Meshes, Files and
+  How to rerun updated. scripts/check_readme.py compares the flow rates of the Result block with results.json and the review.
+- AFTER ANY NEW RUN: python3 scripts/collect.py && python3 scripts/finalize.py && python3 scripts/readme_judgements.py &&
+  python3 scripts/readme_notes.py && python3 scripts/readme_fill.py && python3 scripts/check_readme.py
+- NOT UPDATED: agent_result.json (the answer of the first session, 16 runs).
+
+## 3 December: verification pass over the refreshed README (no CFD, post-processing only)
+
+- Checked: results.json against all 22 runs/*/summary.json and 17 diagnosis.json (no difference); the 'settled' flag of every
+  run against band < 2 % and drift < 1 %; the six new runs against their histories; every cell of the tables against the
+  correctly rounded values of the summaries; the reviewed values against analysis/review_cfd; the derived numbers (CFM, ratios,
+  twin unit, 870 / twin, rpm for 435 CFM, grille percentages, product estimate).
+- Repaired, numbers: values were rounded in finalize.py and rounded again when printed. finalize.py now stores the run values
+  with enough decimals for a single rounding and takes the band of an estimate from the unrounded terms; readme_fill.py and
+  readme_judgements.py print this study's estimates with the decimals of results.json (Q 4, W 2, N 3). Changed digits: bare
+  rotor CCW 0.0849 -> 0.0850 m3/s; 10 Pa point 2.85 -> 2.84 W; total force ring_ccw_h077 0.443 -> 0.442 N; ring CCW high
+  0.0905 -> 0.0906, ring CW low 0.0701 -> 0.0700 m3/s; grille K = 1 CCW 0.0745 -> 0.0746 m3/s; band of ring250_ccw_h102 0.5 ->
+  0.4 %, of the reviewer's CW run 7.0 -> 6.9 %; old-definition CW low end 89 -> 88 CFM; in the Result table e.g. CW ring thrust
+  "0.15" -> 0.155 N, duct CCW "0.35" -> 0.355 N. Best values, bands in CFM and the product estimate did not change.
+- Repaired, statements: cut planes inside the ring are not "within 2 %" of the exact flux (1.4 % fine, 2.5 % medium, 5.9 %
+  coarse); geometry is the largest budget term in 7 of 10 cases, not in every case; the free CW jet does not fluctuate in the
+  duct; duct force shares (rotor 0.78, bore and lips 0.18, wall 0.04); "2 x 174 = 348" against 349 in the table; CW product
+  estimate for the pair added next to the CCW one; CW rotor thrust range is that of the free-delivery runs; momentum balance
+  closes within 6 %, not 5 %; shaft-power range includes the reviewed 1.7 W; bare-rotor runs are not tested for a limit
+  cycle; Files table (which runs have no planeX0 file / no sampled fields; exit planes of the duct).
+- run_all.sh did not reproduce two tabulated runs: ring_cw_h060 was continued to 1000 (queue2b.sh) and ring_ccw_h077_bp5 to 500
+  before the 10 Pa point was started from it (queue4.sh). Both steps added; run time corrected to about 3 h.
+- scripts/check_readme.py also checks: this study's rows of the Result table exactly as stored; the cut-plane sentence;
+  the plot_data lists of the Files table; the iterations asked for in run_all.sh against results.json.
+- LEFT AS IT IS (judgement calls, see the verdict of this pass): the best value of the CW product estimate starts from this
+  study's CW mean (149 CFM), which mixes the two flow states, not from the reviewed free-jet value (141 CFM); the CW high end
+  (189 CFM) is set by the band of the unsettled ringR_cw_h102 run; the grille factors of the sharp ring (for CW: of the
+  wall-attached state) are applied to every housing; the product arithmetic uses the tabulated (rounded) values.
+  agent_result.json is still the answer of the first session; results_raw.json still has 3.2 mm for the tip-gap cell of the
+  duct mesh (collect.py was not run again; finalize.py overrides it).

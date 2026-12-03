@@ -46,7 +46,8 @@ diag() {           # diag "<run> [options]" ...: one lock for a handful of 30 s 
 job ring_ccw_h102_lam --mesh mesh_h102 --rot CCW --init runs/ring_ccw_h102 --model laminar --end 150 --write 50
 diag "open_ccw_h077 --open" "open_cw_h077 --open" "ring_cw_h060" "ring_cw_h102" "ring_ccw_h102" "ring_ccw_h060"
 [ -e RUN_TAIL5 ] || { echo "$(date +%T) QUEUE5_DONE (tail not run: create the file RUN_TAIL5 and start scripts/queue5b.sh again to run it)"; exit 0; }
-# ---- tail of the list: NOT RUN in the study for lack of CPU time (about 20 minutes on 4 free cores) ----
+# ---- tail of the list: left out of the first session for lack of CPU time; run afterwards by the study lead (queue5.log,
+#      about 20 minutes on 4 free cores).  scripts/queue6.sh then added iterations to four of these runs ----
 mesh duct h102
 job duct_ccw_h102 --mesh mesh_duct_h102 --variant duct --rot CCW --end 300 --write 50
 mesh ring250 h102

@@ -24,7 +24,7 @@ def mesh_stats(d):
         "cells_per_refinement_level": levels,
         "finest_cell_mm": round(h0 / 2 ** max(levels) * 1e3, 3) if levels else None,
         "blade_surface_cell_mm": round(h0 / 2 ** 7 * 1e3, 3),
-        "tip_gap_cell_mm": round(h0 / 2 ** 5 * 1e3, 3),
+        "tip_gap_cell_mm": round(h0 / 2 ** (6 if os.path.basename(d).split("_")[1] == "duct" else 5) * 1e3, 3),   # duct: refGap6
         "hexahedra": g(r"hexahedra:\s+(\d+)", int), "polyhedra": g(r"polyhedra:\s+(\d+)", int),
         "max_non_orthogonality_deg": g(r"non-orthogonality Max: ([0-9.]+)"),
         "avg_non_orthogonality_deg": g(r"non-orthogonality Max: [0-9.]+ average: ([0-9.]+)"),

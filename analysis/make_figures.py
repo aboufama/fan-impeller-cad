@@ -111,8 +111,8 @@ def fig_flow(S=None):
     S = S or {}
     lab = S.get("flow_titles", {})
     im = flow_panel(axes[0], "ring_ccw_h077", lab.get("ccw", "Counter-clockwise (seen from the closed hub face): a straight jet toward the motor side"), polys)
-    flow_panel(axes[1], "ring_cw_h077", lab.get("cw1", "Clockwise, first state (coarse and medium mesh): the discharge clings to the wall"), polys)
-    flow_panel(axes[2], "ring_cw_h060", lab.get("cw2", "Clockwise, second state (fine mesh, one instant): a wide swirling cone"), polys)
+    flow_panel(axes[1], "ring_cw_h077", lab.get("cw1", "Clockwise, first pattern (coarse and medium mesh): discharge clings to the wall"), polys)
+    flow_panel(axes[2], "ring_cw_h060", lab.get("cw2", "Clockwise, second pattern (fine mesh, one instant): a wide swirling cone"), polys)
     for ax in axes:
         ax.set_ylabel("across the opening (m)")
         bb = dict(boxstyle="round,pad=0.25", fc=SURF, ec="none", alpha=0.85)
@@ -178,7 +178,10 @@ def fig_curve(S):
         ax.text(q[m][-1] + 2, min(dp[m][-1], C["ymax"] * 0.97), f"K = {K:g}", fontsize=8, color=INK2, va="center", ha="left")
     for d, colr in (("CCW", BLUE), ("CW", ORANGE)):
         pts = sorted(C["points"][d], key=lambda p: p["bp"])
-        ax.plot([p["cfm"] for p in pts], [p["bp"] for p in pts], color=colr, linewidth=2, solid_capstyle="round", zorder=3)
+        for a, b in zip(pts[:-1], pts[1:]):                    # a segment that ends in a point that did not settle is dashed
+            ok = a.get("settled", True) and b.get("settled", True)
+            ax.plot([a["cfm"], b["cfm"]], [a["bp"], b["bp"]], color=colr, linewidth=2, solid_capstyle="round", zorder=3,
+                    linestyle="-" if ok else (0, (4, 3)))
         for p in pts:
             ax.plot(p["cfm"], p["bp"], "o", ms=7.5, mfc=colr if p.get("settled", True) else SURF, mec=colr if not p.get("settled", True) else SURF,
                     mew=1.6, zorder=4)
@@ -186,7 +189,8 @@ def fig_curve(S):
     ax.set_xlabel("airflow of one impeller (CFM)"); ax.set_ylabel("back pressure (Pa)")
     h = [plt.Line2D([0], [0], color=BLUE, lw=2, marker="o", ms=7, mec=SURF), plt.Line2D([0], [0], color=ORANGE, lw=2, marker="o", ms=7, mec=SURF),
          plt.Line2D([0], [0], color=GREY, lw=1), plt.Line2D([0], [0], color=INK2, lw=0, marker="o", ms=7, mfc=SURF, mec=INK2, mew=1.4)]
-    fig.legend(h, ["counter-clockwise", "clockwise", "resistance of grilles, K", "not settled"], loc="upper left",
+    lab = C.get("labels", {"CCW": "counter-clockwise", "CW": "clockwise"})
+    fig.legend(h, [lab["CCW"], lab["CW"], "resistance of grilles, K", "not settled"], loc="upper left",
                bbox_to_anchor=(0.01, 0.92), ncol=4, handlelength=1.6, columnspacing=1.6)
     fig.suptitle(C["title"], x=0.01, y=0.97, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "fan_curve.png")
@@ -213,7 +217,7 @@ def fig_housing(S):
             bar_h(ax, i + off, v, 11, colr)
             t = ax.text(v + H["xmax"] * 0.012, i + off, f"{v:.0f}", va="center", ha="left", fontsize=9, color=INK, fontweight="bold")
             if r.get(key + "_settled") is False:               # the run still fluctuates: say so next to the value
-                ax.annotate("  fluctuating", xy=(1, 0.5), xycoords=t, va="center", ha="left", fontsize=7.5, color=INK2)
+                ax.annotate("  not settled", xy=(1, 0.5), xycoords=t, va="center", ha="left", fontsize=7.5, color=INK2)
         ax.text(-H["xmax"] * 0.015, i - (0.15 if r.get("note") else 0), r["label"], va="center", ha="right", fontsize=9, color=INK)
         if r.get("note"):
             ax.text(-H["xmax"] * 0.015, i + 0.18, r["note"], va="center", ha="right", fontsize=7.5, color=INK2)

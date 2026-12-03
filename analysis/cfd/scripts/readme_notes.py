@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Text blocks of README.md with the numbers taken from results.json -> scripts/readme_notes.json (read by readme_fill.py).
 
-JUDGE holds the hand-written judgements (what the numbers mean); everything else is generated.
+JUDGE holds the hand-written judgements (what the numbers mean, scripts/readme_judgements.py); everything else is generated.
 """
 import json, os
 
@@ -48,9 +48,11 @@ lines = []
 for r in uns:
     lc = r.get("limit_cycle")
     lines.append(f"`{r['name']}` ({r['iterations']} iterations): band {r['Q_variation_last_iters_percent']:.1f} %, drift {r['Q_drift_percent']:+.1f} %"
-                 + (f", limit cycle of about {lc['period_iterations']} iterations, mean over {lc['cycles_averaged']} whole cycles" if lc else ", no regular cycle"))
-N["convergence"] = ("**Convergence.** " + str(len(R["runs"]) - len(uns)) + f" of {len(R['runs'])} runs are settled (band of Q over the averaging window under 2 %, drift under 1 %). "
-                    "Not settled: " + ("; ".join(lines) if lines else "none") + ". " + JUDGE.get("convergence", ""))
+                 + (f", limit cycle of about {lc['period_iterations']} iterations, mean over {lc['cycles_averaged']} whole cycles" if lc
+                    else ", not tested for a cycle (bare rotor)" if r["case"] == "open"      # post.py tests only runs with a wall
+                    else ", no regular cycle"))
+N["convergence"] = ("**Convergence.** " + str(len(R["runs"]) - len(uns)) + f" of {len(R['runs'])} runs meet the 'settled' criterion (band of Q over the averaging window under 2 %, "
+                    "drift under 1 %). Outside it: " + ("; ".join(lines) if lines else "none") + ". " + JUDGE.get("convergence", ""))
 
 # ---- momentum ----
 order = ["ring_ccw_h077", "ring_cw_h077", "ring_ccw_h102", "ring_cw_h102", "ring_ccw_h060", "ring_cw_h060"]
@@ -65,9 +67,11 @@ for (vn, d), v in HV.items():
     if vn in ("ring", "open"):
         continue
     vl.append(f"- {vn} {d} (`{v['run']}`): Q = {v['Q_m3s']:.4f} m3/s = {v['cfm']:.0f} CFM, x {v['Q_over_sharp_ring_same_mesh']:.2f} of the sharp ring on the same mesh; "
-              f"shaft {v['shaft_power_W']:.2f} W; rotor thrust {v['rotor_thrust_N']:.3f} N of {v['total_thrust_N'] if v['total_thrust_N'] is not None else 'n/a'} N total; "
-              f"{v['behaves_as'] or ''}; {'settled' if v['converged'] else 'NOT settled (band %.1f %%)' % v['Q_variation_last_iters_percent']}")
-N["variants"] = "**Housing variants** (coarse mesh settings, free delivery).\n\n" + "\n".join(vl) + "\n\n" + JUDGE.get("variants", "")
+              f"shaft {v['shaft_power_W']:.2f} W; rotor thrust {v['rotor_thrust_N']:.3f} N of {'%.3f' % v['total_thrust_N'] if v['total_thrust_N'] is not None else 'n/a'} N total; "
+              f"{v['behaves_as'] or ''}; {v['iterations']} iterations, "
+              f"{'settled' if v['converged'] else 'outside the settled criterion (band %.1f %%)' % v['Q_variation_last_iters_percent']}")
+N["variants"] = ("**Housing variants** (coarse mesh settings, free delivery, one run per variant and direction).\n\n" + "\n".join(vl) + "\n\n"
+                 + JUDGE.get("variants", ""))
 
 # ---- closure ----
 cl = []
@@ -75,7 +79,8 @@ for c in CL:
     cl.append(f"- `{c['run']}` ({c['model']}, {c['iterations']} iterations from `{c['started_from']}`): Q = {c['Q_m3s']:.4f} m3/s ({c['Q_change_percent']:+.1f} %), "
               f"shaft power {c['shaft_power_W']:.2f} W ({c['power_change_percent']:+.1f} %), rotor thrust {c['thrust_N']:.3f} N ({c['thrust_change_percent']:+.1f} %); "
               f"band of Q {c['Q_variation_last_iters_percent']:.1f} %, drift {c['Q_drift_percent']:+.1f} %")
-N["closure_detail"] = "**Closure check.**\n\n" + ("\n".join(cl) if cl else "- no closure run was finished") + "\n\n" + JUDGE.get("closure_detail", "")
+N["closure_detail"] = ("**Closure check** (restarts of the converged k-omega SST field on the coarse mesh).\n\n"
+                       + ("\n".join(cl) if cl else "- no closure run was finished") + "\n\n" + JUDGE.get("closure_detail", ""))
 
 # ---- fan curve ----
 fl = []
@@ -88,9 +93,7 @@ for d, ops in GR.items():
 N["fan_curve"] = ("**Fan curve and grille effect** (sharp ring, medium mesh; back pressure = total pressure of the downstream plenum).\n\n" + "\n".join(fl)
                   + f"\n\nSystem curve dp = K rho/2 (Q/A)^2 with A = {R['grille_effect']['area_m2']:.4f} m2 (opening minus hub):\n\n" + "\n".join(gl)
                   + "\n\n" + JUDGE.get("fan_curve", ""))
-N["open"] = JUDGE.get("open", "")
-N["dropped"] = JUDGE.get("dropped", "")
-for k in ("headline", "housing", "closure", "grille", "product", "published", "closest", "caveats"):
+for k in ("open", "review", "dropped", "headline", "housing", "closure", "grille", "product", "published", "closest", "caveats"):
     N[k] = JUDGE.get(k, "")
 json.dump(N, open(f"{HERE}/readme_notes.json", "w"), indent=1)
 print("readme_notes.json written:", ", ".join(k for k, v in N.items() if v))

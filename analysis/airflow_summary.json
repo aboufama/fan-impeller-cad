@@ -17,7 +17,7 @@
   "sibling_wdf9_1s_box_test_cfm": 754.5,
   "sibling_box_test_note": "TechGearLab, Amazon Basics WDF9-1S, home-made box and one anemometer",
   "sibling_wdf9_2_listing_cfm": 363.8,
-  "sibling_listing_note": "Hampton Bay WDF9-2 listing (mirrors of the Home Depot page); basis unknown",
+  "sibling_listing_note": "Hampton Bay WDF9-2 listing (mirrors of the Home Depot page); basis unknown; seen in search-result snippets only, another reseller lists 870 CFM for the same model",
   "power_W_twin_unit": 65.0
  },
  "one_impeller_free_delivery": {
@@ -106,7 +106,7 @@
     "cfm": 180,
     "cfm_low": 136,
     "cfm_high": 224,
-    "Q_m3s": 0.0849,
+    "Q_m3s": 0.085,
     "air_moves_toward": "-Z",
     "shaft_power_W": 3.47,
     "thrust_N": 0.558
@@ -180,11 +180,11 @@
    "tip_gap_mm": 8.9,
    "cfm": 176.1,
    "Q_over_sharp_ring_same_mesh": 1.0,
-   "shaft_power_W": 2.783,
+   "shaft_power_W": 2.78,
    "rotor_thrust_N": 0.429,
    "converged": true,
    "iterations": 500,
-   "Q_variation_last_iters_percent": 0.45
+   "Q_variation_last_iters_percent": 0.4
   },
   {
    "variant": "ring",
@@ -197,11 +197,11 @@
    "tip_gap_mm": 8.9,
    "cfm": 178.0,
    "Q_over_sharp_ring_same_mesh": 1.0,
-   "shaft_power_W": 1.923,
-   "rotor_thrust_N": 0.1535,
+   "shaft_power_W": 1.92,
+   "rotor_thrust_N": 0.153,
    "converged": true,
    "iterations": 800,
-   "Q_variation_last_iters_percent": 0.05
+   "Q_variation_last_iters_percent": 0.1
   },
   {
    "variant": "ringR",
@@ -214,11 +214,11 @@
    "tip_gap_mm": 8.9,
    "cfm": 189.1,
    "Q_over_sharp_ring_same_mesh": 1.088,
-   "shaft_power_W": 3.138,
-   "rotor_thrust_N": 0.4916,
+   "shaft_power_W": 3.14,
+   "rotor_thrust_N": 0.492,
    "converged": true,
    "iterations": 300,
-   "Q_variation_last_iters_percent": 0.14
+   "Q_variation_last_iters_percent": 0.1
   },
   {
    "variant": "ringR",
@@ -231,11 +231,11 @@
    "tip_gap_mm": 8.9,
    "cfm": 171.7,
    "Q_over_sharp_ring_same_mesh": 0.976,
-   "shaft_power_W": 1.826,
-   "rotor_thrust_N": 0.1296,
+   "shaft_power_W": 1.83,
+   "rotor_thrust_N": 0.13,
    "converged": false,
    "iterations": 350,
-   "Q_variation_last_iters_percent": 28.06
+   "Q_variation_last_iters_percent": 28.1
   },
   {
    "variant": "ring250",
@@ -248,11 +248,11 @@
    "tip_gap_mm": 19.6,
    "cfm": 175.5,
    "Q_over_sharp_ring_same_mesh": 1.01,
-   "shaft_power_W": 3.127,
-   "rotor_thrust_N": 0.4999,
+   "shaft_power_W": 3.13,
+   "rotor_thrust_N": 0.5,
    "converged": true,
    "iterations": 300,
-   "Q_variation_last_iters_percent": 0.45
+   "Q_variation_last_iters_percent": 0.4
   },
   {
    "variant": "ring250",
@@ -265,11 +265,11 @@
    "tip_gap_mm": 19.6,
    "cfm": 135.0,
    "Q_over_sharp_ring_same_mesh": 0.767,
-   "shaft_power_W": 1.819,
-   "rotor_thrust_N": 0.1414,
+   "shaft_power_W": 1.82,
+   "rotor_thrust_N": 0.141,
    "converged": false,
    "iterations": 800,
-   "Q_variation_last_iters_percent": 8.96
+   "Q_variation_last_iters_percent": 9.0
   },
   {
    "variant": "duct",
@@ -282,11 +282,11 @@
    "tip_gap_mm": 3.0,
    "cfm": 209.2,
    "Q_over_sharp_ring_same_mesh": 1.204,
-   "shaft_power_W": 2.633,
+   "shaft_power_W": 2.63,
    "rotor_thrust_N": 0.355,
    "converged": false,
    "iterations": 700,
-   "Q_variation_last_iters_percent": 2.69
+   "Q_variation_last_iters_percent": 2.7
   },
   {
    "variant": "duct",
@@ -299,11 +299,11 @@
    "tip_gap_mm": 3.0,
    "cfm": 189.5,
    "Q_over_sharp_ring_same_mesh": 1.077,
-   "shaft_power_W": 2.035,
-   "rotor_thrust_N": 0.1617,
+   "shaft_power_W": 2.04,
+   "rotor_thrust_N": 0.162,
    "converged": true,
    "iterations": 800,
-   "Q_variation_last_iters_percent": 0.91
+   "Q_variation_last_iters_percent": 0.9
   },
   {
    "variant": "open",
@@ -316,11 +316,11 @@
    "tip_gap_mm": null,
    "cfm": 180.0,
    "Q_over_sharp_ring_same_mesh": 1.022,
-   "shaft_power_W": 3.468,
-   "rotor_thrust_N": 0.5577,
+   "shaft_power_W": 3.47,
+   "rotor_thrust_N": 0.558,
    "converged": true,
    "iterations": 500,
-   "Q_variation_last_iters_percent": 0.01
+   "Q_variation_last_iters_percent": 0.0
   },
   {
    "variant": "open",
@@ -333,11 +333,11 @@
    "tip_gap_mm": null,
    "cfm": 144.5,
    "Q_over_sharp_ring_same_mesh": 0.812,
-   "shaft_power_W": 1.861,
-   "rotor_thrust_N": 0.1399,
+   "shaft_power_W": 1.86,
+   "rotor_thrust_N": 0.14,
    "converged": false,
    "iterations": 500,
-   "Q_variation_last_iters_percent": 10.53
+   "Q_variation_last_iters_percent": 10.5
   }
  ],
  "closure_runs": [
@@ -346,16 +346,16 @@
    "model": "kEpsilon",
    "direction": "CCW",
    "started_from": "ring_ccw_h102",
-   "Q_m3s": 0.08291,
-   "Q_reference_kOmegaSST_m3s": 0.08204,
+   "Q_m3s": 0.0829,
+   "Q_reference_kOmegaSST_m3s": 0.082,
    "Q_change_percent": 1.1,
    "shaft_power_W": 2.85,
    "power_change_percent": 1.8,
-   "thrust_N": 0.4342,
+   "thrust_N": 0.434,
    "thrust_change_percent": 1.0,
    "iterations": 500,
-   "Q_variation_last_iters_percent": 0.37,
-   "Q_drift_percent": 0.09,
+   "Q_variation_last_iters_percent": 0.4,
+   "Q_drift_percent": 0.1,
    "converged": true,
    "limit_cycle": null
   },
@@ -364,16 +364,16 @@
    "model": "laminar",
    "direction": "CCW",
    "started_from": "ring_ccw_h102",
-   "Q_m3s": 0.08318,
-   "Q_reference_kOmegaSST_m3s": 0.08204,
+   "Q_m3s": 0.0832,
+   "Q_reference_kOmegaSST_m3s": 0.082,
    "Q_change_percent": 1.4,
-   "shaft_power_W": 2.811,
+   "shaft_power_W": 2.81,
    "power_change_percent": 0.4,
-   "thrust_N": 0.4437,
+   "thrust_N": 0.444,
    "thrust_change_percent": 3.2,
    "iterations": 150,
    "Q_variation_last_iters_percent": 0.2,
-   "Q_drift_percent": 0.03,
+   "Q_drift_percent": 0.0,
    "converged": true,
    "limit_cycle": null
   },
@@ -382,16 +382,16 @@
    "model": "laminar",
    "direction": "CW",
    "started_from": "ring_cw_h102",
-   "Q_m3s": 0.08501,
-   "Q_reference_kOmegaSST_m3s": 0.08301,
+   "Q_m3s": 0.085,
+   "Q_reference_kOmegaSST_m3s": 0.083,
    "Q_change_percent": 2.4,
-   "shaft_power_W": 1.918,
+   "shaft_power_W": 1.92,
    "power_change_percent": -0.8,
-   "thrust_N": 0.1556,
+   "thrust_N": 0.156,
    "thrust_change_percent": -0.4,
    "iterations": 200,
-   "Q_variation_last_iters_percent": 1.44,
-   "Q_drift_percent": -0.71,
+   "Q_variation_last_iters_percent": 1.4,
+   "Q_drift_percent": -0.7,
    "converged": true,
    "limit_cycle": null
   }
@@ -456,17 +456,59 @@
    }
   }
  },
+ "with_housing_and_grilles": {
+  "basis": "CFD study's own estimate, not reviewed: plain or rounded opening behind grilles of K = 1 as the best value; low and high stack the extremes of the housings run (the duct as the favourable end) and of K = 2 and K = 0.5; not a confidence interval",
+  "CCW": {
+   "one_impeller_cfm": {
+    "low": 123,
+    "best": 163,
+    "high": 197
+   },
+   "twin_unit_cfm": {
+    "low": 245,
+    "best": 327,
+    "high": 394
+   },
+   "published_over_twin_unit_best": 2.66,
+   "one_impeller_cfm_best_from_reviewed_value": 164
+  },
+  "CW": {
+   "one_impeller_cfm": {
+    "low": 93,
+    "best": 149,
+    "high": 189
+   },
+   "twin_unit_cfm": {
+    "low": 187,
+    "best": 298,
+    "high": 378
+   },
+   "published_over_twin_unit_best": 2.92,
+   "one_impeller_cfm_best_from_reviewed_value": 141
+  }
+ },
  "catalogue_fans_scaled": {
-  "basis": "17 catalogue fans of 190-300 mm in proper nozzles, scaled with speed x diameter^3; flow numbers 0.45 / 0.65 / 0.80",
+  "basis": "16 industrial catalogue fans of 190-300 mm in nozzles or wall plates, scaled with speed x diameter^3; best = typical plain sheet-metal wheel (flow number 0.65), low / high = the extremes of the 16",
+  "flow_numbers": {
+   "low": 0.536,
+   "best": 0.65,
+   "high": 0.792
+  },
   "one_impeller_cfm": {
-   "low": 186,
+   "low": 221,
    "best": 269,
-   "high": 331
+   "high": 328
   },
   "twin_unit_cfm": {
-   "low": 372,
+   "low": 442,
    "best": 538,
-   "high": 662
+   "high": 656
+  },
+  "low_pitch_pc_fan_one_impeller_cfm": 185,
+  "flow_number_needed_for_435_cfm": 1.05,
+  "flow_number_of_this_study": {
+   "cfd": 0.42,
+   "theory": 0.48
   }
  },
  "no_load_bound": {
@@ -479,7 +521,7 @@
  },
  "rating_checks_ccw": {
   "entrained_jet": {
-   "what": "air carried by the jet downstream of ONE impeller (CFD, sharp ring, three meshes): the fan's own flow plus room air it drags along",
+   "what": "air carried by the jet downstream of ONE impeller (CFD): all forward-moving air inside a circle of 1 m diameter on a plane 0.1 m / 0.3 m beyond the outlet face of the opening = the fan's own flow plus room air it drags along; plain opening on three meshes unless noted. A by-product of the steady simulation; not part of the independent review",
    "at_0p1_m_cfm": [
     243,
     257
@@ -488,9 +530,20 @@
     389,
     420
    ],
-   "at_0p3_m_twin_unit_cfm": [
-    778,
-    840
+   "at_0p3_m_cfm_every_ccw_run": {
+    "duct_ccw_h102": 470,
+    "open_ccw_h077": 381,
+    "ring250_ccw_h102": 529,
+    "ringR_ccw_h102": 353,
+    "ring_ccw_h060": 420,
+    "ring_ccw_h077": 408,
+    "ring_ccw_h102": 389,
+    "ring_ccw_h102_ke": 417,
+    "ring_ccw_h102_lam": 369
+   },
+   "at_0p3_m_cfm_every_ccw_run_range": [
+    353,
+    529
    ],
    "ratio_to_fan_flow_at_0p3_m": [
     2.24,
@@ -520,11 +573,35 @@
     "cfd": 237,
     "theory": 280
    },
+   "twin_unit_cfm_1999_formula": {
+    "cfd": 670,
+    "theory": 792
+   },
+   "twin_unit_cfm_current_formula": {
+    "cfd": 474,
+    "theory": 560
+   },
    "thrust_needed_for_435_cfm_N": {
     "1999_formula": 0.72,
     "current_formula": 1.45
    }
   }
+ },
+ "speed_check": {
+  "cfd_ring": {
+   "rpm_needed": 3110,
+   "shaft_power_at_that_speed_W": 43,
+   "electrical_input_per_motor_W": 32.5
+  },
+  "theory_ring": {
+   "rpm_needed": 2720,
+   "shaft_power_at_that_speed_W": 38,
+   "electrical_input_per_motor_W": 32.5
+  }
+ },
+ "shaft_power_share_of_electrical_input": {
+  "cfd_ring": 0.09,
+  "theory_ring": 0.11
  },
  "compare": {
   "title": "Airflow of the twin fan at 1250 RPM: computed against published",
@@ -556,19 +633,19 @@
    },
    {
     "label": "Simulation, close-fitting rounded duct",
-    "note": "counter-clockwise; best housing tried",
+    "note": "counter-clockwise; best of four housings tried",
     "kind": "ccw",
     "best": 418,
     "low": null,
     "high": null
    },
    {
-    "label": "Air in the jet 0.3 m downstream",
-    "note": "counter-clockwise: fan flow plus entrained room air",
+    "label": "Blade theory, ideal duct (upper bound)",
+    "note": "counter-clockwise; not expected of this housing",
     "kind": "ccw",
-    "best": 812,
-    "low": 778,
-    "high": 840
+    "best": 510,
+    "low": 470,
+    "high": 542
    },
    {
     "label": "Published for the Utilitech WDF9-1",
@@ -580,15 +657,15 @@
    },
    {
     "label": "Box test of the sibling WDF9-1S",
-    "note": "TechGearLab, home-made box and anemometer",
+    "note": "TechGearLab; conversion to CFM not published",
     "kind": "outside",
     "best": 754.5,
     "low": null,
     "high": null
    },
    {
-    "label": "Listing of the sibling WDF9-2",
-    "note": "Hampton Bay, basis unknown",
+    "label": "One listing of the sibling WDF9-2",
+    "note": "search snippet only; another listing says 870",
     "kind": "outside",
     "best": 363.8,
     "low": null,
@@ -596,16 +673,16 @@
    },
    {
     "label": "Catalogue fans of this size at 1250 RPM",
-    "note": "17 fans in proper nozzles, scaled; no grilles",
+    "note": "16 industrial fans in nozzles, scaled; no grilles",
     "kind": "outside",
     "best": 538,
-    "low": 372,
-    "high": 662
+    "low": 442,
+    "high": 656
    }
   ]
  },
  "curve": {
-  "title": "One impeller against back pressure (plain 9 in opening)",
+  "title": "One impeller against back pressure (plain 9 in opening, medium mesh)",
   "xmax": 200,
   "ymax": 11,
   "area_m2": 0.03602,
@@ -614,6 +691,10 @@
    1,
    2
   ],
+  "labels": {
+   "CCW": "counter-clockwise",
+   "CW": "clockwise (wall-clinging pattern)"
+  },
   "points": {
    "CCW": [
     {
@@ -656,8 +737,18 @@
    ]
   }
  },
+ "bare_rotor_disc_flow_cfm": {
+  "CCW": {
+   "ahead": 140,
+   "behind": 220
+  },
+  "CW": {
+   "ahead": 128,
+   "behind": 161
+  }
+ },
  "housing": {
-  "title": "One impeller in different housings (CFD, 1250 RPM, no grilles)",
+  "title": "One impeller in different housings (CFD, coarse mesh, 1250 RPM, no grilles)",
   "xmax": 260,
   "rows": [
    {
@@ -679,7 +770,7 @@
    {
     "label": "Wider opening, sharp edges",
     "note": "250 mm x 45 mm, tip gap 19.6 mm",
-    "ccw": 176,
+    "ccw": 175,
     "ccw_settled": true,
     "cw": 135,
     "cw_settled": false
@@ -693,8 +784,8 @@
     "cw_settled": true
    },
    {
-    "label": "No housing (bare rotor)",
-    "note": "flow through the blade-tip circle",
+    "label": "No housing (bare rotor), medium mesh",
+    "note": "value depends on where the flow is counted",
     "ccw": 180,
     "ccw_settled": true,
     "cw": 144,
