@@ -1,0 +1,85 @@
+{
+ "run": "ring_ccw_h102_ke",
+ "omega_z_rad_s": 130.899694,
+ "direction": "CCW",
+ "iterations": 200,
+ "averaged_over_last_iterations": 100,
+ "Q_m3s": 0.08203635133599999,
+ "cfm": 173.82518411882367,
+ "air_moves_toward": "-Z",
+ "Q_definition": "volume flux entering through the upstream plenum boundary = flux through the ring",
+ "Q_band_m3s": [
+  0.0806713845,
+  0.0826847814
+ ],
+ "Q_variation_last_iters_percent": 2.4542740714462608,
+ "Q_drift_between_halves_percent": 0.981030714912893,
+ "Q_downstream_boundary_mean_m3s": 0.081516706516,
+ "Q_downstream_boundary_band_m3s": [
+  0.0719005874,
+  0.0902738649
+ ],
+ "Q_ringTop_plane_m3s": 0.079442733965,
+ "Q_ringBottom_plane_m3s": 0.080990443505,
+ "mass_balance_defect_m3s": -0.0005196448200000005,
+ "mass_balance_defect_percent": -0.633432388858529,
+ "torque_Mz_on_rotor_Nm": -0.021524485183999995,
+ "torque_pressure_Nm": -0.020275672277999996,
+ "torque_viscous_Nm": -0.0012488129046000001,
+ "torque_Nm": 0.021524485183999995,
+ "shaft_power_W": 2.8175485240931333,
+ "shaft_power_band_W": [
+  2.771473862844786,
+  2.8445309586515655
+ ],
+ "thrust_Fz_on_rotor_N": 0.42939152822,
+ "thrust_N": 0.42939152822,
+ "thrust_pressure_N": 0.4352895034499999,
+ "thrust_viscous_N": -0.005897975206099999,
+ "converged": false,
+ "limit_cycle": null,
+ "yPlus": {
+  "rotorBlades": {
+   "iter": 200,
+   "min": 0.649388369,
+   "max": 43.2172525,
+   "average": 10.3314793
+  },
+  "rotorHub": {
+   "iter": 200,
+   "min": 0.474128822,
+   "max": 35.784008,
+   "average": 12.785355
+  },
+  "rotorCap": {
+   "iter": 200,
+   "min": 2.10638325,
+   "max": 35.0849742,
+   "average": 19.9107871
+  },
+  "baffleRing": {
+   "iter": 200,
+   "min": 2.12808971,
+   "max": 36.9739851,
+   "average": 13.4060389
+  },
+  "baffleWall": {
+   "iter": 200,
+   "min": 1.45016031,
+   "max": 27.8658204,
+   "average": 12.2825229
+  }
+ },
+ "residuals_initial_last_iter": {
+  "Ux_initial": 0.02718604,
+  "Uy_initial": 0.025605964,
+  "Uz_initial": 0.020643581,
+  "k_initial": 0.0014250074,
+  "p_initial": 6.8700727e-05,
+  "epsilon_initial": 9.4911655e-05
+ },
+ "p0_plenumMinus_Pa": 0.0,
+ "p0_plenumPlus_Pa": 0.0,
+ "back_pressure_Pa": 0.0,
+ "wallclock_note": "last ExecutionTime in log 111.35 s"
+}

@@ -11,3 +11,6 @@ done ring_cw_h077_bp5 t=250
 done ring_ccw_h077_bp5 t=500
 done ring_ccw_h077_bp10 t=250
 BP_CHECKS_DONE
+done mrfz_ccw_h077 t=500
+MRFZ_CCW_CHECK_DONE
+done mrfz_cw_h077 t=400

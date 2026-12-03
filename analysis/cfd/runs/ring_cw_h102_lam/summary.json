@@ -1,0 +1,52 @@
+{
+ "run": "ring_cw_h102_lam",
+ "omega_z_rad_s": -130.899694,
+ "direction": "CW",
+ "iterations": 200,
+ "averaged_over_last_iterations": 100,
+ "Q_m3s": 0.085005849666,
+ "cfm": 180.11719474029408,
+ "air_moves_toward": "+Z",
+ "Q_definition": "volume flux entering through the upstream plenum boundary = flux through the ring",
+ "Q_band_m3s": [
+  0.0846783968,
+  0.0859054685
+ ],
+ "Q_variation_last_iters_percent": 1.4435144226207217,
+ "Q_drift_between_halves_percent": -0.7069362853982224,
+ "Q_downstream_boundary_mean_m3s": 0.08497864433900001,
+ "Q_downstream_boundary_band_m3s": [
+  0.0845748873,
+  0.0859370934
+ ],
+ "Q_ringTop_plane_m3s": 0.08407280367,
+ "Q_ringBottom_plane_m3s": 0.080025614145,
+ "mass_balance_defect_m3s": -2.7205326999999447e-05,
+ "mass_balance_defect_percent": -0.032004064551902044,
+ "torque_Mz_on_rotor_Nm": 0.014654929442,
+ "torque_pressure_Nm": 0.014019631625999998,
+ "torque_viscous_Nm": 0.0006352978281300001,
+ "torque_Nm": 0.014654929442,
+ "shaft_power_W": 1.9183257795493907,
+ "shaft_power_band_W": [
+  1.9027891977409581,
+  1.935076065414987
+ ],
+ "thrust_Fz_on_rotor_N": -0.15562047612,
+ "thrust_N": 0.15562047612,
+ "thrust_pressure_N": -0.16020153103,
+ "thrust_viscous_N": 0.004581054908900001,
+ "converged": true,
+ "limit_cycle": null,
+ "yPlus": {},
+ "residuals_initial_last_iter": {
+  "Ux_initial": 0.00064593521,
+  "Uy_initial": 0.00057366726,
+  "Uz_initial": 0.00031439817,
+  "p_initial": 1.1885547e-06
+ },
+ "p0_plenumMinus_Pa": 0.0,
+ "p0_plenumPlus_Pa": 0.0,
+ "back_pressure_Pa": 0.0,
+ "wallclock_note": "last ExecutionTime in log 81.18 s"
+}

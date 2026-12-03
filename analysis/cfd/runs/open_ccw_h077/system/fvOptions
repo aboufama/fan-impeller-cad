@@ -1,0 +1,10 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object fvOptions;
+}
+
+// safety net for the start-up transient only: tip speed is 13.8 m/s, converged |U| stays far below 40 m/s
+limitU { type limitVelocity; active yes; selectionMode all; max 40; }

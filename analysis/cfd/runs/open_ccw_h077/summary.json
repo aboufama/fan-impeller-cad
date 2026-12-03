@@ -1,0 +1,70 @@
+{
+ "run": "open_ccw_h077",
+ "omega_z_rad_s": 130.899694,
+ "direction": "CCW",
+ "iterations": 500,
+ "averaged_over_last_iterations": 200,
+ "Q_m3s": 0.08495248385125001,
+ "cfm": 180.00411898273663,
+ "air_moves_toward": "-Z",
+ "Q_definition": "open rotor: flux through the disc r <= 105.4 mm (tip radius), mean of the planes z = +4.1 mm and z = -39.1 mm (sampled cell values on a 2 mm disc mesh, every 5th iteration)",
+ "Q_band_m3s": [
+  0.08494793689999999,
+  0.08495873855
+ ],
+ "Q_variation_last_iters_percent": 0.012714931347877306,
+ "Q_drift_between_halves_percent": 0.0001408581533832294,
+ "mass_balance_defect_m3s": -2.0132704999999835e-06,
+ "mass_balance_defect_percent": -0.0020611567913368543,
+ "torque_Mz_on_rotor_Nm": -0.026492992701999996,
+ "torque_pressure_Nm": -0.0252777658225,
+ "torque_viscous_Nm": -0.0012152268775,
+ "torque_Nm": 0.026492992701999996,
+ "shaft_power_W": 3.4679246378360333,
+ "shaft_power_band_W": [
+  3.467851804984493,
+  3.4680340435384793
+ ],
+ "thrust_Fz_on_rotor_N": 0.557669269675,
+ "thrust_N": 0.557669269675,
+ "thrust_pressure_N": 0.563095796125,
+ "thrust_viscous_N": -0.005426526416900001,
+ "Q_disc_tip_radius_upstream_plane_m3s": 0.0658498171525,
+ "Q_disc_tip_radius_downstream_plane_m3s": 0.10405515055,
+ "Q_disc_ring_radius_upstream_plane_m3s": 0.0675767261475,
+ "Q_disc_ring_radius_downstream_plane_m3s": 0.10141326705,
+ "converged": true,
+ "limit_cycle": null,
+ "yPlus": {
+  "rotorBlades": {
+   "iter": 500,
+   "min": 0.315007594,
+   "max": 33.391851,
+   "average": 8.15562191
+  },
+  "rotorHub": {
+   "iter": 500,
+   "min": 0.391838151,
+   "max": 27.5282215,
+   "average": 10.0242131
+  },
+  "rotorCap": {
+   "iter": 500,
+   "min": 1.83210114,
+   "max": 24.2794503,
+   "average": 14.7687072
+  }
+ },
+ "residuals_initial_last_iter": {
+  "Ux_initial": 0.001577766,
+  "Uy_initial": 0.0015713714,
+  "Uz_initial": 0.0012345467,
+  "k_initial": 0.0017899863,
+  "p_initial": 3.7067485e-06,
+  "omega_initial": 6.971194e-06
+ },
+ "p0_plenumMinus_Pa": 0.0,
+ "p0_plenumPlus_Pa": 0.0,
+ "back_pressure_Pa": 0.0,
+ "wallclock_note": "last ExecutionTime in log 489.91 s"
+}

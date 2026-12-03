@@ -1,0 +1,101 @@
+{
+ "method": "Blade-element momentum theory in Python (analysis/bemt/bemt.py, about 55 s on one thread). 60 annular strips from hub (39.9 mm) to tip (105.4 mm), 6 blades, axial and swirl induction, Prandtl tip factor; geometry from analysis/sections.json. Section aerodynamics: Glauert integral plus a lumped-vortex solution of each measured 41-point camber line in an infinite cascade at the true spacing and stagger, which gives the zero-lift angle and lift slope K (finite-solidity correction, K = 1.0-1.37). Viscous scaling tied to published thin-plate polars at Re 4e4-6e4 (circular arcs of 4, 4.7, 7.1 and 10 % camber and a 6 % plate): lift-slope factor 0.90, camber effectiveness 0.58, Cl_max = 0.8 + 6.8 x equivalent camber (cap 1.5), flat-plate normal-force post-stall, drag with Re^-0.5, and a 'camber collapse' state when the leading-edge separation falls into a concave side. Momentum closure: rotor pressure rise = rho*va^2/(2*sigma_d^2), sigma_d = far-jet area / stream-tube area at the rotor. Open rotor: sigma_d = 0.5 (far-wake velocity = 2 x disc velocity). Ring: closure A (duct-like, sigma_d = 1) and closure B (propeller in a sharp-edged hole, sigma_d = 0.65, range 0.50-0.84). Takeover audit of the session-1 code: signs, equations, energy and momentum balance re-derived and checked numerically (residuals below 1e-6; flat blades give identical results in both directions; 120 strips change Q by less than 0.05 %). The session-1 solver and section model were kept; the ring closure was generalised, and report.py was written.",
+ "summary": "Per impeller at 1250 rpm, no grilles. Ring (best, closure B): 196 CFM counter-clockwise (band 160-237) and 139 CFM clockwise (97-180). Open rotor: 165 CFM CCW (152-188) and 112 CFM CW (83-131). The duct-like closure A for the ring gives 242 CFM CCW (214-279) and 206 CFM CW (161-232); I treat it as an upper bound, not the best estimate. Reason: closure A needs half of the jet momentum as inlet suction and a jet guided by the ring. A 45 mm sharp-edged ring standing 8.9 mm off a washed-out blade tip can do neither. A uniformly loaded disc in a sharp-edged opening is exactly an orifice flow (contraction 0.61), and a flat wall supplies only about 18-25 % of the jet momentum. The session-1 code had only the duct-like closure as its ring baseline; that is the main thing I changed. Two impellers give about 390 CFM (320-475), 45 % of the published 870 CFM. 435 CFM per impeller equals the inviscid no-load flow of the blade (432 CFM) and exceeds the viscous one (361 CFM), so no closure or parameter set reaches it. Cross-check: the same wheel in a nozzle-like closure (no contraction, no tip loss) gives 276 CFM, Q/(nD^3) = 0.67, at the median of catalogue plain wheels (0.54-0.73). The jet momentum of 0.65 N per impeller would rate about 412 CFM per impeller (825 CFM per pair) with the 1999 AMCA 230 thrust formula, one possible origin of the label. The closure is the largest uncertainty (about -16/+13 % CCW, +/-20 % CW) and cannot be settled by a blade-element method.",
+ "results": [
+  {
+   "case": "ring",
+   "direction": "CCW",
+   "air_moves_toward": "-Z",
+   "Q_m3s_best": 0.0923,
+   "Q_m3s_low": 0.0754,
+   "Q_m3s_high": 0.1118,
+   "cfm_best": 195.6,
+   "shaft_power_W": 3.33,
+   "thrust_N": 0.501,
+   "notes": "Favoured direction. Closure B (propeller in a hole, sigma_d = 0.65), believed. Rotor thrust acts toward +Z; jet momentum 0.65 N. Band is the root-sum-square of all sensitivity groups including closure, tip gap, swirl terms and rpm +/-5 %; section model alone gives 185-204 CFM. Alternative closure A (duct-like, no contraction): 0.1143 m3/s = 242 CFM (214-279), 2.63 W, rotor thrust 0.29 N. Closure scan: sigma_d 0.84 gives 221 CFM, 0.61 gives 188 CFM, 0.50 gives 165 CFM. Q/(nD^3) = 0.47."
+  },
+  {
+   "case": "ring",
+   "direction": "CW",
+   "air_moves_toward": "+Z",
+   "Q_m3s_best": 0.0657,
+   "Q_m3s_low": 0.0457,
+   "Q_m3s_high": 0.085,
+   "cfm_best": 139.2,
+   "shaft_power_W": 2.5,
+   "thrust_N": 0.233,
+   "notes": "Against the camber. Closure B (sigma_d = 0.65). Rotor thrust acts toward -Z. 88 % of the span is in the 'camber collapsed' state, for which only one published data point exists, so this is indicative. Section model alone gives 109-158 CFM. Alternative closure A: 0.0973 m3/s = 206 CFM (161-232), 2.33 W, rotor thrust 0.18 N. Closure scan: sigma_d 0.84 gives 167 CFM, 0.50 gives 112 CFM."
+  },
+  {
+   "case": "open",
+   "direction": "CCW",
+   "air_moves_toward": "-Z",
+   "Q_m3s_best": 0.0778,
+   "Q_m3s_low": 0.0718,
+   "Q_m3s_high": 0.0887,
+   "cfm_best": 164.9,
+   "shaft_power_W": 3.52,
+   "thrust_N": 0.601,
+   "notes": "Free rotor, far-wake velocity = 2 x disc velocity; blade thrust equals jet momentum. Rotor thrust acts toward +Z. Inner quarter of the span is stalled or collapsed. Including the swirl pressure terms of the contracting wake (general momentum theory) would raise Q by 12 % to 185 CFM; that is the upper part of the band. Q/(nD^3) = 0.40."
+  },
+  {
+   "case": "open",
+   "direction": "CW",
+   "air_moves_toward": "+Z",
+   "Q_m3s_best": 0.0529,
+   "Q_m3s_low": 0.0394,
+   "Q_m3s_high": 0.062,
+   "cfm_best": 112.1,
+   "shaft_power_W": 2.52,
+   "thrust_N": 0.25,
+   "notes": "Rotor thrust acts toward -Z. Least reliable case: the wake swirl is about twice the axial velocity and the whole blade runs against its camber. With the swirl pressure terms switched on the model has no operating point (58 of 60 strips), which marks the limit of the method, not a physical zero flow; that variation is excluded from the band."
+  }
+ ],
+ "design_direction": "The blade shape favours counter-clockwise rotation seen from +Z. The high-z (counter-clockwise) edge then leads, the concave -Z face is the pressure side, and the air moves toward -Z: in at the closed hub face, out on the open (motor) side of the cup. The rotor is pushed toward +Z. Reasoning: in that direction the camber bulge (+Z) is on the suction side and is aft-loaded, with the trailing edge 25-35 degrees steeper than the chord, like a 30 % flap. That gives a zero-lift angle of -9 to -14 degrees over the outer two thirds of the span (cascade value; Glauert -11 to -17 degrees). Clockwise, the low-z edge leads, the air moves toward +Z and the camber works against the blade: zero-lift angle up to +3.7 degrees outboard, with the hooked leading edge 30-35 degrees off the inflow. The fan still pumps clockwise because the pitch dominates, at about 71 % of the CCW flow in the ring and 68 % in free air. The geometry audit reached the same conclusion with its own code. The sign of the real part's camber rests on the photo reconstruction; if the part were mirrored the labels CCW and CW would swap.",
+ "key_assumptions": [
+  "Ring best estimate uses sigma_d = 0.65 (jet contracts to 65 % of its area at the rotor; 23 % of the jet momentum is suction on the wall). This is an argued value between two derivable limits: 0.50 (free propeller) and 0.84 (disc sealed to the ring, orifice contraction 0.61 of the bore over the bladed annulus). A momentum balance for an unsealed rotor in a flat wall gives 0.52-0.59.",
+  "Closure A (duct-like) assumes the jet leaves at the area it has at the rotor and p = p0 at the exit apart from the swirl deficit; it is kept as the alternative and as the link to catalogue fans.",
+  "Full Prandtl tip loss in every case (free tip, because the gap is 0.2-0.35 tip chords); the 8.9 mm gap annulus carries no net flow in the baseline.",
+  "Swirl pressure terms are kept for closure A (classical radial equilibrium) and dropped for contracting jets, so that sigma_d = 0.5 reproduces the free rotor exactly.",
+  "Section polars: potential-flow cascade law scaled by lift-slope factor 0.90 and camber effectiveness 0.58, both fitted to circular-arc plate data and transferred to this blade's aft-loaded 7-11 % camber line at Re 1e4-4.5e4.",
+  "Against-camber state (most of the CW span): lift follows the chord line, capped at 0.35, at least 70 % of the separated flat-plate value, with extra drag. This rests on one data point of the 10 % arc at negative incidence.",
+  "No hub separation, no motor blockage, no radial flow, no rotational stall delay in the baseline; no grilles, no neighbouring impeller.",
+  "Geometry between and outside the 18 stations: monotone cubic interpolation, chord taken to zero at the tip radius with a square-root law.",
+  "1250 rpm, rho = 1.20 kg/m3, nu = 1.5e-5 m2/s as defined for the study."
+ ],
+ "sensitivities": [
+  "Ring closure, sigma_d 0.50 to 0.84 around 0.65: CCW -15.7 / +13.1 %, CW -19.5 / +20.2 %. Going to the duct-like closure A is +24 % (CCW) and +48 % (CW).",
+  "Tip gap (30 % of mean velocity back through the gap, or half tip loss with 30 % forward): -6.2 / +13.2 % CCW, -6.2 / +9.2 % CW.",
+  "Swirl pressure terms of the contracting jet switched on: +7.4 % ring CCW, +12.8 % ring CW (2 strips lose their operating point), +12.2 % open CCW, no solution for open CW.",
+  "rpm +/-5 %: Q +/-5.1 %, shaft power about +/-15 %.",
+  "Camber +/-15 %: within -1.4 / +1.5 % in all cases, because gains outboard cancel losses inboard.",
+  "Pitch +/-1 degree: +/-1.5-1.8 % (ring B), +/-2.7-3.2 % (ring A), +/-1 % (open).",
+  "Lift-slope factor 0.80 to 1.00: -1.9 / +1.5 % at most.",
+  "Camber effectiveness 0.45 to 0.72: +/-2.5 % CCW, nil CW. Extremes outside the band: 0.3 gives 184 CFM and 1.0 gives 208 CFM for ring B CCW; flat blades give 180 CFM in either direction.",
+  "Stall limits (Cl_max +/-0.2, stall angle -2.5 / +3 degrees, +30 % rotational stall delay): below 2 % everywhere.",
+  "Camber-collapse onset +/-2 degrees: -1.5 / +0.5 % (ring B CCW), -3.9 / +2.4 % (ring A CCW).",
+  "Against-camber lift (cap 0.20 to 0.50): ring CW -19.8 / +11.3 %, open CW -22.6 / +13.6 %; CCW below 2 %.",
+  "Drag x0.6 to x1.5: CCW -3.2 / +2.6 % (ring B), CW -9.3 / +7.2 % (ring B), open CW -10.7 / +9.0 %.",
+  "No cascade correction: within 1.3 % everywhere.",
+  "Bands are the root-sum-square of the groups above, each taken one at a time."
+ ],
+ "caveats": [
+  "The ring closure is the dominant uncertainty and is a judgment, not a computation. A CFD run or a measurement of the jet diameter about one ring diameter downstream would decide between closures A and B.",
+  "The published plate polars used to fit the section model were read off figures by eye in session 1. I had no access to the sources and did not re-verify the numbers or the citations.",
+  "None of the reference plates has this blade's aft-loaded camber; the clockwise results rest on a model with almost no data behind it and are indicative only.",
+  "Clockwise the wake swirl is 1.3 to 2 times the axial velocity, outside the range where blade-element momentum theory is trustworthy.",
+  "Inboard of about r = 52 mm the sections are stalled or collapsed in every contracting case, so the inner quarter of the span rests on the post-stall model.",
+  "The different axial position of the blade tips in the ring for the two flow directions (16 mm versus 27 mm behind the inlet edge) is not resolved.",
+  "Shaft power (2.3-3.5 W per impeller) excludes hub, gap and grille losses; the comparison with the 65 W rating uses my own assumption of 15-30 % motor efficiency.",
+  "The thrust-rating remark (about 825 CFM per pair with the 1999 AMCA formula) shows one possible origin of the 870 CFM label; which method the factory used is not known.",
+  "The product's grilles, 72 mm centre cap, neighbouring impeller and real bore are outside this estimate and would lower the flow further.",
+  "No figures were produced; the radial distributions are given as tables in report.md and in full (60 strips) in results.json."
+ ],
+ "files": [
+  "/home/user/fan-impeller-cad/analysis/bemt/report.md",
+  "/home/user/fan-impeller-cad/analysis/bemt/bemt.py",
+  "/home/user/fan-impeller-cad/analysis/bemt/report.py",
+  "/home/user/fan-impeller-cad/analysis/bemt/results.json",
+  "/home/user/fan-impeller-cad/analysis/bemt/PROGRESS.md"
+ ]
+}

@@ -1,0 +1,171 @@
+validation ...
+validation: isolated flat plate
+  alpha  2.0  CL 0.21911 (exact 0.21928)  edge suction 0.00764 (exact 0.00765)  dir err 0.000 deg
+  alpha  5.0  CL 0.54719 (exact 0.54762)  edge suction 0.04765 (exact 0.04773)  dir err 0.000 deg
+  alpha 10.0  CL 1.09021 (exact 1.09106)  edge suction 0.18916 (exact 0.18946)  dir err 0.000 deg
+  parabolic arc 2 %: CL(0) 0.2491, thin-airfoil 0.2513
+validation: flat-plate cascade, lattice coefficient K (lumped vortex / exact map / closed form)
+  sigma 0.40 plate angle   90  K 0.8863  0.8863  0.8863  d(angle) +0.000 deg
+  sigma 0.40 plate angle   60  K 0.9344  0.9344     -    d(angle) +0.000 deg
+  sigma 0.40 plate angle   30  K 1.0640  1.0640     -    d(angle) +0.000 deg
+  sigma 0.40 plate angle   15  K 1.1290  1.1290     -    d(angle) +0.000 deg
+  sigma 0.40 plate angle    0  K 1.1563     -    1.1563  
+  sigma 0.75 plate angle   90  K 0.7019  0.7019  0.7019  d(angle) +0.000 deg
+  sigma 0.75 plate angle   60  K 0.7879  0.7879     -    d(angle) +0.000 deg
+  sigma 0.75 plate angle   30  K 1.1683  1.1683     -    d(angle) +0.000 deg
+  sigma 0.75 plate angle   15  K 1.6223  1.6223     -    d(angle) +0.000 deg
+  sigma 0.75 plate angle    0  K 2.0492     -    2.0492  
+  sigma 1.00 plate angle   90  K 0.5839  0.5839  0.5839  d(angle) +0.000 deg
+  sigma 1.00 plate angle   60  K 0.6698  0.6698     -    d(angle) +0.000 deg
+  sigma 1.00 plate angle   30  K 1.1322  1.1322     -    d(angle) +0.000 deg
+  sigma 1.00 plate angle   15  K 2.1348  2.1347     -    d(angle) +0.000 deg
+  sigma 1.50 plate angle   90  K 0.4169  0.4169  0.4169  d(angle) +0.000 deg
+  sigma 1.50 plate angle   60  K 0.4824  0.4824     -    d(angle) +0.000 deg
+  sigma 1.50 plate angle   30  K 0.8437  0.8437     -    d(angle) +0.000 deg
+  sigma 1.50 plate angle   15  K 1.6391  1.6391     -    d(angle) +0.000 deg
+CCW inviscid no-load flow 0.2035 m3/s = 431 CFM (geometry audit: 0.203 / 430)
+CW inviscid no-load flow 0.1192 m3/s = 253 CFM (geometry audit: 0.120 / 254)
+wall suction, uniform sink over the bladed annulus, wall from the ring radius: f = 0.167 -> K_tot = 3.30
+
+case / closure              dir   K_tot   Q m3/s   CFM   P W    T N   capped  no-solution
+ring_duct_like              CCW    1.5   0.1201   254   3.22  0.429   0       0
+ring_duct_like              CW     1.5   0.0900   191   2.69  0.200   0       0
+ring_open_propeller_in_hole CCW    4.0   0.0966   205   4.23  0.671   1       0
+ring_open_propeller_in_hole CW     4.0   0.0750   159   3.65  0.305   3       0
+ring_propeller_in_wall_sharp_orifice CCW    2.7   0.1065   226   3.82  0.579   0       0
+ring_propeller_in_wall_sharp_orifice CW     2.7   0.0814   173   3.27  0.268   0       0
+ring_propeller_in_wall_uniform_sink CCW    3.3   0.1015   215   4.03  0.628   0       0
+ring_propeller_in_wall_uniform_sink CW     3.3   0.0783   166   3.48  0.289   0       0
+ring_best                   CCW    3.0   0.1039   220   3.93  0.605   0       0
+ring_best                   CW     3.0   0.0798   169   3.38  0.279   0       0
+ring_fully_ducted_bound     CCW    1.2   0.1403   297   3.25  0.458   0       0
+ring_fully_ducted_bound     CW     1.2   0.0978   207   2.59  0.186   0       0
+open                        CCW    4.0   0.0966   205   4.23  0.671   1       0
+open                        CW     4.0   0.0750   159   3.65  0.305   3       0
+ring_hard_upper_bound       CCW    1.0   0.1596   338   3.30  0.506   0       0
+ring_hard_upper_bound       CW     1.0   0.1026   217   0.97  0.230   0       1
+
+fan curves ...
+  CCW best                   K_tot 3.0: free delivery 220 CFM; stall onset at 8.5 Pa (last unstalled point 8.0 Pa, 201 CFM rotor, 173 CFM net of gap leak); last point before collapse 22.0 Pa, 144 CFM
+      system K_0.5: rotor only 215 CFM at 2.4 Pa | with gap leak 201 CFM at 2.1 Pa
+      system K_1: rotor only 210 CFM at 4.5 Pa | with gap leak 192 CFM at 3.8 Pa
+      system K_2: rotor only 201 CFM at 8.3 Pa (beyond stall onset) | with gap leak 179 CFM at 6.6 Pa
+  CCW duct_like              K_tot 1.5: free delivery 254 CFM; stall onset at 15.0 Pa (last unstalled point 14.0 Pa, 210 CFM rotor, 172 CFM net of gap leak); last point before collapse 14.0 Pa, 210 CFM
+      system K_0.5: rotor only 246 CFM at 3.1 Pa | with gap leak 230 CFM at 2.7 Pa
+      system K_1: rotor only 237 CFM at 5.8 Pa | with gap leak 218 CFM at 4.9 Pa
+      system K_2: rotor only 224 CFM at 10.3 Pa | with gap leak 201 CFM at 8.3 Pa
+  CCW open_propeller_in_hole K_tot 4.0: free delivery 205 CFM; stall onset at 0.0 Pa (last unstalled point 0.0 Pa, 205 CFM rotor, 205 CFM net of gap leak); last point before collapse 22.0 Pa, 131 CFM
+      system K_0.5: rotor only 200 CFM at 2.1 Pa (beyond stall onset) | with gap leak 187 CFM at 1.8 Pa (beyond stall onset)
+      system K_1: rotor only 195 CFM at 3.9 Pa (beyond stall onset) | with gap leak 178 CFM at 3.3 Pa (beyond stall onset)
+      system K_2: rotor only 186 CFM at 7.1 Pa (beyond stall onset) | with gap leak 166 CFM at 5.7 Pa (beyond stall onset)
+  CW best                   K_tot 3.0: free delivery 169 CFM; stall onset at 5.5 Pa (last unstalled point 5.0 Pa, 158 CFM rotor, 136 CFM net of gap leak); last point before collapse 12.0 Pa, 142 CFM
+      system K_0.5: rotor only 165 CFM at 1.4 Pa | with gap leak 154 CFM at 1.2 Pa
+      system K_1: rotor only 162 CFM at 2.7 Pa | with gap leak 148 CFM at 2.3 Pa
+      system K_2: rotor only 158 CFM at 5.2 Pa (beyond stall onset) | with gap leak 140 CFM at 4.0 Pa
+  CW duct_like              K_tot 1.5: free delivery 191 CFM; stall onset at 14.0 Pa (last unstalled point 13.0 Pa, 158 CFM rotor, 122 CFM net of gap leak); last point before collapse 13.0 Pa, 158 CFM
+      system K_0.5: rotor only 185 CFM at 1.8 Pa | with gap leak 173 CFM at 1.5 Pa
+      system K_1: rotor only 181 CFM at 3.4 Pa | with gap leak 165 CFM at 2.8 Pa
+      system K_2: rotor only 174 CFM at 6.3 Pa | with gap leak 155 CFM at 4.9 Pa
+  CW open_propeller_in_hole K_tot 4.0: free delivery 159 CFM; stall onset at 0.0 Pa (last unstalled point 0.0 Pa, 159 CFM rotor, 159 CFM net of gap leak); last point before collapse 11.0 Pa, 131 CFM
+      system K_0.5: rotor only 155 CFM at 1.2 Pa (beyond stall onset) | with gap leak 145 CFM at 1.1 Pa (beyond stall onset)
+      system K_1: rotor only 152 CFM at 2.4 Pa (beyond stall onset) | with gap leak 139 CFM at 2.0 Pa (beyond stall onset)
+      system K_2: rotor only 148 CFM at 4.5 Pa (beyond stall onset) | with gap leak 131 CFM at 3.5 Pa (beyond stall onset)
+
+sensitivities ...
+  ring CCW: best 220 CFM, band -12 % / +15 % -> 194 ... 253 CFM
+      camber -15 % (geometry)                           215 CFM   -2.3 %
+      camber +15 % (geometry)                           225 CFM   +2.2 %
+      pitch -1 deg                                      216 CFM   -2.0 %
+      pitch +1 deg                                      224 CFM   +1.9 %
+      viscous decambering k_c 0.60                      213 CFM   -3.1 %
+      viscous decambering k_c 0.90                      226 CFM   +2.9 %
+      circulation factor k_v 0.80                       214 CFM   -2.8 %
+      circulation factor k_v 1.00                       226 CFM   +2.5 %
+      profile drag x 0.5                                221 CFM   +0.2 %
+      profile drag x 2                                  219 CFM   -0.3 %
+      half the edge suction kept (k_le 0.5)             221 CFM   +0.3 %
+      lift cap -0.2                                     219 CFM   -0.4 %
+      lift cap +0.2                                     220 CFM   +0.0 %
+      no tip unloading (F = 1)                          240 CFM   +9.0 %
+      strips fully independent (no radial equilibrium)  205 CFM   -6.7 %
+      rpm -5 %                                          209 CFM   -5.0 %
+      rpm +5 %                                          231 CFM   +5.0 %
+      numerics: 240 panels                              221 CFM   +0.2 %
+      closure K_tot 2.0                                 241 CFM   +9.4 %
+      closure K_tot 3.6                                 210 CFM   -4.4 %
+      numerics: 22 strips                               220 CFM   -0.2 %
+  ring CW: best 169 CFM, band -20 % / +12 % -> 135 ... 189 CFM
+      camber -15 % (geometry)                           171 CFM   +1.3 %
+      camber +15 % (geometry)                           165 CFM   -2.2 %
+      pitch -1 deg                                      163 CFM   -3.5 %
+      pitch +1 deg                                      173 CFM   +2.6 %
+      viscous decambering k_c 0.60                      172 CFM   +1.7 %
+      viscous decambering k_c 0.90                      165 CFM   -2.6 %
+      circulation factor k_v 0.80                       164 CFM   -2.7 %
+      circulation factor k_v 1.00                       173 CFM   +2.4 %
+      profile drag x 0.5                                169 CFM   -0.2 %
+      profile drag x 2                                  170 CFM   +0.6 %
+      half the edge suction kept (k_le 0.5)             171 CFM   +1.4 %
+      lift cap -0.2                                     163 CFM   -3.5 %
+      lift cap +0.2                                     169 CFM   +0.0 %
+      no tip unloading (F = 1)                          176 CFM   +4.4 %
+      strips fully independent (no radial equilibrium)  140 CFM  -17.2 %
+      rpm -5 %                                          161 CFM   -5.0 %
+      rpm +5 %                                          177 CFM   +5.0 %
+      numerics: 240 panels                              169 CFM   -0.0 %
+      closure K_tot 2.0                                 182 CFM   +7.7 %
+      closure K_tot 3.6                                 163 CFM   -3.6 %
+      numerics: 22 strips                               169 CFM   -0.2 %
+  open CCW: best 205 CFM, band -14 % / +10 % -> 175 ... 225 CFM
+      camber -15 % (geometry)                           200 CFM   -2.1 %
+      camber +15 % (geometry)                           208 CFM   +1.6 %
+      pitch -1 deg                                      201 CFM   -1.8 %
+      pitch +1 deg                                      208 CFM   +1.4 %
+      viscous decambering k_c 0.60                      199 CFM   -2.9 %
+      viscous decambering k_c 0.90                      209 CFM   +2.1 %
+      circulation factor k_v 0.80                       198 CFM   -3.1 %
+      circulation factor k_v 1.00                       209 CFM   +1.9 %
+      profile drag x 0.5                                205 CFM   +0.2 %
+      profile drag x 2                                  204 CFM   -0.3 %
+      half the edge suction kept (k_le 0.5)             205 CFM   +0.4 %
+      lift cap -0.2                                     196 CFM   -4.1 %
+      lift cap +0.2                                     205 CFM   +0.0 %
+      no tip unloading (F = 1)                          219 CFM   +7.2 %
+      strips fully independent (no radial equilibrium)  182 CFM  -10.9 %
+      rpm -5 %                                          194 CFM   -5.0 %
+      rpm +5 %                                          215 CFM   +5.0 %
+      numerics: 240 panels                              205 CFM   +0.1 %
+      closure K_tot 3.2                                 217 CFM   +5.9 %
+      closure K_tot 4.8                                 192 CFM   -6.1 %
+      numerics: 22 strips                               204 CFM   -0.2 %
+  open CW: best 159 CFM, band -26 % / +7 % -> 118 ... 170 CFM
+      camber -15 % (geometry)                           161 CFM   +1.3 %
+      camber +15 % (geometry)                           155 CFM   -2.2 %
+      pitch -1 deg                                      154 CFM   -3.1 %
+      pitch +1 deg                                      161 CFM   +1.5 %
+      viscous decambering k_c 0.60                      162 CFM   +1.7 %
+      viscous decambering k_c 0.90                      155 CFM   -2.7 %
+      circulation factor k_v 0.80                       155 CFM   -2.6 %
+      circulation factor k_v 1.00                       162 CFM   +1.6 %
+      profile drag x 0.5                                158 CFM   -0.4 %
+      profile drag x 2                                  160 CFM   +0.9 %
+      half the edge suction kept (k_le 0.5)             160 CFM   +0.9 %
+      lift cap -0.2                                     147 CFM   -7.4 %
+      lift cap +0.2                                     159 CFM   +0.2 %
+      no tip unloading (F = 1)                          165 CFM   +3.9 %
+      strips fully independent (no radial equilibrium)  122 CFM  -23.5 %
+      rpm -5 %                                          151 CFM   -5.0 %
+      rpm +5 %                                          167 CFM   +5.0 %
+      numerics: 240 panels                              159 CFM   -0.1 %
+      closure K_tot 3.2                                 167 CFM   +5.0 %
+      closure K_tot 4.8                                 150 CFM   -5.5 %
+      numerics: 22 strips                               159 CFM   -0.2 %
+
+summary (per impeller, 1250 rpm)
+  ring  CCW  air -Z: Q 0.104 (0.092 ... 0.120) m3/s = 220 (194 ... 253) CFM, P 3.9 W, rotor thrust 0.61 N, total axial force 0.71 N -> thrust rating 305 CFM (AMCA 230-12+) / 432 CFM (AMCA 230-99)
+  ring  CW   air +Z: Q 0.080 (0.064 ... 0.089) m3/s = 169 (135 ... 189) CFM, P 3.4 W, rotor thrust 0.28 N, total axial force 0.34 N -> thrust rating 212 CFM (AMCA 230-12+) / 300 CFM (AMCA 230-99)
+  open  CCW  air -Z: Q 0.097 (0.083 ... 0.106) m3/s = 205 (175 ... 225) CFM, P 4.2 W, rotor thrust 0.67 N, total axial force 0.67 N -> thrust rating 296 CFM (AMCA 230-12+) / 419 CFM (AMCA 230-99)
+  open  CW   air +Z: Q 0.075 (0.056 ... 0.080) m3/s = 159 (118 ... 170) CFM, P 3.6 W, rotor thrust 0.30 N, total axial force 0.30 N -> thrust rating 200 CFM (AMCA 230-12+) / 282 CFM (AMCA 230-99)
+wrote results.json  (100 s)
+wrote figures  (102 s)
+exit 0

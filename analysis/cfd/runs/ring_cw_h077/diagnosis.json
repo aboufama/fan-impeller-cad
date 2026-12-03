@@ -38,15 +38,15 @@
  },
  "F_rotor_N": 0.153459717295,
  "F_total_N": -0.0071375940049999975,
- "F_rotor_over_F_total": -21.500202615545103,
+ "F_rotor_over_F_total": null,
  "A_ring_m2": 0.041043305806897315,
  "A_disc_m2": 0.03490045544355358,
  "A_hub_m2": 0.005026548245743669,
  "mean_axial_velocity_in_opening_ms": 2.0462086992974786,
  "mean_axial_velocity_in_opening_minus_hub_ms": 2.3317804010370207,
  "mean_axial_velocity_bladed_annulus_ms": 2.8112549467970798,
- "Q_duct_limit_m3s": 0.0,
- "Q_duct_limit_net_area_m3s": 0.0,
+ "Q_duct_limit_m3s": null,
+ "Q_duct_limit_net_area_m3s": null,
  "Q_propeller_limit_m3s": 0.04723969916744847,
  "Q_propeller_limit_net_area_m3s": 0.04370565063139707,
  "jet_exit_plane": {
@@ -107,5 +107,5 @@
  "discharge": "radial jet along the wall (no axial jet 0.1 m downstream)",
  "Q_over_duct_limit": null,
  "Q_over_propeller_limit": 1.7778091492985293,
- "behaves_as": "radial discharge (duct by the force split)"
+ "behaves_as": "radial discharge along the wall (net axial force about zero)"
 }

@@ -1,11 +1,16 @@
 | run | case | mesh (cells) | rot. | back pr. Pa | Q m3/s | CFM | air to | shaft W | thrust on rotor N | iters | Q band % | conv. |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `open_ccw_h077` | open | open_h077 (543 k) | CCW | 0.0 | 0.0849 | 180 | -Z | 3.47 | +0.558 | 500 | 0.01 | yes |
+| `open_cw_h077` | open | open_h077 (543 k) | CW | 0.0 | 0.0682 | 144 | +Z | 1.86 | -0.140 | 500 | 10.53 | no |
+| `ringR_ccw_h102` | ringR | ringR_h102 (322 k) | CCW | 0.0 | 0.0892 | 189 | -Z | 3.14 | +0.492 | 300 | 0.14 | yes |
+| `ringR_cw_h102` | ringR | ringR_h102 (322 k) | CW | 0.0 | 0.0810 | 172 | +Z | 1.83 | -0.130 | 350 | 28.06 | no |
 | `ring_ccw_h060` | ring | h060 (863 k) | CCW | 0.0 | 0.0819 | 174 | -Z | 2.72 | +0.420 | 500 | 1.72 | yes |
 | `ring_ccw_h077` | ring | h077 (546 k) | CCW | 0.0 | 0.0831 | 176 | -Z | 2.78 | +0.429 | 500 | 0.45 | yes |
 | `ring_ccw_h077_bp10` | ring | h077 (546 k) | CCW | 10.0 | 0.0406 | 86 | -Z | 2.85 | +0.611 | 250 | 9.05 | no |
 | `ring_ccw_h077_bp2p5` | ring | h077 (546 k) | CCW | 2.5 | 0.0748 | 158 | -Z | 2.81 | +0.465 | 250 | 1.46 | yes |
 | `ring_ccw_h077_bp5` | ring | h077 (546 k) | CCW | 5.0 | 0.0666 | 141 | -Z | 2.68 | +0.458 | 500 | 28.83 | no |
 | `ring_ccw_h102` | ring | h102 (314 k) | CCW | 0.0 | 0.0820 | 174 | -Z | 2.80 | +0.430 | 500 | 0.14 | yes |
+| `ring_ccw_h102_lam` | ring | h102 (314 k) | CCW | 0.0 | 0.0832 | 176 | -Z | 2.81 | +0.444 | 150 | 0.20 | yes |
 | `ring_cw_h060` | ring | h060 (863 k) | CW | 0.0 | 0.0740 | 157 | +Z | 1.77 | -0.157 | 1000 | 10.43 | no |
 | `ring_cw_h077` | ring | h077 (546 k) | CW | 0.0 | 0.0840 | 178 | +Z | 1.92 | -0.153 | 800 | 0.05 | yes |
 | `ring_cw_h077_bp2p5` | ring | h077 (546 k) | CW | 2.5 | 0.0748 | 159 | +Z | 2.02 | -0.208 | 250 | 0.86 | yes |
@@ -17,20 +22,41 @@
 | `mesh_h060` | 60.0 | 863303 | 0.47 | 1.88 | 65.0 | 2.99 | 5.1 | Mesh OK |
 | `mesh_h077` | 76.8 | 545716 | 0.60 | 2.40 | 65.0 | 2.59 | 5.0 | Mesh OK |
 | `mesh_h102` | 102.4 | 313647 | 0.80 | 3.20 | 65.0 | 2.39 | 5.6 | Mesh OK |
+| `mesh_open_h077` | 76.8 | 542867 | 0.60 | 2.40 | 65.0 | 2.39 | 5.0 | Mesh OK |
+| `mesh_ringR_h102` | 102.4 | 322074 | 0.80 | 3.20 | 65.0 | 2.39 | 5.6 | Mesh OK |
 
 Housing variants, free delivery, k-omega SST ("Q / ring" = relative to the sharp 9 in ring on the same mesh size):
 
 | variant | opening mm | length mm | lips | tip gap mm | rot. | Q m3/s | CFM | Q / ring | shaft W | rotor thrust N | total thrust N | rotor share | behaves as | settled |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ring (`ring_ccw_h077`) | 228.6 | 45 | sharp | 8.9 | CCW | 0.0831 | 176 | 1.00 | 2.78 | 0.429 | 0.443 | 0.97 | propeller in a hole | yes |
-| ring (`ring_cw_h077`) | 228.6 | 45 | sharp | 8.9 | CW | 0.0840 | 178 | 1.00 | 1.92 | 0.153 | -0.007 | -21.50 | radial discharge (duct by the force split) | yes |
+| ring (`ring_cw_h077`) | 228.6 | 45 | sharp | 8.9 | CW | 0.0840 | 178 | 1.00 | 1.92 | 0.153 | -0.007 | - | radial discharge along the wall (net axial force about zero) | yes |
+| ringR (`ringR_ccw_h102`) | 228.6 | 45 | r = 15 mm | 8.9 | CCW | 0.0892 | 189 | 1.09 | 3.14 | 0.492 | 0.533 | 0.92 | propeller in a hole | yes |
+| ringR (`ringR_cw_h102`) | 228.6 | 45 | r = 15 mm | 8.9 | CW | 0.0810 | 172 | 0.98 | 1.83 | 0.130 | 0.147 | 0.88 | propeller in a hole | no |
+| open (`open_ccw_h077`) | - | - | - | - | CCW | 0.0849 | 180 | 1.02 | 3.47 | 0.558 | 0.558 | 1.00 | - | yes |
+| open (`open_cw_h077`) | - | - | - | - | CW | 0.0682 | 144 | 0.81 | 1.86 | 0.140 | 0.140 | 1.00 | - | no |
 
-Momentum diagnosis (forces of the bodies ON THE AIR in the flow direction; J = momentum flux, I = J + pressure integral over r < 0.5 m; D = diameter of the top-hat jet with the same flow and momentum flux):
+Closure check (restart of the converged k-omega SST field):
 
-| run | Q m3/s | U mean in opening m/s | F rotor N (p / visc.) | F ring N | F wall N | F total N | rotor share | J 0.1 m N | I 0.1 m N | I 0.3 m N | D 0.1 m mm | D 0.3 m mm | Q duct limit | Q propeller limit | verdict |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `ring_ccw_h077` | 0.0831 | 2.02 | 0.429 (0.434 / -0.005) | 0.010 | 0.004 | 0.442 | 0.97 | 0.526 | 0.426 | 0.419 | 206 | 343 | 0.1230 | 0.0790 | propeller in a hole |
-| `ring_cw_h077` | 0.0840 | 2.05 | 0.153 (0.159 / -0.006) | -0.043 | -0.118 | -0.007 | -21.50 | 0.033 | -0.004 | 0.002 | 136 | - | 0.0000 | 0.0472 | radial discharge (duct by the force split) |
+| run | closure | rot. | Q m3/s | change of Q % | shaft W | change % | rotor thrust N | change % | iters | Q band % | settled |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ring_ccw_h102_lam` | laminar | CCW | 0.0832 | +1.4 | 2.81 | +0.4 | 0.444 | +3.2 | 150 | 0.20 | yes |
+
+Momentum diagnosis (forces of the bodies ON THE AIR in the flow direction; J = axial momentum flux, I = J + pressure integral; exit = plane 1 mm outside the downstream end of the opening; D = diameter of the top-hat jet with the same forward flow and momentum flux; for the open rotor the reference area is the rotor disc):
+
+| run | Q m3/s | U mean in opening m/s | F rotor N (p / visc.) | F ring N | F wall N | F total N | rotor share | J exit N | I exit N | D exit mm | jet area / opening | I 0.1 m N | I 0.3 m N | D 0.1 m mm | D 0.3 m mm | Q duct limit | Q propeller limit | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ring_ccw_h060` | 0.0819 | 2.00 | 0.420 (0.425 / -0.006) | 0.009 | 0.004 | 0.433 | 0.97 | 0.663 | 0.424 | 159 | 0.48 | 0.410 | 0.419 | 213 | 349 | 0.1216 | 0.0781 | propeller in a hole |
+| `ring_ccw_h077` | 0.0831 | 2.02 | 0.429 (0.434 / -0.005) | 0.010 | 0.004 | 0.442 | 0.97 | 0.664 | 0.429 | 160 | 0.49 | 0.426 | 0.419 | 206 | 343 | 0.1230 | 0.0790 | propeller in a hole |
+| `ring_ccw_h102` | 0.0820 | 2.00 | 0.430 (0.435 / -0.005) | 0.010 | 0.006 | 0.445 | 0.96 | 0.661 | 0.422 | 161 | 0.50 | 0.417 | 0.400 | 199 | 336 | 0.1234 | 0.0791 | propeller in a hole |
+| `ring_ccw_h102_lam` | 0.0832 | 2.03 | 0.444 (0.448 / -0.004) | 0.011 | 0.010 | 0.465 | 0.95 | 0.662 | 0.440 | 161 | 0.50 | 0.432 | 0.396 | 195 | 320 | 0.1261 | 0.0803 | propeller in a hole |
+| `ring_cw_h060` | 0.0740 | 1.80 | 0.157 (0.163 / -0.007) | 0.006 | -0.014 | 0.149 | 1.05 | 0.324 | 0.179 | 170 | 0.55 | 0.152 | 0.130 | 349 | 642 | 0.0714 | 0.0477 | propeller in a hole |
+| `ring_cw_h077` | 0.0840 | 2.05 | 0.153 (0.159 / -0.006) | -0.043 | -0.118 | -0.007 | - | 0.353 | -0.025 | 179 | 0.61 | -0.004 | 0.002 | 136 | - | - | 0.0472 | radial discharge along the wall (net axial force about zero) |
+| `ring_cw_h102` | 0.0830 | 2.02 | 0.156 (0.161 / -0.005) | -0.032 | -0.125 | -0.001 | - | 0.344 | -0.015 | 178 | 0.60 | -0.017 | 0.003 | 209 | - | - | 0.0477 | radial discharge along the wall (net axial force about zero) |
+| `ringR_ccw_h102` | 0.0892 | 2.17 | 0.492 (0.497 / -0.005) | 0.022 | 0.019 | 0.533 | 0.92 | 0.696 | 0.509 | 163 | 0.51 | 0.506 | 0.480 | 184 | 274 | 0.1350 | 0.0846 | propeller in a hole |
+| `ringR_cw_h102` | 0.0810 | 1.97 | 0.130 (0.135 / -0.005) | 0.021 | -0.003 | 0.147 | 0.88 | 0.363 | 0.151 | 179 | 0.62 | 0.107 | 0.085 | 439 | 701 | 0.0709 | 0.0434 | propeller in a hole |
+| `open_ccw_h077` | 0.0850 | - | 0.558 (0.563 / -0.005) | - | - | 0.558 | 1.00 | 0.693 | 0.540 | 161 | 0.58 | 0.533 | 0.526 | 196 | 282 | - | 0.0901 | - |
+| `open_cw_h077` | 0.0682 | - | 0.140 (0.145 / -0.006) | - | - | 0.140 | 1.00 | 0.361 | 0.119 | 181 | 0.74 | 0.115 | 0.119 | 262 | 405 | - | 0.0451 | - |
 
 Grille effect: fan curve of the sharp ring (mesh_h077) against dp = K rho/2 (Q/A)^2, A = 0.03602 m2:
 
@@ -47,5 +73,16 @@ Low / best / high per impeller, free delivery, 1250 rpm (error budget in results
 
 | case | rot. | air to | Q low | Q best | Q high (m3/s) | CFM low | CFM best | CFM high | band % | shaft W | rotor thrust N | twin unit CFM | 870 / twin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ring | CCW | -Z | 0.0735 | 0.0823 | 0.0912 | 156 | 174 | 193 | 11 | 2.77 | 0.426 | 349 | 2.49 |
-| ring | CW | +Z | 0.0696 | 0.0803 | 0.0911 | 147 | 170 | 193 | 13 | 1.88 | 0.155 | 340 | 2.56 |
+| ring | CCW | -Z | 0.0741 | 0.0823 | 0.0905 | 157 | 174 | 192 | 10 | 2.77 | 0.426 | 349 | 2.49 |
+| ring | CW | +Z | 0.0701 | 0.0803 | 0.0906 | 148 | 170 | 192 | 13 | 1.88 | 0.155 | 340 | 2.56 |
+| ringR | CCW | -Z | 0.0803 | 0.0892 | 0.0982 | 170 | 189 | 208 | 10 | 3.14 | 0.492 | 378 | 2.30 |
+| ringR | CW | +Z | 0.0671 | 0.0810 | 0.0950 | 142 | 172 | 201 | 17 | 1.83 | 0.130 | 343 | 2.53 |
+| open | CCW | -Z | 0.0640 | 0.0849 | 0.1059 | 136 | 180 | 224 | 25 | 3.47 | 0.558 | 360 | 2.42 |
+| open | CW | +Z | 0.0573 | 0.0682 | 0.0791 | 121 | 144 | 168 | 16 | 1.86 | 0.140 | 289 | 3.01 |
+
+Product estimate per impeller (housing between the variants, with grilles; see `product_estimate_per_impeller_1250rpm` in results.json):
+
+| rot. | air to | Q low | Q best | Q high (m3/s) | CFM low | CFM best | CFM high | twin unit CFM low / best / high | 870 / twin best |
+|---|---|---|---|---|---|---|---|---|---|
+| CCW | -Z | 0.0612 | 0.0771 | 0.0929 | 130 | 163 | 197 | 259 / 327 / 393 | 2.7 |
+| CW | +Z | 0.0532 | 0.0703 | 0.0850 | 113 | 149 | 180 | 225 / 298 / 360 | 2.9 |

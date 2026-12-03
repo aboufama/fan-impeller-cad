@@ -1,0 +1,111 @@
+{
+ "run": "ringR_ccw_h102",
+ "variant": "ringR",
+ "direction": "CCW",
+ "air_moves_toward": "-Z",
+ "Q_m3s": 0.08924980167466666,
+ "force_on_air_in_flow_direction_N": {
+  "rotor": {
+   "total": 0.49161621339333333,
+   "pressure": 0.49659077411333336,
+   "viscous": -0.004974560738266667,
+   "samples": 150
+  },
+  "blades": {
+   "total": 0.5288515473933333,
+   "pressure": 0.5332030311000001,
+   "viscous": -0.0043514837225999995,
+   "samples": 150
+  },
+  "hub": {
+   "total": -0.037235334012,
+   "pressure": -0.03661225700066667,
+   "viscous": -0.0006230770153666667,
+   "samples": 150
+  },
+  "ring": {
+   "total": 0.02184982028733333,
+   "pressure": 0.021666283214,
+   "viscous": 0.00018353706751333336,
+   "samples": 150
+  },
+  "wall": {
+   "total": 0.019171534728666662,
+   "pressure": 0.019214683134,
+   "viscous": -4.314840354933333e-05,
+   "samples": 150
+  }
+ },
+ "F_rotor_N": 0.49161621339333333,
+ "F_total_N": 0.5326375684093333,
+ "F_rotor_over_F_total": 0.9229844880478372,
+ "A_ring_m2": 0.041043305806897315,
+ "A_disc_m2": 0.03490045544355358,
+ "A_hub_m2": 0.005026548245743669,
+ "mean_axial_velocity_in_opening_ms": 2.1745276098025283,
+ "mean_axial_velocity_in_opening_minus_hub_ms": 2.478007675264145,
+ "mean_axial_velocity_bladed_annulus_ms": 2.9875503423003757,
+ "Q_duct_limit_m3s": 0.13497285716168533,
+ "Q_duct_limit_net_area_m3s": 0.1264379893114979,
+ "Q_propeller_limit_m3s": 0.08455183260103079,
+ "Q_propeller_limit_net_area_m3s": 0.07822642652329613,
+ "jet_exit_plane": {
+  "z_m": -0.0411,
+  "integrated_within_radius_m": 0.199,
+  "momentum_flux_N": 0.696284218567007,
+  "pressure_integral_N": -0.18705794115541363,
+  "impulse_N": 0.5092262774115933,
+  "Q_forward_m3s": 0.10852246290834919,
+  "Q_net_within_radius_m3s": 0.09000171685960744,
+  "radial_momentum_flux_N": 0.1567182904052384,
+  "top_hat_equivalent_diameter_mm": 163.17587319211734,
+  "top_hat_equivalent_velocity_ms": 5.189408625427597,
+  "radius_of_50pct_momentum_mm": 68.1526976964473,
+  "radius_of_90pct_momentum_mm": 81.59924899237078,
+  "peak_azimuthal_mean_velocity_ms": 6.339024131826454,
+  "radius_of_peak_mm": 71.50000000000001,
+  "swirl_angular_momentum_flux_Nm": 0.02348220810196458
+ },
+ "jet_0p1m": {
+  "z_m": -0.14,
+  "integrated_within_radius_m": 0.5,
+  "momentum_flux_N": 0.628349589425193,
+  "pressure_integral_N": -0.12190368498732058,
+  "impulse_N": 0.5064459044378724,
+  "Q_forward_m3s": 0.11808775318295438,
+  "Q_net_within_radius_m3s": 0.11199942583610932,
+  "radial_momentum_flux_N": 0.035713828311558865,
+  "top_hat_equivalent_diameter_mm": 184.1581879313471,
+  "top_hat_equivalent_velocity_ms": 4.433359118783505,
+  "radius_of_50pct_momentum_mm": 51.75021761452348,
+  "radius_of_90pct_momentum_mm": 74.54865282861648,
+  "peak_azimuthal_mean_velocity_ms": 5.79390872865323,
+  "radius_of_peak_mm": 46.24999999999999,
+  "swirl_angular_momentum_flux_Nm": 0.022229560192736163
+ },
+ "jet_0p3m": {
+  "z_m": -0.34,
+  "integrated_within_radius_m": 0.5,
+  "momentum_flux_N": 0.5670468411513491,
+  "pressure_integral_N": -0.0874428813493589,
+  "impulse_N": 0.47960395980199017,
+  "Q_forward_m3s": 0.16674962850789685,
+  "Q_net_within_radius_m3s": 0.16248570721464983,
+  "radial_momentum_flux_N": 0.060734914309934065,
+  "top_hat_equivalent_diameter_mm": 273.7338944289463,
+  "top_hat_equivalent_velocity_ms": 2.833464927302068,
+  "radius_of_50pct_momentum_mm": 58.914813437427846,
+  "radius_of_90pct_momentum_mm": 104.13659036606921,
+  "peak_azimuthal_mean_velocity_ms": 4.809247442765284,
+  "radius_of_peak_mm": 26.249999999999996,
+  "swirl_angular_momentum_flux_Nm": 0.01987291540400147
+ },
+ "jet_area_at_exit_over_opening_area": 0.5095178914754798,
+ "impulse_0p1m_over_F_total": 0.9508264802843713,
+ "impulse_0p3m_over_F_total": 0.900432091627103,
+ "Q_forward_0p1m_over_Q": 1.3231150206182845,
+ "discharge": "axial jet",
+ "Q_over_duct_limit": 0.6612425901879919,
+ "Q_over_propeller_limit": 1.055563184488311,
+ "behaves_as": "propeller in a hole"
+}

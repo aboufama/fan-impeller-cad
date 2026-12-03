@@ -42,15 +42,17 @@ diag() {           # diag "<run> [options]" ...: one lock for a handful of 30 s 
     flock "$LOCK" bash -c 'for a in "$@"; do diag1 $a; done' _ "$@"
 }
 
-diag "ring_cw_h060" "ring_cw_h102" "ring_ccw_h102" "ring_ccw_h060"
+# closure check on the coarse mesh (the medium one would have cost twice the time; the variants are on the coarse mesh too)
+job ring_ccw_h102_lam --mesh mesh_h102 --rot CCW --init runs/ring_ccw_h102 --model laminar --end 150 --write 50
+diag "open_ccw_h077 --open" "open_cw_h077 --open" "ring_cw_h060" "ring_cw_h102" "ring_ccw_h102" "ring_ccw_h060"
+[ -e RUN_TAIL5 ] || { echo "$(date +%T) QUEUE5_DONE (tail not run: create the file RUN_TAIL5 and start scripts/queue5b.sh again to run it)"; exit 0; }
+# ---- tail of the list: NOT RUN in the study for lack of CPU time (about 20 minutes on 4 free cores) ----
 mesh duct h102
 job duct_ccw_h102 --mesh mesh_duct_h102 --variant duct --rot CCW --end 300 --write 50
 mesh ring250 h102
 job ring250_ccw_h102 --mesh mesh_ring250_h102 --variant ring250 --rot CCW --end 300 --write 50
-diag "open_ccw_h077 --open" "open_cw_h077 --open"
 job duct_cw_h102 --mesh mesh_duct_h102 --variant duct --rot CW --end 400 --write 50
 job ring250_cw_h102 --mesh mesh_ring250_h102 --variant ring250 --rot CW --end 400 --write 50
-job ring_ccw_h077_ke --mesh mesh_h077 --rot CCW --init runs/ring_ccw_h077 --model kEpsilon --end 200 --write 50
-job ring_cw_h077_lam --mesh mesh_h077 --rot CW --init runs/ring_cw_h077 --model laminar --end 200 --write 50
-diag "open_ccw_h077 --open" "open_cw_h077 --open"
-echo "$(date +%T) QUEUE5_DONE"
+job ring_ccw_h102_ke --mesh mesh_h102 --rot CCW --init runs/ring_ccw_h102 --model kEpsilon --end 200 --write 50
+job ring_cw_h102_lam --mesh mesh_h102 --rot CW --init runs/ring_cw_h102 --model laminar --end 200 --write 50
+echo "$(date +%T) QUEUE5_TAIL_DONE"

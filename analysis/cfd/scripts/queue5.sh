@@ -48,7 +48,7 @@ diag "ring_ccw_h077" "ring_cw_h077"
 # The baseline ring exists on this mesh (ring_ccw_h102, ring_cw_h102; within 1.3 % of the medium mesh).
 mesh ringR h102
 job ringR_ccw_h102 --mesh mesh_ringR_h102 --variant ringR --rot CCW --end 300 --write 50
-job ringR_cw_h102  --mesh mesh_ringR_h102 --variant ringR --rot CW  --end 400 --write 50
+job ringR_cw_h102  --mesh mesh_ringR_h102 --variant ringR --rot CW  --end 350 --write 50
 job ring_ccw_h077_lam --mesh mesh_h077 --rot CCW --init runs/ring_ccw_h077 --model laminar --end 160 --write 40
 echo "$(date +%T) QUEUE5_PART1_DONE"
 # the rest of the list (duct, ring250, kEpsilon, CW of the variants, remaining diagnosis jobs) is in queue5b.sh

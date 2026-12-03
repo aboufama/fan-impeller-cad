@@ -246,7 +246,7 @@ def write(res, here):
     A("- **Equations.** Swirl and axial equations and the role of F re-derived (2.1). Energy audit per run: "
       "shaft power − Q·(Δp + swirl head) − profile loss = 0 to better than 10⁻⁶ of the shaft power; thrust from "
       "the blade forces equals the thrust from the pressure rise to 10⁻⁶. For the free rotor blade thrust = jet "
-      "momentum exactly. Doubling the strips changes Q by less than 0.3 %.")
+      "momentum exactly. Doubling the strips changes Q by less than 0.05 %.")
     A("- **Cascade routine.** Reproduces the exact flat-plate cascade factors (table in 3.1); its zero-lift "
       "angles agree with those the geometry audit computed with its own code (−13.0° against −13.1° at "
       "r = 80 mm, CCW).")
@@ -261,7 +261,8 @@ def write(res, here):
       "twice the strips, invalid-solution flag in the sensitivity study, `report.py`.")
     A("")
     A("Not re-verified: the published polar points in `REF_DATA` of `bemt.py` were read off the figures of the "
-      "sources by eye in session 1. I had no access to those sources and took the numbers as they stand.")
+      "sources by eye in session 1. I had no access to those sources and took the numbers, and the citations, "
+      "as session 1 recorded them.")
     A("")
 
     # ------------------------------------------------------------------------------------------------ sections
@@ -371,7 +372,7 @@ def write(res, here):
       "collapsed state. With closure A the whole blade is lightly loaded (Cl = 0.3–0.4, α = −2° to −4° over the "
       "outer half) and sits at the edge of the pressure-side collapse, so there the result depends on where that "
       "edge is put (±2° → +2 / −4 %).")
-    A("- **CW.** Outboard of r ≈ 47 mm the leading-edge separation falls into the concave side at every "
+    A("- **CW.** Outboard of r ≈ 44 mm the leading-edge separation falls into the concave side at every "
       "operating point; the model then gives the lift of a poor flat plate along the chord line "
       "(Cl capped at %.2f up to 4°, 0.3–0.55 as a separated plate at 8–12°) with Cd = 0.12–0.3. That is why the CW flow is below even the flat-blade value "
       "(180 CFM for ring B with the camber set to zero) and why its uncertainty is dominated by the "

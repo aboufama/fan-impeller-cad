@@ -1,0 +1,206 @@
+{
+ "verdict": "sound with corrections",
+ "summary": "Both estimates are sound with corrections for CCW and indicative only for CW. I found no sign, direction, unit, area, rpm or CFM-conversion error in either. Both have inconsistencies in the momentum balance; in estimate A two of them nearly cancel for the main case.\n\nCorrected values per impeller at 1250 rpm, free delivery, no grilles (low / best / high):\n- ring CCW: 170 / 200 / 240 CFM (0.094 m3/s best), air toward -Z, about 3.7 W shaft, 0.60 N blade thrust toward +Z.\n- ring CW: 100 / 148 / 190 CFM, air toward +Z, about 3.0 W, 0.25 N toward -Z. This is a bracket, not an error bar.\n- open CCW: 160 / 187 / 212 CFM, air toward -Z, about 3.8 W, 0.65 N.\n- open CW: 85 / 130 / 165 CFM, air toward +Z, about 3.1 W, 0.25 N. Least reliable of the four.\n- Pair, CCW, ring: 400 CFM (340-480), which is 46 % of the published 870 CFM. 435 CFM per impeller is out of reach under every closure; the inviscid no-load flow is 431 CFM.\n\nThe crux, ring case under both closures (A / my own model / B):\n- Duct-like, Q = sqrt(T_total A / rho), K_tot 1.0: 242 / 253 / 271 CFM CCW and 206 / 197 / 201 CFM CW. This needs 0.35 N of forward suction on the housing. A flat wall with a sharp-edged hole can give 0.05 to 0.13 N, and a cylindrical ring carries no axial force. It is an upper bound, not defensible here.\n- Duct-like with a 0.5-head sharp-inlet loss (B's version, K_tot 1.5): 229 / 238 / 254 CFM CCW. It needs 0.15 N against at most 0.11 N, and it needs the stream to re-attach inside a ring only 0.2 diameters long whose 8.9 mm gap is open to the room. I keep it as the upper edge of what cannot be excluded.\n- Open propeller in a hole, Q = sqrt(T A / (2 rho)), K_tot 4.0: 185 / 189 / 205 CFM CCW, about 130 CFM (85-160) CW. This is the lower limit and equals case open.\n- Defensible: a contracting jet with the contraction fixed by the axial momentum balance (far-jet area 0.52 to 0.56 of the area at the rotor, K_tot 3.2 to 3.7). That puts the ring 3 to 8 % above the open-propeller value.\n\nWhere A and B disagree:\n- Ring CCW (196 against 220): A's number is closer, B's reasoning is better. A's closure (sigma_d 0.65) violates its own momentum balance (+7 to +12 %), and A drops the swirl-pressure terms for contracting jets (-7 to -9 %). B is about 10 % high: tip factor squared (+2 %), camber effectiveness 0.75 (+2 %), K_tot 3.0 instead of 3.2 to 3.7 (+2 to 3 %), a more heavily loaded blade model (+3 %).\n- With closure, swirl terms and tip treatment aligned, A, my model and B give 199 / 205 / 216 CFM at K_tot 3.0 and 193 / 198 / 209 CFM at K_tot 3.4.\n- Open CCW (165 against 205): the truth is between; A is 12 % low because of the dropped swirl terms (185 with them).\n- CW: neither is reliable. A is at the low end (no swirl credit, lift plateau 0.35), B at the high end (full swirl credit, lift cap 0.8). The swirl treatment alone moves the CW flow by a factor of 1.5.\n\nEverything is in /home/user/fan-impeller-cad/analysis/review_analytic/; report.md is the file to open first. Nothing outside that directory was changed, and analysis/cfd/ and analysis/review_cfd/ were not read.",
+ "corrected_results": [
+  {
+   "case": "ring",
+   "direction": "CCW",
+   "Q_m3s_best": 0.0944,
+   "cfm_best": 200,
+   "Q_m3s_low": 0.0802,
+   "Q_m3s_high": 0.1133,
+   "air_moves_toward": "-Z",
+   "shaft_power_W": 3.7,
+   "thrust_N": 0.6,
+   "basis": "Contracting jet with the contraction fixed by the axial momentum balance (K_tot 3.0-3.4), swirl-pressure terms kept, classical tip factor. At equal settings A gives 193-199, my model 198-205, B 209-216 CFM; three quarters of the swirl credit taken. Blade thrust on the rotor points toward +Z (hub pressure forces not included). CFM band 170-240."
+  },
+  {
+   "case": "ring",
+   "direction": "CW",
+   "Q_m3s_best": 0.0698,
+   "cfm_best": 148,
+   "Q_m3s_low": 0.0472,
+   "Q_m3s_high": 0.0897,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 3,
+   "thrust_N": 0.25,
+   "basis": "Same closure. Midway between no swirl credit (109-140 CFM) and radial-equilibrium swirl credit (162-169 CFM). Indicative only: the hooked edge leads and is separated, and the uniform-contraction model has no solution with full swirl terms. Blade thrust toward -Z. CFM band 100-190 is a bracket, not an error bar."
+  },
+  {
+   "case": "open",
+   "direction": "CCW",
+   "Q_m3s_best": 0.0883,
+   "cfm_best": 187,
+   "Q_m3s_low": 0.0755,
+   "Q_m3s_high": 0.1001,
+   "air_moves_toward": "-Z",
+   "shaft_power_W": 3.8,
+   "thrust_N": 0.65,
+   "basis": "Free rotor, far wake at twice the disc velocity, swirl-pressure terms kept: A with them 185, my model 189, B with classical tip factor 200 CFM (165 / 172 / 182 without swirl terms). Blade thrust toward +Z. CFM band 160-212."
+  },
+  {
+   "case": "open",
+   "direction": "CW",
+   "Q_m3s_best": 0.0614,
+   "cfm_best": 130,
+   "Q_m3s_low": 0.0401,
+   "Q_m3s_high": 0.0779,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 3.1,
+   "thrust_N": 0.25,
+   "basis": "Free rotor. Midway between no swirl credit (89-122 CFM) and radial-equilibrium credit (149-159 CFM). Least reliable of the four. Blade thrust toward -Z. CFM band 85-165 is a bracket."
+  },
+  {
+   "case": "ring_closure_duct_like",
+   "direction": "CCW",
+   "Q_m3s_best": 0.1203,
+   "cfm_best": 255,
+   "Q_m3s_low": 0.1109,
+   "Q_m3s_high": 0.1279,
+   "air_moves_toward": "-Z",
+   "shaft_power_W": 2.8,
+   "thrust_N": 0.31,
+   "basis": "Closure asked for, NOT believed: jet at the area it has at the rotor, Q = sqrt(T_total A / rho), K_tot 1.0. A 242, my model 253, B 271 CFM. Needs 0.35 N of forward suction on the housing; a sharp-edged flat wall gives 0.05-0.13 N. With a 0.5-head inlet loss (K_tot 1.5): 229 / 238 / 254 CFM. Upper bound only."
+  },
+  {
+   "case": "ring_closure_duct_like",
+   "direction": "CW",
+   "Q_m3s_best": 0.0944,
+   "cfm_best": 200,
+   "Q_m3s_low": 0.0864,
+   "Q_m3s_high": 0.0972,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 2.4,
+   "thrust_N": 0.15,
+   "basis": "Closure asked for, NOT believed: K_tot 1.0. A 206, my model 197, B 201 CFM. With a 0.5-head inlet loss (K_tot 1.5): 182 / 183 / 191 CFM. Upper bound only."
+  },
+  {
+   "case": "ring_closure_open_propeller_in_hole",
+   "direction": "CCW",
+   "Q_m3s_best": 0.0883,
+   "cfm_best": 187,
+   "Q_m3s_low": 0.0779,
+   "Q_m3s_high": 0.0967,
+   "air_moves_toward": "-Z",
+   "shaft_power_W": 3.8,
+   "thrust_N": 0.65,
+   "basis": "Slipstream contracts to half the area at the rotor, Q = sqrt(T A / (2 rho)), K_tot 4.0, no wall suction. A 185 (165 without swirl terms), my model 189, B 205 CFM. Lower limit for the ring; identical to case open."
+  },
+  {
+   "case": "ring_closure_open_propeller_in_hole",
+   "direction": "CW",
+   "Q_m3s_best": 0.0614,
+   "cfm_best": 130,
+   "Q_m3s_low": 0.0401,
+   "Q_m3s_high": 0.0755,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 3.1,
+   "thrust_N": 0.25,
+   "basis": "K_tot 4.0, no wall suction. Without swirl credit A 112, my model 89, B 122 CFM; with radial-equilibrium credit my model 149, B 159 CFM. Identical to case open."
+  }
+ ],
+ "errors_found": [
+  {
+   "what": "Estimate A: ring closure sigma_d = 0.65 does not satisfy the axial momentum balance A itself sets up. It needs 0.15-0.18 N of wall suction; a flat wall gives 0.04-0.09 N at that flow. A's own balance says 0.52-0.59, then moves to 0.65 by judgement.",
+   "severity": "major",
+   "effect_on_result": "Ring flow 7 to 12 % too high from this alone (against K_tot 3.0 to 3.4, swirl terms off in both)."
+  },
+  {
+   "what": "Estimate A: swirl-pressure terms are kept for the duct-like closure but dropped for contracting jets and the open rotor, although the swirl is 0.8-1.0 times the axial velocity (CCW). I checked that the full terms cancel in the global momentum balance apart from a hub-core term, so keeping them is consistent.",
+   "severity": "major",
+   "effect_on_result": "Ring CCW -7 %, open CCW -12 % (165 -> 185 CFM with A's own switch). Makes the inner quarter of the blade look stalled. Cancels the closure error for ring CCW (196 against corrected 200), not for open CCW."
+  },
+  {
+   "what": "Estimate A: upper closure bound sigma_d = 0.84 divides the orifice jet of the whole bore by the bladed annulus and would need 40 % of the jet momentum as wall suction. It is not a physical limit.",
+   "severity": "minor",
+   "effect_on_result": "Upper edge of A's ring band (237 CFM) is too high on that basis."
+  },
+  {
+   "what": "Estimate A: the against-camber lift plateau of 0.35 for CW rests on one data point (10 % arc at -2.4 deg) and ignores rotational stall delay; chord / radius is 0.5-0.9 on this blade.",
+   "severity": "moderate",
+   "effect_on_result": "CW probably 10-20 % low: 139 -> 155 CFM with plateau 0.5, 169 CFM with the switch off."
+  },
+  {
+   "what": "Estimate A: 'no operating point' for CW with swirl terms is reported as the limit of the method. It is the uniform-contraction assumption that fails when swirl energy exceeds axial energy; such a jet spreads instead of contracting.",
+   "severity": "moderate",
+   "effect_on_result": "A's CW values carry no swirl credit and sit at the low end."
+  },
+  {
+   "what": "Estimate B: the Prandtl tip factor enters the axial balance squared (energy closure on the mean velocity, blade force on the blade-local velocity). The classical form is F x K_tot x q at the blade.",
+   "severity": "moderate",
+   "effect_on_result": "+2 % ring CCW (220 -> 216 CFM when patched), +0.5 % CW."
+  },
+  {
+   "what": "Estimate B: K_tot = 3.0 needs slightly more wall suction (0.10 N) than a flat wall can give at that flow (0.08 N at most). B's balance assumes a uniform velocity over the annulus; with the real profile (momentum factor 1.17) K_tot is 3.2-3.4.",
+   "severity": "minor",
+   "effect_on_result": "+1.5 to +3 % flow."
+  },
+  {
+   "what": "Estimate B: the swirl term is the rotor-exit radial-equilibrium deficit only. Harmless for CCW (under 1 %). For CW it supplies 21-31 % of the flow, partly from swirl made by losses: tripling B's profile drag raises its CW flow by 1 %.",
+   "severity": "moderate (CW only)",
+   "effect_on_result": "B's CW values sit at the high end (ring 169, open 159 CFM)."
+  },
+  {
+   "what": "Estimate B: camber effectiveness 0.75, lift caps 1.1 / 0.8 and the Lieblein drag polynomial are unsourced; all leading-edge suction is removed also for CCW.",
+   "severity": "minor",
+   "effect_on_result": "+2 % CCW flow from 0.75 against 0.65; shaft power 0.3-0.5 W high."
+  },
+  {
+   "what": "A and B, thrust-rating side note: both add 0.11-0.15 N of wall suction to reach 0.65-0.71 N per impeller and 825-863 CFM for the pair. A flat wall gives 0.03-0.08 N.",
+   "severity": "minor",
+   "effect_on_result": "With 0.63-0.69 N the 1999 thrust formula gives 405-425 CFM per impeller, 810-850 CFM for the pair. Still near 870, but B's 'within 1 %' is a coincidence."
+  },
+  {
+   "what": "A and B: 'thrust on the rotor' is the blade force only; pressure forces on the hub faces are not included.",
+   "severity": "minor",
+   "effect_on_result": "A few hundredths of a newton either way; matters when comparing with a CFD force on the whole rotor."
+  },
+  {
+   "what": "A and B: signs, leading edge, camber sign, air direction, rpm to rad/s, areas, CFM conversion were re-derived and recomputed.",
+   "severity": "none",
+   "effect_on_result": "No error found. CCW moves air toward -Z with thrust toward +Z; CW moves air toward +Z."
+  }
+ ],
+ "independent_checks": [
+  "Reran both models read-only (run_theirs.py): every published baseline reproduced exactly. A: ring 195.6 / 139.2, duct-like 242.1 / 206.2, open 164.9 / 112.1 CFM (CCW / CW). B: K_tot 3.0 220.2 / 169.0, K_tot 1.5 254.5 / 190.7, K_tot 4.0 204.7 / 159.0 CFM.",
+  "Direction re-derived from sections.json: the clockwise edge of each section is the low-z edge, so the blade is a right-handed helicoid; CCW seen from +Z has the high-z edge leading, air toward -Z, thrust toward +Z, camber bulge on the suction side. CW has the hooked low edge leading and air toward +Z.",
+  "Own periodic lumped-vortex cascade code written from scratch (review_calc.py). Self-tests: isolated plate slope 1.0000 x 2 pi; Weinig flat-plate cascade factors matched to four decimals; 5 % arc zero-lift angle -5.63 deg, +5.63 deg run backwards.",
+  "Inviscid no-load flow from my cascade: 431 CFM CCW, 253 CFM CW, flat blades 274 CFM (audit 430 / 254 / 274). My lift slope, zero-lift angle and shock-free angle agree with A's cascade values to 0.02 at every radius compared.",
+  "Units recomputed: omega 130.90 rad/s, tip speed 13.80 m/s, bladed annulus 0.02988 m2, opening 0.04104 m2 (0.03602 m2 less hub), disc 0.03490 m2, n D^3 = 0.19515 m3/s = 413.5 CFM. All reported conversions check.",
+  "Own strip calculation, ring CCW, classical tip factor, full swirl terms, 36 strips: K_tot 3.0 gives 205 CFM, 0.599 N, 3.67 W. Momentum-consistent closure with uniform-sink wall suction (sigma_d 0.541, K_tot 3.41): 198 CFM, 0.631 N blade thrust, 0.058 N wall suction, 3.72 W. Point sink 194 CFM, Kirchhoff orifice limit 201 CFM, open rotor 189 CFM (0.666 N, 3.74 W).",
+  "Own strip calculation, CW, with radial-equilibrium swirl credit: ring 153-159 CFM (0.255 N, 3.27 W), open 149 CFM. Without credit at K_tot 3.0: 66 / 109 / 137 CFM for a lift cap of 0.35 / 0.55 / 0.80.",
+  "Wall suction coefficient F_wall = c_w rho Q^2 integrated myself: 3.05 (point sink), 5.54 (uniform sink over the bladed annulus; B has 5.59), 7.26 1/m2 (sharp-edged orifice filled, Cc 0.611).",
+  "Wall suction needed against available (my model, CCW): sigma_d 1.0 needs 0.354 N vs 0.052-0.125 N available; K_tot 1.5 as a parallel jet with inlet loss 0.15 N vs at most 0.11 N; sigma_d 0.65 needs 0.179 vs 0.038-0.091; K_tot 3.0 needs 0.103 vs 0.034-0.082; sigma_d 0.541 needs 0.058 vs 0.032-0.076.",
+  "A, B and mine at identical closures (reconcile.py), ring CCW with swirl terms: K_tot 1.0: 242 / 253 / 271; K_tot 1.5: 229 / 238 / 254; K_tot 3.0: 199 / 205 / 220 (216 with classical tip factor in B); K_tot 3.4: 193 / 198 / 213 (209); K_tot 4.0: 185 / 189 / 205 (200) CFM.",
+  "Step-by-step reconciliation of 196 against 220 CFM: A as delivered 195.6; A at K_tot 3.0 without swirl terms 182.1; with swirl terms 199.2; with camber effectiveness 0.75 205.9; B at K_tot 3.0 with classical tip and k_c 0.65 211.5; with k_c 0.75 215.5; B as delivered 220.2.",
+  "Perturbations of A: tip loss off 220.7 / 147.5 CFM (ring CCW / CW); CW camber-collapse switch off 168.6, plateau 0.5 gives 154.9 CFM. Perturbations of B: CW lift cap 0.5 / 0.35 gives 154 / 135 CFM; k_c 0.58 gives 212 CFM CCW; no tip factor 240 / 176 CFM; drag x 3 gives 219 CCW and 171 CW.",
+  "Sensitivity of my model at K_tot 3.0 CCW: camber effectiveness 0.50 / 0.80 -3.2 / +3.0 %; lift slope -1.7 / +1.4 %; lift cap -0.6 / +0.2 % (CW -8.3 / +1.9 %); drag x 0.5 / x 2 +1.2 / -1.9 %; camber -15 / +15 % -1.6 / +1.4 %; pitch -1 / +1 deg -1.8 / +1.8 %; rpm +/-5 % gives +/-5.0 %.",
+  "Benchmark bound: in a nozzle-like closure without tip loss (K_tot 1, F = 1) my model gives 291 CFM CCW, Q / (n D^3) = 0.70, inside the catalogue range 0.54-0.79; CW 209 CFM, 0.51. The corrected ring value is 0.48, below every nozzle-mounted catalogue fan."
+ ],
+ "remaining_doubts": [
+  "Jet shape: everything rests on a uniformly contracting, loss-free jet. Swirl number is about 0.5 (CCW) and about 1 (CW) behind a hub of 38 % of the diameter. A CCW jet may contract less than assumed; a CW jet almost certainly spreads. If the jet did not contract at all the ring flow would be 235-270 CFM CCW, but I found no surface that supplies the axial momentum. Only a flow computation or a traverse downstream can decide.",
+  "Position of the wall along the 45 mm ring is not specified. Flush with the inlet edge: as computed. Ring proud of the wall: toward the open-rotor value (about -5 %), possibly different for the two flow directions.",
+  "Net flow through the 8.9 mm tip gap at free delivery is not computed by any of the three models. Allowance -6 / +10 %; removing the tip factor adds 9-13 %.",
+  "CW section behaviour: no data for a plate with a 30 % hook leading at 30-40 deg incidence, rotating, at Re 2e4-5e4. Rotational stall delay could lift it above every value used here. CW numbers are brackets.",
+  "Swirl credit near the hub: full credit assumes the low pressure behind the hub reaches the inner stream tubes. Hub separation and the motor are not modelled. I took three quarters of the credit for CCW by judgement.",
+  "The three strip models share their structure (cylindrical strips, Prandtl factor, no radial flow, the same sections). Their agreement within +/-5 % is not independent confirmation of that structure.",
+  "The plate polars behind A's section model were read from figures by A's first session; I checked the fit against the tabulated points, not against the sources. The flap-effectiveness range I used to prefer A's camber factor is quoted from memory.",
+  "Camber sign and handedness of the real part rest on the photo reconstruction. If the part were the mirror image the labels CCW and CW would swap; the magnitudes would stand.",
+  "1250 rpm is taken from a sibling listing, not a measurement. Flow scales linearly with speed, power with its cube.",
+  "Grilles, the 72 mm centre cap, the motor, the neighbouring impeller and the real bore are outside this review. With the blade at 60-85 % of its assumed maximum lift at free delivery, added resistance will cost flow."
+ ],
+ "files": [
+  "/home/user/fan-impeller-cad/analysis/review_analytic/report.md",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/corrected.json",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/review_calc.py",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/review_calc.json",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/run_theirs.py",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/theirs.json",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/reconcile.py",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/reconcile.json",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/extra.py",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/extra.json",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/make_report.py",
+  "/home/user/fan-impeller-cad/analysis/review_analytic/PROGRESS.md"
+ ]
+}

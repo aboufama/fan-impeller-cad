@@ -47,7 +47,7 @@ for case, label in (("ring", "ring (sharp 9 in opening in a wall)"), ("open", "o
         if est(case, d):
             res.append(f"| {label} | {d} | {est(case, d)} |")
 res.append("")
-for k in ("headline", "housing", "closure", "grille", "published", "closest"):
+for k in ("headline", "housing", "closure", "grille", "product", "published", "closest"):
     if NOTES.get(k):
         res.append(NOTES[k] + "\n")
 

@@ -8,3 +8,54 @@ mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h077 h0=0.0768 nxy
 mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]
 01:21:55 start mesh_ringR_h102
 mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]
+01:28:02 start ringR_ccw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ringR_ccw_h102 CCW bp 0.0 Pa on plenumMinus
+01:45:02 skip mesh_ringR_h102
+01:45:02 start ringR_ccw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ringR_ccw_h102 CCW bp 0.0 Pa on plenumMinus
+01:52:16 end ringR_ccw_h102
+01:52:16 start ringR_cw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ringR_cw_h102 CW bp 0.0 Pa on plenumPlus
+02:03:53 end ringR_cw_h102
+02:03:53 skip ring_ccw_h077_lam
+02:03:53 QUEUE5_PART1_DONE
+02:03:53 start ring_ccw_h102_lam
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h102_lam CCW bp 0.0 Pa on plenumMinus
+02:04:56 end ring_ccw_h102_lam
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/open_ccw_h077
+02:04:57 diag open_ccw_h077: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/open_cw_h077
+02:04:59 diag open_cw_h077: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h060
+02:05:01 diag ring_cw_h060: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h102
+02:05:02 diag ring_cw_h102: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h102
+02:05:04 diag ring_ccw_h102: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h060
+02:05:06 diag ring_ccw_h060: Finalising parallel run
+02:05:06 QUEUE5_DONE (tail not run: create the file RUN_TAIL5 and start scripts/queue5b.sh again to run it)
+02:15:35 skip ring_ccw_h102_lam
+02:15:35 start mesh_duct_h102
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_duct_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]
+02:16:21 start duct_ccw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/duct_ccw_h102 CCW bp 0.0 Pa on plenumMinus
+02:19:54 end duct_ccw_h102
+02:19:54 start mesh_ring250_h102
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ring250_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]
+02:20:31 start ring250_ccw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring250_ccw_h102 CCW bp 0.0 Pa on plenumMinus
+02:23:23 end ring250_ccw_h102
+02:23:23 start duct_cw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/duct_cw_h102 CW bp 0.0 Pa on plenumPlus
+02:27:43 end duct_cw_h102
+02:27:43 start ring250_cw_h102
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring250_cw_h102 CW bp 0.0 Pa on plenumPlus
+02:31:34 end ring250_cw_h102
+02:31:34 start ring_ccw_h102_ke
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h102_ke CCW bp 0.0 Pa on plenumMinus
+02:33:28 end ring_ccw_h102_ke
+02:33:28 start ring_cw_h102_lam
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h102_lam CW bp 0.0 Pa on plenumPlus
+02:34:52 end ring_cw_h102_lam
+02:34:52 QUEUE5_TAIL_DONE

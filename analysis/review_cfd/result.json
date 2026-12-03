@@ -1,0 +1,151 @@
+{
+ "verdict": "sound with corrections",
+ "summary": "The baseline set-up is sound and its numbers reproduce, but the CW result is two different flow states rather than one value, and the 1.5 % mesh scatter is not the accuracy of either direction.\n\nreport.md was NOT written: the agent harness refuses report files from sub-agents. The review is in this answer; the evidence is in analysis/review_cfd/checks/*.txt|json, result.json and PROGRESS.md. Nothing in analysis/cfd/ was modified.\n\n**Corrected values, case \"ring\", free delivery, one impeller, 1250 rpm**\n\n| | Q best (low-high), m3/s | CFM best (low-high) | Air toward | Shaft power, W | Rotor thrust, N |\n|---|---|---|---|---|---|\n| CCW | 0.0825 (0.070-0.091) | 175 (148-193) | -Z | 2.8 (2.4-3.3) | 0.43 (0.38-0.48) |\n| CW | 0.076 (0.065-0.088) | 161 (138-186) | +Z | 1.7 (1.4-2.0) | 0.14 (0.12-0.17) |\n\nTwo impellers in CCW give about 350 CFM against the published 870. The bands cover mesh scatter, the frozen-rotor zone, the near-wall treatment (my judgment, -15 / +10 %) and, for CW, the two jet states. They do not cover a different housing.\n\n**What holds**\n- **Geometry:** tip radius 105.40 mm, blade area 99.8 % of the STL, blade thickness 1.97 / 1.77 / 1.61 mm (root / mid / tip), rotor surface closed, tip gap meshed with 3-5 cells.\n- **Wall:** closed on all three meshes; no flux crosses outside the bore.\n- **MRF:** the zone encloses the whole rotor, the ring wall is outside it, omega is +-130.90 rad/s about Z with the right sign.\n- **Boundary conditions:** total pressure 0 on inflow and static pressure 0 on outflow is free delivery between two half-spaces. The far boundaries neither throttle nor drive.\n- **Flow rate and sign:** Q recomputed from the saved face fluxes inside the ring matches every summary within 0.5 %. CCW moves air toward -Z and CW toward +Z, as the blade geometry requires.\n- **Momentum:** the budget closes within about 2 % for all three free-jet baseline solutions; in the attached CW runs the wall suction balances the rotor thrust within 0.004 N.\n\n**What changes the reading**\n- **CCW thrust versus flow is physical.** The ring carries only 3 % of the axial force. The flow separates at the sharp inlet edge and the outer 14 mm (blade tip plus gap) recirculates: the rotor passes 0.104-0.108 m3/s forward and 0.021-0.025 back. The jet is a contracted annulus (r = 45-93 mm, 4.3-6.2 m/s) with 46 % of the opening area, so Q follows the open-propeller relation. Blade sections beyond r = 90 mm deliver 40 % of the thrust and 29 % of the power for no net flow.\n- **CW is two states.** On h102 and h077 the swirling jet attaches to the downstream wall face as a radial wall jet: jet axial momentum is about 0 and 0.16 N of wall suction balances the rotor thrust. That gives 0.083-0.084 m3/s, fully converged. On h060 the jet stays free (a cone of about 35 degrees) and Q fluctuates between 0.071 and 0.078 around 0.074. This is why the CW thrust is a third of CCW at similar flow: the CW jet is broad and slow, and in the attached state the wall acts as a radial diffuser.\n- **The meshes do not test the wall treatment.** All three have y+ 7-10, no layers, and an eddy-viscosity ratio near 1 in the blade passages. CCW flow is more likely 5-10 % too high than too low; hydraulic efficiency of 67 % looks optimistic.\n\n**Extra check (mine)**\nI extended the frozen-rotor zone axially from z = -38...+3 mm to -120...+85 mm on a new h0 = 0.0768 mesh.\n- CCW, 500 iterations: Q 0.08313 against 0.08310, power 2.91 W (+4.6 %), thrust 0.450 N (+4.9 %), same flow pattern.\n- CW, cut to 400 iterations: the jet stays free; Q 0.0771 (fluctuating 0.074-0.079), power 1.59 W, thrust 0.125 N.\n\nSo the CCW flow is robust to the interface position, and the attached CW state is not. The check took about 23 min of wall-clock including the mesh, slightly over the budget, because other people's serial jobs shared the cores.\n\n**Back-pressure points on mesh_h077**\n- Only the 2.5 Pa points and CW at 5 Pa are settled: CCW 0.0748, CW 0.0748 and 0.0581 m3/s. The CW points sit on the attached state.\n- CCW at 5 Pa is still unsettled after 500 iterations (band 29 %, drift 15 %), and 10 Pa (0.041 m3/s) has a 9 % band.\n- The curve is soft: about 10 % of the flow per 2.5 Pa.\n\n**Plausibility**\n- Shaft power of 2.8 / 1.9 W is 9 / 6 % of the 32.5 W electrical input per motor, low but possible.\n- Flow coefficient is 0.20 against 0.32-0.37 for catalogue fans in proper nozzles; the sharp ring and 8.4 % tip gap explain the deficit.\n- The no-load bounds are respected.",
+ "corrected_results": [
+  {
+   "case": "ring",
+   "direction": "CCW",
+   "Q_m3s_best": 0.0825,
+   "Q_m3s_low": 0.07,
+   "Q_m3s_high": 0.091,
+   "cfm_best": 174.8,
+   "air_moves_toward": "-Z",
+   "shaft_power_W": 2.8,
+   "thrust_N": 0.43,
+   "basis": "Mean of four steady-RANS runs: baseline h102 / h077 / h060 = 0.0820 / 0.0831 / 0.0819 m3/s and the review run with the extended MRF zone = 0.0831. Recomputed from face fluxes inside the ring. Band: mesh +-1.5 %, MRF zone < 0.1 % on Q, near-wall treatment and closure -15 / +10 % (judgment; bias more likely toward lower flow). Power 2.72-2.91 W across runs, band 2.4-3.3 W. Rotor thrust 0.42-0.45 N toward +Z, band 0.38-0.48 N; it includes -0.047 N on the cap disc that closes the cup. Total on rotor + wall 0.44-0.46 N. CFM low-high: 148-193."
+  },
+  {
+   "case": "ring",
+   "direction": "CW",
+   "Q_m3s_best": 0.076,
+   "Q_m3s_low": 0.065,
+   "Q_m3s_high": 0.088,
+   "cfm_best": 161,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 1.7,
+   "thrust_N": 0.14,
+   "basis": "Free-jet state: 0.074 (baseline h060, fluctuating 0.071-0.078) and 0.077 (review run with extended MRF zone, 400 iterations, fluctuating 0.074-0.079); best is their mean. The high end covers the wall-attached state (0.083-0.084, baseline h102 / h077) plus 5 %; the low end is free jet minus 15 %. Power 1.59-1.77 W free, 1.92 W attached; band 1.4-2.0 W. Rotor thrust 0.125-0.16 N toward -Z; band 0.12-0.17 N. CFM low-high: 138-186."
+  },
+  {
+   "case": "ring [CW state: wall-attached radial jet, baseline h102 and h077]",
+   "direction": "CW",
+   "Q_m3s_best": 0.0835,
+   "Q_m3s_low": 0.083,
+   "Q_m3s_high": 0.084,
+   "cfm_best": 176.9,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 1.92,
+   "thrust_N": 0.155,
+   "basis": "Fully converged steady solutions, but the jet has no net axial momentum: 0.16 N of suction on the downstream wall face balances the rotor thrust. Needs a large clean flat wall. Not reproduced on h060 or with the extended MRF zone. Do not use as the CW value."
+  },
+  {
+   "case": "ring [CW state: free swirling jet, baseline h060 and review run mrfz_cw_h077]",
+   "direction": "CW",
+   "Q_m3s_best": 0.0755,
+   "Q_m3s_low": 0.071,
+   "Q_m3s_high": 0.079,
+   "cfm_best": 160,
+   "air_moves_toward": "+Z",
+   "shaft_power_W": 1.68,
+   "thrust_N": 0.14,
+   "basis": "Stationary but fluctuating solutions (+-4 %). h060: 0.0740 m3/s, 1.77 W, 0.156 N. Extended MRF zone on h077: 0.0771 m3/s, 1.59 W, 0.125 N. Jet thrust function 0.13-0.16 N, wall force below 0.01 N."
+  }
+ ],
+ "errors_found": [
+  {
+   "what": "The CW baseline mixes two flow states. ring_cw_h102 and ring_cw_h077 are a swirling radial wall jet attached to the downstream wall face (jet thrust function 0.00 +- 0.01 N; wall suction +0.16 N against rotor -0.16 N; mean -3.8 Pa on the lip). ring_cw_h060 is a free swirling jet (thrust function 0.16 N, wall force 0.009 N). The CW 'mesh sensitivity' 0.0830 / 0.0840 / 0.0740 is this change of state, not discretisation error.",
+   "severity": "high",
+   "effect_on_result": "CW 0.083-0.084 m3/s holds only for the attached state. Corrected CW: 0.076 (0.065-0.088) m3/s, 1.7 W, 0.14 N. CCW is not affected: free jet on all meshes."
+  },
+  {
+   "what": "The mesh study does not vary the near-wall treatment. All three meshes have y+ 7-10 on the blades, no prism layers, a boundary layer 2-5 cells thick, a blade 2-4 cells thick, and a median eddy-viscosity ratio of about 1 in the rotor zone, so the SST model is nearly inactive in the passages. The 1.5 % CCW scatter is not an accuracy estimate.",
+   "severity": "medium",
+   "effect_on_result": "Band widened to -15 / +10 % on Q (judgment). CCW mid-span sections run near the maximum lift of a thin cambered plate; fully turbulent wall-function RANS tends to delay separation, so Q is more likely 5-10 % too high than too low. Friction error is minor: viscous torque is 6 % of the total. The 67 % hydraulic efficiency for CCW looks optimistic."
+  },
+  {
+   "what": "The frozen-rotor (MRF) zone ends 3.6 mm and 5 mm from the blade edges and 4.6 mm outside the tips, in reversed, strongly swirling flow. Tested by extending the zone to z = -120...+85 mm.",
+   "severity": "medium",
+   "effect_on_result": "CCW: Q unchanged (0.08313 against 0.08310), power +4.6 % (2.91 W), thrust +4.9 % (0.450 N). CW: the attached state does not form within 400 iterations; Q 0.0771 instead of 0.0840, power 1.59 W instead of 1.92 W, thrust 0.125 N instead of 0.153 N."
+  },
+  {
+   "what": "Q is the net flow through the opening, and rotor thrust is not a measure of the fan. For CCW the rotor passes 0.104-0.108 m3/s forward and 0.021-0.025 m3/s back through the outer 14 mm; the ring carries 0.013 N of 0.44 N. Blade sections beyond r = 90 mm deliver 40 % of the thrust and 29 % of the power for no net flow.",
+   "severity": "medium",
+   "effect_on_result": "No change to the numbers. The 'ring' value is set mainly by the sharp-edged, loose-gap opening, so it is likely to move a good deal with a tighter bore or a rounded inlet (the housing variants are the other engineer's runs)."
+  },
+  {
+   "what": "ring_cw_h060 is described as 'not settled'. It is statistically stationary but fluctuating: 50-iteration means are 0.0716-0.0776 m3/s from iteration 260 to 1000 with no trend.",
+   "severity": "low",
+   "effect_on_result": "0.0740 is a fair mean of the free-jet state. More iterations would not settle it; they would only show whether it eventually attaches."
+  },
+  {
+   "what": "Residuals stall for the free-jet solutions (Ux initial residual about 2e-2 for ring_ccw_h077, ring_ccw_h060, ring_cw_h060; p is solved to relTol 0.05). The last-iteration imbalance between the two plenum patches is 1.3 % for ring_ccw_h077 and 3.3 % for ring_cw_h060.",
+   "severity": "low",
+   "effect_on_result": "None on the reported Q. The flux inside the ring equals the upstream-patch flux to 1e-5 m3/s, and the integral histories are steady to +-0.2-1 %. Using the upstream patch for Q is the right choice."
+  },
+  {
+   "what": "Back-pressure points above 2.5 Pa are not settled for CCW. ring_ccw_h077_bp5 after 500 iterations: Q 0.0666 m3/s, band 29 %, drift 15 %. ring_ccw_h077_bp10: 0.0406 m3/s, band 9 %. The CW points (0.0748 at 2.5 Pa, 0.0581 at 5 Pa) are settled but sit on the wall-attached state.",
+   "severity": "medium",
+   "effect_on_result": "Only the 2.5 Pa points are usable for a slope: about -0.0033 m3/s per Pa for CCW, i.e. 10 % of the flow per 2.5 Pa. Do not fit a fan curve through the 5 and 10 Pa CCW points."
+  },
+  {
+   "what": "README states that the converged fields stay below 15 m/s. CCW reaches 16.6 m/s; CW h077 reaches 22.4 m/s at the hooked leading edge (2530 cells above 20 m/s).",
+   "severity": "low",
+   "effect_on_result": "None. The 40 m/s limiter is inactive in the saved fields."
+  },
+  {
+   "what": "analysis/cfd/scripts/make_case.py was changed (variants, closures) after the baseline runs were made. Cases regenerated with the current script differ from the baseline dictionaries only by unused epsilon entries and one extra sampling plane.",
+   "severity": "low",
+   "effect_on_result": "None on results; a reproducibility note."
+  }
+ ],
+ "independent_checks": [
+  "Own binary reader (scripts/foamread.py) on serially reconstructed copies. It reproduces the logged rotor force and torque for ring_ccw_h077: Fz pressure 0.4347 N against 0.4344, Mz -0.02004 N m against -0.02003.",
+  "Geometry on h102 / h077 / h060: blade patch max radius 105.39 / 105.40 / 105.40 mm; z range -34.40...-1.40 mm; blade area 0.04232 / 0.04237 / 0.04240 m2 against 0.04247 m2 for the STL; thickness in the mesh 1.97 / 1.77 / 1.61 mm at r = 45-60 / 70-85 / 95-104 mm; sum of rotor area vectors below 1e-16 m2 (closed); enclosed solid volume 1.660-1.662e-4 m3 on all three; blade face size 0.80 / 0.60 / 0.47 mm (median); tip gap 3 / 4 / 5 cells.",
+  "MRF: zone cell centres reach r = 109.9 mm and z = -37.8...+2.7 mm; all rotor faces lie inside it and no baffle face does; stored wall velocity equals omega x r to 1e-14 m/s (max 13.79 m/s); omega = +130.8997 rad/s for CCW and -130.8997 for CW.",
+  "Wall closed: no cell centre inside the slab outside the bore on any mesh; all baffleWall faces sit at z = +5.000 or -40.000 mm; the flux through six staircase surfaces inside the ring is identical to 1e-5 m3/s with none at r > 114.3 mm; mesh volume 2.2814 m3 equals box - slab + bore - rotor.",
+  "Q recomputed from face fluxes inside the ring (last iteration) against the summaries: CCW 0.08201 / 0.08321 / 0.08178 against 0.0820 / 0.0831 / 0.0819; CW 0.08306 / 0.08399 / 0.07438 against 0.0830 / 0.0840 / 0.0740; back-pressure runs agree within 0.5 %.",
+  "Sign from first principles: the counter-clockwise blade edge is the high-z edge, so counter-clockwise rotation drives the air toward -Z, with the reaction on the rotor toward +Z and negative Mz. The fields show Q toward -Z, Fz +0.43 N, Mz -0.0213 N m for CCW and all three reversed for CW.",
+  "CCW h077 momentum: jet thrust function 0.443 +- 0.003 N from 90 to 440 mm behind the ring; rotor 0.429 N + ring and wall 0.013 N = 0.442 N. Angular momentum flux out of the ring 0.0213 N m equals the rotor torque 0.0213 N m.",
+  "CCW flux by radius at mid rotor (m3/s): -0.027 in r = 80-90 mm, -0.010 in 90-100, +0.008 in 100-105.4, +0.011 in the gap. Forward / back flow at mid rotor 0.108 / 0.025. Effective jet area Q / (M / rho Q) = 0.019 m2 = 46 % of the opening. Jet median flux radius 67-71 mm out to 140 mm downstream (straight jet); swirl number 0.43.",
+  "CW momentum: h077 rotor -0.159 N, wall +0.163 N, jet thrust function about 0, median flux radius 270-340 mm at 30-55 mm downstream; h102 the same (-0.161 / +0.160 N). h060: rotor -0.167 N, wall +0.009 N, jet 0.16 N, median radius 89 / 109 / 143 / 211 mm at 30 / 55 / 105 / 205 mm (about 35 degrees). Swirl number 0.66 on h077, 0.55 on h060.",
+  "Blade loading by radius, CCW h077: thrust 0.143 N and power 0.64 W in r = 90-100 mm, 0.043 N and 0.13 W in r = 100-105.4 mm, of totals 0.4675 N and 2.62 W (pressure part), where the net axial flow is about zero.",
+  "Boundary conditions: upstream inflow speed at most 0.05 m/s; the downstream plenum patch carries 0.30 m3/s out and 0.22 m3/s in (entrainment), which is why its net flux is noisy; the CCW jet thrust function rises to 0.478 N only in the last 50 mm before the outflow patch.",
+  "Convergence: Ux / p initial residuals at the last iteration are 2e-3 / 4e-6 (ccw h102), 2e-2 / 3e-5 (ccw h077), 2e-2 / 4e-5 (ccw h060), 4e-4 / 1e-6 (cw h102), 6e-5 / 1e-7 (cw h077), 2e-2 / 6e-5 (cw h060). CW h102 and h077 pass through Q = 0.067-0.072 for about 150 iterations before flipping to 0.083-0.084.",
+  "Extra run mrfz_ccw_h077 (MRF zone z = -120...+85 mm, 573k cells, 500 iterations): Q 0.08313 m3/s (band 1.8 %, drift -0.2 %), power 2.912 W, thrust 0.450 N, jet thrust function 0.46 N, same tip recirculation.",
+  "Extra run mrfz_cw_h077 (same mesh, 400 iterations): Q 0.0771 m3/s (band 6.9 %, drift -1.4 %), power 1.59 W, thrust 0.125 N, free jet with thrust function 0.13 N and wall force -0.007 N.",
+  "Back-pressure runs: wall force equals p_back x wall area (4.15 N at 2.5 Pa, 8.26 N at 5 Pa, 16.4 N at 10 Pa); ring flux recomputed as 0.0747 (CCW 2.5 Pa), 0.0752 (CW 2.5 Pa), 0.0578 (CW 5 Pa).",
+  "Plausibility: flow coefficient Q / (A_annulus U_tip) = 0.20 and Q / (n D^3) = 0.43 against 0.315-0.371 and 0.45-0.79 for catalogue fans; forward rotor flow is 52 % of the CCW no-load bound and 83 % of the CW bound; hydraulic efficiency 1.87 / 2.78 = 67 % for CCW and 0.69 / 1.92 = 36 % for CW; AMCA 230 thrust rating with 0.44 N total gives 240 CFM (current formula) or 340 CFM (1999 formula) per impeller."
+ ],
+ "remaining_doubts": [
+  "Whether the CW jet with the extended MRF zone would attach to the wall after more than 400 iterations. The extended-zone mesh also has 5 % more cells (level-4 cells along the longer zone surface), so the change of CW state cannot be attributed to the frame treatment alone.",
+  "Which CW state a real fan takes. Both are legitimate for a large flat wall; a grille, the housing rim or the window frame would probably decide it. A steady frozen-rotor RANS cannot settle this.",
+  "Near-wall and transition error at chord Reynolds numbers of 1.5e4-5e4 with no layers. I could not quantify it; -15 / +10 % is judgment. The closure runs of the other engineer will show little sensitivity on these meshes because the eddy viscosity is already near zero in the passages; that is not validation.",
+  "Steady frozen rotor against the real unsteady flow. The free-jet solutions fluctuate and their residuals stall; no transient or sliding-mesh run was made.",
+  "The CCW value is set mainly by the inlet-edge separation and the tip recirculation of the sharp 228.6 mm ring. The real bore is unknown (the manual drawing suggests about 250 mm), and motor, grilles and centre cap are absent. With the fan curve losing 10 % of flow per 2.5 Pa, the 'ring' number does not transfer to the product without the housing variants.",
+  "The 1250 rpm speed comes from sibling listings only. Shaft power of 2.8 W is 9 % of the electrical input per motor, at the low end of what such motors deliver, which is compatible with a higher real speed or a more heavily loaded rotor.",
+  "The camber sign of the CAD model is rated at 0.45-0.75 confidence by the geometry audit. If it is wrong, the CCW and CW roles swap.",
+  "The rotor thrust includes the force on the artificial cap disc that closes the cup (-0.047 N for CCW). The real cup faces the motor."
+ ],
+ "files": [
+  "/home/user/fan-impeller-cad/analysis/review_cfd/result.json",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/PROGRESS.md",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks/ring_ccw_h077.txt",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks/ring_cw_h077.txt",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks/ring_cw_h060.txt",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks/mrfz_ccw_h077.txt",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/checks/mrfz_cw_h077.txt",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/foamread.py",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/checks.py",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/blade_loading.py",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/hist.py",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/recon.sh",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/queue_rv.sh",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/scripts/make_case_rv.py",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/queue_rv.log",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/mesh_mrfz_h077",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/runs/mrfz_ccw_h077/summary.json",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/runs/mrfz_cw_h077/summary.json",
+  "/home/user/fan-impeller-cad/analysis/review_cfd/recon"
+ ]
+}

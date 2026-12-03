@@ -1,0 +1,68 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application simpleFoam;
+startFrom latestTime; startTime 0; stopAt endTime; endTime 500; deltaT 1;
+writeControl timeStep; writeInterval 100; purgeWrite 2;
+writeFormat binary; writePrecision 8; writeCompression off;
+timeFormat general; timePrecision 6; runTimeModifiable true;
+functions
+{
+    QplenumMinus          // sum(phi) on the -Z plenum boundary: > 0 means the air LEAVES toward -Z
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 1; writeFields false; log false;
+        regionType patch; name plenumMinus; operation sum; fields (phi);
+    }
+    QplenumPlus { $QplenumMinus; name plenumPlus; }
+    QdiscTipTop
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 5; writeFields false; log false;
+        regionType sampledSurface; name discTipTop;
+        sampledSurfaceDict { type sampledTriSurfaceMesh; surface discTipTop.stl; source cells; interpolate false; }
+        operation areaNormalIntegrate; fields (U);
+    }
+    QdiscTipBottom
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 5; writeFields false; log false;
+        regionType sampledSurface; name discTipBottom;
+        sampledSurfaceDict { type sampledTriSurfaceMesh; surface discTipBottom.stl; source cells; interpolate false; }
+        operation areaNormalIntegrate; fields (U);
+    }
+    QdiscRingTop
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 5; writeFields false; log false;
+        regionType sampledSurface; name discRingTop;
+        sampledSurfaceDict { type sampledTriSurfaceMesh; surface discRingTop.stl; source cells; interpolate false; }
+        operation areaNormalIntegrate; fields (U);
+    }
+    QdiscRingBottom
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 5; writeFields false; log false;
+        regionType sampledSurface; name discRingBottom;
+        sampledSurfaceDict { type sampledTriSurfaceMesh; surface discRingBottom.stl; source cells; interpolate false; }
+        operation areaNormalIntegrate; fields (U);
+    }
+    forcesRotor
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches ("rotor.*"); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    solverInfo
+    {
+        type solverInfo; libs ("libutilityFunctionObjects.so");
+        writeControl timeStep; writeInterval 1; fields (U p k omega);
+    }
+    yPlus { type yPlus; libs ("libfieldFunctionObjects.so"); writeControl writeTime; log false; }
+    #include "sampling"
+}

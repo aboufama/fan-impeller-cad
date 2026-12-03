@@ -1,0 +1,91 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application simpleFoam;
+startFrom latestTime; startTime 0; stopAt endTime; endTime 300; deltaT 1;
+writeControl timeStep; writeInterval 50; purgeWrite 2;
+writeFormat binary; writePrecision 8; writeCompression off;
+timeFormat general; timePrecision 6; runTimeModifiable true;
+functions
+{
+    QplenumMinus          // sum(phi) on the -Z plenum boundary: > 0 means the air LEAVES toward -Z
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 1; writeFields false; log false;
+        regionType patch; name plenumMinus; operation sum; fields (phi);
+    }
+    QplenumPlus { $QplenumMinus; name plenumPlus; }
+    QringTop
+    {
+        type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
+        writeControl timeStep; writeInterval 5; writeFields false; log false;
+        regionType sampledSurface; name ringTop;
+        sampledSurfaceDict { type plane; planeType pointAndNormal;
+                             pointAndNormalDict { point (0 0 0.0041); normal (0 0 1); } triangulate false; }
+        operation areaNormalIntegrate; fields (U);
+    }
+    QringBottom
+    {
+        $QringTop; name ringBottom;
+        sampledSurfaceDict { type plane; planeType pointAndNormal;
+                             pointAndNormalDict { point (0 0 -0.0391); normal (0 0 1); } triangulate false; }
+    }
+    forcesRotor
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches ("rotor.*"); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    solverInfo
+    {
+        type solverInfo; libs ("libutilityFunctionObjects.so");
+        writeControl timeStep; writeInterval 1; fields (U p k omega);
+    }
+    yPlus { type yPlus; libs ("libfieldFunctionObjects.so"); writeControl writeTime; log false; }
+    forcesBlades
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches (rotorBlades); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    forcesHub
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches (rotorHub rotorCap); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    forcesRing
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches (baffleRing); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    forcesWall
+    {
+        type forces; libs ("libforces.so");
+        writeControl timeStep; writeInterval 1; log false;
+        patches (baffleWall); rho rhoInf; rhoInf 1.2; CofR (0 0 0);
+    }
+    jetPlanes
+    {
+        type surfaces; libs ("libsampling.so");
+        writeControl writeTime; surfaceFormat raw; interpolationScheme cellPoint; fields (U p);
+        surfaces
+        (
+        jetMinus01 { type plane; planeType pointAndNormal; pointAndNormalDict { point (0 0 -0.1400); normal (0 0 1); }
+                bounds (-0.55 -0.55 -1) (0.55 0.55 1); triangulate false; interpolate true; }
+        jetMinus03 { type plane; planeType pointAndNormal; pointAndNormalDict { point (0 0 -0.3400); normal (0 0 1); }
+                bounds (-0.55 -0.55 -1) (0.55 0.55 1); triangulate false; interpolate true; }
+        jetPlus01 { type plane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.1050); normal (0 0 1); }
+                bounds (-0.55 -0.55 -1) (0.55 0.55 1); triangulate false; interpolate true; }
+        jetPlus03 { type plane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.3050); normal (0 0 1); }
+                bounds (-0.55 -0.55 -1) (0.55 0.55 1); triangulate false; interpolate true; }
+        );
+    }
+    #include "sampling"
+}

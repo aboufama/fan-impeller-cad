@@ -30,16 +30,16 @@ mk mesh --h0 0.0768 --out mesh_open_h077 --open; mesh_open_h077/Allmesh
 mk run --mesh mesh_open_h077 --out runs/open_ccw_h077 --rot CCW --end 500 --open; runs/open_ccw_h077/Allrun
 mk run --mesh mesh_open_h077 --out runs/open_cw_h077  --rot CW  --end 500 --open; runs/open_cw_h077/Allrun
 
-# --- sensitivity: housing variants (scripts/variants.py) on the coarse mesh settings, closure check on the medium mesh ---
+# --- sensitivity: housing variants (scripts/variants.py) on the coarse mesh settings, closure check, both on the coarse mesh settings ---
 python3 scripts/make_geometry.py --variant all                          # baffle surfaces of ringR, ring250, duct
 for v in ringR duct ring250; do
     mk mesh --h0 0.1024 --out mesh_${v}_h102 --variant $v; mesh_${v}_h102/Allmesh
     mk run --mesh mesh_${v}_h102 --out runs/${v}_ccw_h102 --variant $v --rot CCW --end 300 --write 50 --diag --novtk; runs/${v}_ccw_h102/Allrun
     mk run --mesh mesh_${v}_h102 --out runs/${v}_cw_h102  --variant $v --rot CW  --end 400 --write 50 --diag --novtk; runs/${v}_cw_h102/Allrun
 done
-mk run --mesh mesh_h077 --out runs/ring_ccw_h077_lam --rot CCW --init runs/ring_ccw_h077 --model laminar  --end 160 --write 40 --diag --novtk; runs/ring_ccw_h077_lam/Allrun
-mk run --mesh mesh_h077 --out runs/ring_ccw_h077_ke  --rot CCW --init runs/ring_ccw_h077 --model kEpsilon --end 200 --write 50 --diag --novtk; runs/ring_ccw_h077_ke/Allrun
-mk run --mesh mesh_h077 --out runs/ring_cw_h077_lam  --rot CW  --init runs/ring_cw_h077  --model laminar  --end 160 --write 40 --diag --novtk; runs/ring_cw_h077_lam/Allrun
+mk run --mesh mesh_h102 --out runs/ring_ccw_h102_lam --rot CCW --init runs/ring_ccw_h102 --model laminar  --end 200 --write 50 --diag --novtk; runs/ring_ccw_h102_lam/Allrun
+mk run --mesh mesh_h102 --out runs/ring_ccw_h102_ke  --rot CCW --init runs/ring_ccw_h102 --model kEpsilon --end 200 --write 50 --diag --novtk; runs/ring_ccw_h102_ke/Allrun
+mk run --mesh mesh_h102 --out runs/ring_cw_h102_lam  --rot CW  --init runs/ring_cw_h102  --model laminar  --end 200 --write 50 --diag --novtk; runs/ring_cw_h102_lam/Allrun
 
 # --- momentum diagnosis of the runs made without --diag: forces on ring / wall and jet planes of the last time step ---
 SHIM="$PWD/scripts/libsha1shim.so"

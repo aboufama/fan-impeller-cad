@@ -3,3 +3,8 @@ mesh case /home/user/fan-impeller-cad/analysis/review_cfd/mesh_mrfz_h077 h0=0.07
 01:09:01 mesh done
 01:09:01 start mrfz_ccw_h077
 run case /home/user/fan-impeller-cad/analysis/review_cfd/runs/mrfz_ccw_h077 CCW bp 0.0 Pa on plenumMinus
+01:25:21 end mrfz_ccw_h077
+01:25:21 start mrfz_cw_h077
+run case /home/user/fan-impeller-cad/analysis/review_cfd/runs/mrfz_cw_h077 CW bp 0.0 Pa on plenumPlus
+01:37:37 end mrfz_cw_h077
+01:37:37 QUEUE_RV_DONE

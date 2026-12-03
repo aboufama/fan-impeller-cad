@@ -1,0 +1,120 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -parallel -constant
+Date   : Dec 03 2026
+Time   : 01:26:34
+Host   : vm
+PID    : 4381
+I/O    : uncollated
+Case   : /home/user/fan-impeller-cad/analysis/cfd/mesh_open_h077
+nProcs : 4
+Hosts  :
+(
+    (vm 4)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Time = constant
+
+Mesh stats
+    points:           725568
+    faces:            1787084
+    internal faces:   1648627
+    cells:            542867
+    faces per cell:   6.3288264
+    boundary patches: 5 (7 8)
+    point zones:      0
+    face zones:       1
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     413727
+    prisms:        16043
+    wedges:        0
+    pyramids:      0
+    tet wedges:    32
+    tetrahedra:    0
+    polyhedra:     113065
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            4   20947
+            5   13964
+            6   26584
+            7   20
+            8   21
+            9   28758
+           10   6
+           11   18
+           12   14050
+           13   4
+           14   10
+           15   8202
+           16   4
+           17   2
+           18   463
+           21   12
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking basic patch addressing...
+                   Patch    Faces   Points
+             plenumMinus     1108     1257
+              plenumPlus     1108     1257
+             rotorBlades   103046   125985
+                rotorHub     9752    11697
+                rotorCap     1331     1668
+
+Checking basic faceZone addressing...
+                FaceZone    Faces   Points
+          rotorZoneFaces    19952    21183
+
+Checking basic cellZone addressing...
+                CellZone        Cells       Points       VolumeBoundingBox
+              rotorZone       443667       610517 0.0013915605 (-0.11 -0.11 -0.038024424) (0.11 0.11 0.0032257323)
+
+Checking geometry...
+    Overall domain bounding box (-0.65280001 -0.65280001 -0.7087) (0.65280001 0.65280001 0.6737)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-8.0008158e-16 -9.9351716e-16 2.5283866e-18) OK.
+    Max cell openness = 3.4437142e-16 OK.
+    Max aspect ratio = 4.9745479 OK.
+    Minimum face area = 7.4248732e-08. Maximum face area = 0.0058984611.  Face area magnitudes OK.
+    Min volume = 3.6916992e-11. Max volume = 0.00045299732.  Total volume = 2.356261.  Cell volumes OK.
+    Mesh non-orthogonality Max: 64.999368 average: 13.182249
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.3916188 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+
+Finalising parallel run
+MESH_DONE

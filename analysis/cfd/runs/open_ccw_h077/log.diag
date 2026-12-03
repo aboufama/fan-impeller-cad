@@ -1,0 +1,122 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -parallel -postProcess -dict system/diagDict -latestTime
+Date   : Dec 03 2026
+Time   : 02:04:56
+Host   : vm
+PID    : 6880
+I/O    : uncollated
+Case   : /home/user/fan-impeller-cad/analysis/cfd/runs/open_ccw_h077
+nProcs : 4
+Hosts  :
+(
+    (vm 4)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 500
+
+
+SIMPLE: no convergence criteria found. Calculations will run for 0 steps.
+
+forces forcesBlades:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+forces forcesHub:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+Sampled surface:
+    jetMinus01 -> raw
+    jetMinus03 -> raw
+    jetPlus01 -> raw
+    jetPlus03 -> raw
+
+Time = 500
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+Creating MRF zone list from MRFProperties
+    creating MRF zone: MRF1
+Creating finite volume options from "system/fvOptions"
+
+Selecting finite volume options type limitVelocity
+    Source: limitU
+    - selecting all cells
+    - selected 542867 cell(s) with volume 2.356261
+forces forcesBlades write:
+    Sum of forces
+        Total    : (8.9607392e-05 6.5086547e-05 0.60027954)
+        Pressure : (8.8885754e-05 6.582286e-05 0.6049684)
+        Viscous  : (7.2163737e-07 -7.3631245e-07 -0.0046888591)
+    Sum of moments
+        Total    : (5.7580628e-06 5.9773809e-06 -0.026414978)
+        Pressure : (5.9645214e-06 6.0246944e-06 -0.025269155)
+        Viscous  : (-2.0645857e-07 -4.7313585e-08 -0.0011458228)
+
+
+forces forcesHub write:
+    Sum of forces
+        Total    : (2.4086419e-05 -5.6593972e-05 -0.042608807)
+        Pressure : (7.7487355e-05 -2.0176414e-05 -0.041871169)
+        Viscous  : (-5.3400937e-05 -3.6417557e-05 -0.00073763854)
+    Sum of moments
+        Total    : (8.0292069e-06 7.8334341e-06 -7.7888733e-05)
+        Pressure : (8.9457146e-06 6.5197062e-06 -8.4497853e-06)
+        Viscous  : (-9.1650761e-07 1.3137278e-06 -6.9438948e-05)
+
+
+
+End
+
+Finalising parallel run

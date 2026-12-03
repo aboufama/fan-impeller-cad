@@ -90,7 +90,7 @@ N["fan_curve"] = ("**Fan curve and grille effect** (sharp ring, medium mesh; bac
                   + "\n\n" + JUDGE.get("fan_curve", ""))
 N["open"] = JUDGE.get("open", "")
 N["dropped"] = JUDGE.get("dropped", "")
-for k in ("headline", "housing", "closure", "grille", "published", "closest", "caveats"):
+for k in ("headline", "housing", "closure", "grille", "product", "published", "closest", "caveats"):
     N[k] = JUDGE.get(k, "")
 json.dump(N, open(f"{HERE}/readme_notes.json", "w"), indent=1)
 print("readme_notes.json written:", ", ".join(k for k, v in N.items() if v))

@@ -134,7 +134,10 @@ def diagnose(run):
         r = out["F_rotor_over_F_total"]
         out["behaves_as"] = ("duct" if r < 0.62 else "propeller in a hole" if r > 0.85 else "between duct and propeller")
         if axial is False:
-            out["behaves_as"] = "radial discharge (" + out["behaves_as"] + " by the force split)"
+            out["behaves_as"] = "radial discharge along the wall (net axial force about zero)"
+        if Ftot < 0.3 * abs(Frot):                  # no meaningful force split when the net axial force vanishes
+            out["F_rotor_over_F_total"] = None; out["Q_over_duct_limit"] = None; out["Q_duct_limit_m3s"] = None
+            out["Q_duct_limit_net_area_m3s"] = None
     json.dump(out, open(os.path.join(run, "diagnosis.json"), "w"), indent=1)
     return out
 
@@ -151,7 +154,7 @@ if __name__ == "__main__":
         p = o["force_on_air_in_flow_direction_N"]; g = lambda k: p.get(k, {}).get("total", float("nan"))
         j1, j3, je = o["jet_0p1m"] or {}, o["jet_0p3m"] or {}, o["jet_exit_plane"] or {}
         print(f"{o['run']:22s} {o['Q_m3s']:6.4f} {g('rotor'):6.3f} {g('ring'):6.3f} {g('wall'):6.3f} {o['F_total_N']:6.3f} "
-              f"{o['F_rotor_over_F_total']:5.2f} {nn(je.get('momentum_flux_N')):6.3f} {nn(je.get('impulse_N')):6.3f} {nn(je.get('top_hat_equivalent_diameter_mm')):5.0f} "
+              f"{nn(o['F_rotor_over_F_total']):5.2f} {nn(je.get('momentum_flux_N')):6.3f} {nn(je.get('impulse_N')):6.3f} {nn(je.get('top_hat_equivalent_diameter_mm')):5.0f} "
               f"{nn(j1.get('momentum_flux_N')):6.3f} {nn(j1.get('impulse_N')):6.3f} "
               f"{nn(j3.get('impulse_N')):6.3f} {nn(j1.get('top_hat_equivalent_diameter_mm')):5.0f} "
               f"{nn(j3.get('top_hat_equivalent_diameter_mm')):5.0f} {nn(o['Q_duct_limit_m3s']):6.4f} {o['Q_propeller_limit_m3s']:6.4f}  {o.get('behaves_as','')}")

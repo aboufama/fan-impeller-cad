@@ -76,7 +76,7 @@ for r in rows:
                      "Q_over_sharp_ring_same_mesh": round(r["Q_m3s"] / q0, 3) if q0 else None,
                      "shaft_power_W": r["shaft_power_W"], "rotor_thrust_N": r["thrust_N"],
                      "total_thrust_N": round(dg["F_total_N"], 4) if dg else None,
-                     "rotor_share_of_total_thrust": round(dg["F_rotor_over_F_total"], 3) if dg else None,
+                     "rotor_share_of_total_thrust": round(dg["F_rotor_over_F_total"], 3) if dg and dg["F_rotor_over_F_total"] is not None else None,
                      "behaves_as": dg.get("behaves_as"), "converged": r["converged"], "iterations": r["iterations"],
                      "Q_variation_last_iters_percent": r["Q_variation_last_iters_percent"]})
 order = {"ring": 0, "ringR": 1, "ring250": 2, "duct": 3, "open": 4}
@@ -148,13 +148,13 @@ with open(f"{CFD}/plot_data/housing_variants.csv", "w") as fh:
 # Error budget in % of Q (combined in quadrature, symmetric):
 #   mesh       half the spread of the meshes that exist for the case (1.5 % assumed where there is one mesh only)
 #   iteration  half the band of the least settled run that enters
-#   closure    largest |change of Q| in the closure restarts of that direction (CCW value if none; 5 % if none at all)
+#   closure    largest |change of Q| in the closure restarts of that direction (CCW value if none; 5 % if none at all), at least 3 %
 #   frozen     frozen-rotor (MRF) approximation, assumed 5 % (the reviewer tests the MRF zone separately)
 #   geometry   camber +-1 mm and scale +-2 % of the reverse-engineered blade: 8 % (geometry audit)
 def closure_pct(d):
     c = [abs(x["Q_change_percent"]) for x in closure if x["direction"] == d and x["Q_change_percent"] is not None]
     c = c or [abs(x["Q_change_percent"]) for x in closure if x["Q_change_percent"] is not None]
-    return max(c) if c else 5.0
+    return max(max(c), 3.0) if c else 5.0          # floor of 3 %: one short restart on the coarse mesh is thin evidence
 
 
 def estimate(case, d, runs_, basis, extra=None):
@@ -186,8 +186,37 @@ for vn in ("ringR", "ring250", "duct", "open"):
     for d in ("CCW", "CW"):
         rr = [r for r in rows if r["case"] == vn and r["direction"] == d and r["model"] == "kOmegaSST" and r["back_pressure_Pa"] == 0]
         if rr:
-            ex = {"disc_flux_definition": 10.0} if vn == "open" else None
+            ex = None
+            if vn == "open":        # the flux through the disc differs between the plane ahead of and behind the rotor (radial inflow at the tip)
+                f_ = R[rr[0]["name"]]
+                qu, qd = f_.get("Q_disc_tip_radius_upstream_plane_m3s"), f_.get("Q_disc_tip_radius_downstream_plane_m3s")
+                ex = {"disc_flux_definition": round(50 * abs(qd - qu) / rr[0]["Q_m3s"], 1) if qu and qd else 10.0}
             best.append(estimate(vn, d, rr, f"one run on {rr[0]['mesh']} ({(rr[0]['cells'] or 0) / 1e3:.0f} k cells), k-omega SST", ex))
+# ---- the product: 9 in bore whose lips are between sharp and rounded, bore possibly as wide as 250 mm, grilles K = 0.5 ... 2 ----
+# best = Q(ring) x mean(1, ringR ratio) x grille factor(K = 1);  low = Q_low(ring) x min(1, ringR, ring250 ratios) x factor(K = 2);
+# high = Q_high(ring) x max(1, ringR, ring250 ratios) x factor(K = 0.5).  The duct is an idealised upper bound and is kept out.
+product = []
+for d in ("CCW", "CW"):
+    e = next((x for x in best if x["case"] == "ring" and x["direction"] == d), None)
+    ops = {o["K"]: o["Q_over_free_delivery"] for o in grille["operating_points"].get(d, [])}
+    if not e or len(ops) < 3:
+        continue
+    rt = {v["variant"]: v["Q_over_sharp_ring_same_mesh"] for v in variants
+          if v["direction"] == d and v["variant"] in ("ringR", "ring250") and v["Q_over_sharp_ring_same_mesh"]}
+    rr = rt.get("ringR", 1.0)
+    qb = e["Q_m3s_best"] * 0.5 * (1 + rr) * ops[1.0]
+    ql = e["Q_m3s_low"] * min([1.0] + list(rt.values())) * ops[2.0]
+    qh = e["Q_m3s_high"] * max([1.0] + list(rt.values())) * ops[0.5]
+    product.append({"case": "product (one impeller in the housing with grilles)", "direction": d, "air_moves_toward": e["air_moves_toward"],
+                    "Q_m3s_low": round(ql, 4), "Q_m3s_best": round(qb, 4), "Q_m3s_high": round(qh, 4),
+                    "cfm_low": round(ql * CFM), "cfm_best": round(qb * CFM), "cfm_high": round(qh * CFM),
+                    "housing_ratios_used": rt, "grille_factors_K0p5_K1_K2": [ops[0.5], ops[1.0], ops[2.0]],
+                    "basis": "sharp-ring estimate x housing ratio (best: mean of sharp and rounded lips; low / high: extremes of ring, ringR, ring250 "
+                             "that were run) x grille factor (best K = 1, low K = 2, high K = 0.5)",
+                    "variants_missing": [v for v in ("ringR", "ring250") if v not in rt],
+                    "twin_unit_cfm_low_best_high": [round(2 * ql * CFM), round(2 * qb * CFM), round(2 * qh * CFM)],
+                    "published_over_twin_unit_best": round(PUBLISHED_CFM_UNIT / (2 * qb * CFM), 2)})
+
 out = {
     "what": "OpenFOAM v1912 steady RANS (simpleFoam, k-omega SST, MRF) of ONE impeller at 1250 rpm; all flows per impeller",
     "definitions": {"rho_kg_m3": 1.20, "nu_m2_s": 1.5e-5, "rpm": 1250, "omega_rad_s": 130.90, "cfm_per_m3s": CFM,
@@ -201,7 +230,7 @@ out = {
     "meshes": M, "runs": rows, "runs_full": R,
     "free_delivery_ring": free, "mesh_sensitivity": sens,
     "fan_curve_ring_mesh_h077": curve, "fan_curve_slopes": slopes,
-    "best_estimates_per_impeller_free_delivery_1250rpm": best, "runs_left_out_because_unfinished": unfinished,
+    "best_estimates_per_impeller_free_delivery_1250rpm": best, "product_estimate_per_impeller_1250rpm": product, "runs_left_out_because_unfinished": unfinished,
     "housing_variants_free_delivery": variants, "closure_sensitivity": closure,
     "momentum_diagnosis": DG, "grille_effect": grille,
     "published": {"cfm_whole_unit": PUBLISHED_CFM_UNIT, "cfm_per_impeller_if_split_evenly": PUBLISHED_CFM_UNIT / 2},
@@ -242,15 +271,17 @@ if closure:
                  f"{c['power_change_percent']:+.1f} | {c['thrust_N']:.3f} | {c['thrust_change_percent']:+.1f} | {c['iterations']} | "
                  f"{c['Q_variation_last_iters_percent']:.2f} | {'yes' if c['converged'] else 'no'} |")
 if DG:
-    L += ["", "Momentum diagnosis (forces of the bodies ON THE AIR in the flow direction; J = momentum flux, I = J + pressure integral over r < 0.5 m; "
-          "D = diameter of the top-hat jet with the same flow and momentum flux):", "",
-          "| run | Q m3/s | U mean in opening m/s | F rotor N (p / visc.) | F ring N | F wall N | F total N | rotor share | J 0.1 m N | I 0.1 m N | I 0.3 m N | D 0.1 m mm | D 0.3 m mm | Q duct limit | Q propeller limit | verdict |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "Momentum diagnosis (forces of the bodies ON THE AIR in the flow direction; J = axial momentum flux, I = J + pressure integral; "
+          "exit = plane 1 mm outside the downstream end of the opening; D = diameter of the top-hat jet with the same forward flow and momentum flux; "
+          "for the open rotor the reference area is the rotor disc):", "",
+          "| run | Q m3/s | U mean in opening m/s | F rotor N (p / visc.) | F ring N | F wall N | F total N | rotor share | J exit N | I exit N | D exit mm | jet area / opening | I 0.1 m N | I 0.3 m N | D 0.1 m mm | D 0.3 m mm | Q duct limit | Q propeller limit | verdict |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in sorted(DG, key=lambda n: (order.get(DG[n]["variant"], 9), n)):
         g = DG[n]; p_ = g["force_on_air_in_flow_direction_N"]; t = lambda k: p_.get(k, {}).get("total")
-        j1, j3 = g.get("jet_0p1m") or {}, g.get("jet_0p3m") or {}
+        j1, j3, je = g.get("jet_0p1m") or {}, g.get("jet_0p3m") or {}, g.get("jet_exit_plane") or {}
         L.append(f"| `{n}` | {g['Q_m3s']:.4f} | {f3(g['mean_axial_velocity_in_opening_ms'], 2)} | {t('rotor'):.3f} ({p_['rotor']['pressure']:.3f} / {p_['rotor']['viscous']:.3f}) | "
-                 f"{f3(t('ring'))} | {f3(t('wall'))} | {g['F_total_N']:.3f} | {g['F_rotor_over_F_total']:.2f} | {f3(j1.get('momentum_flux_N'))} | {f3(j1.get('impulse_N'))} | "
+                 f"{f3(t('ring'))} | {f3(t('wall'))} | {g['F_total_N']:.3f} | {f3(g['F_rotor_over_F_total'], 2)} | {f3(je.get('momentum_flux_N'))} | {f3(je.get('impulse_N'))} | "
+                 f"{f3(je.get('top_hat_equivalent_diameter_mm'), 0)} | {f3(g.get('jet_area_at_exit_over_opening_area'), 2)} | {f3(j1.get('impulse_N'))} | "
                  f"{f3(j3.get('impulse_N'))} | {f3(j1.get('top_hat_equivalent_diameter_mm'), 0)} | {f3(j3.get('top_hat_equivalent_diameter_mm'), 0)} | "
                  f"{f3(g['Q_duct_limit_m3s'], 4)} | {g['Q_propeller_limit_m3s']:.4f} | {g.get('behaves_as', '-')} |")
 if grille["operating_points"]:
@@ -267,6 +298,13 @@ if best:
         L.append(f"| {e['case']} | {e['direction']} | {e['air_moves_toward']} | {e['Q_m3s_low']:.4f} | {e['Q_m3s_best']:.4f} | {e['Q_m3s_high']:.4f} | "
                  f"{e['cfm_low']} | {e['cfm_best']} | {e['cfm_high']} | {e['band_percent']:.0f} | {e['shaft_power_W']:.2f} | {e['thrust_N']:.3f} | "
                  f"{e['twin_unit_cfm_best']} | {e['published_over_twin_unit']:.2f} |")
+if product:
+    L += ["", "Product estimate per impeller (housing between the variants, with grilles; see `product_estimate_per_impeller_1250rpm` in results.json):", "",
+          "| rot. | air to | Q low | Q best | Q high (m3/s) | CFM low | CFM best | CFM high | twin unit CFM low / best / high | 870 / twin best |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for e in product:
+        t = e["twin_unit_cfm_low_best_high"]
+        L.append(f"| {e['direction']} | {e['air_moves_toward']} | {e['Q_m3s_low']:.4f} | {e['Q_m3s_best']:.4f} | {e['Q_m3s_high']:.4f} | {e['cfm_low']} | {e['cfm_best']} | "
+                 f"{e['cfm_high']} | {t[0]} / {t[1]} / {t[2]} | {e['published_over_twin_unit_best']:.1f} |")
 tables = "\n".join(L)
 open(f"{CFD}/results_tables.md", "w").write(tables + "\n")
 readme = f"{CFD}/README.md"

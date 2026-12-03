@@ -1,0 +1,70 @@
+{
+ "run": "open_cw_h077",
+ "omega_z_rad_s": -130.899694,
+ "direction": "CW",
+ "iterations": 500,
+ "averaged_over_last_iterations": 200,
+ "Q_m3s": 0.0681821266725,
+ "cfm": 144.4697445638268,
+ "air_moves_toward": "+Z",
+ "Q_definition": "open rotor: flux through the disc r <= 105.4 mm (tip radius), mean of the planes z = +4.1 mm and z = -39.1 mm (sampled cell values on a 2 mm disc mesh, every 5th iteration)",
+ "Q_band_m3s": [
+  0.0649526473,
+  0.0721355006
+ ],
+ "Q_variation_last_iters_percent": 10.534803841630643,
+ "Q_drift_between_halves_percent": -2.313374731733261,
+ "mass_balance_defect_m3s": -0.00028635171049999934,
+ "mass_balance_defect_percent": -0.2981321472913961,
+ "torque_Mz_on_rotor_Nm": 0.0142140778915,
+ "torque_pressure_Nm": 0.0133803315635,
+ "torque_viscous_Nm": 0.000833746323955,
+ "torque_Nm": 0.0142140778915,
+ "shaft_power_W": 1.8606184464895152,
+ "shaft_power_band_W": [
+  1.7565701554725053,
+  1.9404127412196117
+ ],
+ "thrust_Fz_on_rotor_N": -0.13988910023,
+ "thrust_N": 0.13988910023,
+ "thrust_pressure_N": -0.145391000805,
+ "thrust_viscous_N": 0.005501900591099999,
+ "Q_disc_tip_radius_upstream_plane_m3s": 0.06047276227,
+ "Q_disc_tip_radius_downstream_plane_m3s": 0.07589149107500001,
+ "Q_disc_ring_radius_upstream_plane_m3s": 0.0609517105625,
+ "Q_disc_ring_radius_downstream_plane_m3s": 0.0761612524,
+ "converged": false,
+ "limit_cycle": null,
+ "yPlus": {
+  "rotorBlades": {
+   "iter": 500,
+   "min": 0.544801912,
+   "max": 32.5247228,
+   "average": 8.53897374
+  },
+  "rotorHub": {
+   "iter": 500,
+   "min": 0.426012383,
+   "max": 32.7665395,
+   "average": 8.7326832
+  },
+  "rotorCap": {
+   "iter": 500,
+   "min": 1.08093111,
+   "max": 29.5818774,
+   "average": 17.0899106
+  }
+ },
+ "residuals_initial_last_iter": {
+  "Ux_initial": 0.021708358,
+  "Uy_initial": 0.021576297,
+  "Uz_initial": 0.013966149,
+  "k_initial": 0.0083926127,
+  "p_initial": 2.9846062e-05,
+  "omega_initial": 0.00018453129
+ },
+ "p0_plenumMinus_Pa": 0.0,
+ "p0_plenumPlus_Pa": 0.0,
+ "back_pressure_Pa": 0.0,
+ "wallclock_note": "last ExecutionTime in log 394.03 s"
+}

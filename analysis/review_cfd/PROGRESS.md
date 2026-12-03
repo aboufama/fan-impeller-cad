@@ -23,3 +23,17 @@
   (0.083-0.084); h060 stays in the free-jet state, fluctuating 0.071-0.078 around 0.074 for 750 iterations.
 - next: when mrfz_ccw_h077 is done: scripts/post.py (queue does it), SRC=$PWD scripts/recon.sh mrfz_ccw_h077 mesh_mrfz_h077,
   scripts/checks.py recon/mrfz_ccw_h077; same for mrfz_cw_h077; then write report.md (avoid heavy serial jobs while solvers run).
+- 01:24 mrfz_ccw_h077 at iteration ~410/500 (slowed by other people's serial jobs). Running means it 180-320: Q 0.0835-0.0839,
+  Fz 0.445-0.463 N, P 2.92-2.96 W (baseline h077: 0.0831 / 0.429 / 2.78) -> the MRF interface position changes Q by < 1 %.
+- report.md could NOT be written: the agent harness refuses report files from sub-agents. The full review goes into the
+  structured final answer instead; scripts, checks/*.json|txt and the extra runs are in this directory.
+- plan: let mrfz_cw_h077 run (cut to 400 iterations to stay near the 20 min solver budget), then recon + checks for both.
+- 01:25 mrfz_ccw_h077 DONE (500 it): Q 0.08313 (baseline h077 0.08310), P 2.91 W (+4.6 %), thrust 0.450 N (+4.9 %); same flow
+  pattern (tip recirculation, free jet M = 0.46 N). checks/mrfz_ccw_h077.txt
+- 01:37 mrfz_cw_h077 DONE (cut to 400 it to stay near the solver budget): FREE JET (M = 0.13 N, wall force -0.007 N), Q 0.0771
+  fluctuating 0.074-0.079, P 1.59 W, thrust 0.125 N. The baseline on the same mesh size attached to the wall (0.0840).
+  checks/mrfz_cw_h077.txt.  QUEUE_RV_DONE; nothing of this review is running any more.
+- 01:39 final numbers: ring/CCW 0.0825 m3/s (0.070-0.091), ring/CW 0.076 (0.065-0.088). result.json written.
+  report.md not written (harness refuses report files from sub-agents); the review text is in the structured final answer.
+- DONE. To rebuild the post-processing: scripts/recon.sh; SRC=$PWD scripts/recon.sh mrfz_ccw_h077 mesh_mrfz_h077 (and _cw_);
+  python3 scripts/checks.py recon/<run> [--geom]; python3 scripts/blade_loading.py recon/<run>.
