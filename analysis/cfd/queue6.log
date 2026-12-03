@@ -1,1 +1,9 @@
 02:37:31 extend duct_ccw_h102 from 300 to 700
+02:41:56 end duct_ccw_h102
+02:41:56 extend duct_cw_h102 from 400 to 800
+02:46:21 end duct_cw_h102
+02:46:21 extend ring250_cw_h102 from 400 to 800
+02:50:20 end ring250_cw_h102
+02:50:20 extend ring_ccw_h102_ke from 200 to 500
+02:53:03 end ring_ccw_h102_ke
+02:53:03 QUEUE6_DONE

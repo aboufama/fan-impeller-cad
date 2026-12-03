@@ -5,8 +5,8 @@
     python3 analysis/make_figures.py flow       # one of: compare, flow, curve, housing
 
 Inputs: analysis/airflow_summary.json (the numbers quoted in deliverables/AIRFLOW.md) and the sampled CFD fields in
-analysis/cfd/plot_data/.  Colours: blue / orange for the two rotation directions or the two kinds of source,
-one blue ramp for speed; grey for context."""
+analysis/cfd/plot_data/.  Colours mean the same in every figure: blue = counter-clockwise, orange = clockwise,
+grey = figures published or measured by others (and context lines); one blue ramp for speed."""
 import json, os, sys
 import numpy as np
 import matplotlib
@@ -21,7 +21,7 @@ OUT = os.path.join(ROOT, "deliverables", "airflow")
 CFM = 2118.88
 
 INK, INK2, GRID, AXIS, SURF = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
-BLUE, ORANGE, GREY = "#257de0", "#f47230", "#9a9a9a"
+BLUE, ORANGE, GREY, GREY2 = "#257de0", "#f47230", "#9a9a9a", "#7a7a7a"
 SPEED = LinearSegmentedColormap.from_list("speed", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 
 plt.rcParams.update({
@@ -107,18 +107,19 @@ def flow_panel(ax, run, title, polys, ring_r=0.1143, wall=(-0.040, 0.005), vmax=
 
 def fig_flow(S=None):
     polys = rotor_section()
-    fig, axes = plt.subplots(2, 1, figsize=(8.0, 9.4), constrained_layout=True)
+    fig, axes = plt.subplots(3, 1, figsize=(8.0, 13.6), constrained_layout=True)
     S = S or {}
     lab = S.get("flow_titles", {})
-    im = flow_panel(axes[0], "ring_ccw_h077", lab.get("ccw", "Counter-clockwise (seen from the closed hub face): air moves toward the motor side"), polys)
-    flow_panel(axes[1], "ring_cw_h077", lab.get("cw", "Clockwise: air moves toward the closed hub face"), polys)
+    im = flow_panel(axes[0], "ring_ccw_h077", lab.get("ccw", "Counter-clockwise (seen from the closed hub face): a straight jet toward the motor side"), polys)
+    flow_panel(axes[1], "ring_cw_h077", lab.get("cw1", "Clockwise, first state (coarse and medium mesh): the discharge clings to the wall"), polys)
+    flow_panel(axes[2], "ring_cw_h060", lab.get("cw2", "Clockwise, second state (fine mesh, one instant): a wide swirling cone"), polys)
     for ax in axes:
         ax.set_ylabel("across the opening (m)")
         bb = dict(boxstyle="round,pad=0.25", fc=SURF, ec="none", alpha=0.85)
         ax.text(-0.41, -0.247, "motor side (−Z)", ha="left", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
         ax.text(0.41, -0.247, "closed hub face side (+Z)", ha="right", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
-    axes[1].set_xlabel("along the axis (m)")
-    cb = fig.colorbar(im, ax=axes, shrink=0.5, aspect=28, pad=0.02)
+    axes[-1].set_xlabel("along the axis (m)")
+    cb = fig.colorbar(im, ax=axes, shrink=0.36, aspect=28, pad=0.02)
     cb.set_label("air speed (m/s)"); cb.outline.set_visible(False); cb.ax.tick_params(length=0)
     fig.suptitle("Computed air speed around one impeller at 1250 RPM, in a 9 in opening in a wall",
                  x=0.01, ha="left", fontsize=11.5, fontweight="bold")
@@ -129,14 +130,15 @@ def fig_flow(S=None):
 # the computed flow against published and measured figures (pair of impellers, CFM)
 # ---------------------------------------------------------------------------------------------------------
 def fig_compare(S):
-    rows = S["compare"]["rows"]                      # label, kind ("computed" / "outside"), best, low, high, note
+    rows = S["compare"]["rows"]                      # label, kind ("ccw" / "cw" / "outside"), best, low, high, note
     n = len(rows)
     fig, ax = plt.subplots(figsize=(8.0, 0.44 * n + 1.5))
     fig.subplots_adjust(left=0.40, right=0.95, top=1 - 0.75 / (0.44 * n + 1.5), bottom=0.62 / (0.44 * n + 1.5))
     xmax = S["compare"].get("xmax", 1000)
     ax.set_xlim(0, xmax); ax.set_ylim(n - 0.5, -0.5)
     clean_axes(ax)
-    col = {"computed": BLUE, "outside": ORANGE}
+    col = {"ccw": BLUE, "cw": ORANGE, "outside": GREY2}
+    num = lambda v: f"{v:.0f}" if abs(v - round(v)) < 1e-9 else f"{v:.1f}"
     for i, r in enumerate(rows):
         bar_h(ax, i, r["best"], 14, col[r["kind"]])
         end = r["best"]
@@ -145,7 +147,7 @@ def fig_compare(S):
             for v in (r["low"], r["high"]):
                 ax.plot([v, v], [i - 0.13, i + 0.13], color=INK, linewidth=1.2, zorder=4)
             end = max(end, r["high"])
-        ax.text(end + xmax * 0.012, i, f'{r["best"]:.0f}', va="center", ha="left", fontsize=9, color=INK, fontweight="bold")
+        ax.text(end + xmax * 0.012, i, num(r["best"]), va="center", ha="left", fontsize=9, color=INK, fontweight="bold")
         ax.text(-xmax * 0.015, i - (0.17 if r.get("note") else 0), r["label"], va="center", ha="right", fontsize=9, color=INK)
         if r.get("note"):
             ax.text(-xmax * 0.015, i + 0.22, r["note"], va="center", ha="right", fontsize=7.5, color=INK2)
@@ -153,9 +155,9 @@ def fig_compare(S):
     ax.spines["left"].set_color(AXIS); ax.spines["bottom"].set_visible(False)
     ax.set_xlabel("airflow of the twin unit (CFM)")
     h = [Rectangle((0, 0), 1, 1, fc=BLUE, ec="none"), Rectangle((0, 0), 1, 1, fc=ORANGE, ec="none"),
-         plt.Line2D([0], [0], color=INK, linewidth=1.2)]
-    fig.legend(h, ["computed from the CAD model, 1250 RPM", "published or measured by others", "low to high"],
-               loc="upper left", bbox_to_anchor=(0.01, 1 - 0.36 / (0.44 * n + 1.5)), ncol=3, handlelength=1.2, columnspacing=1.6)
+         Rectangle((0, 0), 1, 1, fc=GREY2, ec="none"), plt.Line2D([0], [0], color=INK, linewidth=1.2)]
+    fig.legend(h, ["computed, counter-clockwise", "computed, clockwise", "published or measured by others", "low to high"],
+               loc="upper left", bbox_to_anchor=(0.01, 1 - 0.36 / (0.44 * n + 1.5)), ncol=4, handlelength=1.2, columnspacing=1.4)
     fig.suptitle(S["compare"]["title"], x=0.01, y=0.985, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "comparison.png")
 
@@ -209,7 +211,9 @@ def fig_housing(S):
                 ax.text(H["xmax"] * 0.012, i + off, "not run", va="center", ha="left", fontsize=8, color=INK2)
                 continue
             bar_h(ax, i + off, v, 11, colr)
-            ax.text(v + H["xmax"] * 0.012, i + off, f"{v:.0f}", va="center", ha="left", fontsize=9, color=INK, fontweight="bold")
+            t = ax.text(v + H["xmax"] * 0.012, i + off, f"{v:.0f}", va="center", ha="left", fontsize=9, color=INK, fontweight="bold")
+            if r.get(key + "_settled") is False:               # the run still fluctuates: say so next to the value
+                ax.annotate("  fluctuating", xy=(1, 0.5), xycoords=t, va="center", ha="left", fontsize=7.5, color=INK2)
         ax.text(-H["xmax"] * 0.015, i - (0.15 if r.get("note") else 0), r["label"], va="center", ha="right", fontsize=9, color=INK)
         if r.get("note"):
             ax.text(-H["xmax"] * 0.015, i + 0.18, r["note"], va="center", ha="right", fontsize=7.5, color=INK2)

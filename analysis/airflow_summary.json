@@ -1,0 +1,705 @@
+{
+ "what": "Airflow of the fan impeller at 1250 rpm: headline numbers collected from the parts of the study (analysis/build_summary.py)",
+ "definitions": {
+  "rpm": 1250.0,
+  "rho_kg_m3": 1.2,
+  "cfm_per_m3s": 2118.88,
+  "tip_diameter_mm": 210.8,
+  "hub_diameter_mm": 80.0,
+  "CCW": "counter-clockwise seen from the closed hub face (+Z); air moves toward the open, motor side of the hub (-Z)",
+  "CW": "clockwise seen from the closed hub face; air moves toward the closed hub face (+Z)",
+  "ring": "one impeller centred in a sharp-edged 228.6 mm (9 in) opening, 45 mm long, in a large flat wall; no grilles, no motor",
+  "free_delivery": "no pressure difference between the two sides"
+ },
+ "published": {
+  "utilitech_wdf9_1_cfm": 870.0,
+  "utilitech_note": "Lowe's listing: '3 speed options up to 870 CFM'; no test method, taken as the twin unit on high",
+  "sibling_wdf9_1s_box_test_cfm": 754.5,
+  "sibling_box_test_note": "TechGearLab, Amazon Basics WDF9-1S, home-made box and one anemometer",
+  "sibling_wdf9_2_listing_cfm": 363.8,
+  "sibling_listing_note": "Hampton Bay WDF9-2 listing (mirrors of the Home Depot page); basis unknown",
+  "power_W_twin_unit": 65.0
+ },
+ "one_impeller_free_delivery": {
+  "cfd_ring": {
+   "CCW": {
+    "cfm": 175,
+    "cfm_low": 148,
+    "cfm_high": 193,
+    "Q_m3s": 0.0825,
+    "air_moves_toward": "-Z",
+    "shaft_power_W": 2.8,
+    "thrust_N": 0.43
+   },
+   "CW": {
+    "cfm": 161,
+    "cfm_low": 138,
+    "cfm_high": 186,
+    "Q_m3s": 0.076,
+    "air_moves_toward": "+Z",
+    "shaft_power_W": 1.7,
+    "thrust_N": 0.14
+   }
+  },
+  "theory_ring": {
+   "CCW": {
+    "cfm": 200,
+    "cfm_low": 170,
+    "cfm_high": 240,
+    "Q_m3s": 0.0944,
+    "air_moves_toward": "-Z",
+    "shaft_power_W": 3.7,
+    "thrust_N": 0.6
+   },
+   "CW": {
+    "cfm": 148,
+    "cfm_low": 100,
+    "cfm_high": 190,
+    "Q_m3s": 0.0698,
+    "air_moves_toward": "+Z",
+    "shaft_power_W": 3,
+    "thrust_N": 0.25
+   }
+  },
+  "theory_open": {
+   "CCW": {
+    "cfm": 187,
+    "cfm_low": 160,
+    "cfm_high": 212,
+    "Q_m3s": 0.0883,
+    "air_moves_toward": "-Z",
+    "shaft_power_W": 3.8,
+    "thrust_N": 0.65
+   },
+   "CW": {
+    "cfm": 130,
+    "cfm_low": 85,
+    "cfm_high": 165,
+    "Q_m3s": 0.0614,
+    "air_moves_toward": "+Z",
+    "shaft_power_W": 3.1,
+    "thrust_N": 0.25
+   }
+  },
+  "theory_ring_duct_like_upper_bound": {
+   "CCW": {
+    "cfm": 255,
+    "cfm_low": 235,
+    "cfm_high": 271,
+    "Q_m3s": 0.1203,
+    "air_moves_toward": "-Z",
+    "shaft_power_W": 2.8,
+    "thrust_N": 0.31
+   },
+   "CW": {
+    "cfm": 200,
+    "cfm_low": 183,
+    "cfm_high": 206,
+    "Q_m3s": 0.0944,
+    "air_moves_toward": "+Z",
+    "shaft_power_W": 2.4,
+    "thrust_N": 0.15
+   }
+  },
+  "cfd_open": {
+   "CCW": {
+    "cfm": 180,
+    "cfm_low": 136,
+    "cfm_high": 224,
+    "Q_m3s": 0.0849,
+    "air_moves_toward": "-Z",
+    "shaft_power_W": 3.47,
+    "thrust_N": 0.558
+   },
+   "CW": {
+    "cfm": 144,
+    "cfm_low": 121,
+    "cfm_high": 168,
+    "Q_m3s": 0.0682,
+    "air_moves_toward": "+Z",
+    "shaft_power_W": 1.86,
+    "thrust_N": 0.14
+   }
+  }
+ },
+ "twin_unit_free_delivery": {
+  "cfd_ring": {
+   "CCW": {
+    "cfm": 350,
+    "cfm_low": 296,
+    "cfm_high": 386
+   },
+   "CW": {
+    "cfm": 322,
+    "cfm_low": 276,
+    "cfm_high": 372
+   }
+  },
+  "theory_ring": {
+   "CCW": {
+    "cfm": 400,
+    "cfm_low": 340,
+    "cfm_high": 480
+   },
+   "CW": {
+    "cfm": 296,
+    "cfm_low": 200,
+    "cfm_high": 380
+   }
+  }
+ },
+ "ratio_to_published": {
+  "cfd_ring": {
+   "CCW": 0.4,
+   "CW": 0.37
+  },
+  "theory_ring": {
+   "CCW": 0.46,
+   "CW": 0.34
+  }
+ },
+ "rpm_needed_for_published": {
+  "cfd_ring": {
+   "CCW": 3110,
+   "CW": 3380
+  },
+  "theory_ring": {
+   "CCW": 2720,
+   "CW": 3670
+  }
+ },
+ "housing_runs": [
+  {
+   "variant": "ring",
+   "run": "ring_ccw_h077",
+   "direction": "CCW",
+   "mesh": "mesh_h077",
+   "opening_diameter_mm": 228.6,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 0.0,
+   "tip_gap_mm": 8.9,
+   "cfm": 176.1,
+   "Q_over_sharp_ring_same_mesh": 1.0,
+   "shaft_power_W": 2.783,
+   "rotor_thrust_N": 0.429,
+   "converged": true,
+   "iterations": 500,
+   "Q_variation_last_iters_percent": 0.45
+  },
+  {
+   "variant": "ring",
+   "run": "ring_cw_h077",
+   "direction": "CW",
+   "mesh": "mesh_h077",
+   "opening_diameter_mm": 228.6,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 0.0,
+   "tip_gap_mm": 8.9,
+   "cfm": 178.0,
+   "Q_over_sharp_ring_same_mesh": 1.0,
+   "shaft_power_W": 1.923,
+   "rotor_thrust_N": 0.1535,
+   "converged": true,
+   "iterations": 800,
+   "Q_variation_last_iters_percent": 0.05
+  },
+  {
+   "variant": "ringR",
+   "run": "ringR_ccw_h102",
+   "direction": "CCW",
+   "mesh": "mesh_ringR_h102",
+   "opening_diameter_mm": 228.6,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 15.0,
+   "tip_gap_mm": 8.9,
+   "cfm": 189.1,
+   "Q_over_sharp_ring_same_mesh": 1.088,
+   "shaft_power_W": 3.138,
+   "rotor_thrust_N": 0.4916,
+   "converged": true,
+   "iterations": 300,
+   "Q_variation_last_iters_percent": 0.14
+  },
+  {
+   "variant": "ringR",
+   "run": "ringR_cw_h102",
+   "direction": "CW",
+   "mesh": "mesh_ringR_h102",
+   "opening_diameter_mm": 228.6,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 15.0,
+   "tip_gap_mm": 8.9,
+   "cfm": 171.7,
+   "Q_over_sharp_ring_same_mesh": 0.976,
+   "shaft_power_W": 1.826,
+   "rotor_thrust_N": 0.1296,
+   "converged": false,
+   "iterations": 350,
+   "Q_variation_last_iters_percent": 28.06
+  },
+  {
+   "variant": "ring250",
+   "run": "ring250_ccw_h102",
+   "direction": "CCW",
+   "mesh": "mesh_ring250_h102",
+   "opening_diameter_mm": 250.0,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 0.0,
+   "tip_gap_mm": 19.6,
+   "cfm": 175.5,
+   "Q_over_sharp_ring_same_mesh": 1.01,
+   "shaft_power_W": 3.127,
+   "rotor_thrust_N": 0.4999,
+   "converged": true,
+   "iterations": 300,
+   "Q_variation_last_iters_percent": 0.45
+  },
+  {
+   "variant": "ring250",
+   "run": "ring250_cw_h102",
+   "direction": "CW",
+   "mesh": "mesh_ring250_h102",
+   "opening_diameter_mm": 250.0,
+   "opening_length_mm": 45.0,
+   "lip_radius_mm": 0.0,
+   "tip_gap_mm": 19.6,
+   "cfm": 135.0,
+   "Q_over_sharp_ring_same_mesh": 0.767,
+   "shaft_power_W": 1.819,
+   "rotor_thrust_N": 0.1414,
+   "converged": false,
+   "iterations": 800,
+   "Q_variation_last_iters_percent": 8.96
+  },
+  {
+   "variant": "duct",
+   "run": "duct_ccw_h102",
+   "direction": "CCW",
+   "mesh": "mesh_duct_h102",
+   "opening_diameter_mm": 216.8,
+   "opening_length_mm": 85.0,
+   "lip_radius_mm": 15.0,
+   "tip_gap_mm": 3.0,
+   "cfm": 209.2,
+   "Q_over_sharp_ring_same_mesh": 1.204,
+   "shaft_power_W": 2.633,
+   "rotor_thrust_N": 0.355,
+   "converged": false,
+   "iterations": 700,
+   "Q_variation_last_iters_percent": 2.69
+  },
+  {
+   "variant": "duct",
+   "run": "duct_cw_h102",
+   "direction": "CW",
+   "mesh": "mesh_duct_h102",
+   "opening_diameter_mm": 216.8,
+   "opening_length_mm": 85.0,
+   "lip_radius_mm": 15.0,
+   "tip_gap_mm": 3.0,
+   "cfm": 189.5,
+   "Q_over_sharp_ring_same_mesh": 1.077,
+   "shaft_power_W": 2.035,
+   "rotor_thrust_N": 0.1617,
+   "converged": true,
+   "iterations": 800,
+   "Q_variation_last_iters_percent": 0.91
+  },
+  {
+   "variant": "open",
+   "run": "open_ccw_h077",
+   "direction": "CCW",
+   "mesh": "mesh_open_h077",
+   "opening_diameter_mm": null,
+   "opening_length_mm": null,
+   "lip_radius_mm": null,
+   "tip_gap_mm": null,
+   "cfm": 180.0,
+   "Q_over_sharp_ring_same_mesh": 1.022,
+   "shaft_power_W": 3.468,
+   "rotor_thrust_N": 0.5577,
+   "converged": true,
+   "iterations": 500,
+   "Q_variation_last_iters_percent": 0.01
+  },
+  {
+   "variant": "open",
+   "run": "open_cw_h077",
+   "direction": "CW",
+   "mesh": "mesh_open_h077",
+   "opening_diameter_mm": null,
+   "opening_length_mm": null,
+   "lip_radius_mm": null,
+   "tip_gap_mm": null,
+   "cfm": 144.5,
+   "Q_over_sharp_ring_same_mesh": 0.812,
+   "shaft_power_W": 1.861,
+   "rotor_thrust_N": 0.1399,
+   "converged": false,
+   "iterations": 500,
+   "Q_variation_last_iters_percent": 10.53
+  }
+ ],
+ "closure_runs": [
+  {
+   "run": "ring_ccw_h102_ke",
+   "model": "kEpsilon",
+   "direction": "CCW",
+   "started_from": "ring_ccw_h102",
+   "Q_m3s": 0.08291,
+   "Q_reference_kOmegaSST_m3s": 0.08204,
+   "Q_change_percent": 1.1,
+   "shaft_power_W": 2.85,
+   "power_change_percent": 1.8,
+   "thrust_N": 0.4342,
+   "thrust_change_percent": 1.0,
+   "iterations": 500,
+   "Q_variation_last_iters_percent": 0.37,
+   "Q_drift_percent": 0.09,
+   "converged": true,
+   "limit_cycle": null
+  },
+  {
+   "run": "ring_ccw_h102_lam",
+   "model": "laminar",
+   "direction": "CCW",
+   "started_from": "ring_ccw_h102",
+   "Q_m3s": 0.08318,
+   "Q_reference_kOmegaSST_m3s": 0.08204,
+   "Q_change_percent": 1.4,
+   "shaft_power_W": 2.811,
+   "power_change_percent": 0.4,
+   "thrust_N": 0.4437,
+   "thrust_change_percent": 3.2,
+   "iterations": 150,
+   "Q_variation_last_iters_percent": 0.2,
+   "Q_drift_percent": 0.03,
+   "converged": true,
+   "limit_cycle": null
+  },
+  {
+   "run": "ring_cw_h102_lam",
+   "model": "laminar",
+   "direction": "CW",
+   "started_from": "ring_cw_h102",
+   "Q_m3s": 0.08501,
+   "Q_reference_kOmegaSST_m3s": 0.08301,
+   "Q_change_percent": 2.4,
+   "shaft_power_W": 1.918,
+   "power_change_percent": -0.8,
+   "thrust_N": 0.1556,
+   "thrust_change_percent": -0.4,
+   "iterations": 200,
+   "Q_variation_last_iters_percent": 1.44,
+   "Q_drift_percent": -0.71,
+   "converged": true,
+   "limit_cycle": null
+  }
+ ],
+ "fan_curve_points": [
+  {
+   "direction": "CCW",
+   "back_pressure_Pa": 0.0,
+   "cfm": 176.1,
+   "settled": true
+  },
+  {
+   "direction": "CCW",
+   "back_pressure_Pa": 2.5,
+   "cfm": 158.5,
+   "settled": true
+  },
+  {
+   "direction": "CCW",
+   "back_pressure_Pa": 5.0,
+   "cfm": 141.1,
+   "settled": false
+  },
+  {
+   "direction": "CCW",
+   "back_pressure_Pa": 10.0,
+   "cfm": 86.0,
+   "settled": false
+  },
+  {
+   "direction": "CW",
+   "back_pressure_Pa": 0.0,
+   "cfm": 178.0,
+   "settled": true
+  },
+  {
+   "direction": "CW",
+   "back_pressure_Pa": 2.5,
+   "cfm": 158.6,
+   "settled": true
+  },
+  {
+   "direction": "CW",
+   "back_pressure_Pa": 5.0,
+   "cfm": 123.1,
+   "settled": true
+  }
+ ],
+ "grilles": {
+  "area_m2": 0.03602,
+  "loss_law": "dp = K * 0.5 * rho * (Q / A)^2",
+  "share_of_free_delivery": {
+   "CCW": {
+    "0.5": 0.943,
+    "1.0": 0.897,
+    "2.0": 0.826
+   },
+   "CW": {
+    "0.5": 0.938,
+    "1.0": 0.886,
+    "2.0": 0.777
+   }
+  }
+ },
+ "catalogue_fans_scaled": {
+  "basis": "17 catalogue fans of 190-300 mm in proper nozzles, scaled with speed x diameter^3; flow numbers 0.45 / 0.65 / 0.80",
+  "one_impeller_cfm": {
+   "low": 186,
+   "best": 269,
+   "high": 331
+  },
+  "twin_unit_cfm": {
+   "low": 372,
+   "best": 538,
+   "high": 662
+  }
+ },
+ "no_load_bound": {
+  "note": "flow at which the blade sections of the CAD model carry no lift (inviscid); a fan cannot deliver more than this at 1250 rpm",
+  "one_impeller_cfm": {
+   "CCW": 430,
+   "CW": 254
+  },
+  "source": "analysis/geomcheck/result.json (summary table), confirmed by analysis/review_analytic"
+ },
+ "rating_checks_ccw": {
+  "entrained_jet": {
+   "what": "air carried by the jet downstream of ONE impeller (CFD, sharp ring, three meshes): the fan's own flow plus room air it drags along",
+   "at_0p1_m_cfm": [
+    243,
+    257
+   ],
+   "at_0p3_m_cfm": [
+    389,
+    420
+   ],
+   "at_0p3_m_twin_unit_cfm": [
+    778,
+    840
+   ],
+   "ratio_to_fan_flow_at_0p3_m": [
+    2.24,
+    2.42
+   ]
+  },
+  "velocity_times_area": {
+   "what": "peak axial velocity at the outlet (azimuthal mean, CFD) times the full opening area",
+   "peak_velocity_ms": 6.19,
+   "radius_of_peak_mm": 73,
+   "mean_velocity_in_opening_ms": 2.02,
+   "one_impeller_cfm_9in_opening": 538,
+   "twin_unit_cfm_9in_opening": 1076,
+   "mean_velocity_needed_for_435_cfm_ms": 5.0
+  },
+  "thrust_formula": {
+   "what": "airflow CALCULATED from thrust as circulating-fan standards do: AMCA 230-99 Q = sqrt(2 A F / rho) (withdrawn, 41 % too high), AMCA 230-12/15/23 Q = sqrt(A F / rho); A = blade-tip circle",
+   "thrust_N": {
+    "cfd": 0.43,
+    "theory": 0.6
+   },
+   "one_impeller_cfm_1999_formula": {
+    "cfd": 335,
+    "theory": 396
+   },
+   "one_impeller_cfm_current_formula": {
+    "cfd": 237,
+    "theory": 280
+   },
+   "thrust_needed_for_435_cfm_N": {
+    "1999_formula": 0.72,
+    "current_formula": 1.45
+   }
+  }
+ },
+ "compare": {
+  "title": "Airflow of the twin fan at 1250 RPM: computed against published",
+  "xmax": 1000,
+  "rows": [
+   {
+    "label": "Simulation (CFD), plain 9 in opening",
+    "note": "counter-clockwise: air toward the motor side",
+    "kind": "ccw",
+    "best": 350,
+    "low": 296,
+    "high": 386
+   },
+   {
+    "label": "Simulation (CFD), plain 9 in opening",
+    "note": "clockwise: air toward the closed hub face",
+    "kind": "cw",
+    "best": 322,
+    "low": 276,
+    "high": 372
+   },
+   {
+    "label": "Blade-element theory, same opening",
+    "note": "counter-clockwise",
+    "kind": "ccw",
+    "best": 400,
+    "low": 340,
+    "high": 480
+   },
+   {
+    "label": "Simulation, close-fitting rounded duct",
+    "note": "counter-clockwise; best housing tried",
+    "kind": "ccw",
+    "best": 418,
+    "low": null,
+    "high": null
+   },
+   {
+    "label": "Air in the jet 0.3 m downstream",
+    "note": "counter-clockwise: fan flow plus entrained room air",
+    "kind": "ccw",
+    "best": 812,
+    "low": 778,
+    "high": 840
+   },
+   {
+    "label": "Published for the Utilitech WDF9-1",
+    "note": "\"up to 870 CFM\", test method not stated",
+    "kind": "outside",
+    "best": 870.0,
+    "low": null,
+    "high": null
+   },
+   {
+    "label": "Box test of the sibling WDF9-1S",
+    "note": "TechGearLab, home-made box and anemometer",
+    "kind": "outside",
+    "best": 754.5,
+    "low": null,
+    "high": null
+   },
+   {
+    "label": "Listing of the sibling WDF9-2",
+    "note": "Hampton Bay, basis unknown",
+    "kind": "outside",
+    "best": 363.8,
+    "low": null,
+    "high": null
+   },
+   {
+    "label": "Catalogue fans of this size at 1250 RPM",
+    "note": "17 fans in proper nozzles, scaled; no grilles",
+    "kind": "outside",
+    "best": 538,
+    "low": 372,
+    "high": 662
+   }
+  ]
+ },
+ "curve": {
+  "title": "One impeller against back pressure (plain 9 in opening)",
+  "xmax": 200,
+  "ymax": 11,
+  "area_m2": 0.03602,
+  "K": [
+   0.5,
+   1,
+   2
+  ],
+  "points": {
+   "CCW": [
+    {
+     "bp": 0.0,
+     "cfm": 176.1,
+     "settled": true
+    },
+    {
+     "bp": 2.5,
+     "cfm": 158.5,
+     "settled": true
+    },
+    {
+     "bp": 5.0,
+     "cfm": 141.1,
+     "settled": false
+    },
+    {
+     "bp": 10.0,
+     "cfm": 86.0,
+     "settled": false
+    }
+   ],
+   "CW": [
+    {
+     "bp": 0.0,
+     "cfm": 178.0,
+     "settled": true
+    },
+    {
+     "bp": 2.5,
+     "cfm": 158.6,
+     "settled": true
+    },
+    {
+     "bp": 5.0,
+     "cfm": 123.1,
+     "settled": true
+    }
+   ]
+  }
+ },
+ "housing": {
+  "title": "One impeller in different housings (CFD, 1250 RPM, no grilles)",
+  "xmax": 260,
+  "rows": [
+   {
+    "label": "Plain 9 in opening, sharp edges",
+    "note": "228.6 mm x 45 mm, tip gap 8.9 mm",
+    "ccw": 174,
+    "ccw_settled": true,
+    "cw": 176,
+    "cw_settled": true
+   },
+   {
+    "label": "Same opening, rounded edges",
+    "note": "edge radius 15 mm",
+    "ccw": 189,
+    "ccw_settled": true,
+    "cw": 172,
+    "cw_settled": false
+   },
+   {
+    "label": "Wider opening, sharp edges",
+    "note": "250 mm x 45 mm, tip gap 19.6 mm",
+    "ccw": 176,
+    "ccw_settled": true,
+    "cw": 135,
+    "cw_settled": false
+   },
+   {
+    "label": "Close-fitting rounded duct",
+    "note": "216.8 mm x 85 mm, tip gap 3 mm",
+    "ccw": 209,
+    "ccw_settled": false,
+    "cw": 190,
+    "cw_settled": true
+   },
+   {
+    "label": "No housing (bare rotor)",
+    "note": "flow through the blade-tip circle",
+    "ccw": 180,
+    "ccw_settled": true,
+    "cw": 144,
+    "cw_settled": false
+   }
+  ]
+ }
+}
