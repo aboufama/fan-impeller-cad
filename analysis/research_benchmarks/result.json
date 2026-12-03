@@ -1,0 +1,187 @@
+{
+ "summary": "Outside benchmarks say a 210.8 mm fan at 1250 rpm passes about 0.127 m3/s = 269 CFM through the rotor plane (low 0.088 m3/s = 186 CFM, high 0.156 m3/s = 331 CFM) when mounted in a good nozzle with no grilles. The published 435 CFM per impeller (0.2053 m3/s, Q/(nD^3) = 1.05, phi = 0.50) is 1.6 times the best estimate and 1.3 times the best reference fan, so it is not plausible as a through-flow at 1250 rpm. It is plausible as a rating number: the 1999 AMCA 230 thrust formula or a comfort-fan traverse would print about 435 CFM for a fan that really moves 220-310 CFM.\n\nBasis: 17 catalogue fans of 190-300 mm (ebm-papst, Soler & Palau, Systemair, Orion, Noctua), 16 read directly from data sheets. Free-delivery flow number Q/(nD^3) spans 0.45-0.79; phi is 0.315-0.371 for the nine ebm-papst fans whose hub is dimensioned (three) or inferred from the motor size (six). 50 Hz and 60 Hz rows of the same fan agree within 2 %, so the affinity law holds in this class. The closest relative is the ebm-papst A-range 200 (195 mm tip, 92 mm hub, 1380-1450 rpm): 375-390 m3/h, flow number 0.61, phi 0.32.\n\nRating methods: AMCA 230-23 (read directly) computes airflow from thrust as Q = sqrt(A F / rho) with A the tip-diameter disc. The 1999 edition used sqrt(2 A F / rho), 41 % higher; the 2007 edition had no airflow formula. AMCA 230-23 and the DOE procedure only cover circulating fans of 125 W and more, so nothing regulates how a 65 W window fan is rated.\n\nNot determined: which method produced 870 CFM; the texts of AMCA 230-99/-07/-12/-15, IEC 60879 and GB/T 13380 (paywalled); the effect of the 8.9 mm tip gap and of the grilles (judgment only); no laboratory-grade independent test of a window fan this size was found.\n\nFiles are in /home/user/fan-impeller-cad/analysis/research_benchmarks:\n- notes.md\n- compute_benchmarks.py\n- benchmarks.json\n- downloads/",
+ "rating_methods": "1. ANSI/AMCA 230 (air circulating fans): airflow is calculated from measured thrust, not measured.\n- 230-23, Eq. 8.9 / 8.10, READ in the standard: Q0 = sqrt(A Ft / rho_std) in SI; Q0[cfm] = 340.3 sqrt(A Ft / rho_std) in I-P. A is the \"discharge area\" = circle of blade tip diameter (Sec. 4.1.2.1); housed fans use the lesser of outlet area and discharge area (Sec. 8.4). Scope is limited to input power of 125 W or more (Sec. 2). Annex A: \"airflow is not measured directly. Rather it is calculated from the measured thrust.\" https://amca.org/assets/resources/public/Standards%20for%20Member%20Download/amca-230-23-with-errata.pdf\n- 230-99: Q = sqrt(2 A F / rho). Not read in the standard (paywalled); the equation is reproduced as an image in J. Hollist, The Construction Specifier, 15 Sep 2017, which says \"the '2' in the above equation should not be there\". https://www.constructionspecifier.com/fanning-innovation-hvls-industry/4/\n- 230-07: no airflow formula, thrust only (same article: \"For a few years, AMCA completely removed the cfm calculation\"). So the grouping \"2007/2012/2015/2023\" needs this correction.\n- 230-12 and 230-15: Q = sqrt(A F / rho) (equation image in the same article; ACHR News: \"The AMCA 230-15 contains the correct equation\"). 230-15 revised density handling (search summary only).\n- Overstatement of the 1999 formula: factor sqrt(2) = 1.414, i.e. +41 %; the corrected number is 29 % lower. Backed by ACHR News 15 May 2017 (\"about 41 percent higher\") https://www.achrnews.com/articles/135006-regulations-a-real-drag-for-hvac-blowers and a 2026 comment letter to the California Energy Commission (\"overstated the value by 40 percent\"; \"many manufacturers overstate their airflow\") https://title24stakeholders.com/wp-content/uploads/2026/07/2028-T24_Comment-Letter-Ceiling-Fans-1.pdf\n- Physics (my derivation, momentum theory): sqrt(A F / rho) is exact only for a uniform, non-contracting jet filling the whole tip-diameter disc, so it is an upper bound on through-flow. For an ideal bare rotor the disc flow is sqrt(A F / (2 rho)): the current formula overstates it by 1.41 and the 1999 formula by 2.0. In a wall or duct the rotor carries about half the jet momentum and the housing the rest; the standard weighs the whole fan.\n- For this fan (A = 0.03490 m2, rho = 1.20): rated CFM = 361 sqrt(T[N]) under 230-12/15/23 and 511 sqrt(T[N]) under 230-99, T = total thrust per impeller including housing force. 435 CFM needs 1.45 N (current) or 0.72 N (1999).\n\n2. DOE.\n- Fans and blowers test procedure, 88 FR 27312, 1 May 2023, READ: air circulating fans are tested to AMCA 230-23 and rated in CFM/W at maximum speed; \"DOE is limiting the scope of the test procedures to air circulating fans with input power greater than or equal to 125 W\"; stakeholders named IEC 60879 as the appropriate standard for smaller household fans. https://www.govinfo.gov/content/pkg/FR-2023-05-01/pdf/2023-08696.pdf\n- Ceiling fans, 10 CFR 430 Subpart B Appendix U, READ: small-diameter fans by air-velocity sensors 43 in below the blades on four axes, each sensor standing for a 4-in ring; large-diameter fans by AMCA 230-15 thrust. https://www.govinfo.gov/content/pkg/CFR-2023-title10-vol3/pdf/CFR-2023-title10-vol3-part430-subpartB-appU.pdf\n- A 65 W twin window fan is outside both, so no US rule fixes how its CFM is measured.\n\n3. ENERGY STAR: specifications exist for ceiling fans and ventilating fans; I know of none for window, box or portable fans. Not verified against an ENERGY STAR page in this session.\n\n4. Comfort-fan \"air delivery\" (IEC 60879 family). IEC 60879 and GB/T 13380 were not opened. IS 555:1979 (Indian table-fan standard, same kind of test), clause 10.3, READ: vane-anemometer traverse in 40 mm steps in a plane three fan diameters downstream (600 mm for a 200 mm fan), continued \"until the true air velocity falls below 24 m per minute\"; delivery = sum of velocity times annulus area. Minimum air delivery: 200 mm 14 m3/min (494 CFM), 250 mm 20 m3/min (706 CFM), 300 mm 30 m3/min, 400 mm 65 m3/min. https://law.resource.org/pub/in/bis/S05/is.555.1979.pdf This number includes entrained room air; I estimate it at 1.3-2.0 times the rotor-plane flow (judgment from free-jet literature, not re-read). On this metric 435 CFM for an 8.3 in blade is below the minimum for a 200 mm table fan.\n\n5. \"Free air\" claims. Industrial catalogues: zero static pressure in an ISO 5801 / AMCA 210 chamber with the fan in its nozzle (ebm-papst sheets: \"ISO 5801 Installation category A\"); this matches the study's \"ring\" boundary condition, with a better inlet. Consumer listings usually name no method; none is named for the WDF9-1. Candidates are a thrust calculation (possibly with the 1999 formula), a three-diameter traverse, or anemometer velocity times opening area.",
+ "reference_fans": [
+  {
+   "name": "ebm-papst A4D200-AA04-01 (A-range, 5 straight sheet-steel blades, 3~ 4-pole)",
+   "diameter_mm": 195,
+   "hub_diameter_mm": 92,
+   "rpm": 1450,
+   "flow_m3s": 0.1083,
+   "flow_number_Q_over_ND3": 0.605,
+   "flow_basis": "Catalogue nominal data, free air, 50 Hz, 390 m3/h, 22 W; curves per ISO 5801 in ebm-papst nozzle. Tip diameter from drawing 'dia 195 -2', hub from drawing 'dia 92'. phi = 0.315. Closest relative of our fan.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1442980.pdf"
+  },
+  {
+   "name": "ebm-papst A4S200-AA02-01 (same wheel, shaded-pole 4-pole)",
+   "diameter_mm": 195,
+   "hub_diameter_mm": 92,
+   "rpm": 1380,
+   "flow_m3s": 0.1042,
+   "flow_number_Q_over_ND3": 0.611,
+   "flow_basis": "Catalogue nominal data, free air, 50 Hz, 375 m3/h, 40 W. Dimensions from the same drawing. phi = 0.318.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1442980.pdf"
+  },
+  {
+   "name": "ebm-papst A2D200-AA02-01 (A-range 200, 2-pole)",
+   "diameter_mm": 195,
+   "hub_diameter_mm": 92,
+   "rpm": 2800,
+   "flow_m3s": 0.2306,
+   "flow_number_Q_over_ND3": 0.666,
+   "flow_basis": "Catalogue nominal data, free air, 50 Hz, 830 m3/h, 53 W. Dimensions from the same drawing. phi = 0.347.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1442980.pdf"
+  },
+  {
+   "name": "ebm-papst A4E250-AA04-01 (A series, 5 straight blades, 1~ 4-pole)",
+   "diameter_mm": 250,
+   "hub_diameter_mm": 95,
+   "rpm": 1420,
+   "flow_m3s": 0.2597,
+   "flow_number_Q_over_ND3": 0.702,
+   "flow_basis": "Data-sheet measured point 1 (pfs = 0): 935 m3/h, 28 W, ISO 5801 installation category A, 50 Hz. 60 Hz row: 1085 m3/h at 1650 rpm, flow number 0.701. Drawing gives dia 250; hub scaled from the drawing (rotor 92, blade ring about 98), 95 used. phi = 0.333.",
+   "read_directly": true,
+   "source_url": "https://vent-park.ru/files/ebmpapst/a4e250-aa04-01/a4e250-aa04-01.pdf"
+  },
+  {
+   "name": "ebm-papst A4D250-AA36-02 (S series, 5 sickle blades, 3~ 4-pole)",
+   "diameter_mm": 250,
+   "hub_diameter_mm": 92,
+   "rpm": 1420,
+   "flow_m3s": 0.2556,
+   "flow_number_Q_over_ND3": 0.691,
+   "flow_basis": "Data-sheet measured point 1 (pfs = 0): 920 m3/h, 27 W, ISO 5801 installation category A, 50 Hz. Hub assumed 92 from the 068 motor family. phi = 0.324.",
+   "read_directly": true,
+   "source_url": "https://arbo.it/content/product_assets/35/c7/35c7afbf16b0704351b862e918c58b2c/schede_tecniche/A4D250AA3602.pdf"
+  },
+  {
+   "name": "ebm-papst *4E250 S series (A4E250-AH02-01 etc., 7 sickle blades, 1~ 4-pole)",
+   "diameter_mm": 250,
+   "hub_diameter_mm": 92,
+   "rpm": 1400,
+   "flow_m3s": 0.2806,
+   "flow_number_Q_over_ND3": 0.77,
+   "flow_basis": "Catalogue nominal data, free air, 50 Hz, 1010 m3/h, 42 W; 60 Hz: 1200 m3/h at 1630 rpm, flow number 0.785. Hub assumed 92 from the 068 motor family. phi = 0.361.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1922694.pdf"
+  },
+  {
+   "name": "ebm-papst A2E250-AL06-01 (S series, 7 sickle blades, 2-pole)",
+   "diameter_mm": 250,
+   "hub_diameter_mm": 92,
+   "rpm": 2450,
+   "flow_m3s": 0.5056,
+   "flow_number_Q_over_ND3": 0.792,
+   "flow_basis": "Data-sheet measured point 1 (pfs = 0): 1820 m3/h, 115 W, ISO 5801 installation category A, 50 Hz. Hub assumed 92 from the 068 motor family. phi = 0.371. Highest flow number in the set.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1992586.pdf"
+  },
+  {
+   "name": "ebm-papst W2D250-GA04-09 (S series, 5 blades, full square nozzle + guard)",
+   "diameter_mm": 250,
+   "hub_diameter_mm": 92,
+   "rpm": 2750,
+   "flow_m3s": 0.5111,
+   "flow_number_Q_over_ND3": 0.714,
+   "flow_basis": "Data-sheet measured point 1 (pfs = 0): 1840 m3/h, 120 W, ISO 5801 installation category A, 50 Hz, with nozzle and guard grille. Hub assumed 92 from the 068 motor family. phi = 0.335.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/1992598.pdf"
+  },
+  {
+   "name": "ebm-papst W2E200-HK38-01 (compact 225x225x80 venturi housing, 7 sickle blades, 2-pole)",
+   "diameter_mm": 200,
+   "hub_diameter_mm": 92,
+   "rpm": 2630,
+   "flow_m3s": 0.2458,
+   "flow_number_Q_over_ND3": 0.701,
+   "flow_basis": "Data-sheet measured point 1 (pfs = 0): 885 m3/h, 60 W, ISO 5801 installation category A, 50 Hz; 60 Hz: 1005 m3/h at 3000 rpm, flow number 0.698. 'Size 200 mm' is nominal. Hub assumed 92 from the 068 motor family. phi = 0.360.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/2264024.pdf"
+  },
+  {
+   "name": "Soler & Palau HXM-200 (plate-mounted, aluminium sheet blades, inlet guard)",
+   "diameter_mm": 200,
+   "rpm": 1350,
+   "flow_m3s": 0.1306,
+   "flow_number_Q_over_ND3": 0.725,
+   "flow_basis": "Catalogue maximum air volume 470 m3/h, 19 W, 'Airflow data in accordance with ISO 5801', measurement category A. Nominal diameter 200, plate opening 205. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://statics.solerpalau.com/media/import/documentation/EN_HXM.pdf"
+  },
+  {
+   "name": "Soler & Palau HXM-250",
+   "diameter_mm": 250,
+   "rpm": 1380,
+   "flow_m3s": 0.225,
+   "flow_number_Q_over_ND3": 0.626,
+   "flow_basis": "Catalogue maximum air volume 810 m3/h, 30 W, ISO 5801 measurement category A. Nominal diameter 250, plate opening 255. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://statics.solerpalau.com/media/import/documentation/EN_HXM.pdf"
+  },
+  {
+   "name": "Soler & Palau HXM-300",
+   "diameter_mm": 300,
+   "rpm": 1360,
+   "flow_m3s": 0.3278,
+   "flow_number_Q_over_ND3": 0.536,
+   "flow_basis": "Catalogue maximum air volume 1180 m3/h, 41 W, ISO 5801 measurement category A. Nominal diameter 300, plate opening 305. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://statics.solerpalau.com/media/import/documentation/EN_HXM.pdf"
+  },
+  {
+   "name": "Systemair AW 200E4 sileo (wall plate with nozzle, composite bionic blades, inlet guard)",
+   "diameter_mm": 200,
+   "rpm": 1425,
+   "flow_m3s": 0.1244,
+   "flow_number_Q_over_ND3": 0.655,
+   "flow_basis": "Product card 'Air flow max 0.1244 m3/s', 30 W. Nominal 200, nozzle throat 200. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://cdn.shopify.com/s/files/1/0355/3932/0965/files/Systemair_AW_200E4_sileo_Axial_fan.pdf"
+  },
+  {
+   "name": "Systemair AW 250E4 sileo",
+   "diameter_mm": 250,
+   "rpm": 1370,
+   "flow_m3s": 0.2731,
+   "flow_number_Q_over_ND3": 0.765,
+   "flow_basis": "Product card 'Air flow max 0.2731 m3/s', 50 W. Nominal 250 but nozzle throat is 260; if the wheel is 255 the flow number drops 6 %. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://cdn.shopify.com/s/files/1/0355/3932/0965/files/Systemair_AW_250E4_sileo_Axial_fan.pdf"
+  },
+  {
+   "name": "Systemair AR 200E4 sileo (short duct casing, sheet-steel blades)",
+   "diameter_mm": 200,
+   "rpm": 1300,
+   "flow_m3s": 0.117,
+   "flow_number_Q_over_ND3": 0.675,
+   "flow_basis": "Product card 'Air flow max 0.117 m3/s', 16 W. Nominal 200 (duct 200). Hub not given.",
+   "read_directly": true,
+   "source_url": "https://cdn.shopify.com/s/files/1/0355/3932/0965/files/Systemair_AR_200E4_sileo_Axial_fan.pdf"
+  },
+  {
+   "name": "Orion OA254AP-11-1 (254 mm round tube-axial, PBT impeller, capacitor motor)",
+   "diameter_mm": 230,
+   "rpm": 1650,
+   "flow_m3s": 0.2582,
+   "flow_number_Q_over_ND3": 0.772,
+   "flow_basis": "Data sheet: 547 CFM at 1650 rpm (60 Hz), 33 W; 460 CFM at 1400 rpm (50 Hz). Test standard not stated. DIAMETER ESTIMATED: only the 254 mm frame and 246 mm bolt circle are dimensioned; impeller taken as 230 +-4 mm, which makes the flow number 0.73-0.81. Hub not given.",
+   "read_directly": true,
+   "source_url": "https://www.farnell.com/datasheets/3162365.pdf"
+  },
+  {
+   "name": "Noctua NF-A20 PWM (200 mm PC case fan, low pitch, 0.96 W)",
+   "diameter_mm": 190,
+   "rpm": 800,
+   "flow_m3s": 0.0408,
+   "flow_number_Q_over_ND3": 0.446,
+   "flow_basis": "Manufacturer specification 146.9 m3/h at 800 rpm, seen only in a search summary (site returned HTTP 429). DIAMETER ESTIMATED: 190 mm impeller in a 200 mm frame; with 200 mm the flow number is 0.38. Kept only as a low-pitch anchor.",
+   "read_directly": false,
+   "source_url": "https://www.noctua.at/en/products/nf-a20-pwm/specifications"
+  }
+ ],
+ "scaled_to_our_fan": "Affinity law Q = FN x n D^3 with D = 0.2108 m, n = 20.83 rev/s, n D^3 = 0.19515 m3/s (annulus 0.02987 m2, tip speed 13.80 m/s).\n\nPer impeller, mounted in a close-fitting nozzle, no grilles:\n- Low (low-pitch wheel, FN 0.45): 0.088 m3/s = 186 CFM, Va 2.9 m/s, phi 0.21.\n- Best (median of the eight plain sheet-metal wheels, FN 0.65): 0.127 m3/s = 269 CFM, Va 4.2 m/s, phi 0.31.\n- High (best sickle-blade wheels, FN 0.80): 0.156 m3/s = 331 CFM, Va 5.2 m/s, phi 0.38.\nFor the pair: 372 / 538 / 662 CFM against 870 published.\n\nBy class: sickle or bionic wheels in a proper nozzle (8 fans) FN 0.66-0.79, median 0.74, giving 0.128-0.155 m3/s = 271-328 CFM. Plain sheet-metal wheels (8 fans) FN 0.54-0.73, median 0.65, giving 0.105-0.142 m3/s = 221-300 CFM. Low-pitch PC fan about 0.45, giving 185 CFM.\n\nScaling by phi instead (same annulus flow coefficient, which credits our smaller hub ratio of 0.38) gives 0.130-0.153 m3/s = 275-324 CFM from the nine ebm-papst fans; the two scalings agree for the 250 mm fans, whose hub ratio matches ours. The closest relative (ebm-papst A-range 200, 195 mm tip, 92 mm hub, 1380-1450 rpm) scales to 250 CFM by n D^3 and 275 CFM by phi.\n\nWhy \"plain\" is the best-estimate class: a moulded consumer impeller is closer to a stamped sheet-metal wheel than to an optimised sickle wheel. Flow number rises with blade pitch and the pitch of the reference wheels is not published, so this is a prior, not a prediction for this blade.\n\nAdjustments, all judgment and not backed by a document:\n- Study case \"ring\": the references sit in nozzles with 1-2 % tip gap and a rounded inlet; our ring is a plain 45 mm cylinder with a 4.2 % gap. Expect 0-15 % less, so best about 0.115 m3/s = 245 CFM.\n- Study case \"open\": every reference is housed, so the benchmarks say nothing direct about a bare rotor.\n- The real product adds two grilles and a motor in the stream: a further 10-25 % loss.\n\nThrust cross-check for the other agents: a uniform jet over the annulus carries T = rho Q^2 / 0.02987, i.e. 0.63 N total per impeller at the best estimate and 1.69 N at 435 CFM; in a wall-mounted fan the rotor itself carries about half of that.",
+ "plausibility_of_435_cfm_per_impeller": "As a flow through the rotor plane at 1250 rpm: not plausible.\n- It needs Q/(n D^3) = 1.052 and phi = 0.498 (6.87 m/s mean axial velocity against 13.8 m/s tip speed). The best of 17 reference fans, with sickle blades, a tight nozzle and a good motor, reaches 0.79 and phi 0.37; the plain-wheel median is 0.65. The published figure is 1.3 times the best reference and 1.6 times the best estimate.\n- Speed needed at this diameter: 1640 rpm for the very best design, 1880 rpm at FN 0.70, 2020 rpm for the median plain wheel, 2390 rpm at FN 0.55, 2920 rpm for a low-pitch wheel. So typical fans need about 1650-2200 rpm. Alternatively, at 1250 rpm they would need a 231-254 mm wheel.\n- Energy check: 0.2053 m3/s through the annulus carries at least 5.8 W of jet kinetic power, 18 % of the 32.5 W each motor draws. The 4-pole reference fans deliver 3-21 % wire-to-jet, and the two 200 mm ones 3 % (shaded pole) and 6 %. Energy alone does not rule it out, but it would take an ebm-papst-grade motor and wheel; the check is weak because flow goes with the cube root of power.\n- One caution: a steep bionic wheel with a 100 W motor (Systemair AW 300E4, wheel diameter uncertain) reaches a flow number of 0.84-0.98, so 1.05 is not a hard physical limit; it is far outside what 30 W fans of this size do.\n\nAs a rating number: plausible, and about what the usual methods would print for a fan that really moves 220-310 CFM per impeller.\n- If 870 CFM came from the 1999 AMCA 230 formula, the thrust is 0.72 N per impeller; the current formula then gives 308 CFM, a uniform annular jet 285 CFM, and an ideal bare rotor 218 CFM.\n- If it came from a three-diameter comfort-fan traverse, dividing by my estimated entrainment factor of 1.3-2.0 gives 218-335 CFM.\n- Both land inside the benchmark range of 186-331 CFM. That is consistency, not proof: no source states how 870 CFM was obtained, or that it is for the pair rather than per fan.\n- Ratio of published to benchmark for the pair: 870 / 538 = 1.6, range 1.3-2.3.\n\nSide evidence from the same product family, so not independent of the blade: TechGearLab measured a sibling twin unit at 754.5 CFM with a home-made box and one anemometer, and its thrust at 0.67 N (table) or 1.27 N (text). Those thrusts imply 194 or 266 CFM per impeller for a uniform annular jet; the 1999 formula applied to 1.27 N gives 814 CFM for the pair. https://www.techgearlab.com/topics/home/best-window-fan"
+}

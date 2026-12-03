@@ -1,0 +1,9 @@
+23:46:01 start cw_h077
+23:52:39 start ccw_h102
+23:56:28 start cw_h102
+23:59:51 start mesh_h060
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h060 CCW bp 0.0 Pa on plenumMinus
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h060 CW bp 0.0 Pa on plenumPlus
+00:03:40 start ccw_h060
+00:17:36 start cw_h060
+00:29:25 QUEUE1_DONE

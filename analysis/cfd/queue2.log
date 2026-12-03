@@ -1,0 +1,8 @@
+00:29:26 extend cw_h077 to 800
+00:33:01 extend cw_h060 to 1000
+00:42:45 ccw bp 2.5
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h077_bp2p5 CCW bp 2.5 Pa on plenumMinus
+00:46:28 ccw bp 5
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h077_bp5 CCW bp 5.0 Pa on plenumMinus
+00:49:20 cw bp 2.5
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077_bp2p5 CW bp 2.5 Pa on plenumPlus

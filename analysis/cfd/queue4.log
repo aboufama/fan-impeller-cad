@@ -1,0 +1,2 @@
+00:55:16 start ring_cw_h077_bp2p5
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077_bp2p5 CW bp 2.5 Pa on plenumPlus

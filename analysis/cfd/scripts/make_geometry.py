@@ -81,3 +81,24 @@ with open(os.path.join(OUT, "ringEdges.eMesh"), "w") as fh:
     ed = [(i, (i + 1) % N) for i in range(N)] + [(N + i, N + (i + 1) % N) for i in range(N)]
     fh.write(f"{len(ed)}\n(\n" + "\n".join(f"({a} {b})" for a, b in ed) + "\n)\n")
 print("ringEdges.eMesh written")
+
+# ---- sampling discs for the "open" case (flux through the rotor plane, normal +Z) ----
+def fine_disc(z, r, dr=0.002, n=240):
+    rr = np.linspace(0, r, int(round(r / dr)) + 1)[1:]
+    th2 = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    v = [[0, 0, z]]; f = []
+    for k, rk in enumerate(rr):
+        v += [[rk * np.cos(t), rk * np.sin(t), z] for t in th2]
+        o = 1 + k * n
+        for i in range(n):
+            j = (i + 1) % n
+            if k == 0:
+                f.append([0, o + i, o + j])
+            else:
+                f += [[o - n + i, o + i, o + j], [o - n + i, o + j, o - n + j]]
+    return np.array(v), np.array(f)
+
+
+for nm, rr_ in (("Tip", 0.1054), ("Ring", 0.1143)):
+    for side, zz in (("Top", 0.0041), ("Bottom", -0.0391)):
+        write(f"disc{nm}{side}.stl", *fine_disc(zz, rr_))

@@ -1,0 +1,217 @@
+{
+ "summary": "The fan is electrically reversible, so the blades must work in both rotation directions; the 870 CFM figure is confirmed as Lowe's own claim, but no rpm, test method or per-speed data is published for the WDF9-1.\n\nLowe's product pages returned 403, so the Lowe's spec table (8.3 in, 65 W, CFM 870) is known only from search-result summaries. I read the Lowe's manual, a Postmates mirror of the Lowe's description, three sibling manuals/listings and one independent test directly.\n\n- **Reversing:** the Lowe's manual lists \"Airflow Direction Switches\" and says each fan can be set to intake, exhaust or exchange by a switch. The unit is not turned around.\n- **Airflow:** Lowe's text reads \"3 speed options up to 870 CFM\". It is one maximum figure for the product; nothing says \"per fan\". Read as the twin unit on high, that is 435 CFM = 0.205 m3/s per impeller.\n- **Independent check:** TechGearLab measured the Amazon Basics WDF9-1S (same housing drawing, but 2-speed and not electrically reversible) at 754.5 CFM for the twin unit on high, i.e. 377 CFM per impeller, drawing 68 W. Their own thrust figure (0.67 or 1.27 N per unit) implies only about 190-330 CFM per impeller by my momentum arithmetic, so that test is good to roughly +-30 %.\n- **Conflicting sibling figure:** mirrors of the Home Depot listing give the WDF9-2 as 363.8 CFM; basis unknown.\n- **Per-impeller airflow on high:** low 182 CFM (half of 363.8), best 435 CFM (half of 870), high 870 CFM (only if 870 were per fan, which nothing supports).\n- **Blade diameter:** 8.3 in (210.8 mm) on the Lowe's spec table, beside \"Fan Size 9 in\"; no metric value is published anywhere.\n- **Speed:** 1250 rpm on high comes only from HomePointe sibling listings. The same sentence appears on the older HomePointe FW23-8HS, which is a Midea product, not Bailijian, so the figure may be inherited copy. Medium and low rpm are not published.\n- **Housing:** 23.4 x 12.3 x 3.35 in. The opening diameter is not published. The manual's cover drawing scales to about 250 mm (9.9 in) for the front grille opening, larger than the 228.6 mm ring assumed in the \"ring\" case.\n- **Motor side:** the motor appears to sit at the centre of the front (indoor, control-side) grille. If so, -Z is indoors, exhaust moves air toward +Z and intake toward -Z. This is inferred from drawings and a sibling photo, not from a teardown.\n\nNotes are in /home/user/fan-impeller-cad/analysis/research_specs/notes.md; the downloaded manuals and drawing crops are in /home/user/fan-impeller-cad/analysis/research_specs/downloads/.",
+ "facts": [
+  {
+   "topic": "Product identity",
+   "value": "Utilitech '9 IN TWIN WINDOW FAN', Lowe's ITEM #4872523, MODEL #WDF9-1. Manual PDF title 'WDF9-1 (4872523) Instruction Manual_Update20250902 OK'; earlier revision dated 2024-09-16 has the same operating text. 'Printed in China'; no manufacturer named; trademark owner LF, LLC.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q3 reversibility (manual quote)",
+   "value": "ELECTRICALLY reversible by switch. Parts list: 'D Airflow Direction Switches'. Text: 'The product features the choice for direction of the airflow. The fans can be set to intake, exhaust or exchange air. a) To set the fan (s) to exhaust mode (air flowing from indoors to outdoors), move the direction switch (es) (D) to up position. b) To set the fan (s) to intake mode, move the direction switch (es) (D) to down position. c) To set the fan (s) to exchange mode, move one direction switch (D) to up position, and the other to down position.' Also: 'The right and left fans can be set and operated independently.' Blades therefore run in both rotation directions. Which rotation direction belongs to which mode is not stated.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q3 reversibility (Lowe's listing text)",
+   "value": "'Independent reversible motor draws in fresh air, exhausts stale air or exchanges air with outside.' (Lowe's description as mirrored by Postmates; Shipt mirror: 'Independent motor control for air intake, exhaust or exchange.')",
+   "source_url": "https://postmates.com/store/lowes-2250-greenway-drive/iVl2sEPiW02Tg7_qxXxTxQ/1f2181a2-ea9f-5e94-a017-4bdce39fb9ca/ec321c0a-ca76-5247-bf2f-4886538bdd6c/c7b49c32-5acb-5104-8732-64e56fe6d460?scats=1f2181a2-ea9f-5e94-a017-4bdce39fb9ca",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q2 airflow, published claim",
+   "value": "'3 speed options up to 870 CFM to customize your airflow.' Single maximum figure for the product; no per-speed CFM, no CFM/W, no 'per fan' wording. Interpreted as whole twin unit on high: 870 CFM = 0.4106 m3/s; per impeller 435 CFM = 0.2053 m3/s (my arithmetic). 870/65 W = 13.4 CFM/W (my arithmetic, not published).",
+   "source_url": "https://postmates.com/store/lowes-2250-greenway-drive/iVl2sEPiW02Tg7_qxXxTxQ/1f2181a2-ea9f-5e94-a017-4bdce39fb9ca/ec321c0a-ca76-5247-bf2f-4886538bdd6c/c7b49c32-5acb-5104-8732-64e56fe6d460?scats=1f2181a2-ea9f-5e94-a017-4bdce39fb9ca",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q2 airflow, Lowe's spec table",
+   "value": "CFM 870; 3 fan speeds; 120 V. Seen only in search-result summaries of the Lowe's product pages (pages return HTTP 403).",
+   "source_url": "https://www.lowes.com/pd/Utilitech-9-in-3-Speed-Indoor-White-Window-Fan/5005485917",
+   "read_directly": false,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q1 blade diameter",
+   "value": "8.3 in (= 210.8 mm) on the Lowe's spec table, listed beside 'Fan Size (Inches) 9'. Search summaries worded the field 'fan diameter' twice and 'blade diameter' once; exact label not confirmed. No metric value (210 mm, 21 cm) is published anywhere; the only metric size is the Spanish manual title '22.86 CM', which is 9 in converted.",
+   "source_url": "https://www.lowes.com/pd/Utilitech-9-in-120-Volt-3-Speed-Indoor-White-Window-Fan/5005991287",
+   "read_directly": false,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q1 nominal blade size in marketing text",
+   "value": "'Twin 9-in blades' (Lowe's description via Postmates mirror). Factory listings say only '9 inch'.",
+   "source_url": "https://postmates.com/store/lowes-2250-greenway-drive/iVl2sEPiW02Tg7_qxXxTxQ/1f2181a2-ea9f-5e94-a017-4bdce39fb9ca/ec321c0a-ca76-5247-bf2f-4886538bdd6c/c7b49c32-5acb-5104-8732-64e56fe6d460?scats=1f2181a2-ea9f-5e94-a017-4bdce39fb9ca",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q4 power, WDF9-1",
+   "value": "65 W, 120 V for the whole unit (two motors, about 32 W electrical each). Amps not published. Lowe's spec table via search summary only.",
+   "source_url": "https://www.lowes.com/pd/Utilitech-9-in-3-Speed-Indoor-White-Window-Fan/5005485917",
+   "read_directly": false,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q4 electrical data in the manual",
+   "value": "Manual gives no watts, amps, rpm or CFM. Only: '120 V AC electrical outlet', three modes 'H=High airflow, M=Medium airflow, L=Low airflow', plug fuse '2.5 Amp, 125 volt'.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q4 rpm on high (sibling, HomePointe 9-in digital reversible 3-speed)",
+   "value": "'High Speed: 65 Watts, RPM For High Speed: 1250, ETL Listed, 120V, 60Hz.' Page shows no model number. No medium or low rpm.",
+   "source_url": "https://mattsonshardware.com/products/digital-reversible-twin-window-fan-3-speed-9-in",
+   "read_directly": true,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q4 rpm and CFM, HomePointe WDF9-1D listed as Foshan Bailijian Technology (SKU 234591)",
+   "value": "Maximum air volume 870 CFM; high-speed RPM 1250; 65 W on high; ETL; 120 V / 60 Hz. Search summary only (Walmart bot wall).",
+   "source_url": "https://business.walmart.com/ip/Foshan-Bailijian-Technology-234591-9-in-3-Speed-Digital-Reversible-Twin-Window-Fan-White/127823202",
+   "read_directly": false,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q4 rpm, HomePointe WDF9-1S (2-speed)",
+   "value": "65 W and 1250 rpm on high (Alpers True Value, search summary). Other aggregators give 1,514 and 1,725 rpm for the same model; contradictory, disregard.",
+   "source_url": "https://alpershardware.com/p/twin-window-fan-052088089378",
+   "read_directly": false,
+   "confidence": "low"
+  },
+  {
+   "topic": "Caveat on the 1250 rpm figure",
+   "value": "Essentially the same sentence ('High Speed 65 W, RPM For High Speed 1250, ETL Listed, 120V, 60Hz.') is on the older HomePointe FW23-8HS listing, whose manufacturer is 'MIDEA INTERNATIONAL TRADING CO LTD' and whose 'Air Volume (CFM)' is 1762. FW23-8HS is NOT a Bailijian model. The rpm text may have been carried over when the distributor changed supplier.",
+   "source_url": "https://dkhardware.com/homepointe-fw23-8hs-digital-reversible-twin-window-fan-3-speed-9-in-product-6531841.html",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Model-to-factory link",
+   "value": "SKU 234591 = Model Number WDF9-1D, UPC 52088089361, 'HP 9\"3SPD Twin Wind Fan'. Bailijian's own page lists Model NO. WDF9-1D under 'Foshan Bailijian Technology Co., Ltd.', trademarks 'Baili, Homeritz'.",
+   "source_url": "https://alexsonpa.com/catalog/300515/window",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q7 blade count and factory data, WDF9-1D",
+   "value": "'6 Blades', '3 Speeds', '70 W', 'Independent Motor', motor 'Copper', material 'Plastic', net weight 2.8 kg. No CFM, rpm or dimensions on the page. A second Bailijian page (model WDF-9D, remote version) says '65 W', '100-240V~ 50/60Hz', '6 PP blades'.",
+   "source_url": "https://bailijiantech.en.made-in-china.com/product/CdAnXPoOELhf/China-Ultra-Quiet-9-Reversible-Twin-Window-Fan.html",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Sibling Amazon Basics WDF9-1S, manual specifications",
+   "value": "'Model number: B07YJCTXN5, WDF9-1S. Rated voltage: 120 V~, 60 Hz. Power consumption: 68 W. Net weight: approx. 5.63 lbs (2.56 kg). Dimensions (W x H x D): approx. 23.4 x 12.6 x 5.35\" (59.4 x 32 x 13.6 cm)'. Two speeds (H, L), single control switch, no direction switch. Its housing drawing is the same as in the Utilitech WDF9-1 manual.",
+   "source_url": "https://m.media-amazon.com/images/I/81vGtZ95YqL.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q2 independent measurement of sibling WDF9-1S (Amazon Basics Manual 9\" Twin, ASIN B07YJCTXN5)",
+   "value": "754.5 CFM average for the twin unit on high (377 CFM = 0.178 m3/s per impeller, my arithmetic); 68 W on high, 60.8 W on low; 51.2 dBA at 3 ft; thrust 0.67 N in the table but '1.27 newtons' in the text. Reverses only by physically turning the unit. Method: 'constructing a CFM test box', 'Fans were set to their highest speed, and we sealed gaps around the fan', 'An anemometer positioned about 23 inches from the bottom of the box recorded airflow in ft/min.' Box size and conversion area not given.",
+   "source_url": "https://www.techgearlab.com/topics/home/best-window-fan",
+   "read_directly": true,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Consistency check on the TechGearLab numbers (derived, not published)",
+   "value": "Unit thrust 0.67-1.27 N = 0.33-0.64 N per fan. With T = rho*Q^2/A for a uniform outlet jet and A between the blade annulus (0.030 m2) and the 250 mm grille opening less the centre cap (0.045 m2), Q = 0.091-0.154 m3/s = 190-330 CFM per fan, below the 377 CFM from the box test.",
+   "source_url": "https://www.techgearlab.com/topics/home/best-window-fan",
+   "read_directly": true,
+   "confidence": "low"
+  },
+  {
+   "topic": "Q2 conflicting CFM for sibling Hampton Bay WDF9-2",
+   "value": "Mirrors of the Home Depot spec list 'CFM 363.8', 'Input Wattage 80 W', 65 dBA; another reseller lists 'CFM: 870'; one Home Depot title says '65-Watt'. Search summaries only; basis of 363.8 unknown. If 363.8 CFM is the twin unit: 182 CFM = 0.086 m3/s per impeller.",
+   "source_url": "https://www.prairiegrit.com/product/hampton-bay-wdf9-2-9-in-twin-window-fan/",
+   "read_directly": false,
+   "confidence": "low"
+  },
+  {
+   "topic": "Sibling Hampton Bay WDF9-2 manual: reversing and orientation",
+   "value": "'Set the individual fan motors on either In ( intake ), Out ( exhaust ) or Exch (exchange) using the control lever.' 'set the fan in the window with front (A) of fan facing the INSIDE.' Speeds '0=Off, 1=Low, 2=Medium, 3=High'. Body 23.4 in x 12.3 in, 'Pulls out up to 5.5 in.', same as the Utilitech.",
+   "source_url": "https://images.homedepot-static.com/catalog/pdfImages/22/223c02a1-3e45-4642-ba94-171735b507ff.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q5 housing dimensions",
+   "value": "Body 23.4 in wide x 12.3 in high x 3.35 in deep (59.43 x 31.24 x 8.51 cm); 5.43 in (13.79 cm) deep over the feet; each extension panel 'Pulls out up to 5.5 in.' Window: 'minimum openings of 24.4 in. in width and 13 in. in height', width approx. 24.4-32 in. Free-standing: at least 3.9 in from a wall. Lowe's listing: 'Dimensions: 23.4-in W x 3.35-in D x 12.3-in H', 'Cord Length: 59-in'.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q5 opening diameter (derived from the manual's cover drawing, not a published number)",
+   "value": "Front grille round opening about 249-253 mm (9.8-10.0 in) inner diameter; bezel about 274 mm; fan centre distance about 275 mm; solid centre disc about 72 mm; intermediate grille ring about 180 mm. Scaled by the 23.4 in body width; the 12.3 in height (top of control hump to bottom edge) then agrees within 0.3 %. Allow +-5 mm. This is the grille opening, not necessarily the bore around the impeller; if the bore equals it, the tip gap is about 20 mm rather than the 8.9 mm of the 'ring' case.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "low"
+  },
+  {
+   "topic": "Q5 grille style",
+   "value": "Front grille: many thin spiral ribs from a solid centre cap to the rim plus one concentric ring. Rear grille: rectangular grid, domed outward (side view); manual mentions 'the back grille of the fan'. Both grilles and the solid cap restrict flow; no open-area figure is published. 2025 manual revision adds 'The fan shall not be modified by users, such as by adding supplemental filters to fans.'",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q6 test standard",
+   "value": "None stated. The manual has no performance data; the listing says only 'up to 870 CFM'. No AMCA 230, DOE, 'free air' or test condition appears for the WDF9-1 or any sibling listing I read.",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "high"
+  },
+  {
+   "topic": "Q7 flow direction relative to the motor (inferred)",
+   "value": "Control/front side faces indoors. Motor appears to be at the centre of the FRONT grille, indoors of the impeller: the Utilitech drawing has a solid 72 mm disc with a three-armed mount at the front-grille centre and an uninterrupted rear grid; the WDF9-2 cover photo shows a vented square motor cover at the centre of each front grille with blades behind it. With the shaft entering from -Z this makes -Z indoors and +Z outdoors: exhaust = air toward +Z, intake = air toward -Z. Both modes are selectable. Not confirmed by a teardown.",
+   "source_url": "https://images.homedepot-static.com/catalog/pdfImages/22/223c02a1-3e45-4642-ba94-171735b507ff.pdf",
+   "read_directly": true,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Q7 number of blades on the WDF9-1 itself",
+   "value": "Six petals are visible behind the grille in the manual's cover drawing; eBay item specifics for WDF9-1 give 6 blades and 63 W (search summary).",
+   "source_url": "https://pdf.lowes.com/productdocuments/addcd81b-1f37-4c8a-8fd8-dafd4fd8ae0b/75507527.pdf",
+   "read_directly": true,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Do not confuse: older Utilitech 9-in fan FW23-8HS",
+   "value": "Lowe's item 1000024603, model FW23-8HS, listed at 1200 CFM; an eBay listing gives 'air flow volume 1773'. This is the Midea/Pelonis design, a different fan from the WDF9-1.",
+   "source_url": "https://www.lowes.com/pd/Utilitech-9-in-3-Speed-Window-Fan/1000024603",
+   "read_directly": false,
+   "confidence": "medium"
+  },
+  {
+   "topic": "Qualitative review of sibling WDF9-2",
+   "value": "Reviewed.com lists 'Low wind speed' among the cons of the Hampton Bay WDF9-2; no numbers.",
+   "source_url": "https://www.reviewed.com/products/hampton-bay-wdf9-2",
+   "read_directly": true,
+   "confidence": "medium"
+  }
+ ],
+ "could_not_determine": [
+  "The exact field label on the Lowe's spec table for the 8.3 in value ('Fan Diameter' vs 'Blade Diameter'), and the rest of that table: both Lowe's product URLs return HTTP 403 and web.archive.org is unreachable from this machine",
+  "Whether 870 CFM is stated for the whole twin unit or per fan: no source says so in words; treated as whole unit because it is given once per product",
+  "CFM at medium and low speed, and any published CFM/W figure",
+  "Rated rpm of the WDF9-1 itself at any speed; 1250 rpm on high comes only from HomePointe sibling listings and may be text inherited from a Midea-made predecessor",
+  "Rpm on medium and low for any model in the family",
+  "Motor current (amps) and motor type (shaded-pole or capacitor); only the 2.5 A plug fuse is published",
+  "Any test standard or test condition behind 870 CFM, and whether it is a measurement at all",
+  "The basis of the 363.8 CFM figure listed for the Hampton Bay WDF9-2",
+  "Inner bore of the housing around the impeller, tip clearance and grille open area; only the front grille opening (about 250 mm, from a drawing) could be estimated",
+  "Which rotation direction (CW or CCW seen from +Z) corresponds to intake and to exhaust",
+  "Motor position by direct evidence (teardown or interior photo); front-side mounting is inferred from drawings and one sibling photo",
+  "Whether the WDF9-1 impeller is the same part as in the WDF9-1S, WDF9-1D and WDF9-2",
+  "The manufacturer of the Utilitech WDF9-1 by direct statement; Foshan Bailijian is inferred from the model family, shared housing drawing and dimensions",
+  "Retailer pages that refused access and were not read: Lowe's, Home Depot, Walmart, eBay, Amazon, DoorDash, Uber Eats, Prairie Grit, manualsfile, desertcart, device.report"
+ ]
+}

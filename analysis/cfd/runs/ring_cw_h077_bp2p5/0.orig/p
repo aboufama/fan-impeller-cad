@@ -1,0 +1,17 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object p;
+}
+
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    plenumMinus { type totalPressure; p0 uniform 0.000000; value uniform 0.000000; }
+    plenumPlus { type totalPressure; p0 uniform 2.083333; value uniform 2.083333; }
+    "(rotor|baffle).*" { type zeroGradient; }
+}

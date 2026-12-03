@@ -22,3 +22,5 @@ analysis/cfd/**/*.stl
 analysis/cfd/**/*.eMesh
 analysis/cfd/**/*.obj
 analysis/cfd/**/*.vtk
+*.so
+.cpu.lock
