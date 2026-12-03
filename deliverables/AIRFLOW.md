@@ -244,6 +244,7 @@ wall-clinging pattern, which gives 178 CFM at zero back pressure, not to the 161
 | `analysis/geomcheck/` | Audit of the blade sections and the no-work flow |
 | `analysis/research_specs/`, `analysis/research_benchmarks/` | Product data, sibling tests, catalogue fans, rating standards |
 | `deliverables/airflow/` | The four figures, made by `analysis/make_figures.py` |
+| `deliverables/AIRFLOW_onepage.pdf`, `.html` | This report on one page with one chart; source and build script in `analysis/onepage/` |
 
 Rebuild the summary and the figures from the result files, from the repository root (needs numpy, scipy, matplotlib
 and trimesh):

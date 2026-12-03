@@ -14,6 +14,7 @@ A one-piece 6-blade axial fan impeller, modelled from 13 phone photos and one lo
 | `renders/` | Shaded views of `fan.stl` |
 | `build_cad.py`, `round_rim.py`, `render_cad.py`, `make_process_video.py` | Scripts that produce all of the above |
 | `AIRFLOW.md`, `airflow/` | Computed airflow of the impeller at 1250 RPM compared with the published 870 CFM, with four figures |
+| `AIRFLOW_onepage.pdf`, `AIRFLOW_onepage.html` | The airflow result on one page with one chart (source and build script in `analysis/onepage/`) |
 
 ## Main dimensions
 
@@ -115,7 +116,7 @@ Silhouette of the delivered solid against the hand-checked outline of the part, 
 Computed from this CAD model, turning counter-clockwise (the direction its blades favour): about 175 CFM per impeller
 by flow simulation (range 148–193) and about 200 CFM by blade theory (170–240), so 350–400 CFM for the twin fan
 against 870 CFM published. Turning clockwise the pair moves about 300–320 CFM. Method, figures, the reasons for the
-gap and the limits of the estimate are in [`AIRFLOW.md`](AIRFLOW.md).
+gap and the limits of the estimate are in [`AIRFLOW.md`](AIRFLOW.md). A one-page version is [`AIRFLOW_onepage.pdf`](AIRFLOW_onepage.pdf).
 
 ## Rebuild
 

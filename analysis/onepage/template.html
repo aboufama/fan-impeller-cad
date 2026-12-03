@@ -1,0 +1,425 @@
+<title>Impeller Airflow Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one engineering test sheet. Drawing-style title block, one headline figure, one bar chart, three note columns. */
+:root {
+  --ground: #e9edf1;        /* desk behind the sheet */
+  --paper: #ffffff;
+  --ink: #14181d;
+  --ink-2: #48525e;
+  --ink-3: #6b7581;
+  --rule: #cfd6dd;
+  --grid: #e4e9ee;
+  --blue: #257de0;          /* computed, counter-clockwise */
+  --orange: #f47230;        /* computed, clockwise */
+  --ref: #7a7f86;           /* published or measured by others */
+  --tile: #1d2126;          /* ground of the CAD render */
+  --font-text: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: .72rem;
+  --fs-s: .8125rem;
+  --fs-m: .9375rem;
+  --fs-l: 1.0625rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+    --rule: #333941; --grid: #272c33; --blue: #338ced; --orange: #e76624; --ref: #8d939b; --tile: #1d2126;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+  --rule: #333941; --grid: #272c33; --blue: #338ced; --orange: #e76624; --ref: #8d939b; --tile: #1d2126;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  padding-block: 1.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+p, h1, h2, h3, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.sheet {
+  max-width: 54rem;
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 2.25rem 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---- head ---- */
+.head { display: flex; gap: 1.75rem; align-items: flex-start; }
+.head-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .55rem; }
+.eyebrow, .k, .cell dt, .col h3, .axis-title {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1 { font-size: 2rem; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.lead { font-size: var(--fs-l); color: var(--ink-2); max-width: 34rem; }
+.part { flex: 0 0 13.5rem; }
+.part img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--tile); border-radius: 2px; }
+.part figcaption { margin-top: .35rem; font-size: var(--fs-xs); color: var(--ink-3); }
+
+/* ---- title block, as on an engineering drawing ---- */
+.block { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-right: 0; border-bottom: 0; }
+.cell { min-width: 0; padding: .45rem .7rem .5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cell dd { font-family: var(--font-data); font-size: var(--fs-s); color: var(--ink); overflow-wrap: anywhere; }
+
+/* ---- result ---- */
+.result { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 1.5rem; align-items: end; }
+.result > div { min-width: 0; }
+.v { font-weight: 600; line-height: 1.02; letter-spacing: -.02em; white-space: nowrap; }
+.nb { white-space: nowrap; }
+.hero .v { font-size: 3.6rem; }
+.hero .v span, .stat .v span { font-size: .42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: .12em; }
+.stat .v { font-size: 2rem; }
+.k { margin-bottom: .3rem; }
+.n { margin-top: .35rem; font-size: var(--fs-s); color: var(--ink-2); }
+
+/* ---- chart ---- */
+.chart { display: flex; flex-direction: column; gap: .7rem; }
+.chart-head { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; justify-content: space-between; }
+h2 { font-size: var(--fs-l); font-weight: 600; }
+.sub { font-size: var(--fs-s); color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: var(--fs-s); color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: .4rem; }
+.sw { width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
+.sw.ccw { background: var(--blue); } .sw.cw { background: var(--orange); } .sw.out { background: var(--ref); }
+.sw.band { width: 1.3rem; height: .6rem; border-radius: 0; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; }
+
+.plot { --label-w: 14.5rem; display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); align-items: stretch; }
+.rl { min-width: 0; padding: .42rem .9rem .42rem 0; display: flex; flex-direction: column; justify-content: center; text-align: right; }
+.rn { font-size: var(--fs-m); font-weight: 500; line-height: 1.2; }
+.rs { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.3; }
+.track {
+  position: relative; min-width: 0; min-height: 2.7rem;
+  border-left: 1px solid var(--ink-3); border-right: 1px solid var(--grid);
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: 20% 100%; background-position: -1px 0;
+}
+.row.gap .rl, .row.gap .track { margin-top: 0; padding-top: .9rem; }
+.row.gap .track { min-height: 3.2rem; }
+.bar {
+  position: absolute; left: 0; top: 50%; height: 1.2rem; width: calc(var(--v) * 1%);
+  transform: translateY(-50%); border-radius: 0 4px 4px 0; outline-offset: 3px;
+}
+.row.gap .bar, .row.gap .wh, .row.gap .val { top: calc(50% + .45rem); }
+.row[data-kind="ccw"] .bar { background: var(--blue); }
+.row[data-kind="cw"] .bar { background: var(--orange); }
+.row[data-kind="out"] .bar { background: var(--ref); }
+.row:hover .bar, .bar:focus-visible { filter: brightness(1.12); }
+.bar:focus-visible { outline: 2px solid var(--ink); }
+.wh {
+  position: absolute; top: 50%; left: calc(var(--lo) * 1%); width: calc((var(--hi) - var(--lo)) * 1%); height: .7rem;
+  transform: translateY(-50%); border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; pointer-events: none;
+}
+.val {
+  position: absolute; top: 50%; left: calc(var(--at) * 1% + .5rem); transform: translateY(-50%);
+  font-size: var(--fs-m); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: var(--paper); padding: 0 .15rem; pointer-events: none;
+}
+.axis { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); }
+.ticks { position: relative; height: 1.35rem; font-family: var(--font-data); font-size: var(--fs-xs); color: var(--ink-3); }
+.ticks span { position: absolute; top: .3rem; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+.axis-title { text-align: right; padding: .32rem .9rem 0 0; }
+.chart-note { font-size: var(--fs-s); color: var(--ink-3); }
+
+details.tbl { font-size: var(--fs-s); }
+details.tbl summary { cursor: pointer; color: var(--ink-2); width: fit-content; padding: .1rem 0; }
+details.tbl summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tbl-wrap { overflow-x: auto; margin-top: .5rem; }
+table { border-collapse: collapse; min-width: 30rem; width: 100%; }
+th, td { text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--grid); }
+th { font-family: var(--font-label); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: .8rem; }
+
+/* ---- notes ---- */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
+.col h3 { color: var(--ink); border-top: 2px solid var(--ink); padding-top: .45rem; }
+.col ul { display: flex; flex-direction: column; gap: .5rem; }
+.col li { font-size: var(--fs-s); color: var(--ink-2); line-height: 1.42; }
+.col li b { color: var(--ink); font-weight: 600; }
+.col .aside { font-size: var(--fs-s); color: var(--ink-3); }
+
+.foot { border-top: 1px solid var(--rule); padding-top: .7rem; font-size: var(--fs-xs); color: var(--ink-3); display: flex; flex-direction: column; gap: .25rem; }
+.foot code { font-family: var(--font-data); font-size: .95em; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ---- tooltip ---- */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; max-width: 16rem;
+  background: var(--ink); color: var(--paper); border-radius: 4px; padding: .5rem .65rem; font-size: var(--fs-s); line-height: 1.35;
+}
+.tip strong { display: block; font-size: var(--fs-l); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip span { display: block; opacity: .82; }
+
+/* ---- narrower screens ---- */
+@media screen and (max-width: 860px) {
+  .result { grid-template-columns: 1fr 1fr; }
+  .hero { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 760px) {
+  .sheet { padding: 1.75rem 1.5rem 1.5rem; }
+  .notes { grid-template-columns: 1fr; gap: 1.25rem; }
+  .plot { --label-w: 11.5rem; }
+}
+@media screen and (max-width: 600px) {
+  body { background: var(--paper); padding-block: 1.25rem; }
+  .sheet { border: 0; padding: 0; gap: 1.35rem; }
+  .head { flex-direction: column; gap: 1rem; }
+  .part { flex: none; width: 100%; max-width: 20rem; }
+  h1 { font-size: 1.7rem; }
+  .block { grid-template-columns: repeat(2, 1fr); }
+  .hero .v { font-size: 2.9rem; }
+  .stat .v { font-size: 1.6rem; }
+  .row, .axis { grid-template-columns: minmax(0, 1fr); }
+  .rl { text-align: left; padding: .55rem 0 .1rem; flex-direction: row; flex-wrap: wrap; gap: 0 .5rem; align-items: baseline; justify-content: flex-start; }
+  .row.gap .rl { padding-top: 1rem; }
+  .row.gap .track { padding-top: 0; min-height: 2.2rem; }
+  .row.gap .bar, .row.gap .wh, .row.gap .val { top: 50%; }
+  .track { min-height: 2.2rem; }
+  .axis-title { order: 2; text-align: left; padding: .1rem 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) { .bar { transition: filter .12s ease; } }
+
+/* ---- paper: the whole sheet on one Letter or A4 page ---- */
+@page { size: letter; margin: 11mm 12mm; }
+@media print {
+  :root { font-size: 12px; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; padding: 0; max-width: none; gap: 1.25rem; }
+  .tip, details.tbl:not([open]) { display: none !important; }
+  .bar, .wh, .track, .sw, .part img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .head, .block, .result, .chart, .notes, .foot { break-inside: avoid; }
+}
+</style>
+
+<main class="sheet">
+
+  <header class="head">
+    <div class="head-text">
+      <p class="eyebrow">Computed airflow · 1250 RPM</p>
+      <h1>How much air does this fan move?</h1>
+      <p class="lead">One six-blade impeller of a twin window fan was rebuilt in CAD from photos, and its airflow at 1250 RPM was computed two ways. The seller lists 870 CFM (cubic feet of air per minute) for the twin fan. The computed flow is less than half of that.</p>
+    </div>
+    <figure class="part">
+      <img src="data:image/jpeg;base64,{{IMG}}" width="640" height="400" alt="Shaded CAD model of the six-blade fan impeller with its cup-shaped hub">
+      <figcaption>The impeller (bladed wheel) as a CAD model, seen from its closed hub face</figcaption>
+    </figure>
+  </header>
+
+  <dl class="block" aria-label="Conditions of the calculation">
+    <div class="cell"><dt>Part</dt><dd>Window-fan impeller, 6 blades</dd></div>
+    <div class="cell"><dt>Tip diameter</dt><dd>210.8 mm (8.3 in)</dd></div>
+    <div class="cell"><dt>Speed</dt><dd>1250 RPM</dd></div>
+    <div class="cell"><dt>Opening</dt><dd>228.6 mm (9 in), no grilles</dd></div>
+    <div class="cell"><dt>Compared with</dt><dd>Utilitech WDF9-1 twin fan</dd></div>
+    <div class="cell"><dt>Methods</dt><dd>Flow simulation, blade theory</dd></div>
+  </dl>
+
+  <section class="result" aria-label="Result">
+    <div class="hero">
+      <p class="k">Computed airflow of the twin fan</p>
+      <p class="v">350–400<span>CFM</span></p>
+      <p class="n">350 by flow simulation, 400 by blade theory. Turning counter-clockwise, the direction the blades favour.</p>
+    </div>
+    <div class="stat">
+      <p class="k">Published by the seller</p>
+      <p class="v">870<span>CFM</span></p>
+      <p class="n">Listed as "up to 870 CFM". The test method is not stated.</p>
+    </div>
+    <div class="stat">
+      <p class="k">Computed share of published</p>
+      <p class="v">40–46<span>%</span></p>
+      <p class="n">A calculation. Nothing was measured on the real fan.</p>
+    </div>
+  </section>
+
+  <section class="chart" aria-labelledby="chart-title">
+    <div class="chart-head">
+      <h2 id="chart-title">Airflow of the twin fan at 1250 RPM</h2>
+      <p class="sub">Cubic feet of air per minute (CFM)</p>
+    </div>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw ccw"></span>Computed, counter-clockwise</li>
+      <li><span class="sw cw"></span>Computed, clockwise</li>
+      <li><span class="sw out"></span>Published or measured by others</li>
+      <li><span class="sw band"></span>Error band of the method</li>
+    </ul>
+
+    <div class="plot" id="plot">
+      <div class="row" data-kind="ccw" data-name="Flow simulation, counter-clockwise" data-value="350" data-range="296–386" data-share="40 %">
+        <div class="rl"><span class="rn">Flow simulation</span><span class="rs">counter-clockwise</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Flow simulation, counter-clockwise: 350 CFM, error band 296 to 386, 40 percent of the published 870" style="--v:35"></div>
+          <span class="wh" style="--lo:29.6;--hi:38.6"></span>
+          <span class="val" style="--at:38.6">350</span>
+        </div>
+      </div>
+      <div class="row" data-kind="ccw" data-name="Blade theory, counter-clockwise" data-value="400" data-range="340–480" data-share="46 %">
+        <div class="rl"><span class="rn">Blade theory</span><span class="rs">counter-clockwise</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Blade theory, counter-clockwise: 400 CFM, error band 340 to 480, 46 percent of the published 870" style="--v:40"></div>
+          <span class="wh" style="--lo:34;--hi:48"></span>
+          <span class="val" style="--at:48">400</span>
+        </div>
+      </div>
+      <div class="row" data-kind="cw" data-name="Flow simulation, clockwise" data-value="322" data-range="276–372" data-share="37 %">
+        <div class="rl"><span class="rn">Flow simulation</span><span class="rs">clockwise; the fan is reversible</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Flow simulation, clockwise: 322 CFM, error band 276 to 372, 37 percent of the published 870" style="--v:32.2"></div>
+          <span class="wh" style="--lo:27.6;--hi:37.2"></span>
+          <span class="val" style="--at:37.2">322</span>
+        </div>
+      </div>
+      <div class="row gap" data-kind="out" data-name="Seller's listing, Utilitech WDF9-1" data-value="870" data-range="" data-share="100 %">
+        <div class="rl"><span class="rn">Seller's listing</span><span class="rs">"up to 870 CFM", method not stated</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Seller's listing: 870 CFM, test method not stated" style="--v:87"></div>
+          <span class="val" style="--at:87">870</span>
+        </div>
+      </div>
+      <div class="row" data-kind="out" data-name="Home-made box test of the sibling model WDF9-1S (TechGearLab)" data-value="754.5" data-range="" data-share="87 %">
+        <div class="rl"><span class="rn">Independent box test</span><span class="rs">sibling model WDF9-1S</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Independent box test of a sibling model: 754.5 CFM, 87 percent of the published 870" style="--v:75.45"></div>
+          <span class="val" style="--at:75.45">754.5</span>
+        </div>
+      </div>
+      <div class="axis" aria-hidden="true">
+        <div class="axis-title">CFM, twin fan</div>
+        <div class="ticks">
+          <span style="left:0%">0</span><span style="left:20%">200</span><span style="left:40%">400</span><span style="left:60%">600</span><span style="left:80%">800</span><span style="left:100%">1000</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="chart-note">Twin fan means twice one impeller, each alone in a plain round opening without grilles. Rotation is named as seen from the closed hub face, the side shown in the picture. Air density 1.20&nbsp;kg/m³.</p>
+
+    <details class="tbl" id="chart-table">
+      <summary>Show these numbers as a table</summary>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Rotation</th><th class="num">Twin fan, CFM</th><th class="num">Error band</th><th class="num">Share of 870</th></tr></thead>
+          <tbody>
+            <tr><td>Flow simulation</td><td>counter-clockwise</td><td class="num">350</td><td class="num">296–386</td><td class="num">40 %</td></tr>
+            <tr><td>Blade theory</td><td>counter-clockwise</td><td class="num">400</td><td class="num">340–480</td><td class="num">46 %</td></tr>
+            <tr><td>Flow simulation</td><td>clockwise</td><td class="num">322</td><td class="num">276–372</td><td class="num">37 %</td></tr>
+            <tr><td>Seller's listing, Utilitech WDF9-1</td><td>not stated</td><td class="num">870</td><td class="num">not given</td><td class="num">100 %</td></tr>
+            <tr><td>Box test of sibling WDF9-1S (TechGearLab)</td><td>not stated</td><td class="num">754.5</td><td class="num">not given</td><td class="num">87 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="notes" aria-label="Notes">
+    <div class="col">
+      <h3>How it was computed</h3>
+      <ul>
+        <li><b>Geometry.</b> The impeller was modelled in CAD from photos and scaled to the listed 8.3 in blade diameter.</li>
+        <li><b>Flow simulation.</b> Software (OpenFOAM) computes the air motion on a mesh of small cells. 22 runs: both rotation directions, three mesh sizes, four housings.</li>
+        <li><b>Blade theory.</b> Two separate calculations that cut the blade into strips and add up the lift of each.</li>
+        <li><b>Review.</b> Each method was checked again independently. The computed values in the headline and chart are the corrected ones. The housing, grille and jet figures were not reviewed.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Why the published number is higher</h3>
+      <ul>
+        <li><b>If the CAD blades are right, it is not flow through the impellers.</b> To pass 870 CFM, each impeller would need about <span class="nb">2700–3100</span> RPM and <span class="nb">38–43</span>&nbsp;W of mechanical power. Each motor draws only 32.5&nbsp;W.</li>
+        <li><b>Ratings often count the jet.</b> 0.3&nbsp;m downstream the simulated jet carries <span class="nb">2.2–2.4</span> times the fan's own flow, because it pulls room air along.</li>
+        <li><b>Rating formulas read high.</b> Thrust and peak-speed methods turn the same flow into <span class="nb">480–1080</span> CFM for the pair.</li>
+      </ul>
+      <p class="aside">The listing gives no test method, so the cause is not settled.</p>
+    </div>
+    <div class="col">
+      <h3>How far to trust it</h3>
+      <ul>
+        <li><b>Housing and grilles are unknown.</b> Four simulated housings give about <span class="nb">350–420</span> CFM for the pair. Grilles were not simulated; an assumed pair would take off about a tenth.</li>
+        <li><b>Speed is not confirmed.</b> 1250 RPM comes from listings of sibling models, the same design family sold under other brands.</li>
+        <li><b>The blade shape comes from photos.</b> Both methods share it, so their agreement does not confirm it.</li>
+        <li><b>One outside test disagrees.</b> A sibling fan sealed into a home-made test box read 2.2 times the simulated flow, and this study does not explain it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Per impeller: 175 CFM by flow simulation (error band <span class="nb">148–193</span>) and 200 CFM by blade theory (<span class="nb">170–240</span>). With an assumed housing and grilles, the simulation's own estimate is 327 CFM for the pair (<span class="nb">245–394</span> between worst and best case; not an error band, not reviewed).</p>
+    <p>Full report <code>deliverables/AIRFLOW.md</code> · data <code>analysis/airflow_summary.json</code> · 3 December 2026</p>
+  </footer>
+
+</main>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var rows = document.querySelectorAll('#plot .row');
+  function fill(row) {
+    tip.textContent = '';
+    var v = document.createElement('strong');
+    v.textContent = row.dataset.value + ' CFM';
+    var n = document.createElement('span');
+    n.textContent = row.dataset.name;
+    tip.appendChild(v); tip.appendChild(n);
+    if (row.dataset.range) {
+      var r = document.createElement('span');
+      r.textContent = 'Error band ' + row.dataset.range + ' CFM';
+      tip.appendChild(r);
+    }
+    var s = document.createElement('span');
+    s.textContent = row.dataset.share + ' of the published 870 CFM';
+    tip.appendChild(s);
+  }
+  function place(x, y) {
+    tip.hidden = false; tip.style.left = '0px';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    var left = Math.min(Math.max(8, x + 14), vw - w - 8);
+    var top = y + 16 + h > vh - 8 ? y - h - 12 : y + 16;
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+  rows.forEach(function (row) {
+    var bar = row.querySelector('.bar');
+    row.addEventListener('pointermove', function (e) { fill(row); place(e.clientX, e.clientY); });
+    row.addEventListener('pointerleave', function () { tip.hidden = true; });
+    bar.addEventListener('focus', function () {
+      fill(row);
+      var b = bar.getBoundingClientRect();
+      place(b.left + Math.min(b.width, 160), b.bottom - 8);
+    });
+    bar.addEventListener('blur', function () { tip.hidden = true; });
+  });
+  window.addEventListener('scroll', function () {
+    var a = document.activeElement;
+    if (a && a.matches && a.matches('.bar:focus-visible')) { var b = a.getBoundingClientRect(); place(b.left + Math.min(b.width, 160), b.bottom - 8); }
+    else tip.hidden = true;
+  }, { passive: true });
+})();
+</script>

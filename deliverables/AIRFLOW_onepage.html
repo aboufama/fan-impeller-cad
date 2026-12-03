@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Impeller Airflow Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one engineering test sheet. Drawing-style title block, one headline figure, one bar chart, three note columns. */
+:root {
+  --ground: #e9edf1;        /* desk behind the sheet */
+  --paper: #ffffff;
+  --ink: #14181d;
+  --ink-2: #48525e;
+  --ink-3: #6b7581;
+  --rule: #cfd6dd;
+  --grid: #e4e9ee;
+  --blue: #257de0;          /* computed, counter-clockwise */
+  --orange: #f47230;        /* computed, clockwise */
+  --ref: #7a7f86;           /* published or measured by others */
+  --tile: #1d2126;          /* ground of the CAD render */
+  --font-text: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: .72rem;
+  --fs-s: .8125rem;
+  --fs-m: .9375rem;
+  --fs-l: 1.0625rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+    --rule: #333941; --grid: #272c33; --blue: #338ced; --orange: #e76624; --ref: #8d939b; --tile: #1d2126;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+  --rule: #333941; --grid: #272c33; --blue: #338ced; --orange: #e76624; --ref: #8d939b; --tile: #1d2126;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  padding-block: 1.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+p, h1, h2, h3, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.sheet {
+  max-width: 54rem;
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 2.25rem 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---- head ---- */
+.head { display: flex; gap: 1.75rem; align-items: flex-start; }
+.head-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .55rem; }
+.eyebrow, .k, .cell dt, .col h3, .axis-title {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1 { font-size: 2rem; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.lead { font-size: var(--fs-l); color: var(--ink-2); max-width: 34rem; }
+.part { flex: 0 0 13.5rem; }
+.part img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--tile); border-radius: 2px; }
+.part figcaption { margin-top: .35rem; font-size: var(--fs-xs); color: var(--ink-3); }
+
+/* ---- title block, as on an engineering drawing ---- */
+.block { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-right: 0; border-bottom: 0; }
+.cell { min-width: 0; padding: .45rem .7rem .5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cell dd { font-family: var(--font-data); font-size: var(--fs-s); color: var(--ink); overflow-wrap: anywhere; }
+
+/* ---- result ---- */
+.result { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 1.5rem; align-items: end; }
+.result > div { min-width: 0; }
+.v { font-weight: 600; line-height: 1.02; letter-spacing: -.02em; white-space: nowrap; }
+.nb { white-space: nowrap; }
+.hero .v { font-size: 3.6rem; }
+.hero .v span, .stat .v span { font-size: .42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: .12em; }
+.stat .v { font-size: 2rem; }
+.k { margin-bottom: .3rem; }
+.n { margin-top: .35rem; font-size: var(--fs-s); color: var(--ink-2); }
+
+/* ---- chart ---- */
+.chart { display: flex; flex-direction: column; gap: .7rem; }
+.chart-head { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; justify-content: space-between; }
+h2 { font-size: var(--fs-l); font-weight: 600; }
+.sub { font-size: var(--fs-s); color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: var(--fs-s); color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: .4rem; }
+.sw { width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
+.sw.ccw { background: var(--blue); } .sw.cw { background: var(--orange); } .sw.out { background: var(--ref); }
+.sw.band { width: 1.3rem; height: .6rem; border-radius: 0; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; }
+
+.plot { --label-w: 14.5rem; display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); align-items: stretch; }
+.rl { min-width: 0; padding: .42rem .9rem .42rem 0; display: flex; flex-direction: column; justify-content: center; text-align: right; }
+.rn { font-size: var(--fs-m); font-weight: 500; line-height: 1.2; }
+.rs { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.3; }
+.track {
+  position: relative; min-width: 0; min-height: 2.7rem;
+  border-left: 1px solid var(--ink-3); border-right: 1px solid var(--grid);
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: 20% 100%; background-position: -1px 0;
+}
+.row.gap .rl, .row.gap .track { margin-top: 0; padding-top: .9rem; }
+.row.gap .track { min-height: 3.2rem; }
+.bar {
+  position: absolute; left: 0; top: 50%; height: 1.2rem; width: calc(var(--v) * 1%);
+  transform: translateY(-50%); border-radius: 0 4px 4px 0; outline-offset: 3px;
+}
+.row.gap .bar, .row.gap .wh, .row.gap .val { top: calc(50% + .45rem); }
+.row[data-kind="ccw"] .bar { background: var(--blue); }
+.row[data-kind="cw"] .bar { background: var(--orange); }
+.row[data-kind="out"] .bar { background: var(--ref); }
+.row:hover .bar, .bar:focus-visible { filter: brightness(1.12); }
+.bar:focus-visible { outline: 2px solid var(--ink); }
+.wh {
+  position: absolute; top: 50%; left: calc(var(--lo) * 1%); width: calc((var(--hi) - var(--lo)) * 1%); height: .7rem;
+  transform: translateY(-50%); border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; pointer-events: none;
+}
+.val {
+  position: absolute; top: 50%; left: calc(var(--at) * 1% + .5rem); transform: translateY(-50%);
+  font-size: var(--fs-m); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: var(--paper); padding: 0 .15rem; pointer-events: none;
+}
+.axis { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); }
+.ticks { position: relative; height: 1.35rem; font-family: var(--font-data); font-size: var(--fs-xs); color: var(--ink-3); }
+.ticks span { position: absolute; top: .3rem; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+.axis-title { text-align: right; padding: .32rem .9rem 0 0; }
+.chart-note { font-size: var(--fs-s); color: var(--ink-3); }
+
+details.tbl { font-size: var(--fs-s); }
+details.tbl summary { cursor: pointer; color: var(--ink-2); width: fit-content; padding: .1rem 0; }
+details.tbl summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tbl-wrap { overflow-x: auto; margin-top: .5rem; }
+table { border-collapse: collapse; min-width: 30rem; width: 100%; }
+th, td { text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--grid); }
+th { font-family: var(--font-label); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: .8rem; }
+
+/* ---- notes ---- */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
+.col h3 { color: var(--ink); border-top: 2px solid var(--ink); padding-top: .45rem; }
+.col ul { display: flex; flex-direction: column; gap: .5rem; }
+.col li { font-size: var(--fs-s); color: var(--ink-2); line-height: 1.42; }
+.col li b { color: var(--ink); font-weight: 600; }
+.col .aside { font-size: var(--fs-s); color: var(--ink-3); }
+
+.foot { border-top: 1px solid var(--rule); padding-top: .7rem; font-size: var(--fs-xs); color: var(--ink-3); display: flex; flex-direction: column; gap: .25rem; }
+.foot code { font-family: var(--font-data); font-size: .95em; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ---- tooltip ---- */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; max-width: 16rem;
+  background: var(--ink); color: var(--paper); border-radius: 4px; padding: .5rem .65rem; font-size: var(--fs-s); line-height: 1.35;
+}
+.tip strong { display: block; font-size: var(--fs-l); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip span { display: block; opacity: .82; }
+
+/* ---- narrower screens ---- */
+@media screen and (max-width: 860px) {
+  .result { grid-template-columns: 1fr 1fr; }
+  .hero { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 760px) {
+  .sheet { padding: 1.75rem 1.5rem 1.5rem; }
+  .notes { grid-template-columns: 1fr; gap: 1.25rem; }
+  .plot { --label-w: 11.5rem; }
+}
+@media screen and (max-width: 600px) {
+  body { background: var(--paper); padding-block: 1.25rem; }
+  .sheet { border: 0; padding: 0; gap: 1.35rem; }
+  .head { flex-direction: column; gap: 1rem; }
+  .part { flex: none; width: 100%; max-width: 20rem; }
+  h1 { font-size: 1.7rem; }
+  .block { grid-template-columns: repeat(2, 1fr); }
+  .hero .v { font-size: 2.9rem; }
+  .stat .v { font-size: 1.6rem; }
+  .row, .axis { grid-template-columns: minmax(0, 1fr); }
+  .rl { text-align: left; padding: .55rem 0 .1rem; flex-direction: row; flex-wrap: wrap; gap: 0 .5rem; align-items: baseline; justify-content: flex-start; }
+  .row.gap .rl { padding-top: 1rem; }
+  .row.gap .track { padding-top: 0; min-height: 2.2rem; }
+  .row.gap .bar, .row.gap .wh, .row.gap .val { top: 50%; }
+  .track { min-height: 2.2rem; }
+  .axis-title { order: 2; text-align: left; padding: .1rem 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) { .bar { transition: filter .12s ease; } }
+
+/* ---- paper: the whole sheet on one Letter or A4 page ---- */
+@page { size: letter; margin: 11mm 12mm; }
+@media print {
+  :root { font-size: 12px; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; padding: 0; max-width: none; gap: 1.25rem; }
+  .tip, details.tbl:not([open]) { display: none !important; }
+  .bar, .wh, .track, .sw, .part img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .head, .block, .result, .chart, .notes, .foot { break-inside: avoid; }
+}
+</style>
+
+<main class="sheet">
+
+  <header class="head">
+    <div class="head-text">
+      <p class="eyebrow">Computed airflow · 1250 RPM</p>
+      <h1>How much air does this fan move?</h1>
+      <p class="lead">One six-blade impeller of a twin window fan was rebuilt in CAD from photos, and its airflow at 1250 RPM was computed two ways. The seller lists 870 CFM (cubic feet of air per minute) for the twin fan. The computed flow is less than half of that.</p>
+    </div>
+    <figure class="part">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAGQAoADASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAECAwQFBgcICf/EAFEQAAEDAwEFBAYFCAcECAcAAAEAAgMEBREGEiExQVEHE2FxFCJCgZGhIzJSscEIFUNicoKS0RYzRFNj4fAlNFSyFyRzg5OUotI2RWSzwsPx/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAdEQEBAQEAAgMBAAAAAAAAAAAAARECEiExQVED/9oADAMBAAIRAxEAPwD56REXZyEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQRlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMoiBlMqMjOMhMgcThBOUyiIGUyiIGUyiIGUyiIGUyiIGUyiIGUyiIGUyiIGUyr1LS1NbUspqOnkqJnnDY42lxPuC7q3dkeq61jZKltNQNPKaTLh7m5Utk+Vktef5TK9Yj7EbmW5lv1Iw9BC9yty9iV6btdzeaKTH1dpr25+/CnnyvjXleUyvRKjsd1dEfoXUNR+zPs/wDMAtPU9m+taUEusM0jRzic1/3FXyn6mVyeUythVWK90RIrLRWwEcduBw/Ba8+qcHcfFVDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREDKZREBERAREQEREBERAREQEREBERAREQEREBERARS1jnvaxjS5zjgNaMklegad7JdUXwMnq4m2mkd7dSDtkeDOPxwpbJ8rJa8+W2s+m77f5hFaLXUVZ5uYz1R5uO4L6G0/wBkekrMWTVUD7rUtwduq+oD4MG745XoEMUNPC2GCJkUTRhrGNDWj3Bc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ceyM42hlBvC4NaXOIAHEleQ9p/atS2OjltFlmbNcpG7Jc05EY6n/AFvXBa27aa+7CSh0/mmpzuM5G8jwH815BJJJLK+WV7pJHnac5xyXHqSunPH6zevxMssk0z5ppHSSyOLnvcclxPElUIi7OYiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAthbL1drLO2a1XGeke05HdvIHw4LXooPa9NflEaltoZT6gooLzT7gXObh+PPj817Dp7tf7PNS7EYuMlnq3foaobTc+fH718ZoQDxGVm8StTqv0JhjbVRCWhnhrYiM7dNIH/Ibx8FBaWO2XgtPQjBXwdatT6hskjX2u8VVNs8AJCR8CvQrZ+UD2g0DGx1FXFXMHKZuT88rF4rXlH1eAnvXzhH+UrfNkd/YKN7uZ2Wqif8AKU1C5hFPaKWA+DGrPjV8o+lWRySHEcbn/sjKxq6tttrjMl1udNRgey54c8+TRvXyZd+3LXl1Y6P0/wBHYeTXH7hhcHX3+83RxdXXKeXPEbWyPktTip5R9Q6o7dNM2IPgssXptUOEso2iPJg3D3rwLVfadqfVdS99TWSRRu5B2XY6Z4N93xXEDdw3ItziRm9WnMk7yd5PVERbZEREBERAREQEREBERAREQEREBfTHY/fDddBRUkr9qe2vNMeuxxYfgce5fM69M7GL5+bdaPtcr8Q3OLuxk7u8b6zfiNoLHU2Nc32+mYnZxlZTCtfE7cFmxlcHRltKvtWMw5CvtKC8FWFbargQShClEFshQqiFSggqkqp3qML34awcXO3Bcrfde6ZsML31Vxje5vsscD8+CDpytJetTWexU75rhWxx7Izs7W9eF6p7d6uqElPYIO7YdwkO7/M+7HmvH7neLneagz3KskqHE5w4+qPILc4tZvUey6t7dJZu8pdOQ+rw7524f5+74rxm6Xe5XmqNTc6t9Q8nIDj6o8gsFF1nMjFtoiItIIiICIiAiIgIiICIiAiIgIiICIiClERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAV+kqp6GugraWQxzwSNljcOTgchWEQfYultQUupdO0l4oyAJm/SR5yY5B9Zp8j8sLpInL480jrW86Nr3T217ZaeUjv6WX6kuOfg7xC9ntnbrpmaJv5xoquhl9oY7xufAhcLzY6TrXs7DuyshhXlY7a9EBvq1UzvDZwsSft60vER6PTyyjfnO4rOVrXsrSrgXz5V/lCx92W0dsdtHg7H81zdw7edRVJPo1O2EbW03LsYKvjU8o+qVh1l3tNBGX1lzpYceyZAXfAL43r+0/WFe3YdcjEz7LM7lzNVd7rWkmquNRLniC8gfJa8KnlH1/eO1vQ1oZI11wfVSg+rsYa0j37+q84vn5RLXNlhsdoa1r+DnDJH7zvLovnnAznG/qi1OIz5V3F97U9YX57u/uLomO5NOSPju+S4yeeeplMtTM+aQ+1I4uKtItySM6IiKgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUyglFGUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUygImUyg/9k=" width="640" height="400" alt="Shaded CAD model of the six-blade fan impeller with its cup-shaped hub">
+      <figcaption>The impeller (bladed wheel) as a CAD model, seen from its closed hub face</figcaption>
+    </figure>
+  </header>
+
+  <dl class="block" aria-label="Conditions of the calculation">
+    <div class="cell"><dt>Part</dt><dd>Window-fan impeller, 6 blades</dd></div>
+    <div class="cell"><dt>Tip diameter</dt><dd>210.8 mm (8.3 in)</dd></div>
+    <div class="cell"><dt>Speed</dt><dd>1250 RPM</dd></div>
+    <div class="cell"><dt>Opening</dt><dd>228.6 mm (9 in), no grilles</dd></div>
+    <div class="cell"><dt>Compared with</dt><dd>Utilitech WDF9-1 twin fan</dd></div>
+    <div class="cell"><dt>Methods</dt><dd>Flow simulation, blade theory</dd></div>
+  </dl>
+
+  <section class="result" aria-label="Result">
+    <div class="hero">
+      <p class="k">Computed airflow of the twin fan</p>
+      <p class="v">350–400<span>CFM</span></p>
+      <p class="n">350 by flow simulation, 400 by blade theory. Turning counter-clockwise, the direction the blades favour.</p>
+    </div>
+    <div class="stat">
+      <p class="k">Published by the seller</p>
+      <p class="v">870<span>CFM</span></p>
+      <p class="n">Listed as "up to 870 CFM". The test method is not stated.</p>
+    </div>
+    <div class="stat">
+      <p class="k">Computed share of published</p>
+      <p class="v">40–46<span>%</span></p>
+      <p class="n">A calculation. Nothing was measured on the real fan.</p>
+    </div>
+  </section>
+
+  <section class="chart" aria-labelledby="chart-title">
+    <div class="chart-head">
+      <h2 id="chart-title">Airflow of the twin fan at 1250 RPM</h2>
+      <p class="sub">Cubic feet of air per minute (CFM)</p>
+    </div>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw ccw"></span>Computed, counter-clockwise</li>
+      <li><span class="sw cw"></span>Computed, clockwise</li>
+      <li><span class="sw out"></span>Published or measured by others</li>
+      <li><span class="sw band"></span>Error band of the method</li>
+    </ul>
+
+    <div class="plot" id="plot">
+      <div class="row" data-kind="ccw" data-name="Flow simulation, counter-clockwise" data-value="350" data-range="296–386" data-share="40 %">
+        <div class="rl"><span class="rn">Flow simulation</span><span class="rs">counter-clockwise</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Flow simulation, counter-clockwise: 350 CFM, error band 296 to 386, 40 percent of the published 870" style="--v:35"></div>
+          <span class="wh" style="--lo:29.6;--hi:38.6"></span>
+          <span class="val" style="--at:38.6">350</span>
+        </div>
+      </div>
+      <div class="row" data-kind="ccw" data-name="Blade theory, counter-clockwise" data-value="400" data-range="340–480" data-share="46 %">
+        <div class="rl"><span class="rn">Blade theory</span><span class="rs">counter-clockwise</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Blade theory, counter-clockwise: 400 CFM, error band 340 to 480, 46 percent of the published 870" style="--v:40"></div>
+          <span class="wh" style="--lo:34;--hi:48"></span>
+          <span class="val" style="--at:48">400</span>
+        </div>
+      </div>
+      <div class="row" data-kind="cw" data-name="Flow simulation, clockwise" data-value="322" data-range="276–372" data-share="37 %">
+        <div class="rl"><span class="rn">Flow simulation</span><span class="rs">clockwise; the fan is reversible</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Flow simulation, clockwise: 322 CFM, error band 276 to 372, 37 percent of the published 870" style="--v:32.2"></div>
+          <span class="wh" style="--lo:27.6;--hi:37.2"></span>
+          <span class="val" style="--at:37.2">322</span>
+        </div>
+      </div>
+      <div class="row gap" data-kind="out" data-name="Seller's listing, Utilitech WDF9-1" data-value="870" data-range="" data-share="100 %">
+        <div class="rl"><span class="rn">Seller's listing</span><span class="rs">"up to 870 CFM", method not stated</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Seller's listing: 870 CFM, test method not stated" style="--v:87"></div>
+          <span class="val" style="--at:87">870</span>
+        </div>
+      </div>
+      <div class="row" data-kind="out" data-name="Home-made box test of the sibling model WDF9-1S (TechGearLab)" data-value="754.5" data-range="" data-share="87 %">
+        <div class="rl"><span class="rn">Independent box test</span><span class="rs">sibling model WDF9-1S</span></div>
+        <div class="track">
+          <div class="bar" tabindex="0" role="img" aria-label="Independent box test of a sibling model: 754.5 CFM, 87 percent of the published 870" style="--v:75.45"></div>
+          <span class="val" style="--at:75.45">754.5</span>
+        </div>
+      </div>
+      <div class="axis" aria-hidden="true">
+        <div class="axis-title">CFM, twin fan</div>
+        <div class="ticks">
+          <span style="left:0%">0</span><span style="left:20%">200</span><span style="left:40%">400</span><span style="left:60%">600</span><span style="left:80%">800</span><span style="left:100%">1000</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="chart-note">Twin fan means twice one impeller, each alone in a plain round opening without grilles. Rotation is named as seen from the closed hub face, the side shown in the picture. Air density 1.20&nbsp;kg/m³.</p>
+
+    <details class="tbl" id="chart-table">
+      <summary>Show these numbers as a table</summary>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Rotation</th><th class="num">Twin fan, CFM</th><th class="num">Error band</th><th class="num">Share of 870</th></tr></thead>
+          <tbody>
+            <tr><td>Flow simulation</td><td>counter-clockwise</td><td class="num">350</td><td class="num">296–386</td><td class="num">40 %</td></tr>
+            <tr><td>Blade theory</td><td>counter-clockwise</td><td class="num">400</td><td class="num">340–480</td><td class="num">46 %</td></tr>
+            <tr><td>Flow simulation</td><td>clockwise</td><td class="num">322</td><td class="num">276–372</td><td class="num">37 %</td></tr>
+            <tr><td>Seller's listing, Utilitech WDF9-1</td><td>not stated</td><td class="num">870</td><td class="num">not given</td><td class="num">100 %</td></tr>
+            <tr><td>Box test of sibling WDF9-1S (TechGearLab)</td><td>not stated</td><td class="num">754.5</td><td class="num">not given</td><td class="num">87 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="notes" aria-label="Notes">
+    <div class="col">
+      <h3>How it was computed</h3>
+      <ul>
+        <li><b>Geometry.</b> The impeller was modelled in CAD from photos and scaled to the listed 8.3 in blade diameter.</li>
+        <li><b>Flow simulation.</b> Software (OpenFOAM) computes the air motion on a mesh of small cells. 22 runs: both rotation directions, three mesh sizes, four housings.</li>
+        <li><b>Blade theory.</b> Two separate calculations that cut the blade into strips and add up the lift of each.</li>
+        <li><b>Review.</b> Each method was checked again independently. The computed values in the headline and chart are the corrected ones. The housing, grille and jet figures were not reviewed.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Why the published number is higher</h3>
+      <ul>
+        <li><b>If the CAD blades are right, it is not flow through the impellers.</b> To pass 870 CFM, each impeller would need about <span class="nb">2700–3100</span> RPM and <span class="nb">38–43</span>&nbsp;W of mechanical power. Each motor draws only 32.5&nbsp;W.</li>
+        <li><b>Ratings often count the jet.</b> 0.3&nbsp;m downstream the simulated jet carries <span class="nb">2.2–2.4</span> times the fan's own flow, because it pulls room air along.</li>
+        <li><b>Rating formulas read high.</b> Thrust and peak-speed methods turn the same flow into <span class="nb">480–1080</span> CFM for the pair.</li>
+      </ul>
+      <p class="aside">The listing gives no test method, so the cause is not settled.</p>
+    </div>
+    <div class="col">
+      <h3>How far to trust it</h3>
+      <ul>
+        <li><b>Housing and grilles are unknown.</b> Four simulated housings give about <span class="nb">350–420</span> CFM for the pair. Grilles were not simulated; an assumed pair would take off about a tenth.</li>
+        <li><b>Speed is not confirmed.</b> 1250 RPM comes from listings of sibling models, the same design family sold under other brands.</li>
+        <li><b>The blade shape comes from photos.</b> Both methods share it, so their agreement does not confirm it.</li>
+        <li><b>One outside test disagrees.</b> A sibling fan sealed into a home-made test box read 2.2 times the simulated flow, and this study does not explain it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Per impeller: 175 CFM by flow simulation (error band <span class="nb">148–193</span>) and 200 CFM by blade theory (<span class="nb">170–240</span>). With an assumed housing and grilles, the simulation's own estimate is 327 CFM for the pair (<span class="nb">245–394</span> between worst and best case; not an error band, not reviewed).</p>
+    <p>Full report <code>deliverables/AIRFLOW.md</code> · data <code>analysis/airflow_summary.json</code> · 3 December 2026</p>
+  </footer>
+
+</main>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var rows = document.querySelectorAll('#plot .row');
+  function fill(row) {
+    tip.textContent = '';
+    var v = document.createElement('strong');
+    v.textContent = row.dataset.value + ' CFM';
+    var n = document.createElement('span');
+    n.textContent = row.dataset.name;
+    tip.appendChild(v); tip.appendChild(n);
+    if (row.dataset.range) {
+      var r = document.createElement('span');
+      r.textContent = 'Error band ' + row.dataset.range + ' CFM';
+      tip.appendChild(r);
+    }
+    var s = document.createElement('span');
+    s.textContent = row.dataset.share + ' of the published 870 CFM';
+    tip.appendChild(s);
+  }
+  function place(x, y) {
+    tip.hidden = false; tip.style.left = '0px';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    var left = Math.min(Math.max(8, x + 14), vw - w - 8);
+    var top = y + 16 + h > vh - 8 ? y - h - 12 : y + 16;
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+  rows.forEach(function (row) {
+    var bar = row.querySelector('.bar');
+    row.addEventListener('pointermove', function (e) { fill(row); place(e.clientX, e.clientY); });
+    row.addEventListener('pointerleave', function () { tip.hidden = true; });
+    bar.addEventListener('focus', function () {
+      fill(row);
+      var b = bar.getBoundingClientRect();
+      place(b.left + Math.min(b.width, 160), b.bottom - 8);
+    });
+    bar.addEventListener('blur', function () { tip.hidden = true; });
+  });
+  window.addEventListener('scroll', function () {
+    var a = document.activeElement;
+    if (a && a.matches && a.matches('.bar:focus-visible')) { var b = a.getBoundingClientRect(); place(b.left + Math.min(b.width, 160), b.bottom - 8); }
+    else tip.hidden = true;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
