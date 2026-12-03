@@ -1,0 +1,154 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -parallel -postProcess -dict system/diagDict -latestTime
+Date   : Dec 03 2026
+Time   : 01:09:03
+Host   : vm
+PID    : 1900
+I/O    : uncollated
+Case   : /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077
+nProcs : 4
+Hosts  :
+(
+    (vm 4)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 800
+
+
+SIMPLE: no convergence criteria found. Calculations will run for 0 steps.
+
+forces forcesBlades:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+forces forcesHub:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+forces forcesRing:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+forces forcesWall:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+Sampled surface:
+    jetMinus01 -> raw
+    jetMinus03 -> raw
+    jetPlus01 -> raw
+    jetPlus03 -> raw
+
+Time = 800
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+Creating MRF zone list from MRFProperties
+    creating MRF zone: MRF1
+Creating finite volume options from "system/fvOptions"
+
+Selecting finite volume options type limitVelocity
+    Source: limitU
+    - selecting all cells
+    - selected 545716 cell(s) with volume 2.2814054
+forces forcesBlades write:
+    Sum of forces
+        Total    : (1.5505899e-06 3.015565e-06 -0.1468543)
+        Pressure : (5.3506327e-07 7.0137854e-06 -0.15294847)
+        Viscous  : (1.0155266e-06 -3.9982204e-06 0.0060941701)
+    Sum of moments
+        Total    : (-2.613237e-06 2.7436275e-06 0.014609267)
+        Pressure : (-2.4996359e-06 2.6129582e-06 0.013811951)
+        Viscous  : (-1.1360105e-07 1.3066923e-07 0.00079731621)
+
+
+forces forcesHub write:
+    Sum of forces
+        Total    : (-2.1489092e-05 -5.4423501e-06 -0.0066189794)
+        Pressure : (-2.1723918e-05 -5.3058622e-06 -0.0064224039)
+        Viscous  : (2.3482583e-07 -1.3648793e-07 -0.00019657552)
+    Sum of moments
+        Total    : (3.0387343e-07 5.5075365e-07 8.4021183e-05)
+        Pressure : (2.9695475e-07 5.6504107e-07 2.0282806e-05)
+        Viscous  : (6.91868e-09 -1.4287419e-08 6.3738378e-05)
+
+
+forces forcesRing write:
+    Sum of forces
+        Total    : (6.2568701e-05 0.00023779309 0.042810806)
+        Pressure : (8.6270754e-05 0.00022773514 0.044255984)
+        Viscous  : (-2.3702053e-05 1.0057943e-05 -0.0014451774)
+    Sum of moments
+        Total    : (1.8124476e-06 -8.599582e-06 -0.00075491792)
+        Pressure : (1.5867333e-06 -8.5371111e-06 -1.2679404e-07)
+        Viscous  : (2.2571432e-07 -6.2470945e-08 -0.00075479113)
+
+
+forces forcesWall write:
+    Sum of forces
+        Total    : (-1.9792917e-05 1.5156591e-05 0.11778651)
+        Pressure : (0 0 0.11909221)
+        Viscous  : (-1.9792917e-05 1.5156591e-05 -0.0013057017)
+    Sum of moments
+        Total    : (-2.6557193e-05 -6.6212576e-05 -0.0011764593)
+        Pressure : (-2.4685205e-05 -6.525705e-05 0)
+        Viscous  : (-1.8719882e-06 -9.5552574e-07 -0.0011764593)
+
+
+
+End
+
+Finalising parallel run

@@ -1,0 +1,78 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : Dec 03 2026
+Time   : 01:07:25
+Host   : vm
+PID    : 1717
+I/O    : uncollated
+Case   : /home/user/fan-impeller-cad/analysis/review_cfd/mesh_mrfz_h077
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+Creating topology patches
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 1
+		Number of boundary faces : 10
+		Number of defined boundary faces : 10
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale 1
+    Block 0 cell size :
+        i : 0.0768 .. 0.0768
+        j : 0.0768 .. 0.0768
+        k : 0.0768 .. 0.0768
+
+    Block 1 cell size :
+        i : 0.0768 .. 0.0768
+        j : 0.0768 .. 0.0768
+        k : 0.0768 .. 0.0768
+
+
+There are no merge patch pairs
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (-0.6528 -0.6528 -0.7087) (0.6528 0.6528 0.6737)
+  nPoints: 6156
+  nCells: 5202
+  nFaces: 16507
+  nInternalFaces: 14705
+----------------
+Patches
+----------------
+  patch 0 (start: 14705 size: 901) name: plenumMinus
+  patch 1 (start: 15606 size: 901) name: plenumPlus
+
+End
+

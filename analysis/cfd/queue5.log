@@ -1,0 +1,10 @@
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h077
+01:09:03 diag ring_ccw_h077: Finalising parallel run
+diagDict /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077
+01:09:05 diag ring_cw_h077: Finalising parallel run
+01:09:05 start mesh_ringR_h077
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h077 h0=0.0768 nxy=17 nzh=9 L=0.6528 z=[-0.7087,0.6737]
+01:11:58 start mesh_ringR_h102
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]
+01:21:55 start mesh_ringR_h102
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_ringR_h102 h0=0.1024 nxy=13 nzh=7 L=0.6656 z=[-0.7343,0.6993]

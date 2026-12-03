@@ -1,0 +1,18 @@
+{
+ "mesh": "**Mesh sensitivity (sharp ring, 0.31 / 0.55 / 0.86 million cells).** CCW: Q = 0.0820 / 0.0831 / 0.0819 m3/s (spread 1.5 %), shaft power 2.80 / 2.78 / 2.72 W. CW: Q = 0.0830 / 0.0840 / 0.0740 m3/s (spread 12.5 %), shaft power 1.93 / 1.92 / 1.77 W. ",
+ "convergence": "**Convergence.** 8 of 11 runs are settled (band of Q over the averaging window under 2 %, drift under 1 %). Not settled: `ring_ccw_h077_bp10` (250 iterations): band 9.1 %, drift +0.7 %, no regular cycle; `ring_ccw_h077_bp5` (500 iterations): band 28.8 %, drift +15.1 %, no regular cycle; `ring_cw_h060` (1000 iterations): band 10.4 %, drift +0.3 %, limit cycle of about 118 iterations, mean over 5 whole cycles. ",
+ "momentum": "**Momentum diagnosis** (forces of the bodies on the air in the flow direction; full table above, everything in `results.json`).\n\n- `ring_ccw_h077`: rotor +0.429 N (blades +0.463, hub -0.034), ring +0.010 N, wall +0.004 N, total +0.442 N; exit plane: J = 0.664 N, I = 0.429 N, forward flow 0.1030 m3/s, D = 160 mm; 0.1 m: I = 0.426 N, D = 206 mm, forward flow 0.1209 m3/s; 0.3 m: I = 0.419 N, D = 343 mm. axial jet\n- `ring_cw_h077`: rotor +0.153 N (blades +0.147, hub +0.007), ring -0.043 N, wall -0.118 N, total -0.007 N; exit plane: J = 0.353 N, I = -0.025 N, forward flow 0.0861 m3/s, D = 179 mm; 0.1 m: I = -0.004 N, D = 136 mm, forward flow 0.0045 m3/s; 0.3 m: I = 0.002 N, D = n/a mm. radial jet along the wall (no axial jet 0.1 m downstream)\n\n",
+ "cw_thrust": "",
+ "variants": "**Housing variants** (coarse mesh settings, free delivery).\n\n\n\n",
+ "closure_detail": "**Closure check.**\n\n- no closure run was finished\n\n",
+ "fan_curve": "**Fan curve and grille effect** (sharp ring, medium mesh; back pressure = total pressure of the downstream plenum).\n\n- CCW: 0.0 Pa: 0.0831 m3/s, 2.78 W; 2.5 Pa: 0.0748 m3/s, 2.81 W; 5.0 Pa: 0.0666 m3/s, 2.68 W (not settled); 10.0 Pa: 0.0406 m3/s, 2.85 W (not settled)\n- CW: 0.0 Pa: 0.0840 m3/s, 1.92 W; 2.5 Pa: 0.0748 m3/s, 2.02 W; 5.0 Pa: 0.0581 m3/s, 2.31 W\n\nSystem curve dp = K rho/2 (Q/A)^2 with A = 0.0360 m2 (opening minus hub):\n\n- CCW: K = 0.5: 0.0784 m3/s = 166 CFM at 1.4 Pa (94 % of free delivery); K = 1.0: 0.0745 m3/s = 158 CFM at 2.6 Pa (90 % of free delivery); K = 2.0: 0.0687 m3/s = 146 CFM at 4.4 Pa (83 % of free delivery)\n- CW: K = 0.5: 0.0787 m3/s = 167 CFM at 1.4 Pa (94 % of free delivery); K = 1.0: 0.0744 m3/s = 158 CFM at 2.6 Pa (89 % of free delivery); K = 2.0: 0.0652 m3/s = 138 CFM at 3.9 Pa (78 % of free delivery)\n\n",
+ "open": "",
+ "dropped": "",
+ "headline": "",
+ "housing": "",
+ "closure": "",
+ "grille": "",
+ "published": "",
+ "closest": "",
+ "caveats": ""
+}

@@ -6,14 +6,20 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFD = os.path.abspath(os.path.join(HERE, ".."))
 raw = json.load(open(f"{CFD}/results_raw.json"))
-R, M = raw["runs"], raw["meshes"]
+R, M, DG = raw["runs"], raw["meshes"], raw.get("diagnosis", {})
+RHO = 1.20
+sys.path.insert(0, HERE)
+from variants import VARIANTS, R_HUB
 CFM = 2118.88
 PUBLISHED_CFM_UNIT = 870.0
 
 
 def row(n):
     s = R[n]
-    return {"name": n, "case": s["case"], "mesh": s["mesh"], "cells": M.get(s["mesh"], {}).get("cells"),
+    return {"name": n, "case": s["case"], "model": s.get("model", "kOmegaSST"), "case_dir": s["case_dir"],
+            "finished": s.get("finished", True), "limit_cycle": s.get("limit_cycle"),
+            "torque_Nm_": round(s["torque_Nm"], 5), "thrust_N": round(s["thrust_N"], 4),
+            "mesh": s["mesh"], "cells": M.get(s["mesh"], {}).get("cells"),
             "direction": s["direction"], "back_pressure_Pa": s.get("back_pressure_Pa") or 0.0,
             "Q_m3s": round(s["Q_m3s"], 5), "cfm": round(s["cfm"], 1), "air_moves_toward": s["air_moves_toward"],
             "shaft_power_W": round(s["shaft_power_W"], 3), "torque_Nm": round(s["torque_Nm"], 5),
@@ -25,10 +31,12 @@ def row(n):
             "yPlus_blades_max": round(s["yPlus"].get("rotorBlades", {}).get("max", float("nan")), 1)}
 
 
-rows = [row(n) for n in R]
-free = {d: {r["mesh"]: r for r in rows if r["case"] == "ring" and r["direction"] == d and r["back_pressure_Pa"] == 0}
+unfinished = [n for n in R if not R[n].get("finished", True)]          # still running when collect.py ran: left out
+rows = [row(n) for n in R if n not in unfinished]
+base = lambda r: r["case"] == "ring" and r["model"] == "kOmegaSST"          # the baseline: sharp 9 in ring, k-omega SST
+free = {d: {r["mesh"]: r for r in rows if base(r) and r["direction"] == d and r["back_pressure_Pa"] == 0}
         for d in ("CCW", "CW")}
-curve = {d: sorted([r for r in rows if r["case"] == "ring" and r["direction"] == d and r["mesh"] == "mesh_h077"],
+curve = {d: sorted([r for r in rows if base(r) and r["direction"] == d and r["mesh"] == "mesh_h077"],
                    key=lambda r: r["back_pressure_Pa"]) for d in ("CCW", "CW")}
 sens = {}
 for d in ("CCW", "CW"):
@@ -45,24 +53,141 @@ for d in ("CCW", "CW"):
                       "dQ_dp_m3s_per_Pa": round((c[i + 1]["Q_m3s"] - c[i]["Q_m3s"]) / (c[i + 1]["back_pressure_Pa"] - c[i]["back_pressure_Pa"]), 6),
                       "dCFM_dp_per_Pa": round((c[i + 1]["cfm"] - c[i]["cfm"]) / (c[i + 1]["back_pressure_Pa"] - c[i]["back_pressure_Pa"]), 2)}
                      for i in range(len(c) - 1)]
-best = {}
+# ---- housing variants (free delivery, k-omega SST), closure check, momentum diagnosis, grille effect ----
+def ref_q(r):                     # the sharp-ring baseline on the same background mesh size and direction
+    size = r["mesh"].split("_")[-1]
+    b = free[r["direction"]].get("mesh_" + size)
+    return b["Q_m3s"] if b else None
+
+
+variants = []
+for r in rows:
+    if r["model"] != "kOmegaSST" or r["back_pressure_Pa"] != 0 or (r["case"] == "ring" and r["mesh"] != "mesh_h077"):
+        continue
+    dg = DG.get(r["name"], {})
+    q0 = ref_q(r)
+    v = VARIANTS.get(r["case"])
+    variants.append({"variant": r["case"], "run": r["name"], "direction": r["direction"], "mesh": r["mesh"],
+                     "opening_diameter_mm": round(2e3 * v["R"], 1) if v else None,
+                     "opening_length_mm": round(1e3 * (v["z_hi"] - v["z_lo"]), 1) if v else None,
+                     "lip_radius_mm": 1e3 * v["rf"] if v else None,
+                     "tip_gap_mm": round(1e3 * (v["R"] - 0.1054), 1) if v else None,
+                     "Q_m3s": r["Q_m3s"], "cfm": r["cfm"], "air_moves_toward": r["air_moves_toward"],
+                     "Q_over_sharp_ring_same_mesh": round(r["Q_m3s"] / q0, 3) if q0 else None,
+                     "shaft_power_W": r["shaft_power_W"], "rotor_thrust_N": r["thrust_N"],
+                     "total_thrust_N": round(dg["F_total_N"], 4) if dg else None,
+                     "rotor_share_of_total_thrust": round(dg["F_rotor_over_F_total"], 3) if dg else None,
+                     "behaves_as": dg.get("behaves_as"), "converged": r["converged"], "iterations": r["iterations"],
+                     "Q_variation_last_iters_percent": r["Q_variation_last_iters_percent"]})
+order = {"ring": 0, "ringR": 1, "ring250": 2, "duct": 3, "open": 4}
+variants.sort(key=lambda x: (order.get(x["variant"], 9), x["direction"]))
+
+closure = []
+for r in rows:
+    if r["model"] == "kOmegaSST":
+        continue
+    b = R.get(r["name"].rsplit("_", 1)[0])
+    closure.append({"run": r["name"], "model": r["model"], "direction": r["direction"], "started_from": r["name"].rsplit("_", 1)[0],
+                    "Q_m3s": r["Q_m3s"], "Q_reference_kOmegaSST_m3s": round(b["Q_m3s"], 5) if b else None,
+                    "Q_change_percent": round(100 * (r["Q_m3s"] / b["Q_m3s"] - 1), 1) if b else None,
+                    "shaft_power_W": r["shaft_power_W"],
+                    "power_change_percent": round(100 * (r["shaft_power_W"] / b["shaft_power_W"] - 1), 1) if b else None,
+                    "thrust_N": r["thrust_N"], "thrust_change_percent": round(100 * (r["thrust_N"] / b["thrust_N"] - 1), 1) if b else None,
+                    "iterations": r["iterations"], "Q_variation_last_iters_percent": r["Q_variation_last_iters_percent"],
+                    "Q_drift_percent": r["Q_drift_percent"], "converged": r["converged"], "limit_cycle": r["limit_cycle"]})
+
+A_NET = np.pi * (VARIANTS["ring"]["R"] ** 2 - R_HUB ** 2)          # opening area minus hub area, 0.03602 m2
+
+
+def operating_point(pts, K):
+    """intersection of the fan curve (piecewise linear through pts = [(dp, Q), ...]) with dp = K rho/2 (Q/A)^2"""
+    dp = np.array([p[0] for p in pts]); q = np.array([p[1] for p in pts])
+
+    def Qf(x):                                       # linear extrapolation with the last segment beyond the last point
+        if x <= dp[-1]:
+            return float(np.interp(x, dp, q))
+        return float(q[-1] + (q[-1] - q[-2]) / (dp[-1] - dp[-2]) * (x - dp[-1]))
+    f = lambda x: x - K * 0.5 * RHO * (max(Qf(x), 0.0) / A_NET) ** 2
+    lo, hi = 0.0, 3 * dp[-1] + 1.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+    x = 0.5 * (lo + hi)
+    return {"K": K, "dp_Pa": round(x, 2), "Q_m3s": round(Qf(x), 4), "cfm": round(Qf(x) * CFM), "Q_over_free_delivery": round(Qf(x) / q[0], 3),
+            "extrapolated_beyond_last_point": bool(x > dp[-1])}
+
+
+grille = {"area_m2": round(float(A_NET), 5), "area_definition": "opening area (228.6 mm) minus hub area (80 mm)",
+          "system_curve": "dp = K * 0.5 * rho * (Q / A)^2", "fan_curve": "piecewise linear through the CFD points of mesh_h077",
+          "dynamic_pressure_at_free_delivery_Pa": {}, "operating_points": {}}
+for d in ("CCW", "CW"):
+    pts = [(r["back_pressure_Pa"], r["Q_m3s"]) for r in curve[d]]
+    if len(pts) >= 2:
+        grille["operating_points"][d] = [operating_point(pts, K) for K in (0.5, 1.0, 2.0)]
+        grille["dynamic_pressure_at_free_delivery_Pa"][d] = round(0.5 * RHO * (pts[0][1] / A_NET) ** 2, 2)
+
+# plot data for the study lead
+os.makedirs(f"{CFD}/plot_data", exist_ok=True)
+with open(f"{CFD}/plot_data/fan_curve.csv", "w") as fh:
+    fh.write("direction,back_pressure_Pa,Q_m3s,cfm,shaft_power_W,rotor_thrust_N,settled,iterations,Q_band_percent,run\n")
+    for d in ("CCW", "CW"):
+        for r in curve[d]:
+            fh.write(f"{d},{r['back_pressure_Pa']:.1f},{r['Q_m3s']:.5f},{r['cfm']:.1f},{r['shaft_power_W']:.3f},{r['thrust_N']:.4f},"
+                     f"{'yes' if r['converged'] else 'no'},{r['iterations']},{r['Q_variation_last_iters_percent']:.2f},{r['name']}\n")
+with open(f"{CFD}/plot_data/housing_variants.csv", "w") as fh:
+    fh.write("variant,direction,Q_m3s,cfm,shaft_power_W,rotor_thrust_N,total_thrust_N,air_moves_toward,opening_diameter_mm,"
+             "opening_length_mm,lip_radius_mm,tip_gap_mm,mesh,settled,run\n")
+    for v in variants:
+        tt = "" if v["total_thrust_N"] is None else f"{v['total_thrust_N']:.4f}"
+        g = lambda k: "" if v[k] is None else v[k]
+        fh.write(f"{v['variant']},{v['direction']},{v['Q_m3s']:.5f},{v['cfm']:.1f},{v['shaft_power_W']:.3f},{v['rotor_thrust_N']:.4f},{tt},"
+                 f"{v['air_moves_toward']},{g('opening_diameter_mm')},{g('opening_length_mm')},{g('lip_radius_mm')},{g('tip_gap_mm')},"
+                 f"{v['mesh']},{'yes' if v['converged'] else 'no'},{v['run']}\n")
+
+# ---- low / best / high per case and direction ----
+# Error budget in % of Q (combined in quadrature, symmetric):
+#   mesh       half the spread of the meshes that exist for the case (1.5 % assumed where there is one mesh only)
+#   iteration  half the band of the least settled run that enters
+#   closure    largest |change of Q| in the closure restarts of that direction (CCW value if none; 5 % if none at all)
+#   frozen     frozen-rotor (MRF) approximation, assumed 5 % (the reviewer tests the MRF zone separately)
+#   geometry   camber +-1 mm and scale +-2 % of the reverse-engineered blade: 8 % (geometry audit)
+def closure_pct(d):
+    c = [abs(x["Q_change_percent"]) for x in closure if x["direction"] == d and x["Q_change_percent"] is not None]
+    c = c or [abs(x["Q_change_percent"]) for x in closure if x["Q_change_percent"] is not None]
+    return max(c) if c else 5.0
+
+
+def estimate(case, d, runs_, basis, extra=None):
+    q = [r["Q_m3s"] for r in runs_]; pw = [r["shaft_power_W"] for r in runs_]; th = [r["thrust_N"] for r in runs_]
+    qb = float(np.mean(q))
+    comp = {"mesh": round(50 * (max(q) - min(q)) / qb, 1) if len(q) > 1 else 1.5,
+            "iteration": round(max(r["Q_variation_last_iters_percent"] for r in runs_) / 2, 1),
+            "closure": round(closure_pct(d), 1), "frozen_rotor": 5.0, "geometry": 8.0}
+    if extra:
+        comp.update(extra)
+    tot = float(np.sqrt(sum(v * v for v in comp.values())))
+    dg = DG.get(runs_[len(runs_) // 2]["name"], {})
+    return {"case": case, "direction": d, "air_moves_toward": runs_[0]["air_moves_toward"], "basis": basis,
+            "runs": [r["name"] for r in runs_], "error_budget_percent": comp, "band_percent": round(tot, 1),
+            "Q_m3s_low": round(qb * (1 - tot / 100), 4), "Q_m3s_best": round(qb, 4), "Q_m3s_high": round(qb * (1 + tot / 100), 4),
+            "cfm_low": round(qb * (1 - tot / 100) * CFM), "cfm_best": round(qb * CFM), "cfm_high": round(qb * (1 + tot / 100) * CFM),
+            "shaft_power_W": round(float(np.mean(pw)), 2), "shaft_power_W_low": round(float(np.mean(pw)) * (1 - 1.5 * tot / 100), 2),
+            "shaft_power_W_high": round(float(np.mean(pw)) * (1 + 1.5 * tot / 100), 2),
+            "thrust_N": round(float(np.mean(th)), 3), "total_axial_force_on_air_N": round(dg["F_total_N"], 3) if dg else None,
+            "twin_unit_cfm_best": round(2 * qb * CFM), "published_over_twin_unit": round(PUBLISHED_CFM_UNIT / (2 * qb * CFM), 2)}
+
+
+best = []
 for d in ("CCW", "CW"):
     fr = [free[d][m] for m in ("mesh_h102", "mesh_h077", "mesh_h060") if m in free[d]]
-    if not fr:
-        continue
-    q = [f["Q_m3s"] for f in fr]; pw = [f["shaft_power_W"] for f in fr]
-    spread = (max(q) - min(q)) / np.mean(q)
-    if spread < 0.03:        # mesh-independent: take the finest mesh
-        qb, pb, basis = fr[-1]["Q_m3s"], fr[-1]["shaft_power_W"], f"finest mesh ({fr[-1]['mesh']}); the three meshes agree within {100 * spread:.1f} %"
-    else:                    # meshes disagree: mid-range, and the range enters low / high
-        qb, pb, basis = 0.5 * (max(q) + min(q)), 0.5 * (max(pw) + min(pw)), f"middle of the range of the three meshes (they differ by {100 * spread:.0f} %)"
-    # +-12 % on top of the mesh range: turbulence model / wall treatment / frozen rotor (~ +-8 %), camber +-1 mm and
-    # scale +-2 % (~ +-8 %), iteration (~ +-2 %), combined in quadrature and rounded
-    best[d] = {"basis": basis,
-               "Q_m3s": {"low": round(0.88 * min(q), 4), "best": round(qb, 4), "high": round(1.12 * max(q), 4)},
-               "cfm": {"low": round(0.88 * min(q) * CFM), "best": round(qb * CFM), "high": round(1.12 * max(q) * CFM)},
-               "shaft_power_W": {"low": round(0.85 * min(pw), 2), "best": round(pb, 2), "high": round(1.15 * max(pw), 2)},
-               "thrust_on_rotor_N": fr[-1]["thrust_Fz_on_rotor_N"], "air_moves_toward": fr[-1]["air_moves_toward"]}
+    if fr:
+        best.append(estimate("ring", d, fr, f"mean of the {len(fr)} meshes (0.31 / 0.55 / 0.86 million cells), k-omega SST"))
+for vn in ("ringR", "ring250", "duct", "open"):
+    for d in ("CCW", "CW"):
+        rr = [r for r in rows if r["case"] == vn and r["direction"] == d and r["model"] == "kOmegaSST" and r["back_pressure_Pa"] == 0]
+        if rr:
+            ex = {"disc_flux_definition": 10.0} if vn == "open" else None
+            best.append(estimate(vn, d, rr, f"one run on {rr[0]['mesh']} ({(rr[0]['cells'] or 0) / 1e3:.0f} k cells), k-omega SST", ex))
 out = {
     "what": "OpenFOAM v1912 steady RANS (simpleFoam, k-omega SST, MRF) of ONE impeller at 1250 rpm; all flows per impeller",
     "definitions": {"rho_kg_m3": 1.20, "nu_m2_s": 1.5e-5, "rpm": 1250, "omega_rad_s": 130.90, "cfm_per_m3s": CFM,
@@ -76,15 +201,11 @@ out = {
     "meshes": M, "runs": rows, "runs_full": R,
     "free_delivery_ring": free, "mesh_sensitivity": sens,
     "fan_curve_ring_mesh_h077": curve, "fan_curve_slopes": slopes,
-    "estimate_per_impeller_ring_free_delivery_1250rpm": best,
+    "best_estimates_per_impeller_free_delivery_1250rpm": best, "runs_left_out_because_unfinished": unfinished,
+    "housing_variants_free_delivery": variants, "closure_sensitivity": closure,
+    "momentum_diagnosis": DG, "grille_effect": grille,
     "published": {"cfm_whole_unit": PUBLISHED_CFM_UNIT, "cfm_per_impeller_if_split_evenly": PUBLISHED_CFM_UNIT / 2},
 }
-for d, b in best.items():
-    q = b["cfm"]["best"]
-    b["twin_unit_cfm_best"] = 2 * q
-    b["ratio_published_to_cfd"] = round(PUBLISHED_CFM_UNIT / (2 * q), 2)
-    b["rpm_needed_for_published_cfm_if_Q_scales_with_rpm"] = round(1250 * PUBLISHED_CFM_UNIT / (2 * q))
-    b["shaft_power_per_impeller_at_that_rpm_W"] = round(b["shaft_power_W"]["best"] * (PUBLISHED_CFM_UNIT / (2 * q)) ** 3, 1)
 if os.path.exists(f"{CFD}/scripts/notes.json"):
     out.update(json.load(open(f"{CFD}/scripts/notes.json")))
 json.dump(out, open(f"{CFD}/results.json", "w"), indent=1)
@@ -103,6 +224,49 @@ L.append("|---|---|---|---|---|---|---|---|---|")
 for n, m in M.items():
     L.append(f"| `{n}` | {m['background_cell_m'] * 1e3:.1f} | {m['cells']} | {m['blade_surface_cell_mm']:.2f} | {m['tip_gap_cell_mm']:.2f} | "
              f"{m['max_non_orthogonality_deg']:.1f} | {m['max_skewness']:.2f} | {m['max_aspect_ratio']:.1f} | {m['checkMesh_verdict']} |")
+f3 = lambda x, n=3: "-" if x is None else f"{x:.{n}f}"
+L += ["", "Housing variants, free delivery, k-omega SST (\"Q / ring\" = relative to the sharp 9 in ring on the same mesh size):", "",
+      "| variant | opening mm | length mm | lips | tip gap mm | rot. | Q m3/s | CFM | Q / ring | shaft W | rotor thrust N | total thrust N | rotor share | behaves as | settled |",
+      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+for v in variants:
+    lips = "-" if v["lip_radius_mm"] is None else ("sharp" if v["lip_radius_mm"] == 0 else f"r = {v['lip_radius_mm']:.0f} mm")
+    L.append(f"| {v['variant']} (`{v['run']}`) | {f3(v['opening_diameter_mm'], 1)} | {f3(v['opening_length_mm'], 0)} | {lips} | {f3(v['tip_gap_mm'], 1)} | "
+             f"{v['direction']} | {v['Q_m3s']:.4f} | {v['cfm']:.0f} | {f3(v['Q_over_sharp_ring_same_mesh'], 2)} | {v['shaft_power_W']:.2f} | "
+             f"{v['rotor_thrust_N']:.3f} | {f3(v['total_thrust_N'])} | {f3(v['rotor_share_of_total_thrust'], 2)} | {v['behaves_as'] or '-'} | {'yes' if v['converged'] else 'no'} |")
+if closure:
+    L += ["", "Closure check (restart of the converged k-omega SST field):", "",
+          "| run | closure | rot. | Q m3/s | change of Q % | shaft W | change % | rotor thrust N | change % | iters | Q band % | settled |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for c in closure:
+        L.append(f"| `{c['run']}` | {c['model']} | {c['direction']} | {c['Q_m3s']:.4f} | {c['Q_change_percent']:+.1f} | {c['shaft_power_W']:.2f} | "
+                 f"{c['power_change_percent']:+.1f} | {c['thrust_N']:.3f} | {c['thrust_change_percent']:+.1f} | {c['iterations']} | "
+                 f"{c['Q_variation_last_iters_percent']:.2f} | {'yes' if c['converged'] else 'no'} |")
+if DG:
+    L += ["", "Momentum diagnosis (forces of the bodies ON THE AIR in the flow direction; J = momentum flux, I = J + pressure integral over r < 0.5 m; "
+          "D = diameter of the top-hat jet with the same flow and momentum flux):", "",
+          "| run | Q m3/s | U mean in opening m/s | F rotor N (p / visc.) | F ring N | F wall N | F total N | rotor share | J 0.1 m N | I 0.1 m N | I 0.3 m N | D 0.1 m mm | D 0.3 m mm | Q duct limit | Q propeller limit | verdict |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for n in sorted(DG, key=lambda n: (order.get(DG[n]["variant"], 9), n)):
+        g = DG[n]; p_ = g["force_on_air_in_flow_direction_N"]; t = lambda k: p_.get(k, {}).get("total")
+        j1, j3 = g.get("jet_0p1m") or {}, g.get("jet_0p3m") or {}
+        L.append(f"| `{n}` | {g['Q_m3s']:.4f} | {f3(g['mean_axial_velocity_in_opening_ms'], 2)} | {t('rotor'):.3f} ({p_['rotor']['pressure']:.3f} / {p_['rotor']['viscous']:.3f}) | "
+                 f"{f3(t('ring'))} | {f3(t('wall'))} | {g['F_total_N']:.3f} | {g['F_rotor_over_F_total']:.2f} | {f3(j1.get('momentum_flux_N'))} | {f3(j1.get('impulse_N'))} | "
+                 f"{f3(j3.get('impulse_N'))} | {f3(j1.get('top_hat_equivalent_diameter_mm'), 0)} | {f3(j3.get('top_hat_equivalent_diameter_mm'), 0)} | "
+                 f"{f3(g['Q_duct_limit_m3s'], 4)} | {g['Q_propeller_limit_m3s']:.4f} | {g.get('behaves_as', '-')} |")
+if grille["operating_points"]:
+    L += ["", f"Grille effect: fan curve of the sharp ring (mesh_h077) against dp = K rho/2 (Q/A)^2, A = {A_NET:.5f} m2:", "",
+          "| rot. | K | operating dp Pa | Q m3/s | CFM | Q / free delivery | beyond the last CFD point |", "|---|---|---|---|---|---|---|"]
+    for d, ops in grille["operating_points"].items():
+        for o in ops:
+            L.append(f"| {d} | {o['K']:.1f} | {o['dp_Pa']:.2f} | {o['Q_m3s']:.4f} | {o['cfm']} | {o['Q_over_free_delivery']:.2f} | {'yes' if o['extrapolated_beyond_last_point'] else 'no'} |")
+if best:
+    L += ["", "Low / best / high per impeller, free delivery, 1250 rpm (error budget in results.json):", "",
+          "| case | rot. | air to | Q low | Q best | Q high (m3/s) | CFM low | CFM best | CFM high | band % | shaft W | rotor thrust N | twin unit CFM | 870 / twin |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for e in best:
+        L.append(f"| {e['case']} | {e['direction']} | {e['air_moves_toward']} | {e['Q_m3s_low']:.4f} | {e['Q_m3s_best']:.4f} | {e['Q_m3s_high']:.4f} | "
+                 f"{e['cfm_low']} | {e['cfm_best']} | {e['cfm_high']} | {e['band_percent']:.0f} | {e['shaft_power_W']:.2f} | {e['thrust_N']:.3f} | "
+                 f"{e['twin_unit_cfm_best']} | {e['published_over_twin_unit']:.2f} |")
 tables = "\n".join(L)
 open(f"{CFD}/results_tables.md", "w").write(tables + "\n")
 readme = f"{CFD}/README.md"
@@ -113,4 +277,4 @@ if os.path.exists(readme):
         s = s[:s.index(a) + len(a)] + "\n" + tables + "\n" + s[s.index(b):]
         open(readme, "w").write(s)
 print(tables)
-print(json.dumps({"sens": sens, "slopes": slopes, "best": best}, indent=1))
+print(json.dumps({"sens": sens, "slopes": slopes, "best": best, "grille": grille, "closure": closure}, indent=1))

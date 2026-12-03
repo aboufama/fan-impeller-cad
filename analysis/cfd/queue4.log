@@ -1,2 +1,9 @@
 00:55:16 start ring_cw_h077_bp2p5
 run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077_bp2p5 CW bp 2.5 Pa on plenumPlus
+00:59:14 start ring_cw_h077_bp5
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_cw_h077_bp5 CW bp 5.0 Pa on plenumPlus
+01:03:21 extend ring_ccw_h077_bp5 to 500
+01:07:25 start ring_ccw_h077_bp10
+run case /home/user/fan-impeller-cad/analysis/cfd/runs/ring_ccw_h077_bp10 CCW bp 10.0 Pa on plenumMinus
+01:13:57 start mesh_open_h077
+mesh case /home/user/fan-impeller-cad/analysis/cfd/mesh_open_h077 h0=0.0768 nxy=17 nzh=9 L=0.6528 z=[-0.7087,0.6737]

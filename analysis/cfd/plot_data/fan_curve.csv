@@ -1,0 +1,8 @@
+direction,back_pressure_Pa,Q_m3s,cfm,shaft_power_W,rotor_thrust_N,settled,iterations,Q_band_percent,run
+CCW,0.0,0.08310,176.1,2.783,0.4290,yes,500,0.45,ring_ccw_h077
+CCW,2.5,0.07478,158.5,2.806,0.4653,yes,250,1.46,ring_ccw_h077_bp2p5
+CCW,5.0,0.06659,141.1,2.677,0.4577,no,500,28.83,ring_ccw_h077_bp5
+CCW,10.0,0.04058,86.0,2.845,0.6109,no,250,9.05,ring_ccw_h077_bp10
+CW,0.0,0.08398,178.0,1.923,0.1535,yes,800,0.05,ring_cw_h077
+CW,2.5,0.07484,158.6,2.023,0.2082,yes,250,0.86,ring_cw_h077_bp2p5
+CW,5.0,0.05810,123.1,2.315,0.3036,yes,250,1.11,ring_cw_h077_bp5

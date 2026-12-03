@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce the whole study from deliverables/fan.stl (about 1.5 h on 4 cores).  Every step can also be run alone.
+# Reproduce the whole study from deliverables/fan.stl (about 2 h on 4 cores).  Every step can also be run alone.
 # Jobs run strictly one after the other: two 4-rank jobs at once on 4 cores are several times slower.
 set -e
 cd "$(dirname "$0")"
@@ -30,6 +30,25 @@ mk mesh --h0 0.0768 --out mesh_open_h077 --open; mesh_open_h077/Allmesh
 mk run --mesh mesh_open_h077 --out runs/open_ccw_h077 --rot CCW --end 500 --open; runs/open_ccw_h077/Allrun
 mk run --mesh mesh_open_h077 --out runs/open_cw_h077  --rot CW  --end 500 --open; runs/open_cw_h077/Allrun
 
+# --- sensitivity: housing variants (scripts/variants.py) on the coarse mesh settings, closure check on the medium mesh ---
+python3 scripts/make_geometry.py --variant all                          # baffle surfaces of ringR, ring250, duct
+for v in ringR duct ring250; do
+    mk mesh --h0 0.1024 --out mesh_${v}_h102 --variant $v; mesh_${v}_h102/Allmesh
+    mk run --mesh mesh_${v}_h102 --out runs/${v}_ccw_h102 --variant $v --rot CCW --end 300 --write 50 --diag --novtk; runs/${v}_ccw_h102/Allrun
+    mk run --mesh mesh_${v}_h102 --out runs/${v}_cw_h102  --variant $v --rot CW  --end 400 --write 50 --diag --novtk; runs/${v}_cw_h102/Allrun
+done
+mk run --mesh mesh_h077 --out runs/ring_ccw_h077_lam --rot CCW --init runs/ring_ccw_h077 --model laminar  --end 160 --write 40 --diag --novtk; runs/ring_ccw_h077_lam/Allrun
+mk run --mesh mesh_h077 --out runs/ring_ccw_h077_ke  --rot CCW --init runs/ring_ccw_h077 --model kEpsilon --end 200 --write 50 --diag --novtk; runs/ring_ccw_h077_ke/Allrun
+mk run --mesh mesh_h077 --out runs/ring_cw_h077_lam  --rot CW  --init runs/ring_cw_h077  --model laminar  --end 160 --write 40 --diag --novtk; runs/ring_cw_h077_lam/Allrun
+
+# --- momentum diagnosis of the runs made without --diag: forces on ring / wall and jet planes of the last time step ---
+SHIM="$PWD/scripts/libsha1shim.so"
+for r in ring_ccw_h102 ring_cw_h102 ring_ccw_h077 ring_cw_h077 ring_ccw_h060 ring_cw_h060 open_ccw_h077 open_cw_h077; do
+    case $r in open*) mk diag --out runs/$r --open;; *) mk diag --out runs/$r;; esac
+    ( cd runs/$r && LD_PRELOAD="$SHIM" mpirun --allow-run-as-root --oversubscribe -x LD_PRELOAD -np 4 \
+          simpleFoam -parallel -postProcess -dict system/diagDict -latestTime > log.diag 2>&1 )
+done
+
 # --- numbers ---
-python3 scripts/collect.py      # history.csv / summary.json per run, histories/, plot_data/, results_raw.json
-python3 scripts/finalize.py     # results.json, results_tables.md
+python3 scripts/collect.py      # history.csv / summary.json / diagnosis.json per run, histories/, plot_data/, results_raw.json
+python3 scripts/finalize.py     # results.json, results_tables.md, the tables of README.md, plot_data/fan_curve.csv, housing_variants.csv

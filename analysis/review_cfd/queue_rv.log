@@ -1,0 +1,5 @@
+01:04:07 start mesh_mrfz_h077
+mesh case /home/user/fan-impeller-cad/analysis/review_cfd/mesh_mrfz_h077 h0=0.0768 nxy=17 nzh=9 L=0.6528 z=[-0.7087,0.6737]
+01:09:01 mesh done
+01:09:01 start mrfz_ccw_h077
+run case /home/user/fan-impeller-cad/analysis/review_cfd/runs/mrfz_ccw_h077 CCW bp 0.0 Pa on plenumMinus

@@ -10,7 +10,7 @@ os.makedirs(f"{CFD}/histories", exist_ok=True)
 
 def mesh_stats(d):
     log = open(f"{d}/log.checkMesh").read()
-    g = lambda pat, cast=float: (cast(re.search(pat, log).group(1)) if re.search(pat, log) else None)
+    g = lambda pat, cast=float: (cast(re.search(pat, log).group(1).rstrip(".")) if re.search(pat, log) else None)
     snappy = open(f"{d}/log.snappyHexMesh").read()
     lv = re.findall(r"Cells per refinement level:\n((?:\s+\d+\s+\d+\n)+)", snappy)
     levels = {int(a): int(b) for a, b in re.findall(r"(\d+)\s+(\d+)", lv[-1])} if lv else {}
@@ -38,29 +38,38 @@ def mesh_stats(d):
     }
 
 
-out = {"meshes": {}, "runs": {}}
+out = {"meshes": {}, "runs": {}, "diagnosis": {}}
 for d in sorted(glob.glob(f"{CFD}/mesh_*")):
-    if os.path.exists(f"{d}/log.checkMesh"):
+    if os.path.exists(f"{d}/log.checkMesh") and "MESH_DONE" in open(f"{d}/log.checkMesh").read():
         out["meshes"][os.path.basename(d)] = mesh_stats(d)
 for d in sorted(glob.glob(f"{CFD}/runs/*")):
-    if not os.path.isdir(f"{d}/postProcessing"):
+    if not os.path.isdir(f"{d}/postProcessing/forcesRotor") or not glob.glob(f"{d}/postProcessing/QplenumMinus/*/*.dat"):
         continue
     name = os.path.basename(d)
     # averaging window: last 200 iterations; 400 for the run that ends in a limit cycle of ~110 iterations
-    avg = {"ring_cw_h060": 400}.get(name, 200)
+    # (post.py now finds the cycle itself and averages over whole cycles); 400 for the 5 Pa point that wanders irregularly
+    # 50 for the 10 Pa point, whose flow fell from 0.066 to 0.041 m3/s during the run and stayed there for the last 60 iterations
+    avg = {"ring_cw_h060": 400, "ring_ccw_h077_bp5": 400, "ring_ccw_h077_bp10": 50}.get(name, 200)
     subprocess.run([sys.executable, f"{HERE}/post.py", d, "--avg", str(avg)], check=True, stdout=subprocess.DEVNULL)
     s = json.load(open(f"{d}/summary.json"))
     link = os.readlink(f"{d}/processor0/constant") if os.path.islink(f"{d}/processor0/constant") else ""
     m = re.search(r"(mesh_\w+)", link)
     s["mesh"] = m.group(1) if m else (json.load(open(f"{d}/mesh.txt")) if os.path.exists(f"{d}/mesh.txt") else None)
     s["case_dir"] = f"analysis/cfd/runs/{name}"
-    s["case"] = "open" if "open" in name else "ring"
+    s["case"] = name.split("_")[0]                 # ring / ringR / ring250 / duct / open (housing variant)
+    s["model"] = {"lam": "laminar", "ke": "kEpsilon"}.get(name.split("_")[-1], "kOmegaSST")
+    s["finished"] = os.path.exists(f"{d}/log.simpleFoam") and "RUN_DONE" in open(f"{d}/log.simpleFoam").read()[-200:]
     out["runs"][name] = s
     shutil.copy(f"{d}/history.csv", f"{CFD}/histories/{name}_history.csv")
     if os.path.exists(f"{d}/residuals.csv"):
         shutil.copy(f"{d}/residuals.csv", f"{CFD}/histories/{name}_residuals.csv")
     if s.get("back_pressure_Pa") in (0.0, None) and glob.glob(f"{d}/postProcessing/planes/*"):
-        subprocess.run([sys.executable, f"{HERE}/sample_post.py", d], check=True)
+        subprocess.run([sys.executable, f"{HERE}/sample_post.py", d], check=False)
+    # momentum diagnosis (free delivery; needs the forces on ring / wall and the jet planes, see scripts/diag.py)
+    if s.get("back_pressure_Pa") in (0.0, None) and glob.glob(f"{d}/postProcessing/jetPlanes/*"):
+        subprocess.run([sys.executable, f"{HERE}/diag.py", d], check=False, stdout=subprocess.DEVNULL)
+        if os.path.exists(f"{d}/diagnosis.json"):
+            out["diagnosis"][name] = json.load(open(f"{d}/diagnosis.json"))
 json.dump(out, open(f"{CFD}/results_raw.json", "w"), indent=1)
 print(f"{len(out['meshes'])} meshes, {len(out['runs'])} runs -> results_raw.json")
 for n, s in out["runs"].items():

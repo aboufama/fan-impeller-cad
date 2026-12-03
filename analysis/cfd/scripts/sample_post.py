@@ -29,7 +29,11 @@ load = lambda f: np.loadtxt(os.path.join(pl, f), comments="#")
 
 
 def plane(tag):
-    U = load(f"U_{tag}.raw"); p = load(f"p_{tag}.raw"); k = load(f"k_{tag}.raw"); nut = load(f"nut_{tag}.raw")
+    U = load(f"U_{tag}.raw"); p = load(f"p_{tag}.raw")
+    if os.path.exists(os.path.join(pl, f"k_{tag}.raw")):
+        k = load(f"k_{tag}.raw"); nut = load(f"nut_{tag}.raw")
+    else:                                   # laminar run: no turbulence fields
+        k = nut = np.zeros((len(U), 4))
     return np.c_[U, p[:, 3] * RHO, k[:, 3], nut[:, 3]]
 
 

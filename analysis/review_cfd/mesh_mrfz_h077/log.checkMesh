@@ -1,0 +1,121 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -parallel -constant
+Date   : Dec 03 2026
+Time   : 01:09:00
+Host   : vm
+PID    : 1852
+I/O    : uncollated
+Case   : /home/user/fan-impeller-cad/analysis/review_cfd/mesh_mrfz_h077
+nProcs : 4
+Hosts  :
+(
+    (vm 4)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Time = constant
+
+Mesh stats
+    points:           769029
+    faces:            1890020
+    internal faces:   1735255
+    cells:            573044
+    faces per cell:   6.3263467
+    boundary patches: 7 (9 10)
+    point zones:      0
+    face zones:       1
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     437624
+    prisms:        18404
+    wedges:        0
+    pyramids:      0
+    tet wedges:    182
+    tetrahedra:    0
+    polyhedra:     116834
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            4   20943
+            5   14472
+            6   27854
+            7   132
+            8   92
+            9   29316
+           10   4
+           11   20
+           12   14678
+           13   5
+           14   6
+           15   8710
+           16   3
+           17   2
+           18   597
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking basic patch addressing...
+                   Patch    Faces   Points
+             plenumMinus     1380     1605
+              plenumPlus     1380     1605
+             rotorBlades   103040   125981
+                rotorHub     9789    11722
+                rotorCap     1338     1678
+              baffleRing     8720     9513
+              baffleWall     4552     5456
+
+Checking basic faceZone addressing...
+                FaceZone    Faces   Points
+          rotorZoneFaces    19313    20233
+
+Checking basic cellZone addressing...
+                CellZone        Cells       Points       VolumeBoundingBox
+              rotorZone       481756       660315 0.0076172358 (-0.11 -0.1100003 -0.12000269) (0.11 0.11000032 0.085001229)
+
+Checking geometry...
+    Overall domain bounding box (-0.65417408 -0.65417408 -0.7087) (0.65417343 0.65417344 0.6737)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-2.2337563e-16 -4.2309006e-16 5.9482516e-17) OK.
+    Max cell openness = 3.2339015e-16 OK.
+    Max aspect ratio = 4.9741931 OK.
+    Minimum face area = 7.4249082e-08. Maximum face area = 0.0062268445.  Face area magnitudes OK.
+    Min volume = 3.6915366e-11. Max volume = 0.00047860103.  Total volume = 2.2814054.  Cell volumes OK.
+    Mesh non-orthogonality Max: 65.083934 average: 13.190128
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.4294955 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+
+Finalising parallel run
+MESH_DONE

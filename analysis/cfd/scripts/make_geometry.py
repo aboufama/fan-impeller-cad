@@ -7,6 +7,11 @@ rotorCap.stl   : two discs that close the cup (bottom rim plane) and the D-bore 
 baffleRing.stl : the opening: cylinder r = 114.3 mm, z = -40 ... +5 mm, plus the two flat lips out to r = 135 mm
 baffleWall.stl : the two flat faces of the 45 mm thick wall from r = 135 mm outwards (beyond the domain)
 ringEdges.eMesh: the two sharp circular edges of the opening (explicit feature edges)
+
+  make_geometry.py                      the surfaces of the baseline (all the files above)
+  make_geometry.py --variant ringR      ONLY the baffle of a housing variant of scripts/variants.py (ringR, ring250,
+                                        duct, or "all"): baffleRing_<v>.stl, baffleWall_<v>.stl and, for sharp-edged
+                                        openings, ringEdges_<v>.eMesh.  The baseline files are not touched.
 """
 import os, sys, numpy as np, trimesh
 
@@ -46,12 +51,47 @@ def strip(pa, pb):
     return v, np.array(f)
 
 
+def write_edges(name, loops):
+    with open(os.path.join(OUT, name), "w") as fh:
+        fh.write("FoamFile\n{\n    version 2.0;\n    format ascii;\n    class featureEdgeMesh;\n"
+                 "    location \"constant/triSurface\";\n    object " + name + ";\n}\n\n")
+        pts = np.vstack(loops); n = len(loops[0])
+        fh.write(f"{len(pts)}\n(\n" + "\n".join(f"({p[0]:.9f} {p[1]:.9f} {p[2]:.9f})" for p in pts) + "\n)\n\n")
+        ed = [(k * n + i, k * n + (i + 1) % n) for k in range(len(loops)) for i in range(n)]
+        fh.write(f"{len(ed)}\n(\n" + "\n".join(f"({a} {b})" for a, b in ed) + "\n)\n")
+    print(name, "written")
+
+
+def variant_baffle(tag):
+    """baffle surfaces of a housing variant (scripts/variants.py): surface of revolution of the (r, z) profile"""
+    sys.path.insert(0, HERE)
+    from variants import VARIANTS, profile
+    v = VARIANTS[tag]
+    n = 720
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    ring = lambda r, z: np.c_[r * np.cos(t), r * np.sin(t), np.full(n, z)]
+    sqr = HALF / np.maximum(np.abs(np.cos(t)), np.abs(np.sin(t)))
+    sq = lambda z: np.c_[sqr * np.cos(t), sqr * np.sin(t), np.full(n, z)]
+    pr = profile(v)
+    write(f"baffleRing{v['sfx']}.stl", *merge([strip(ring(*pr[i]), ring(*pr[i + 1])) for i in range(len(pr) - 1)]))
+    write(f"baffleWall{v['sfx']}.stl", *merge([strip(ring(v["r_lip"], v["z_hi"]), sq(v["z_hi"])),
+                                               strip(ring(v["r_lip"], v["z_lo"]), sq(v["z_lo"]))]))
+    if v["rf"] <= 0:
+        write_edges(f"ringEdges{v['sfx']}.eMesh", [ring(v["R"], v["z_hi"]), ring(v["R"], v["z_lo"])])
+
+
 def merge(parts):
     V, F, o = [], [], 0
     for v, f in parts:
         V.append(v); F.append(f + o); o += len(v)
     return np.vstack(V), np.vstack(F)
 
+
+if "--variant" in sys.argv:                # housing variants: only their baffle files
+    tag = sys.argv[sys.argv.index("--variant") + 1]
+    for tg in (["ringR", "ring250", "duct"] if tag == "all" else [tag]):
+        variant_baffle(tg)
+    sys.exit(0)
 
 # ---- rotor ----
 m = trimesh.load(os.path.join(ROOT, "deliverables", "fan.stl"), process=False)

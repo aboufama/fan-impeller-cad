@@ -12,15 +12,17 @@ deliverables/renders/turn/
 
 # airflow study: downloaded product pages / manuals and bulk CFD fields stay out of the repository
 analysis/research_*/downloads/
-analysis/cfd/**/processor*/
-analysis/cfd/**/polyMesh/
-analysis/cfd/**/VTK/
-analysis/cfd/**/dynamicCode/
-analysis/cfd/**/[1-9]*/
-analysis/cfd/**/0.[0-9]*/
-analysis/cfd/**/*.stl
-analysis/cfd/**/*.eMesh
-analysis/cfd/**/*.obj
-analysis/cfd/**/*.vtk
-*.so
+analysis/**/processor*/
+analysis/**/polyMesh/
+analysis/**/VTK/
+analysis/**/dynamicCode/
+analysis/**/[1-9]*/
+analysis/**/0.[0-9]*/
+analysis/review_cfd/recon/
+analysis/**/*.stl
+analysis/**/*.eMesh
+analysis/**/*.obj
+analysis/**/*.vtk
+analysis/**/*.so
+analysis/**/__pycache__/
 .cpu.lock

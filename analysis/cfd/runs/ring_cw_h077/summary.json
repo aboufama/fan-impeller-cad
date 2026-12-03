@@ -37,6 +37,7 @@
  "thrust_pressure_N": -0.159357308635,
  "thrust_viscous_N": 0.00589759130015,
  "converged": true,
+ "limit_cycle": null,
  "yPlus": {
   "rotorBlades": {
    "iter": 800,

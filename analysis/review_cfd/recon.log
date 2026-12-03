@@ -1,0 +1,13 @@
+done ring_ccw_h077 t=500
+done ring_cw_h077 t=800
+done ring_ccw_h060 t=500
+done ring_cw_h060 t=1000
+done ring_ccw_h102 t=500
+done ring_cw_h102 t=500
+RECON_DONE
+done ring_ccw_h077_bp2p5 t=250
+done ring_cw_h077_bp2p5 t=250
+done ring_cw_h077_bp5 t=250
+done ring_ccw_h077_bp5 t=500
+done ring_ccw_h077_bp10 t=250
+BP_CHECKS_DONE

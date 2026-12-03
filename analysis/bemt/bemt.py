@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Blade-element momentum (BEMT) estimate of the free-delivery airflow of the 6-blade impeller.
 
-Run:   python3 analysis/bemt/bemt.py            (writes results.json, report.md and fig_*.png next to this file)
+Run:   python3 analysis/bemt/bemt.py            (writes results.json and report.md next to this file, about 1 min)
 
 Input: analysis/sections.json (18 cylindrical sections of the blade mid-surface).
 
@@ -20,7 +20,17 @@ and in the airfoil frame (chord on the x axis, eta toward the suction side) the 
 direction (cos beta, sin beta) at the spacing s = 2 pi r / 6.  So one cascade routine serves both directions; only
 the camber line differs (reversed, and for CW also negated).
 
+Cases (see case_def for the momentum balance)
+---------------------------------------------
+  open       free rotor, far-wake velocity twice the velocity at the disc.
+  ring       rotor in the 228.6 mm sharp-edged opening of a wall, closure B: "propeller in a hole", the jet
+             contracts downstream of the rotor to sigma_d = 0.65 of its area at the rotor (best estimate).
+  ring_duct  the same opening, closure A: duct-like, the jet leaves without contracting.
+
 Everything in SI units inside the solver (m, m/s, rad); the json is in mm and degrees.
+
+History: session 1 wrote the section model and the solver; session 2 audited it, added the general closure
+(sigma_d), the energy / momentum audit, the closure table and report.py.
 """
 import json
 import math
@@ -45,6 +55,13 @@ R_RING = 0.2286 / 2               # radius of the 9 in opening
 PUBLISHED_CFM_PER_IMPELLER = 870.0 / 2
 N_STRIPS = 60
 DEG = math.pi / 180.0
+# Momentum closure of the "ring" case (see case_def and report.md, section 2).
+# sigma_d = area of the jet far downstream / area of the same stream tube at the rotor.
+SIGMA_DUCT = 1.00        # closure A, duct-like: the jet leaves at the area it has at the rotor
+SIGMA_HOLE = 0.65        # closure B, propeller in a sharp-edged hole in a wall (best estimate)
+SIGMA_HOLE_LOW = 0.50    #   free propeller: no help from the wall at all
+SIGMA_HOLE_HIGH = 0.84   #   disc sealed to the ring: orifice flow, Cc = 0.61 of the 228.6 mm bore / bladed annulus
+CC_ORIFICE = 0.61        # contraction coefficient of a sharp-edged round orifice
 _trapz = getattr(np, "trapezoid", None) or np.trapz      # numpy 2 renamed trapz
 
 # ----------------------------------------------------------------------------------------------------------
@@ -347,22 +364,47 @@ def build_strips(geom, direction, n=N_STRIPS, cascade=True):
 # ----------------------------------------------------------------------------------------------------------
 # BEMT
 # ----------------------------------------------------------------------------------------------------------
-def case_def(case, tiploss=1.0, gap_ratio=0.0, sigma_d=1.0, k_inlet=0.0, swirl_pressure=True):
-    """Momentum closure.  dp_rotor = rho * kp * v_a^2 on each annulus.
+def case_def(case, sigma_d=None, tiploss=1.0, gap_ratio=0.0, k_inlet=0.0, swirl_pressure=None):
+    """Momentum closure.  On every annulus
 
-    open: free rotor at rest in still air.  The slipstream contracts and the far-wake velocity is 2 v_a, so the
-          thrust per unit area is rho v_a (2 v_a): kp = 2.
-    ring: opening in a wall between two half-spaces at the same pressure.  Upstream Bernoulli from still air:
-          p1 = p0 - rho v_a^2 / 2.  The jet leaves the opening without contracting, so its static pressure is the
-          ambient p0 (minus the swirl term rho v_theta^2 / r integrated inward from the jet edge), and the rotor
-          only has to supply p2 - p1 = rho v_a^2 / 2: kp = 1/2.  The other half of the jet momentum is suction on
-          the inlet side of the wall.  sigma_d < 1 lets the jet contract to sigma_d of the annulus after the
-          rotor (kp = 1 / (2 sigma_d^2)), k_inlet adds an inlet loss in velocity heads."""
+        dp_rotor / rho = kp * v_a^2 - S,      kp = (1 / sigma_d^2 + k_inlet) / 2,
+
+    with sigma_d = (area of the stream tube far downstream) / (its area at the rotor) = v_a / v_jet.
+
+    Derivation (both cases).  Upstream the air starts at rest at p0:  p1 = p0 - rho v_a^2 / 2  (k_inlet adds an
+    inlet loss in velocity heads).  Downstream of the rotor Bernoulli holds along the stream tube to the far jet,
+    where the axial velocity is v_a / sigma_d, the swirl has grown to v_th / sqrt(sigma_d) (angular momentum) and
+    the static pressure is p0 minus the radial-equilibrium deficit of the swirl.  That gives kp above and
+
+        S = I / sigma_d - (v_th^2 / 2) (1 / sigma_d - 1),     I(r) = integral_r^R_tip  v_th^2 / r  dr
+
+    (v_th = swirl just behind the rotor).  This is pure energy conservation; what momentum conservation adds is
+    the value of sigma_d:
+
+    open  free rotor: no wall, so the blade thrust equals the jet momentum, rho v_a A (v_a / sigma_d) =
+          rho v_a^2 A / (2 sigma_d^2), i.e. sigma_d = 1/2, kp = 2, far-wake velocity = 2 v_a.  S is dropped
+          (standard blade-element momentum theory; swirl_pressure=True switches it on for the sensitivity study).
+    ring  opening in a wall between two half-spaces at the same pressure.  Now  jet momentum = blade thrust +
+          suction on the upstream face of the wall, so  blade thrust / jet momentum = 1 / (2 sigma_d):
+            sigma_d = 1     closure A, duct-like.  The jet does not contract; half of its momentum is wall / lip
+                            suction.  Needs the flow to be guided by the ring and an inlet that can carry the suction.
+            sigma_d = 0.61  a uniformly loaded disc that fills a sharp-edged opening.  Exactly the flow through a
+                            sharp-edged orifice (see report), Cc = 0.61; 18 % of the jet momentum is wall suction.
+            sigma_d = 0.5   free propeller; the wall does nothing.
+          Best estimate for the short sharp-edged ring with an 8.9 mm tip gap: SIGMA_HOLE = 0.65 (closure B).
+          S is kept for closure A (radial equilibrium of the swirling jet at the exit of a ducted rotor, the usual
+          practice for rotor-only fans) and dropped for sigma_d < 1 so that closure B with sigma_d = 1/2 is exactly
+          the free rotor; swirl_pressure=True / False overrides this (sensitivity study).
+          tiploss scales the Prandtl tip loss, gap_ratio is the mean velocity in the tip gap as a fraction of the
+          mean velocity in the bladed annulus (negative = back-flow)."""
     if case == "open":
-        return dict(case=case, kp=2.0, tiploss=1.0, gap_ratio=0.0, swirl_pressure=False, far_factor=2.0)
+        sw = False if swirl_pressure is None else swirl_pressure
+        return dict(case=case, sigma_d=0.5, kp=2.0, tiploss=1.0, gap_ratio=0.0, swirl_pressure=sw, far_factor=2.0)
     if case == "ring":
-        return dict(case=case, kp=0.5 * (1.0 / sigma_d ** 2 + k_inlet), tiploss=tiploss, gap_ratio=gap_ratio,
-                    swirl_pressure=swirl_pressure, far_factor=1.0 / sigma_d)
+        sd = SIGMA_HOLE if sigma_d is None else sigma_d
+        sw = (sd > 0.999) if swirl_pressure is None else swirl_pressure
+        return dict(case=case, sigma_d=sd, kp=0.5 * (1.0 / sd ** 2 + k_inlet), tiploss=tiploss,
+                    gap_ratio=gap_ratio, swirl_pressure=sw, far_factor=1.0 / sd)
     raise ValueError(case)
 
 
@@ -383,8 +425,11 @@ def _strip_eval(phi, st, U, B, r_tip, cd, P, dpsw_rho):
         den = 0.5 * sigma * Ct + 2 * F * sp * cp
         W = np.where(den > 1e-6, 2 * F * U * sp / np.where(den > 1e-6, den, 1.0), np.nan)
     va, vt = W * sp, U - W * cp
-    R = 0.5 * sigma * W ** 2 * Cn - F * (cd["kp"] * va ** 2 - dpsw_rho)
-    return R, dict(phi=phi, alpha=alpha, F=F, W=W, va=va, vt=vt, Cl=Cl, Cd=Cd, Cn=Cn, Ct=Ct, Re=W * c / NU)
+    sd = cd["sigma_d"]
+    S = (dpsw_rho / sd - 0.5 * F * (2 * vt) ** 2 * (1.0 / sd - 1.0)) if cd["swirl_pressure"] else 0.0
+    R = 0.5 * sigma * W ** 2 * Cn - F * (cd["kp"] * va ** 2 - S)
+    return R, dict(phi=phi, alpha=alpha, F=F, W=W, va=va, vt=vt, Cl=Cl, Cd=Cd, Cn=Cn, Ct=Ct, Re=W * c / NU,
+                   S=S + 0.0 * va)
 
 
 def run_bemt(geom, strips, cd, P, rpm=RPM0, root="high"):
@@ -403,7 +448,8 @@ def run_bemt(geom, strips, cd, P, rpm=RPM0, root="high"):
             # no operating point with positive thrust: the annulus is taken as idle (no blade force, no flow)
             rows[i] = dict(r=st["r"], dr=st["dr"], c=st["c"], beta=st["beta"], sigma=st["sigma"], phi=np.nan,
                            alpha=np.nan, e=np.nan, F=0.0, W=U, va=0.0, vt=0.0, Cl=0.0, Cd=0.0, Cn=0.0, Ct=0.0,
-                           Re=U * st["c"] / NU, n_roots=0, dT=0.0, dM=0.0, DF=np.nan, deHaller=np.nan,
+                           Re=U * st["c"] / NU, S=0.0, n_roots=0, dT=0.0, dM=0.0, dD=0.0, DF=np.nan,
+                           deHaller=np.nan,
                            stalled=False, against_camber=False)
             continue
         multi += len(idx) > 1
@@ -417,7 +463,7 @@ def run_bemt(geom, strips, cd, P, rpm=RPM0, root="high"):
         W2 = math.hypot(s["va"], U - 2 * s["vt"])
         stalled, collapsed, e = section_regime(s["alpha"], st, P)
         rows[i] = dict(r=st["r"], dr=st["dr"], c=st["c"], beta=st["beta"], sigma=st["sigma"], e=e,
-                       n_roots=len(idx), dT=q * s["Cn"], dM=q * s["Ct"] * st["r"],
+                       n_roots=len(idx), dT=q * s["Cn"], dM=q * s["Ct"] * st["r"], dD=q * s["Cd"] * s["W"],
                        DF=1 - W2 / W1 + 2 * s["vt"] / (2 * st["sigma"] * W1), deHaller=W2 / W1,
                        stalled=stalled, against_camber=collapsed, **s)
         if cd["swirl_pressure"]:
@@ -431,17 +477,29 @@ def run_bemt(geom, strips, cd, P, rpm=RPM0, root="high"):
     T = float(np.sum(a["dT"] * a["dr"]))
     M = float(np.sum(a["dM"] * a["dr"]))
     Pshaft = omega * M
-    far = cd["far_factor"]
+    far, sd = cd["far_factor"], cd["sigma_d"]
+    # far jet: axial velocity far * v_a, swirl v_th / sqrt(sigma_d); the fluxes below are those of the far jet
     jet_mom = float(np.sum(RHO * a["F"] * a["va"] * (far * a["va"]) * dA))
     ke_axial = float(np.sum(0.5 * RHO * a["F"] * a["va"] * (far * a["va"]) ** 2 * dA))
-    ke_swirl = float(np.sum(0.5 * RHO * a["F"] * a["va"] * (2 * a["vt"]) ** 2 * dA))
+    ke_swirl = float(np.sum(0.5 * RHO * a["F"] * a["va"] * (2 * a["vt"]) ** 2 * dA))       # just behind the rotor
+    # energy audit: shaft power = flow * (static rise + swirl head) + profile loss, strip by strip
+    dp = RHO * (cd["kp"] * a["va"] ** 2 - a["S"])
+    p_flow = float(np.sum(a["F"] * a["va"] * dA * (dp + 0.5 * RHO * (2 * a["vt"]) ** 2)))
+    p_profile = float(np.sum(a["dD"] * a["dr"]))
+    # momentum audit: thrust from the pressure rise the momentum equation asked for, against the blade forces
+    T_mom = float(np.sum(a["F"] * dp * dA))
     U_tip = omega * r_tip
     return dict(Q=Q, Q_blade=Q_blade, Q_gap=Q_gap, cfm=Q * CFM, thrust=T, torque=M, power=Pshaft,
-                jet_momentum=jet_mom, ke_axial=ke_axial, ke_swirl=ke_swirl,
-                eff_total=(ke_axial + ke_swirl) / Pshaft if Pshaft > 0 else float("nan"),
+                sigma_d=sd, kp=cd["kp"], jet_momentum=jet_mom, thrust_over_jet_momentum=T / jet_mom if jet_mom else 0.0,
+                wall_suction=jet_mom - T, ke_axial=ke_axial, ke_swirl=ke_swirl,
+                power_to_flow=p_flow, power_profile_loss=p_profile,
+                energy_residual=(Pshaft - p_flow - p_profile) / Pshaft if Pshaft > 0 else float("nan"),
+                momentum_residual=(T - T_mom) / T if T > 0 else float("nan"),
+                eff_total=p_flow / Pshaft if Pshaft > 0 else float("nan"),
                 eff_axial=ke_axial / Pshaft if Pshaft > 0 else float("nan"),
                 v_mean=Q_blade / A_ann, flow_coeff=Q_blade / A_ann / U_tip,
                 flow_number=Q / (rpm / 60 * (2 * r_tip) ** 3), strips_multi_root=int(multi),
+                strips_idle=int(np.sum(a["n_roots"] == 0)),
                 span_fraction_stalled=float(np.sum(a["stalled"] * a["dr"]) / np.sum(a["dr"])),
                 span_fraction_against_camber=float(np.sum(a["against_camber"] * a["dr"]) / np.sum(a["dr"])),
                 radial=a)
@@ -450,10 +508,16 @@ def run_bemt(geom, strips, cd, P, rpm=RPM0, root="high"):
 # ----------------------------------------------------------------------------------------------------------
 # Sensitivity study
 # ----------------------------------------------------------------------------------------------------------
-def variations(case):
+CASE_KW = {"ring": {}, "ring_duct": dict(sigma_d=SIGMA_DUCT), "open": {}}      # base closure of each case key
+SECTION_GROUPS = ("camber", "pitch", "lift slope", "camber effectiveness", "stall limits", "collapse onset",
+                  "against-camber lift", "drag", "cascade correction")
+
+
+def variations(key):
     """(group, label, geometry kwargs, section-parameter changes, case kwargs, rpm factor, cascade flag).
     'group' collects the two signs of one uncertainty; within a group the largest rise and the largest fall
-    of Q are kept, and groups are combined by root-sum-square."""
+    of Q are kept, and groups are combined by root-sum-square.  key: 'ring' (closure B), 'ring_duct' (closure A)
+    or 'open'."""
     V = [
         ("camber", "camber +15 %", dict(camber_scale=1.15), {}, {}, 1.0, True),
         ("camber", "camber -15 %", dict(camber_scale=0.85), {}, {}, 1.0, True),
@@ -479,45 +543,70 @@ def variations(case):
         ("rpm", "rpm +5 %", {}, {}, {}, 1.05, True),
         ("rpm", "rpm -5 %", {}, {}, {}, 0.95, True),
     ]
-    if case == "ring":
+    gap = [
+        ("tip gap", "tip loss halved and the gap carries 30 % of the mean velocity forward", {}, {},
+         dict(tiploss=0.5, gap_ratio=0.3), 1.0, True),
+        ("tip gap", "30 % of the mean velocity flows back through the gap", {}, {}, dict(gap_ratio=-0.3), 1.0, True),
+    ]
+    if key == "ring":
         V += [
-            ("tip gap", "tip loss halved and gap carries 30 % of the mean velocity", {}, {},
-             dict(tiploss=0.5, gap_ratio=0.3), 1.0, True),
-            ("tip gap", "30 % of the mean velocity flows back through the gap", {}, {}, dict(gap_ratio=-0.3), 1.0,
-             True),
-            ("jet contraction / inlet", "jet contracts to 85 % of the annulus after the rotor", {}, {},
-             dict(sigma_d=0.85), 1.0, True),
-            ("jet contraction / inlet", "inlet loss 0.3 velocity heads", {}, {}, dict(k_inlet=0.3), 1.0, True),
-            ("swirl pressure", "no swirl pressure term at the outlet", {}, {}, dict(swirl_pressure=False), 1.0,
+            ("closure (jet contraction)", "sigma_d = %.2f (disc sealed to the ring, orifice analogy)" % SIGMA_HOLE_HIGH,
+             {}, {}, dict(sigma_d=SIGMA_HOLE_HIGH), 1.0, True),
+            ("closure (jet contraction)", "sigma_d = %.2f (free propeller, no help from the wall)" % SIGMA_HOLE_LOW,
+             {}, {}, dict(sigma_d=SIGMA_HOLE_LOW), 1.0, True),
+        ] + gap + [
+            ("swirl pressure", "swirl terms of the contracting jet included", {}, {}, dict(swirl_pressure=True), 1.0,
              True),
         ]
+    elif key == "ring_duct":
+        V += gap + [
+            ("inlet loss", "sharp-edged inlet, loss 0.5 velocity heads", {}, {}, dict(k_inlet=0.5), 1.0, True),
+            ("swirl pressure", "no swirl pressure term at the outlet", {}, {}, dict(swirl_pressure=False), 1.0, True),
+        ]
+    elif key == "open":
+        V += [("swirl pressure", "swirl terms of the contracting wake included (general momentum theory)", {}, {},
+               dict(swirl_pressure=True), 1.0, True)]
     return V
 
 
-def solve(case, direction, geom_kw=None, par=None, case_kw=None, rpm_factor=1.0, cascade=True, root="high",
-          _cache={}):
-    geom_kw, par, case_kw = geom_kw or {}, par or {}, case_kw or {}
-    key = (direction, tuple(sorted(geom_kw.items())), cascade)
-    if key not in _cache:
+def solve(key, direction, geom_kw=None, par=None, case_kw=None, rpm_factor=1.0, cascade=True, root="high",
+          n=N_STRIPS, _cache={}):
+    """key: 'ring' (closure B), 'ring_duct' (closure A) or 'open'."""
+    geom_kw, par = geom_kw or {}, par or {}
+    case_kw = dict(CASE_KW[key], **(case_kw or {}))
+    ckey = (direction, tuple(sorted(geom_kw.items())), cascade, n)
+    if ckey not in _cache:
         g = Geometry(**geom_kw)
-        _cache[key] = (g, build_strips(g, direction, cascade=cascade))
-    g, strips = _cache[key]
+        _cache[ckey] = (g, build_strips(g, direction, n=n, cascade=cascade))
+    g, strips = _cache[ckey]
     P = dict(P0, **par)
-    return run_bemt(g, strips, case_def(case, **case_kw), P, RPM0 * rpm_factor, root=root), g, strips
+    return run_bemt(g, strips, case_def(key.split("_")[0], **case_kw), P, RPM0 * rpm_factor, root=root), g, strips
 
 
-def sensitivity(case, direction, base):
+def sensitivity(key, direction, base):
+    """One-at-a-time variations.  A variation in which more than 10 % of the strips find no operating point is
+    marked invalid (the momentum model has broken down, see report) and left out of the bands."""
     rows, groups = [], {}
-    for group, label, gk, pk, ck, rf, casc in variations(case):
-        res, _, _ = solve(case, direction, gk, pk, ck, rf, casc)
+    for group, label, gk, pk, ck, rf, casc in variations(key):
+        res, _, _ = solve(key, direction, gk, pk, ck, rf, casc)
         dq = res["Q"] - base["Q"]
+        valid = res["strips_idle"] <= 0.1 * N_STRIPS
         rows.append(dict(group=group, label=label, Q=res["Q"], cfm=res["cfm"], dQ=dq, dQ_pct=100 * dq / base["Q"],
-                         power=res["power"], thrust=res["thrust"]))
-        lo, hi = groups.get(group, (0.0, 0.0))
-        groups[group] = (min(lo, dq), max(hi, dq))
-    low = base["Q"] - math.sqrt(sum(v[0] ** 2 for v in groups.values()))
-    high = base["Q"] + math.sqrt(sum(v[1] ** 2 for v in groups.values()))
-    return rows, max(low, 0.0), high, {k: dict(down=v[0], up=v[1]) for k, v in groups.items()}
+                         power=res["power"], thrust=res["thrust"], valid=valid, strips_idle=res["strips_idle"],
+                         strips_multi_root=res["strips_multi_root"]))
+        if valid:
+            lo, hi = groups.get(group, (0.0, 0.0))
+            groups[group] = (min(lo, dq), max(hi, dq))
+
+    def band(names):
+        lo = base["Q"] - math.sqrt(sum(v[0] ** 2 for k, v in groups.items() if k in names))
+        hi = base["Q"] + math.sqrt(sum(v[1] ** 2 for k, v in groups.items() if k in names))
+        return max(lo, 0.0), hi
+
+    low, high = band(set(groups))
+    low_s, high_s = band(set(SECTION_GROUPS))
+    return dict(rows=rows, low=low, high=high, low_section=low_s, high_section=high_s,
+                groups={k: dict(down=v[0], up=v[1]) for k, v in groups.items()})
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -600,16 +689,38 @@ def jsonable(o):
     return o
 
 
+def radial_table(rad):
+    return dict(r_mm=rad["r"] * 1e3, chord_mm=rad["c"] * 1e3, pitch_deg=rad["beta"] / DEG, solidity=rad["sigma"],
+                v_axial_at_blade=rad["va"], v_axial_mean=rad["F"] * rad["va"], v_swirl_out=2 * rad["vt"],
+                tip_factor=rad["F"], phi_deg=rad["phi"] / DEG, alpha_deg=rad["alpha"] / DEG,
+                alpha_minus_ideal_deg=rad["e"] / DEG, cl=rad["Cl"], cd=rad["Cd"], reynolds=rad["Re"],
+                dT_dr=rad["dT"], dM_dr=rad["dM"], diffusion_factor=rad["DF"], de_haller=rad["deHaller"],
+                stalled=rad["stalled"], against_camber=rad["against_camber"], n_roots=rad["n_roots"])
+
+
+CASE_TEXT = {
+    "ring": "ring, closure B: propeller in a sharp-edged hole in a wall, jet contracts to sigma_d = %.2f" % SIGMA_HOLE,
+    "ring_duct": "ring, closure A: duct-like, jet leaves without contraction (sigma_d = 1)",
+    "open": "open: free rotor, far-wake velocity = 2 x velocity at the disc (sigma_d = 1/2)",
+}
+
+
 def main():
     geom = Geometry()
     omega = RPM0 * 2 * math.pi / 60
     A_ann = math.pi * (geom.r_tip ** 2 - geom.r_hub ** 2)
+    air = {"CCW": "-Z", "CW": "+Z"}
+    thr = {"CCW": "+Z", "CW": "-Z"}
     res = dict(meta=dict(
         rho=RHO, nu=NU, rpm=RPM0, omega=omega, n_blades=geom.B, r_hub=geom.r_hub, r_tip=geom.r_tip,
         r_ring=R_RING, annulus_area=A_ann, gap_area=math.pi * (R_RING ** 2 - geom.r_tip ** 2),
-        tip_speed=omega * geom.r_tip, n_strips=N_STRIPS, cfm_per_m3s=CFM,
+        ring_area=math.pi * R_RING ** 2, disc_area=math.pi * geom.r_tip ** 2,
+        tip_speed=omega * geom.r_tip, n_strips=N_STRIPS, cfm_per_m3s=CFM, nD3=RPM0 / 60 * (2 * geom.r_tip) ** 3,
         published_cfm_per_impeller=PUBLISHED_CFM_PER_IMPELLER,
-        air_direction={"CCW": "-Z", "CW": "+Z"}, rotor_thrust_direction={"CCW": "+Z", "CW": "-Z"}),
+        air_direction=air, rotor_thrust_direction=thr,
+        sigma_d=dict(duct=SIGMA_DUCT, hole_best=SIGMA_HOLE, hole_low=SIGMA_HOLE_LOW, hole_high=SIGMA_HOLE_HIGH,
+                     open=0.5),
+        case_keys=CASE_TEXT),
         section_parameters={k: (v / DEG if k in ("e_stall", "e_stall_flat", "d_stall", "e_lo", "m1", "m2", "col_shift")
                                 else v)
                             for k, v in P0.items()},
@@ -617,48 +728,88 @@ def main():
     res["checks_lumped_vortex"] = check_lvm()
     res["checks_polars"] = polar_check()
 
-    strips_by_dir, cases = {}, {}
-    for direction in ("CCW", "CW"):
-        strips_by_dir[direction] = build_strips(geom, direction)
+    strips_by_dir = {d: build_strips(geom, d) for d in ("CCW", "CW")}
     res["sections"] = {d: [dict(r_mm=s["r"] * 1e3, chord_mm=s["c"] * 1e3, pitch_deg=s["beta"] / DEG,
                                 solidity=s["sigma"], camber=s["h"], K=s["a_casc"] / (2 * math.pi),
+                                K_isolated=s["a_iso"] / (2 * math.pi),
                                 a0_glauert_deg=s["a0_glauert"] / DEG, a0_isolated_deg=s["a0_iso"] / DEG,
                                 a0_cascade_deg=s["a0_casc"] / DEG, a_ideal_glauert_deg=s["ai_glauert"] / DEG,
                                 a_ideal_cascade_deg=s["ai_casc"] / DEG) for s in strips_by_dir[d]]
                        for d in ("CCW", "CW")}
     res["bounds"] = bounds(geom, strips_by_dir)
 
-    for case in ("ring", "open"):
+    # ---- main cases
+    cases = {}
+    for key in ("ring", "ring_duct", "open"):
         for direction in ("CCW", "CW"):
-            base, _, _ = solve(case, direction)
-            low_root, _, _ = solve(case, direction, root="low")
-            rows, lo, hi, groups = sensitivity(case, direction, base)
+            base, _, _ = solve(key, direction)
+            low_root, _, _ = solve(key, direction, root="low")
+            fine, _, _ = solve(key, direction, n=2 * N_STRIPS)
+            sens = sensitivity(key, direction, base)
             rad = base.pop("radial")
-            entry = dict(case=case, direction=direction, air_moves_toward="-Z" if direction == "CCW" else "+Z",
-                         rotor_thrust_toward="+Z" if direction == "CCW" else "-Z",
-                         **base, Q_low=lo, Q_high=hi, cfm_low=lo * CFM, cfm_high=hi * CFM,
-                         Q_stalled_branch=low_root["Q"], sensitivity=rows, sensitivity_groups=groups,
-                         radial=dict(r_mm=rad["r"] * 1e3, v_axial_at_blade=rad["va"],
-                                     v_axial_mean=rad["F"] * rad["va"], v_swirl_out=2 * rad["vt"],
-                                     tip_factor=rad["F"], phi_deg=rad["phi"] / DEG, alpha_deg=rad["alpha"] / DEG,
-                                     alpha_minus_ideal_deg=rad["e"] / DEG, cl=rad["Cl"], cd=rad["Cd"],
-                                     reynolds=rad["Re"], dT_dr=rad["dT"], dM_dr=rad["dM"],
-                                     diffusion_factor=rad["DF"], de_haller=rad["deHaller"],
-                                     stalled=rad["stalled"], against_camber=rad["against_camber"],
-                                     n_roots=rad["n_roots"]))
-            cases[case + "_" + direction] = entry
-            print("%-4s %-3s  Q = %.4f m3/s = %5.0f CFM  [%4.0f .. %4.0f]   P = %5.2f W   T = %.3f N   "
+            entry = dict(case=key, description=CASE_TEXT[key], direction=direction, air_moves_toward=air[direction],
+                         rotor_thrust_toward=thr[direction], **base,
+                         Q_low=sens["low"], Q_high=sens["high"], cfm_low=sens["low"] * CFM,
+                         cfm_high=sens["high"] * CFM, Q_low_section_only=sens["low_section"],
+                         Q_high_section_only=sens["high_section"], Q_stalled_branch=low_root["Q"],
+                         Q_with_twice_the_strips=fine["Q"], sensitivity=sens["rows"],
+                         sensitivity_groups=sens["groups"], radial=radial_table(rad))
+            cases[key + "_" + direction] = entry
+            print("%-9s %-3s  Q = %.4f m3/s = %5.0f CFM  [%4.0f .. %4.0f]   P = %5.2f W   T = %.3f N   "
                   "phi = %.3f   stalled span %.0f %%, against camber %.0f %%" % (
-                      case, direction, base["Q"], base["cfm"], lo * CFM, hi * CFM, base["power"], base["thrust"],
-                      base["flow_coeff"], 100 * base["span_fraction_stalled"],
+                      key, direction, base["Q"], base["cfm"], sens["low"] * CFM, sens["high"] * CFM, base["power"],
+                      base["thrust"], base["flow_coeff"], 100 * base["span_fraction_stalled"],
                       100 * base["span_fraction_against_camber"]))
     res["cases"] = cases
+
+    # ---- the ring case as a function of the closure
+    table = []
+    variants = [
+        ("A  duct-like, no contraction (sigma_d = 1), swirl pressure at the outlet", dict(sigma_d=1.0)),
+        ("A' duct-like with a sharp-edged inlet loss of 0.5 velocity heads", dict(sigma_d=1.0, k_inlet=0.5)),
+        ("A0 duct-like without swirl pressure term", dict(sigma_d=1.0, swirl_pressure=False)),
+        ("B+ disc sealed to the ring (orifice analogy)", dict(sigma_d=SIGMA_HOLE_HIGH)),
+        ("   sigma_d = 0.75", dict(sigma_d=0.75)),
+        ("B  propeller in a hole, best", dict(sigma_d=SIGMA_HOLE)),
+        ("   sigma_d = 0.61 (disc filling a sharp-edged thin-wall opening)", dict(sigma_d=CC_ORIFICE)),
+        ("   sigma_d = 0.55", dict(sigma_d=0.55)),
+        ("B- free propeller (identical to case open)", dict(sigma_d=SIGMA_HOLE_LOW)),
+        ("B  with the swirl terms of the contracting jet", dict(sigma_d=SIGMA_HOLE, swirl_pressure=True)),
+        ("N  nozzle-like: no contraction, no tip loss (for the catalogue comparison)",
+         dict(sigma_d=1.0, tiploss=0.0)),
+    ]
+    for label, kw in variants:
+        row = dict(label=label, case_kw=kw)
+        for direction in ("CCW", "CW"):
+            r, _, _ = solve("ring", direction, case_kw=kw)
+            row[direction] = dict(Q=r["Q"], cfm=r["cfm"], power=r["power"], thrust=r["thrust"], kp=r["kp"],
+                                  sigma_d=r["sigma_d"], jet_momentum=r["jet_momentum"],
+                                  thrust_over_jet_momentum=r["thrust_over_jet_momentum"],
+                                  flow_number=r["flow_number"], flow_coeff=r["flow_coeff"],
+                                  strips_idle=r["strips_idle"], strips_multi_root=r["strips_multi_root"],
+                                  energy_residual=r["energy_residual"], momentum_residual=r["momentum_residual"])
+        table.append(row)
+    res["ring_closures"] = table
+
+    # ---- for orientation: variations outside the sensitivity bands
+    ex = []
+    for label, gk, pk in (("flat blades (camber set to zero)", dict(camber_scale=0.0), {}),
+                          ("camber fully effective (zero-lift-angle factor 1.0)", {}, dict(eta_0=1.0)),
+                          ("camber nearly useless (zero-lift-angle factor 0.3)", {}, dict(eta_0=0.3)),
+                          ("no camber collapse within 10 deg of the ideal angle", {}, dict(col_shift=10 * DEG))):
+        row = dict(label=label)
+        for key in ("ring", "ring_duct", "open"):
+            for direction in ("CCW", "CW"):
+                row[key + "_" + direction] = solve(key, direction, gk, pk)[0]["cfm"]
+        ex.append(row)
+    res["extremes"] = ex
+
     json.dump(jsonable(res), open(os.path.join(HERE, "results.json"), "w"), indent=1)
     try:
         import report as _report
         _report.write(res, HERE)
     except ImportError:
-        print("report.py not found: results.json written, report.md and figures skipped")
+        print("report.py not found: results.json written, report.md skipped")
     return res
 
 

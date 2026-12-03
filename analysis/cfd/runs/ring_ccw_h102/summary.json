@@ -37,6 +37,7 @@
  "thrust_pressure_N": 0.43494639784,
  "thrust_viscous_N": -0.00520193505425,
  "converged": true,
+ "limit_cycle": null,
  "yPlus": {
   "rotorBlades": {
    "iter": 500,
@@ -68,6 +69,14 @@
    "max": 27.6649376,
    "average": 12.1021289
   }
+ },
+ "residuals_initial_last_iter": {
+  "Ux_initial": 0.001929965,
+  "Uy_initial": 0.0018592113,
+  "Uz_initial": 0.0013885315,
+  "k_initial": 0.0017853323,
+  "p_initial": 3.8710778e-06,
+  "omega_initial": 1.6748663e-05
  },
  "p0_plenumMinus_Pa": 0.0,
  "p0_plenumPlus_Pa": 0.0,
