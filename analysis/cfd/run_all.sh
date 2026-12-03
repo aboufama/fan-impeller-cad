@@ -4,6 +4,12 @@
 # Jobs run strictly one after the other: two 4-rank jobs at once on 4 cores are several times slower.
 set -e
 cd "$(dirname "$0")"
+# A run directory that already holds a solver log is continued, not repeated (and its start-up iterations are skipped),
+# so a repeat of the study needs an empty runs/ directory.
+if ls runs/*/log.simpleFoam >/dev/null 2>&1; then
+    echo "analysis/cfd/runs holds earlier runs: move it away first (mv runs runs.stored), otherwise they are continued, not repeated" >&2
+    exit 1
+fi
 export WM_PROJECT_DIR=/usr/share/openfoam
 gcc -shared -fPIC -O2 -o scripts/libsha1shim.so scripts/sha1shim.c      # see scripts/sha1shim.c
 python3 scripts/make_geometry.py                                        # STL surfaces in metres -> geometry/

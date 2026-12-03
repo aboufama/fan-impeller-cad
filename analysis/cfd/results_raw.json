@@ -15,7 +15,7 @@
    },
    "finest_cell_mm": 0.8,
    "blade_surface_cell_mm": 0.8,
-   "tip_gap_cell_mm": 3.2,
+   "tip_gap_cell_mm": 1.6,
    "hexahedra": 277037,
    "polyhedra": 71497,
    "max_non_orthogonality_deg": 64.93058,

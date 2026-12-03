@@ -375,6 +375,11 @@ Everything, from `deliverables/fan.stl` (about 3 h on 4 cores), including the nu
 analysis/cfd/run_all.sh
 ```
 
+`run_all.sh` stops if `runs/` already holds solver logs, as this repository does: a run directory with a log is continued, not
+repeated, and its start-up iterations are skipped. Move `runs/` away first (`mv analysis/cfd/runs analysis/cfd/runs.stored`).
+The script repeats the 22 runs of this study with their numbers of iterations; the two runs of the independent review
+(`analysis/review_cfd`) and the reviewed values are not regenerated.
+
 `run_all.sh` lists the runs in the order of the study. The study itself was run through the job queues `scripts/queue1.sh` ...
 `scripts/queue5.sh`; the runs added last came from `touch RUN_TAIL5; scripts/queue5b.sh` (meshes and first runs of `duct` and
 `ring250`, the k-epsilon restart, the laminar CW restart) and from `scripts/queue6.sh` (more iterations for `duct_ccw_h102`,

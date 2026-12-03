@@ -98,3 +98,9 @@
   wall-attached state) are applied to every housing; the product arithmetic uses the tabulated (rounded) values.
   agent_result.json is still the answer of the first session; results_raw.json still has 3.2 mm for the tip-gap cell of the
   duct mesh (collect.py was not run again; finalize.py overrides it).
+
+## Closing pass (03:55-04:10 UTC)
+
+- agent_result.json (the answer of the first session, 16 runs) removed: it contradicted the README and no script read it.
+- run_all.sh stops when runs/ already holds solver logs (a repeat needs an empty runs/ directory); README "How to rerun" says so.
+- collect.py re-run so that results_raw.json carries the corrected tip-gap cell of the duct mesh; then finalize.py and the readme chain.

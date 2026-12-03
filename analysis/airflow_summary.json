@@ -560,26 +560,45 @@
    "mean_velocity_needed_for_435_cfm_ms": 5.0
   },
   "thrust_formula": {
-   "what": "airflow CALCULATED from thrust as circulating-fan standards do: AMCA 230-99 Q = sqrt(2 A F / rho) (withdrawn, 41 % too high), AMCA 230-12/15/23 Q = sqrt(A F / rho); A = blade-tip circle",
-   "thrust_N": {
+   "what": "airflow CALCULATED from thrust as circulating-fan standards do: AMCA 230-99 Q = sqrt(2 A F / rho) (withdrawn, 41 % too high), AMCA 230-12/15/23 Q = sqrt(A F / rho); A = blade-tip circle; F = thrust on the whole fan (wheel plus the pull on the wall), because the standard weighs the whole fan",
+   "thrust_whole_fan_N": {
+    "cfd": 0.44,
+    "theory": [
+     0.63,
+     0.69
+    ]
+   },
+   "thrust_on_wheel_alone_N": {
     "cfd": 0.43,
     "theory": 0.6
    },
    "one_impeller_cfm_1999_formula": {
-    "cfd": 335,
-    "theory": 396
+    "cfd": 339,
+    "theory": [
+     406,
+     424
+    ]
    },
    "one_impeller_cfm_current_formula": {
-    "cfd": 237,
-    "theory": 280
+    "cfd": 240,
+    "theory": [
+     287,
+     300
+    ]
    },
    "twin_unit_cfm_1999_formula": {
-    "cfd": 670,
-    "theory": 792
+    "cfd": 678,
+    "theory": [
+     811,
+     849
+    ]
    },
    "twin_unit_cfm_current_formula": {
-    "cfd": 474,
-    "theory": 560
+    "cfd": 479,
+    "theory": [
+     574,
+     600
+    ]
    },
    "thrust_needed_for_435_cfm_N": {
     "1999_formula": 0.72,
@@ -673,7 +692,7 @@
    },
    {
     "label": "Catalogue fans of this size at 1250 RPM",
-    "note": "16 industrial fans in nozzles, scaled; no grilles",
+    "note": "16 industrial fans in nozzles or wall plates, scaled",
     "kind": "outside",
     "best": 538,
     "low": 442,

@@ -127,8 +127,12 @@ all_ccw = {k: d for k, d in dg.items() if d["direction"] == "CCW"}            # 
 jet03_all = {k: round(d["jet_0p3m"]["Q_forward_m3s"] * CFM) for k, d in all_ccw.items()}
 jet01 = [d["jet_0p1m"]["Q_forward_m3s"] * CFM for d in runs_ccw]
 peak = dg["ring_ccw_h077"]["jet_exit_plane"]["peak_azimuthal_mean_velocity_ms"]
-T_cfd = one["cfd_ring"]["CCW"]["thrust_N"]
-T_th = one["theory_ring"]["CCW"]["thrust_N"]
+# the standard weighs the whole fan, so the thrust is the force on wheel AND housing: CFD total axial force of the plain
+# opening (medium mesh); theory: the reviewer's whole-fan range (analysis/review_analytic/result.json, thrust-rating note)
+T_cfd = round(dg["ring_ccw_h077"]["F_total_N"], 2)
+T_th = [0.63, 0.69]
+assert "With 0.63-0.69 N the 1999 thrust formula gives 405-425 CFM per impeller" in json.dumps(J("review_analytic", "result.json")), "theory whole-fan thrust changed"
+T_wheel = {"cfd": one["cfd_ring"]["CCW"]["thrust_N"], "theory": one["theory_ring"]["CCW"]["thrust_N"]}
 amca99 = lambda T: math.sqrt(2 * A_disc * T / RHO) * CFM
 amca23 = lambda T: math.sqrt(A_disc * T / RHO) * CFM
 S["rating_checks_ccw"] = {
@@ -149,12 +153,14 @@ S["rating_checks_ccw"] = {
         "mean_velocity_needed_for_435_cfm_ms": round(435 / CFM / A_open, 1)},
     "thrust_formula": {
         "what": "airflow CALCULATED from thrust as circulating-fan standards do: AMCA 230-99 Q = sqrt(2 A F / rho) (withdrawn, 41 % too high), "
-                "AMCA 230-12/15/23 Q = sqrt(A F / rho); A = blade-tip circle",
-        "thrust_N": {"cfd": T_cfd, "theory": T_th},
-        "one_impeller_cfm_1999_formula": {"cfd": round(amca99(T_cfd)), "theory": round(amca99(T_th))},
-        "one_impeller_cfm_current_formula": {"cfd": round(amca23(T_cfd)), "theory": round(amca23(T_th))},
-        "twin_unit_cfm_1999_formula": {"cfd": 2 * round(amca99(T_cfd)), "theory": 2 * round(amca99(T_th))},
-        "twin_unit_cfm_current_formula": {"cfd": 2 * round(amca23(T_cfd)), "theory": 2 * round(amca23(T_th))},
+                "AMCA 230-12/15/23 Q = sqrt(A F / rho); A = blade-tip circle; F = thrust on the whole fan (wheel plus the pull on the wall), "
+                "because the standard weighs the whole fan",
+        "thrust_whole_fan_N": {"cfd": T_cfd, "theory": T_th},
+        "thrust_on_wheel_alone_N": T_wheel,
+        "one_impeller_cfm_1999_formula": {"cfd": round(amca99(T_cfd)), "theory": [round(amca99(t)) for t in T_th]},
+        "one_impeller_cfm_current_formula": {"cfd": round(amca23(T_cfd)), "theory": [round(amca23(t)) for t in T_th]},
+        "twin_unit_cfm_1999_formula": {"cfd": round(2 * amca99(T_cfd)), "theory": [round(2 * amca99(t)) for t in T_th]},
+        "twin_unit_cfm_current_formula": {"cfd": round(2 * amca23(T_cfd)), "theory": [round(2 * amca23(t)) for t in T_th]},
         "thrust_needed_for_435_cfm_N": {"1999_formula": round(RHO * (435 / CFM) ** 2 / (2 * A_disc), 2), "current_formula": round(RHO * (435 / CFM) ** 2 / A_disc, 2)}}}
 
 # ---- speed: what the published flow would need ----
@@ -185,7 +191,7 @@ rows += [
      "best": S["published"]["sibling_wdf9_1s_box_test_cfm"], "low": None, "high": None},
     {"label": "One listing of the sibling WDF9-2", "note": "search snippet only; another listing says 870", "kind": "outside",
      "best": S["published"]["sibling_wdf9_2_listing_cfm"], "low": None, "high": None},
-    {"label": "Catalogue fans of this size at 1250 RPM", "note": "16 industrial fans in nozzles, scaled; no grilles", "kind": "outside",
+    {"label": "Catalogue fans of this size at 1250 RPM", "note": "16 industrial fans in nozzles or wall plates, scaled", "kind": "outside",
      "best": S["catalogue_fans_scaled"]["twin_unit_cfm"]["best"], "low": S["catalogue_fans_scaled"]["twin_unit_cfm"]["low"],
      "high": S["catalogue_fans_scaled"]["twin_unit_cfm"]["high"]}]
 S["compare"] = {"title": "Airflow of the twin fan at 1250 RPM: computed against published", "xmax": 1000, "rows": rows}
