@@ -1,0 +1,147 @@
+[
+ {
+  "what": "css row headers keep their lower-case unit; legend ramps drawn by CSS (work without JavaScript)",
+  "old": "tr.rev td:nth-child(4) { font-weight: 500; }",
+  "new": "tr.rev td:nth-child(4) { font-weight: 500; }\ntbody th { font-family: var(--font-data); font-weight: 400; font-size: inherit; letter-spacing: 0; text-transform: none; color: var(--ink); }\n#rampBar { background: linear-gradient(90deg,#0f4a96,#1b64be,#257de0,#519ced,#84b9f3,#b6d5f8,#cce3fd); }\n#pBar { background: linear-gradient(90deg,#338ced,#8b939c,#eb6263); }\n.controls[inert] { opacity: .45; }\n.legend .hint { max-width: 27rem; }"
+ },
+ {
+  "what": "css notes on the stage stay readable over the wheel and over the still picture",
+  "old": ".stage-note b { color: var(--stage-ink); font-weight: 500; }",
+  "new": ".stage-note b { color: var(--stage-ink); font-weight: 500; }\n.stage-note > span, .status { background: rgba(18, 22, 27, .74); box-shadow: 0 0 0 .3rem rgba(18, 22, 27, .74); border-radius: 1px; }\n.status { max-width: calc(100% - 1.6rem); }"
+ },
+ {
+  "what": "css phone: keep the inlet note, let the table fit",
+  "old": "  .stage-note .where { display: none; }",
+  "new": "  .stage-note { flex-direction: column; gap: .2rem; }\n  .stage-note .where { text-align: left; }\n  .stage-note .where br { display: none; }\n  th, td { padding: .34rem .28rem; }"
+ },
+ {
+  "what": "eyebrow: seen from which side",
+  "old": "<p class=\"eyebrow\">Flow simulation · 1250 RPM · counter-clockwise</p>",
+  "new": "<p class=\"eyebrow\">Flow simulation · 1250 rpm · counter-clockwise seen from the inlet side</p>"
+ },
+ {
+  "what": "lead",
+  "old": "<p class=\"lead\">Each line is the path of a parcel of air through the wheel, taken from the stored flow simulation of one impeller in a plain <span class=\"nb\">9 inch</span> wall opening. Drag to turn the model, scroll or pinch to zoom.</p>",
+  "new": "<p class=\"lead\">Each line is the path of a small bit of air past the blades, as seen from the turning wheel. It comes from the flow simulation of one impeller in a plain round wall opening <span class=\"nb\">9 inches</span> across. Drag to turn the model. Click it and scroll, or pinch, to zoom. Point at a line to read the speed there.</p>"
+ },
+ {
+  "what": "inlet note: a space before the line break, so that it reads right when the break is dropped on phones",
+  "old": "Air enters at the top<br>and leaves at the bottom",
+  "new": "Air enters at the top <br>and leaves at the bottom"
+ },
+ {
+  "what": "status: message without JavaScript",
+  "old": "<div class=\"status\" id=\"status\">Loading the flow field…</div>",
+  "new": "<div class=\"status\" id=\"status\">Loading the flow field…</div>\n    <noscript><div class=\"status\">The 3D view needs JavaScript. The still picture shows the same flow.</div><style>#status { display: none; }</style></noscript>"
+ },
+ {
+  "what": "speed legend: what the bright outer rings are",
+  "old": "<div class=\"ramp\"><span>0</span><span class=\"bar\" id=\"rampBar\"></span><span id=\"rampMax\">23 m/s</span></div>",
+  "new": "<div class=\"ramp\"><span>0</span><span class=\"bar\" id=\"rampBar\"></span><span id=\"rampMax\">23 m/s</span></div>\n      <span class=\"hint\" id=\"legendHint\">Outside the wheel this is mostly your own turning speed: that air is nearly still in the room.</span>"
+ },
+ {
+  "what": "pressure legend",
+  "old": "<span class=\"legend-title\">Pressure on the blade surface (blue = suction)</span>",
+  "new": "<span class=\"legend-title\">Pressure on the wheel, compared with the room (blue = suction)</span>"
+ },
+ {
+  "what": "controls are inert until the 3D view runs",
+  "old": "<div class=\"controls\">",
+  "new": "<div class=\"controls\" id=\"controls\" inert>"
+ },
+ {
+  "what": "band label",
+  "old": "<span class=\"ctl-name\" id=\"lblBand\">Show air that starts</span>",
+  "new": "<span class=\"ctl-name\" id=\"lblBand\">Show air that meets the wheel</span>"
+ },
+ {
+  "what": "band all",
+  "old": "<button type=\"button\" id=\"bandAll\" aria-pressed=\"true\">Everywhere</button>",
+  "new": "<button type=\"button\" id=\"bandAll\" aria-pressed=\"true\">All</button>"
+ },
+ {
+  "what": "play button: the label already says the state; a way back to the first view",
+  "old": "<button type=\"button\" class=\"play\" id=\"play\" aria-pressed=\"true\">Pause</button></div>",
+  "new": "<button type=\"button\" class=\"play\" id=\"play\">Pause</button></div>\n    <div class=\"ctl\"><span class=\"ctl-name\">View</span>\n      <button type=\"button\" class=\"play\" id=\"reset\">Reset</button></div>"
+ },
+ {
+  "what": "fact 1 wording",
+  "old": "No stalled region shows on the inner and middle blade.",
+  "new": "Nowhere on the inner and middle blade does the air break away from the surface (no stall)."
+ },
+ {
+  "what": "fact 1: plain words for mid-chord",
+  "old": "closes again before mid-chord.",
+  "new": "closes again before the middle of the blade."
+ },
+ {
+  "what": "fact 2: the same angle and the same word as in the table (16.7 degrees is shown there as 17)",
+  "old": "(pitch <span class=\"nb\">16°</span> at 95 mm, <span class=\"nb\">4°</span> at the tip)",
+  "new": "(blade angle <span class=\"nb\">17°</span> at <span class=\"nb\">95 mm</span>, <span class=\"nb\">4°</span> at the tip)"
+ },
+ {
+  "what": "caption: say what the colours mean",
+  "old": "The blade moves to the right and the air enters from the top.</figcaption>",
+  "new": "The blade moves to the right and the air enters from the top. Colours and scale as in the 3D view: light blue is fast.</figcaption>"
+ },
+ {
+  "what": "table note: what the blade angle is measured from",
+  "old": "<p>Speeds are averages around the circle on one flat plane,",
+  "new": "<p>The blade angle is measured from the plane the wheel turns in. Speeds are averages around the circle on one flat plane,"
+ },
+ {
+  "what": "js: table rows are written into the page by build_page.py (see below), not by script",
+  "old": "  /* table: radius, blade angle (deg), blade speed (m/s), axial speed behind the blade (m/s, + = through), thrust (mN per mm) */\n  var ROWS = /*ROWS*/[[45, 33.6, 5.89, 3.07, 1.11], [55, 31.5, 7.2, 4.98, 2.96], [65, 30.1, 8.51, 5.74, 5.55], [75, 28.1, 9.82, 6.13, 7.95], [85, 24.6, 11.13, 4.19, 10.25], [95, 16.7, 12.44, 0.09, 14.55], [102, 7.5, 13.35, -1.62, 9.89]]/*END*/;\n  var tb = $('rows');\n  ROWS.forEach(function (r) {\n    var tr = document.createElement('tr');\n    if (r[3] < 0) tr.className = 'rev';\n    [r[0] + ' mm', r[1].toFixed(0) + '°', r[2].toFixed(1) + ' m/s', (r[3] < 0 ? '−' : '') + Math.abs(r[3]).toFixed(1) + ' m/s', r[4].toFixed(1) + ' mN'].forEach(function (t, i) {\n      var c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.appendChild(c);\n    });\n    tb.appendChild(tr);\n  });\n\n",
+  "new": ""
+ },
+ {
+  "what": "js: ramps now in CSS",
+  "old": "  $('rampBar').style.background = 'linear-gradient(90deg,#0f4a96,#1b64be,#257de0,#519ced,#84b9f3,#b6d5f8,#cce3fd)';\n  $('pBar').style.background = 'linear-gradient(90deg,#338ced,#8b939c,#eb6263)';\n",
+  "new": ""
+ },
+ {
+  "what": "js: play button without aria-pressed",
+  "old": "    $('play').setAttribute('aria-pressed', state.playing ? 'true' : 'false');\n",
+  "new": ""
+ },
+ {
+  "what": "js: the hint belongs to the view from the wheel only",
+  "old": "    $('rampMax').textContent = (room ? S ? S.meta.u_scale : 14 : S ? S.meta.w_scale : 23) + ' m/s';",
+  "new": "    $('rampMax').textContent = (room ? S ? S.meta.u_scale : 14 : S ? S.meta.w_scale : 23) + ' m/s';\n    $('legendHint').hidden = room;"
+ },
+ {
+  "what": "js: load error without the internal message",
+  "old": "    statusEl.textContent = 'The 3D view could not load (' + e.message + '). The still picture shows the same flow.';",
+  "new": "    if (window.console) console.warn('3D view: ' + e.message);\n    statusEl.textContent = 'The 3D view could not load. The still picture shows the same flow.';"
+ },
+ {
+  "what": "js: wheel scrolls the page until the view is clicked; reset",
+  "old": "    controls.minDistance = 120; controls.maxDistance = 1100;\n    controls.update();",
+  "new": "    controls.minDistance = 120; controls.maxDistance = 1100;\n    controls.update();\n    controls.enableZoom = false;       // the mouse wheel scrolls the page until the view has been clicked or touched\n    stage.addEventListener('pointerdown', function () { controls.enableZoom = true; });\n    stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') controls.enableZoom = false; });\n    $('reset').addEventListener('click', function () { camera.position.set(250, -330, 205); controls.target.set(0, 0, -28); controls.update(); });"
+ },
+ {
+  "what": "js: lines step back when the surface pressure is shown",
+  "old": "      lineObj.visible = state.view === 'blade';",
+  "new": "      lineObj.visible = state.view === 'blade';\n      lineObj.material.opacity = state.surf === 'p' ? 0.3 : 0.8;"
+ },
+ {
+  "what": "js: portrait stage shows the whole ring",
+  "old": "      camera.fov = w / h < 1 ? 44 : 32; camera.updateProjectionMatrix(); draw();",
+  "new": "      camera.fov = w / h < 1 ? 54 : 32; camera.updateProjectionMatrix(); draw();"
+ },
+ {
+  "what": "js: no tooltip for a line that the wheel hides",
+  "old": "      var hits = ray.intersectObject(lineObj), hit = null;\n      for (var h = 0; h < hits.length; h++) { if (shown(lines[segLine[hits[h].index >> 1]])) { hit = hits[h]; break; } }",
+  "new": "      var hits = ray.intersectObject(lineObj), hit = null;\n      var solid = hits.length ? ray.intersectObject(mesh) : [], dm = solid.length ? solid[0].distance : Infinity;   // the wheel hides what is behind it\n      for (var h = 0; h < hits.length && hits[h].distance < dm + 15; h++) {\n        if (!shown(lines[segLine[hits[h].index >> 1]])) continue;\n        if (hits[h].distance > dm - 3 && behindWheel(hits[h].point)) continue;\n        hit = hits[h]; break;\n      }"
+ },
+ {
+  "what": "js: helper for the tooltip",
+  "old": "    var ray = new THREE.Raycaster(); ray.params.Line.threshold = 2.2;",
+  "new": "    var ray = new THREE.Raycaster(); ray.params.Line.threshold = 2.2;\n    var ray2 = new THREE.Raycaster(), dir2 = new THREE.Vector3();\n    function behindWheel(pt) {         // is this point of a line hidden by the wheel, seen from the camera?\n      var len = dir2.copy(pt).sub(camera.position).length();\n      ray2.set(camera.position, dir2.divideScalar(len)); ray2.far = len - 0.5;\n      return ray2.intersectObject(mesh).length > 0;\n    }"
+ },
+ {
+  "what": "js: controls come alive when the view is ready",
+  "old": "    $('poster').hidden = true;",
+  "new": "    $('poster').hidden = true;\n    $('controls').removeAttribute('inert');"
+ }
+]

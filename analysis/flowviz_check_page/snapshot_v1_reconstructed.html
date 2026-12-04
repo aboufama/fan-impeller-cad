@@ -1,0 +1,532 @@
+<title>Impeller Flow View</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a test-rig sheet. A dark viewing window with the wheel and the traced air, the controls on its sill, then what the
+   picture shows as numbered-by-radius facts and one table. Same sheet language as the airflow report of this project. */
+:root {
+  --ground: #e9edf1;
+  --paper: #ffffff;
+  --ink: #14181d;
+  --ink-2: #48525e;
+  --ink-3: #6b7581;
+  --rule: #cfd6dd;
+  --grid: #e4e9ee;
+  --stage: #12161b;         /* viewing window, dark in both themes */
+  --stage-ink: #e6eaee;
+  --stage-ink-2: #9aa4af;
+  --through: #338ced;       /* air on its way through, on the dark stage */
+  --back: #e76624;          /* air coming back, on the dark stage */
+  --btn: #f3f5f7;
+  --btn-on: #14181d;
+  --btn-on-ink: #ffffff;
+  --font-text: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: .72rem;
+  --fs-s: .8125rem;
+  --fs-m: .9375rem;
+  --fs-l: 1.0625rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+    --rule: #333941; --grid: #272c33; --stage: #0c0f13; --stage-ink: #e6eaee; --stage-ink-2: #9aa4af;
+    --through: #338ced; --back: #e76624; --btn: #22262c; --btn-on: #eceff2; --btn-on-ink: #14181d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0e1013; --paper: #181b1f; --ink: #eceff2; --ink-2: #b1bac4; --ink-3: #8a939d;
+  --rule: #333941; --grid: #272c33; --stage: #0c0f13; --stage-ink: #e6eaee; --stage-ink-2: #9aa4af;
+  --through: #338ced; --back: #e76624; --btn: #22262c; --btn-on: #eceff2; --btn-on-ink: #14181d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  padding-block: 1.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+p, h1, h2, h3, ul, ol, dl, dd, figure, table { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.sheet {
+  max-width: 62rem;
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 2rem 2.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+.eyebrow, .ctl-name, .legend-title, th, .fact-k {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.head { display: flex; flex-direction: column; gap: .5rem; }
+h1 { font-size: 2rem; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.lead { font-size: var(--fs-l); color: var(--ink-2); max-width: 44rem; }
+h2 { font-size: 1.15rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.nb { white-space: nowrap; }
+
+/* ---- viewing window ---- */
+.stage {
+  position: relative;
+  background: var(--stage);
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  touch-action: none;
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage-note {
+  position: absolute; left: .8rem; top: .7rem; right: .8rem;
+  display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start;
+  pointer-events: none;
+  font-size: var(--fs-s); color: var(--stage-ink-2);
+}
+.stage-note b { color: var(--stage-ink); font-weight: 500; }
+.stage-note .where { text-align: right; }
+.status {
+  position: absolute; left: .8rem; bottom: .7rem;
+  font-family: var(--font-data); font-size: var(--fs-xs); color: var(--stage-ink-2);
+  pointer-events: none;
+}
+.tip {
+  position: absolute; z-index: 3; pointer-events: none;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 2px;
+  padding: .3rem .5rem; font-size: var(--fs-s); line-height: 1.3;
+  max-width: 15rem; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.tip b { font-family: var(--font-data); font-weight: 500; }
+
+/* ---- legend on the sill ---- */
+.sill { display: flex; flex-wrap: wrap; gap: .9rem 1.75rem; align-items: flex-end; }
+.legend { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.ramp { display: flex; align-items: center; gap: .5rem; font-family: var(--font-data); font-size: var(--fs-s); color: var(--ink-2); }
+.ramp .bar { width: 11rem; max-width: 40vw; height: .7rem; border-radius: 2px; border: 1px solid var(--rule); }
+.swatches { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: var(--fs-s); color: var(--ink-2); }
+.swatches span { display: inline-flex; align-items: center; gap: .4rem; }
+.swatches i { width: 1.4rem; height: .22rem; border-radius: 2px; display: inline-block; }
+
+/* ---- controls ---- */
+.controls { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: flex-end; }
+.ctl { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.seg button, .play {
+  font: inherit; font-size: var(--fs-s); line-height: 1.2;
+  padding: .42rem .7rem; border: 0; margin: 0; cursor: pointer;
+  background: var(--btn); color: var(--ink);
+}
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink); }
+.play { border: 1px solid var(--rule); border-radius: 3px; min-width: 5.2rem; }
+.seg button:focus-visible, .play:focus-visible { outline: 2px solid var(--through); outline-offset: -2px; }
+.hint { font-size: var(--fs-s); color: var(--ink-3); }
+
+/* ---- what it shows ---- */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1.75rem; }
+.fact { min-width: 0; display: flex; flex-direction: column; gap: .3rem; border-top: 2px solid var(--ink); padding-top: .55rem; }
+.fact p { font-size: var(--fs-m); color: var(--ink-2); }
+.fact strong { color: var(--ink); font-weight: 600; }
+
+.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.75rem; align-items: start; }
+.notes p { color: var(--ink-2); max-width: 30rem; }
+.two > * { min-width: 0; }
+.cut img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #ffffff; }
+.cut figcaption, .src { font-size: var(--fs-s); color: var(--ink-3); margin-top: .4rem; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
+th, td { text-align: right; padding: .34rem .5rem; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+td { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--ink); }
+thead th { border-bottom: 1px solid var(--rule); vertical-align: bottom; white-space: normal; }
+tr.rev td { color: var(--ink); }
+tr.rev td:nth-child(4) { font-weight: 500; }
+.block { display: flex; flex-direction: column; gap: .6rem; }
+.foot { border-top: 1px solid var(--rule); padding-top: .8rem; font-size: var(--fs-s); color: var(--ink-3); display: flex; flex-direction: column; gap: .35rem; }
+
+@media (max-width: 760px) {
+  .sheet { padding: 1.25rem 1rem 1.1rem; }
+  h1 { font-size: 1.6rem; }
+  .stage { aspect-ratio: 4 / 5; }
+  .facts, .two { grid-template-columns: 1fr; }
+  .stage-note .where { display: none; }
+}
+</style>
+
+<main class="sheet">
+  <header class="head">
+    <p class="eyebrow">Flow simulation · 1250 RPM · counter-clockwise</p>
+    <h1>Air over the blades, traced in 3D</h1>
+    <p class="lead">Each line is the path of a parcel of air through the wheel, taken from the stored flow simulation of one impeller in a plain <span class="nb">9 inch</span> wall opening. Drag to turn the model, scroll or pinch to zoom.</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <img class="poster" id="poster" src="poster.jpg" alt="Still picture of the traced air paths over the six blades, coloured by speed.">
+    <div class="stage-note"><span><b id="viewTitle">Riding with the wheel</b><br><span id="viewSub">The wheel stands still and the air sweeps past it.</span></span><span class="where">Air enters at the top<br>and leaves at the bottom</span></div>
+    <div class="status" id="status">Loading the flow field…</div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+
+  <div class="sill">
+    <div class="legend" id="legendSpeed">
+      <span class="legend-title" id="legendTitle">Speed relative to the blade</span>
+      <div class="ramp"><span>0</span><span class="bar" id="rampBar"></span><span id="rampMax">18 m/s</span></div>
+    </div>
+    <div class="legend" id="legendDir" hidden>
+      <span class="legend-title">Which way the air is going</span>
+      <div class="swatches"><span><i style="background: var(--through)"></i>through the wheel</span><span><i style="background: var(--back)"></i>back toward the inlet side</span></div>
+    </div>
+    <div class="legend" id="legendP" hidden>
+      <span class="legend-title">Pressure on the blade surface (blue = suction)</span>
+      <div class="ramp"><span>−100</span><span class="bar" id="pBar"></span><span>+100 Pa</span></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctl"><span class="ctl-name" id="lblView">Point of view</span>
+      <div class="seg" role="group" aria-labelledby="lblView">
+        <button type="button" id="viewBlade" aria-pressed="true">Ride with the wheel</button>
+        <button type="button" id="viewRoom" aria-pressed="false">Stand in the room</button>
+      </div></div>
+    <div class="ctl"><span class="ctl-name" id="lblCol">Colour the air by</span>
+      <div class="seg" role="group" aria-labelledby="lblCol">
+        <button type="button" id="colSpeed" aria-pressed="true">Speed</button>
+        <button type="button" id="colDir" aria-pressed="false">Through or back</button>
+      </div></div>
+    <div class="ctl"><span class="ctl-name" id="lblBand">Show air that starts</span>
+      <div class="seg" role="group" aria-labelledby="lblBand">
+        <button type="button" id="bandAll" aria-pressed="true">Everywhere</button>
+        <button type="button" id="bandHub" aria-pressed="false">Near the hub</button>
+        <button type="button" id="bandMid" aria-pressed="false">Mid-blade</button>
+        <button type="button" id="bandTip" aria-pressed="false">At the rim</button>
+      </div></div>
+    <div class="ctl"><span class="ctl-name" id="lblSurf">Blade surface</span>
+      <div class="seg" role="group" aria-labelledby="lblSurf">
+        <button type="button" id="surfPlain" aria-pressed="true">Plain</button>
+        <button type="button" id="surfP" aria-pressed="false">Pressure</button>
+      </div></div>
+    <div class="ctl"><span class="ctl-name">Motion, 100 times slower</span>
+      <button type="button" class="play" id="play" aria-pressed="true">Pause</button></div>
+  </div>
+
+  <section class="facts" aria-label="What the picture shows">
+    <div class="fact"><span class="fact-k">Hub to 90 % of the radius</span>
+      <p><strong>The air follows the blades.</strong> It meets the leading edge, stays on both faces and leaves along the trailing edge. No stalled region shows on the inner and middle blade.</p></div>
+    <div class="fact"><span class="fact-k">Outer 10 mm and the gap</span>
+      <p><strong>Air comes back around the rim.</strong> The blade is nearly flat there, and <span class="nb">44 CFM</span> returns through the <span class="nb">9 mm</span> gap from the outlet side, turns over the blade tips and goes through again.</p></div>
+    <div class="fact"><span class="fact-k">Balance per impeller</span>
+      <p><strong>218 CFM down, 44 back, 174 net.</strong> Even with no return flow at all, the pair would move about <span class="nb">440 CFM</span>, half of the <span class="nb">870 CFM</span> on the listing.</p></div>
+  </section>
+
+  <figure class="cut">
+    <picture>
+      <source media="(max-width: 760px)" srcset="blade_cuts_tall.png">
+      <img src="blade_cuts_wide.png" alt="Three unrolled cuts through the blades at 55, 75 and 102 millimetres radius, with the air paths relative to the blade and the speed as colour." loading="lazy">
+    </picture>
+    <figcaption>The same flow on three cylinders around the axis, unrolled flat, as the blade sees it. The blade moves to the right and the air enters from the top.</figcaption>
+  </figure>
+
+  <section class="two">
+    <div class="block">
+      <h2>What each part of the blade does</h2>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th scope="col">Radius</th><th scope="col">Blade angle</th><th scope="col">Blade speed</th><th scope="col">Air speed along the axis behind the blade</th><th scope="col">Thrust per mm of radius</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="block notes">
+      <h2>How to read the table</h2>
+      <p>Speeds are averages around the circle, taken 5 mm behind the blades. A negative air speed means the air is moving back toward the inlet side.</p>
+      <p>Thrust is the pressure force on all six blades together. The outer blade carries the most force per millimetre because it moves fastest, yet the net flow behind it is close to zero or backward.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Source: stored run <span class="nb">ring_ccw_h077</span> of this project (OpenFOAM, steady, wheel treated as a rotating zone, 0.55 million cells). Lines are traced in the velocity field relative to the wheel. “Stand in the room” turns the same paths with the wheel, which is exact inside the wheel and an approximation outside it.</p>
+    <p>The model is the bare impeller in a plain opening. Grilles, the motor and the real housing are not in it.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), statusEl = $('status'), tip = $('tip');
+
+  /* colour ramps on the dark stage: one hue, dark = slow, light = fast */
+  var RAMP = ['#0f4a96', '#1b64be', '#257de0', '#519ced', '#84b9f3', '#b6d5f8', '#cce3fd'].map(hex);
+  var THROUGH = hex('#338ced'), BACK = hex('#e76624');
+  var PNEG = hex('#338ced'), PPOS = hex('#eb6263'), PMID = hex('#8b939c');
+  function hex(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
+  function ramp(t, out, o) {
+    t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+    var i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
+    out[o] = a[0] + (b[0] - a[0]) * f; out[o + 1] = a[1] + (b[1] - a[1]) * f; out[o + 2] = a[2] + (b[2] - a[2]) * f;
+  }
+
+  var state = { view: 'blade', col: 'speed', band: 'all', surf: 'plain', playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+  var S = null;            // scene objects once the data are in
+
+  function setPressed(ids, on) { ids.forEach(function (id) { $(id).setAttribute('aria-pressed', id === on ? 'true' : 'false'); }); }
+  function wire(ids, key, vals) {
+    ids.forEach(function (id, k) { $(id).addEventListener('click', function () { state[key] = vals[k]; setPressed(ids, id); apply(); }); });
+  }
+  wire(['viewBlade', 'viewRoom'], 'view', ['blade', 'room']);
+  wire(['colSpeed', 'colDir'], 'col', ['speed', 'dir']);
+  wire(['bandAll', 'bandHub', 'bandMid', 'bandTip'], 'band', ['all', 'hub', 'mid', 'tip']);
+  wire(['surfPlain', 'surfP'], 'surf', ['plain', 'p']);
+  $('play').addEventListener('click', function () { state.playing = !state.playing; apply(); });
+
+  function apply() {
+    $('play').textContent = state.playing ? 'Pause' : 'Play';
+    $('legendSpeed').hidden = state.col !== 'speed';
+    $('legendDir').hidden = state.col !== 'dir';
+    $('legendP').hidden = state.surf !== 'p';
+    var room = state.view === 'room';
+    $('viewTitle').textContent = room ? 'Standing in the room' : 'Riding with the wheel';
+    $('viewSub').textContent = room ? 'The wheel turns and each streak is the true path of the air.' : 'The wheel stands still and the air sweeps past it.';
+    $('legendTitle').textContent = room ? 'Speed of the air in the room' : 'Speed relative to the blade';
+    $('rampMax').textContent = (room ? S ? S.meta.u_scale : 12 : S ? S.meta.w_scale : 18) + ' m/s';
+    if (S) { S.recolour(); S.draw(); }
+  }
+
+  if (!window.THREE || !window.WebGLRenderingContext) { statusEl.textContent = 'This browser cannot draw the 3D view. The still picture shows the same flow.'; return; }
+
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+
+  fetch('flowdata.json').then(function (r) {
+    if (!r.ok) throw new Error('flow field not found');
+    return r.json();
+  }).then(build).catch(function (e) {
+    statusEl.textContent = 'The 3D view could not load (' + e.message + '). The still picture shows the same flow.';
+  });
+
+  function build(recs) {
+    var meta = recs[0], imp = recs[1], unit = meta.unit_mm;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); }
+    catch (e) { statusEl.textContent = 'This browser cannot draw the 3D view. The still picture shows the same flow.'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var stageCol = getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#12161b';
+    renderer.setClearColor(new THREE.Color(stageCol), 1);
+    var BG = hex(stageCol.length === 7 ? stageCol : '#12161b');
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+    renderer.domElement.setAttribute('role', 'img');
+    renderer.domElement.setAttribute('aria-label', 'Interactive 3D view of the air paths over the six fan blades');
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(32, 1.6, 10, 4000);
+    camera.up.set(0, 0, 1);
+    camera.position.set(250, -330, 205);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0, -28);
+    controls.enableDamping = true; controls.dampingFactor = 0.12;
+    controls.minDistance = 120; controls.maxDistance = 1100;
+    controls.update();
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x30363e, 0.85));
+    var sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(200, -300, 500); scene.add(sun);
+    var fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-300, 200, -300); scene.add(fill);
+
+    /* the wheel: everything that turns with it sits in one group */
+    var wheel = new THREE.Group(); scene.add(wheel);
+    var ip = new Int16Array(b64(imp.pos).buffer), pos = new Float32Array(ip.length);
+    for (var i = 0; i < ip.length; i++) pos[i] = ip[i] * unit;
+    var idxRaw = b64(imp.idx).buffer;
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(imp.idx_bytes === 2 ? new Uint16Array(idxRaw) : new Uint32Array(idxRaw), 1));
+    g.computeVertexNormals();
+    var pv = new Int8Array(b64(imp.p).buffer), vcol = new Float32Array(imp.nv * 3);
+    g.setAttribute('color', new THREE.BufferAttribute(vcol, 3));
+    var mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.05, side: THREE.DoubleSide }));
+    wheel.add(mesh);
+
+    /* the wall with its opening, a quarter cut away toward the viewer (does not turn) */
+    var R = meta.ring_bore_radius_mm, z0 = meta.wall_z_mm[0], z1 = meta.wall_z_mm[1];
+    var prof = [[R, z1], [182, z1], [182, z0], [R, z0], [R, z1]].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+    var wallG = new THREE.LatheGeometry(prof, 72, Math.PI * 0.455, Math.PI * 1.5);
+    var wall = new THREE.Mesh(wallG, new THREE.MeshStandardMaterial({ color: 0x9aa4af, transparent: true, opacity: 0.11, roughness: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+    wall.rotation.x = Math.PI / 2; scene.add(wall);
+    var edge = new THREE.LineSegments(new THREE.EdgesGeometry(wallG, 30), new THREE.LineBasicMaterial({ color: 0x9aa4af, transparent: true, opacity: 0.45 }));
+    edge.rotation.x = Math.PI / 2; scene.add(edge);
+
+    /* streamlines */
+    var lines = [], total = 0;
+    for (var k = 2; k < recs.length; k++) {
+      var L = recs[k]; if (L.type !== 'line') continue;
+      var q = new Int16Array(b64(L.pos).buffer), P = new Float32Array(q.length);
+      for (var j = 0; j < q.length; j++) P[j] = q[j] * unit;
+      var band = L.kind === 'rim' || L.r >= 96 ? 'tip' : (L.r < 66 ? 'hub' : 'mid');
+      lines.push({ n: L.n, P: P, w: b64(L.w), u: b64(L.u), back: b64(L.back), band: band, r: L.r, kind: L.kind, a0: L.win[0], a1: L.win[1] });
+      total += L.win[1] - L.win[0];
+    }
+    var ORDER = { hub: 0, mid: 1, tip: 2 }, bandSeg = { hub: [0, 0], mid: [0, 0], tip: [0, 0] };
+    lines.sort(function (x, y) { return ORDER[x.band] - ORDER[y.band]; });
+    var segCount = total;
+    var lp = new Float32Array(segCount * 6), lc = new Float32Array(segCount * 6), segLine = new Uint16Array(segCount), segPt = new Uint16Array(segCount);
+    var s = 0;
+    lines.forEach(function (L, li) {
+      L.seg0 = s;
+      if (!bandSeg[L.band].seen) { bandSeg[L.band][0] = s; bandSeg[L.band].seen = true; }
+      for (var a = L.a0; a < L.a1; a++, s++) {
+        lp.set(L.P.subarray(a * 3, a * 3 + 6), s * 6); segLine[s] = li; segPt[s] = a;
+      }
+      L.seg1 = s; bandSeg[L.band][1] = s;
+    });
+    var lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.BufferAttribute(lp, 3));
+    lg.setAttribute('color', new THREE.BufferAttribute(lc, 3));
+    var lineObj = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.8 }));
+    lineObj.frustumCulled = false;
+    wheel.add(lineObj);
+
+    /* moving streaks: a few per line, each a short tail of segments */
+    var GAP = 70, TAIL = 9, STEP = 2;
+    var streaks = [];
+    lines.forEach(function (L, li) {
+      var m = Math.max(1, Math.round(L.n / GAP)), wl = L.a1 - L.a0, mb = Math.max(1, Math.min(m, Math.round(wl / 55)));
+      for (var a = 0; a < m; a++) streaks.push({ li: li, ph: a * L.n / m, phB: a < mb ? a * wl / mb : -1 });
+    });
+    var sp = new Float32Array(streaks.length * TAIL * 6), sc = new Float32Array(streaks.length * TAIL * 6);
+    var sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(sp, 3).setUsage(THREE.DynamicDrawUsage));
+    sg.setAttribute('color', new THREE.BufferAttribute(sc, 3).setUsage(THREE.DynamicDrawUsage));
+    var streakObj = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ vertexColors: true }));
+    streakObj.frustumCulled = false; scene.add(streakObj);
+    var hp = new Float32Array(streaks.length * 3), hc = new Float32Array(streaks.length * 3);
+    var hg = new THREE.BufferGeometry();
+    hg.setAttribute('position', new THREE.BufferAttribute(hp, 3).setUsage(THREE.DynamicDrawUsage));
+    hg.setAttribute('color', new THREE.BufferAttribute(hc, 3).setUsage(THREE.DynamicDrawUsage));
+    var heads = new THREE.Points(hg, new THREE.PointsMaterial({ vertexColors: true, size: 3.2, sizeAttenuation: false }));
+    heads.frustumCulled = false; scene.add(heads);
+
+    var tmp = [0, 0, 0];
+    function colourAt(L, a, out, o) {
+      if (state.col === 'dir') { var c = L.back[a] ? BACK : THROUGH; out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; }
+      else ramp((state.view === 'room' ? L.u[a] : L.w[a]) / 255, out, o);
+    }
+    function shown(L) { return state.band === 'all' || L.band === state.band; }
+
+    function recolour() {
+      lines.forEach(function (L) {
+        for (var a = L.a0, s2 = L.seg0; s2 < L.seg1; a++, s2++) { colourAt(L, a, lc, s2 * 6); colourAt(L, a + 1, lc, s2 * 6 + 3); }
+      });
+      lg.attributes.color.needsUpdate = true;
+      lineObj.visible = state.view === 'blade';
+      if (state.band === 'all') lg.setDrawRange(0, segCount * 2);
+      else lg.setDrawRange(bandSeg[state.band][0] * 2, (bandSeg[state.band][1] - bandSeg[state.band][0]) * 2);
+      for (var v = 0; v < imp.nv; v++) {
+        var c3;
+        if (state.surf === 'p') { var t = pv[v] / 127, e = t < 0 ? PNEG : PPOS, m2 = Math.min(1, Math.abs(t)); c3 = [PMID[0] + (e[0] - PMID[0]) * m2, PMID[1] + (e[1] - PMID[1]) * m2, PMID[2] + (e[2] - PMID[2]) * m2]; }
+        else c3 = [0.74, 0.77, 0.80];
+        vcol[v * 3] = c3[0]; vcol[v * 3 + 1] = c3[1]; vcol[v * 3 + 2] = c3[2];
+      }
+      g.attributes.color.needsUpdate = true;
+    }
+
+    var clock = 0;           // animation time in stored steps (one step = dt_ms of real time)
+    var dPhi = meta.omega * meta.dt_ms / 1000;     // wheel angle per step, rad
+    function place(L, idx, phi, out, o) {
+      var a = Math.floor(idx), f = idx - a, b = Math.min(L.n - 1, a + 1), P = L.P;
+      var x = P[a * 3] + (P[b * 3] - P[a * 3]) * f, y = P[a * 3 + 1] + (P[b * 3 + 1] - P[a * 3 + 1]) * f, z = P[a * 3 + 2] + (P[b * 3 + 2] - P[a * 3 + 2]) * f;
+      if (phi) { var c = Math.cos(phi), s3 = Math.sin(phi), x2 = x * c - y * s3; y = x * s3 + y * c; x = x2; }
+      out[o] = x; out[o + 1] = y; out[o + 2] = z;
+    }
+    function draw() {
+      var room = state.view === 'room', phi0 = room ? clock * dPhi : 0;
+      wheel.rotation.z = phi0;
+      var tailLen = room ? TAIL : 5, step = room ? STEP * 2 : STEP;
+      for (var i2 = 0; i2 < streaks.length; i2++) {
+        var st = streaks[i2], L = lines[st.li], base = i2 * TAIL * 6, vis = shown(L);
+        var lo = 0, idx;
+        if (room) idx = (st.ph + clock) % (L.n - 1);
+        else if (st.phB < 0) vis = false;
+        else { lo = L.a0; idx = L.a0 + (st.phB + clock) % (L.a1 - L.a0); }
+        for (var t2 = 0; t2 < TAIL; t2++) {
+          var o = base + t2 * 6, i0 = idx - t2 * step, i1 = idx - (t2 + 1) * step;
+          if (!vis || t2 >= tailLen || i1 < lo) { for (var c = 0; c < 6; c++) { sp[o + c] = 0; sc[o + c] = BG[c % 3]; } continue; }
+          place(L, i0, room ? phi0 - t2 * step * dPhi : 0, sp, o);
+          place(L, i1, room ? phi0 - (t2 + 1) * step * dPhi : 0, sp, o + 3);
+          var fade = 1 - t2 / tailLen, fade2 = 1 - (t2 + 1) / tailLen;
+          colourAt(L, Math.round(i0), tmp, 0);
+          sc[o] = BG[0] + (tmp[0] - BG[0]) * fade; sc[o + 1] = BG[1] + (tmp[1] - BG[1]) * fade; sc[o + 2] = BG[2] + (tmp[2] - BG[2]) * fade;
+          sc[o + 3] = BG[0] + (tmp[0] - BG[0]) * fade2; sc[o + 4] = BG[1] + (tmp[1] - BG[1]) * fade2; sc[o + 5] = BG[2] + (tmp[2] - BG[2]) * fade2;
+        }
+        if (vis) { place(L, idx, phi0, hp, i2 * 3); colourAt(L, Math.round(idx), hc, i2 * 3); }
+        else { hp[i2 * 3] = hp[i2 * 3 + 1] = 0; hp[i2 * 3 + 2] = 1e5; }
+      }
+      sg.attributes.position.needsUpdate = true; sg.attributes.color.needsUpdate = true;
+      hg.attributes.position.needsUpdate = true; hg.attributes.color.needsUpdate = true;
+      renderer.render(scene, camera);
+    }
+
+    function resize() {
+      var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = w / h < 1 ? 44 : 32; camera.updateProjectionMatrix(); draw();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+
+    /* hover: speed at the point under the pointer */
+    var ray = new THREE.Raycaster(); ray.params.Line.threshold = 2.2;
+    var pending = null;
+    stage.addEventListener('pointermove', function (e) { pending = e; });
+    stage.addEventListener('pointerleave', function () { pending = null; tip.hidden = true; });
+    stage.addEventListener('pointerdown', function () { tip.hidden = true; });
+    function hover() {
+      var e = pending; pending = null;
+      if (!e || state.view !== 'blade' || e.buttons) { if (e) tip.hidden = true; return; }
+      var rect = stage.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+      ray.setFromCamera({ x: x / rect.width * 2 - 1, y: -(y / rect.height) * 2 + 1 }, camera);
+      var hits = ray.intersectObject(lineObj), hit = null;
+      for (var h = 0; h < hits.length; h++) { if (shown(lines[segLine[hits[h].index >> 1]])) { hit = hits[h]; break; } }
+      if (!hit) { tip.hidden = true; return; }
+      var si = hit.index >> 1, L = lines[segLine[si]], a = segPt[si];
+      var px = L.P[a * 3], py = L.P[a * 3 + 1];
+      tip.innerHTML = '<b>' + (L.w[a] / 255 * meta.w_scale).toFixed(1) + ' m/s</b> past the blade, <b>' + (L.u[a] / 255 * meta.u_scale).toFixed(1) + ' m/s</b> in the room<br>' +
+        Math.round(Math.sqrt(px * px + py * py)) + ' mm from the axis' + (L.back[a] ? ', heading back toward the inlet side' : '');
+      tip.hidden = false;
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = Math.max(4, Math.min(rect.width - tw - 4, x + 14)) + 'px';
+      tip.style.top = Math.max(4, Math.min(rect.height - th - 4, y + 14)) + 'px';
+    }
+
+    var last = performance.now();
+    function frame(now) {
+      var dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (state.playing) clock += dt * 25;          // 25 stored steps per second = 100 times slower than life
+      controls.update(); hover(); draw();
+      requestAnimationFrame(frame);
+    }
+
+    S = { meta: meta, recolour: recolour, draw: draw };
+    recolour(); resize(); apply();
+    $('poster').hidden = true;
+    statusEl.textContent = lines.length + ' air paths · ' + meta.rpm + ' rpm';
+    window.__flowReady = true;
+    window.__flow = { state: state, apply: apply, camera: camera, controls: controls, setClock: function (c) { clock = c; } };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>

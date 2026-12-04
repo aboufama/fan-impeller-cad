@@ -1,0 +1,1288 @@
+{
+ "tag": "820_dark",
+ "initial": {
+  "state": {
+   "view": "blade",
+   "col": "speed",
+   "band": "all",
+   "surf": "plain",
+   "playing": true
+  },
+  "pressed": [
+   "viewBlade",
+   "colSpeed",
+   "bandAll",
+   "surfPlain",
+   "play"
+  ],
+  "play": {
+   "label": "Pause",
+   "pressed": "true"
+  },
+  "note": {
+   "title": "Riding with the wheel",
+   "sub": "The wheel stands still and the air sweeps past it."
+  },
+  "legend": {
+   "speed": {
+    "title": "Speed relative to the blade",
+    "min": "0",
+    "max": "23 m/s",
+    "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+   },
+   "dir": null,
+   "p": null
+  },
+  "scene": {
+   "linesVisible": true,
+   "drawRange": [
+    0,
+    37102
+   ],
+   "bandSeg": {
+    "hub": [
+     0,
+     1941
+    ],
+    "mid": [
+     1941,
+     4521
+    ],
+    "tip": [
+     4521,
+     18551
+    ]
+   },
+   "wheelAngle": 0,
+   "clock": 54.58249999999998,
+   "liveStreaks": {
+    "hub": 54,
+    "mid": 72,
+    "tip": 249
+   },
+   "heads": {
+    "hub": 54,
+    "mid": 72,
+    "tip": 256
+   },
+   "meshPlain": true,
+   "meshBlueVerts": 0,
+   "meshRedVerts": 0,
+   "streakTotal": 838
+  },
+  "tipHidden": true
+ },
+ "playing": {
+  "clockAdvance": 22.500000000000064,
+  "pixelsChanged": 52154,
+  "label": {
+   "label": "Pause",
+   "pressed": "true"
+  }
+ },
+ "paused": {
+  "clockAdvance": 0,
+  "pixelsChanged": 0,
+  "label": {
+   "label": "Play",
+   "pressed": "false"
+  }
+ },
+ "resumed": {
+  "clockAdvance": 13.332500000000024,
+  "label": {
+   "label": "Pause",
+   "pressed": "true"
+  }
+ },
+ "default": {
+  "info": {
+   "state": {
+    "view": "blade",
+    "col": "speed",
+    "band": "all",
+    "surf": "plain",
+    "playing": false
+   },
+   "pressed": [
+    "viewBlade",
+    "colSpeed",
+    "bandAll",
+    "surfPlain"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Riding with the wheel",
+    "sub": "The wheel stands still and the air sweeps past it."
+   },
+   "legend": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   },
+   "scene": {
+    "linesVisible": true,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 0,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 52,
+     "mid": 50,
+     "tip": 254
+    },
+    "heads": {
+     "hub": 54,
+     "mid": 72,
+     "tip": 256
+    },
+    "meshPlain": true,
+    "meshBlueVerts": 0,
+    "meshRedVerts": 0,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 82775,
+   "orange": 0,
+   "red": 0,
+   "grey": 79825,
+   "back": 145696,
+   "other": 10148,
+   "n": 318444
+  },
+  "colours": {
+   "n": 82775,
+   "mean": [
+    98,
+    137,
+    181
+   ],
+   "brightest": [
+    184,
+    214,
+    248
+   ],
+   "commonest": [
+    "60,84,108 x1350",
+    "148,172,204 x1295",
+    "132,164,204 x1195"
+   ]
+  }
+ },
+ "room": {
+  "info": {
+   "state": {
+    "view": "room",
+    "col": "speed",
+    "band": "all",
+    "surf": "plain",
+    "playing": false
+   },
+   "pressed": [
+    "viewRoom",
+    "colSpeed",
+    "bandAll",
+    "surfPlain"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Standing in the room",
+    "sub": "The wheel turns and each streak is the path of the air in the room, as the simulation gives it."
+   },
+   "legend": {
+    "speed": {
+     "title": "Speed of the air in the room",
+     "min": "0",
+     "max": "14 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   },
+   "scene": {
+    "linesVisible": false,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 5.23598776,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 110,
+     "mid": 260,
+     "tip": 468
+    },
+    "heads": {
+     "hub": 110,
+     "mid": 260,
+     "tip": 468
+    },
+    "meshPlain": true,
+    "meshBlueVerts": 0,
+    "meshRedVerts": 0,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 28643,
+   "orange": 0,
+   "red": 0,
+   "grey": 112842,
+   "back": 173198,
+   "other": 3761,
+   "n": 318444
+  },
+  "colours": {
+   "n": 28643,
+   "mean": [
+    37,
+    77,
+    125
+   ],
+   "brightest": [
+    171,
+    200,
+    232
+   ],
+   "commonest": [
+    "20,84,164 x1140",
+    "28,52,76 x760",
+    "20,52,92 x655"
+   ]
+  },
+  "pixelsChangedVsBlade": 120491,
+  "rotation": {
+   "seconds": 2.3887999999998137,
+   "radPerSec": 0.6940072942524003,
+   "stepsPerSec": 13.254562960483318,
+   "screenCross": 0.1128183889101092,
+   "dAngleFirst": 0.5017385271020043,
+   "camPos": [
+    249.99999999997755,
+    -329.9999999999758,
+    204.9999999999826
+   ],
+   "camUp": [
+    0,
+    0,
+    1
+   ]
+  },
+  "pixelsChangedWhilePlaying": 74289,
+  "paused": {
+   "wheelAngleChange": 0,
+   "pixelsChanged": 0
+  }
+ },
+ "roomDir": {
+  "info": {
+   "state": {
+    "view": "room",
+    "col": "dir",
+    "band": "all",
+    "surf": "plain",
+    "playing": false
+   },
+   "pressed": [
+    "viewRoom",
+    "colDir",
+    "bandAll",
+    "surfPlain"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Standing in the room",
+    "sub": "The wheel turns and each streak is the path of the air in the room, as the simulation gives it."
+   },
+   "legend": {
+    "speed": null,
+    "dir": {
+     "title": "Which way the air is going",
+     "items": [
+      "moving toward the outlet side = rgb(51, 140, 237)",
+      "moving back toward the inlet side = rgb(231, 102, 36)"
+     ]
+    },
+    "p": null
+   },
+   "scene": {
+    "linesVisible": false,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 5.23598776,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 110,
+     "mid": 260,
+     "tip": 468
+    },
+    "heads": {
+     "hub": 110,
+     "mid": 260,
+     "tip": 468
+    },
+    "meshPlain": true,
+    "meshBlueVerts": 0,
+    "meshRedVerts": 0,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 27450,
+   "orange": 1415,
+   "red": 133,
+   "grey": 111497,
+   "back": 173021,
+   "other": 4928,
+   "n": 318444
+  }
+ },
+ "backToDefault": {
+  "pixelsChangedVsDefault": 0
+ },
+ "dir": {
+  "info": {
+   "state": {
+    "view": "blade",
+    "col": "dir",
+    "band": "all",
+    "surf": "plain",
+    "playing": false
+   },
+   "pressed": [
+    "viewBlade",
+    "colDir",
+    "bandAll",
+    "surfPlain"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Riding with the wheel",
+    "sub": "The wheel stands still and the air sweeps past it."
+   },
+   "legend": {
+    "speed": null,
+    "dir": {
+     "title": "Which way the air is going",
+     "items": [
+      "moving toward the outlet side = rgb(51, 140, 237)",
+      "moving back toward the inlet side = rgb(231, 102, 36)"
+     ]
+    },
+    "p": null
+   },
+   "scene": {
+    "linesVisible": true,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 0,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 52,
+     "mid": 50,
+     "tip": 254
+    },
+    "heads": {
+     "hub": 54,
+     "mid": 72,
+     "tip": 256
+    },
+    "meshPlain": true,
+    "meshBlueVerts": 0,
+    "meshRedVerts": 0,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 56190,
+   "orange": 21946,
+   "red": 1545,
+   "grey": 73265,
+   "back": 145696,
+   "other": 19802,
+   "n": 318444
+  },
+  "blue": {
+   "n": 56190,
+   "mean": [
+    61,
+    113,
+    171
+   ],
+   "brightest": [
+    180,
+    207,
+    235
+   ],
+   "commonest": [
+    "44,116,196 x3699",
+    "44,100,164 x2390",
+    "44,84,124 x2331"
+   ]
+  },
+  "orange": {
+   "n": 21946,
+   "mean": [
+    178,
+    83,
+    36
+   ],
+   "brightest": [
+    223,
+    150,
+    115
+   ],
+   "commonest": [
+    "148,68,28 x4694",
+    "188,84,36 x3849",
+    "204,92,36 x1643"
+   ]
+  }
+ },
+ "bands": {
+  "hub": {
+   "info": {
+    "state": {
+     "view": "blade",
+     "col": "dir",
+     "band": "hub",
+     "surf": "plain",
+     "playing": false
+    },
+    "pressed": [
+     "viewBlade",
+     "colDir",
+     "bandHub",
+     "surfPlain"
+    ],
+    "play": {
+     "label": "Play",
+     "pressed": "false"
+    },
+    "note": {
+     "title": "Riding with the wheel",
+     "sub": "The wheel stands still and the air sweeps past it."
+    },
+    "legend": {
+     "speed": null,
+     "dir": {
+      "title": "Which way the air is going",
+      "items": [
+       "moving toward the outlet side = rgb(51, 140, 237)",
+       "moving back toward the inlet side = rgb(231, 102, 36)"
+      ]
+     },
+     "p": null
+    },
+    "scene": {
+     "linesVisible": true,
+     "drawRange": [
+      0,
+      3882
+     ],
+     "bandSeg": {
+      "hub": [
+       0,
+       1941
+      ],
+      "mid": [
+       1941,
+       4521
+      ],
+      "tip": [
+       4521,
+       18551
+      ]
+     },
+     "wheelAngle": 0,
+     "clock": 100,
+     "liveStreaks": {
+      "hub": 52,
+      "mid": 0,
+      "tip": 0
+     },
+     "heads": {
+      "hub": 54,
+      "mid": 0,
+      "tip": 0
+     },
+     "meshPlain": true,
+     "meshBlueVerts": 0,
+     "meshRedVerts": 0,
+     "streakTotal": 838
+    },
+    "tipHidden": true
+   },
+   "px": {
+    "blue": 7510,
+    "orange": 0,
+    "red": 0,
+    "grey": 121797,
+    "back": 189109,
+    "other": 28,
+    "n": 318444
+   },
+   "legendSpeed": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   }
+  },
+  "mid": {
+   "info": {
+    "state": {
+     "view": "blade",
+     "col": "dir",
+     "band": "mid",
+     "surf": "plain",
+     "playing": false
+    },
+    "pressed": [
+     "viewBlade",
+     "colDir",
+     "bandMid",
+     "surfPlain"
+    ],
+    "play": {
+     "label": "Play",
+     "pressed": "false"
+    },
+    "note": {
+     "title": "Riding with the wheel",
+     "sub": "The wheel stands still and the air sweeps past it."
+    },
+    "legend": {
+     "speed": null,
+     "dir": {
+      "title": "Which way the air is going",
+      "items": [
+       "moving toward the outlet side = rgb(51, 140, 237)",
+       "moving back toward the inlet side = rgb(231, 102, 36)"
+      ]
+     },
+     "p": null
+    },
+    "scene": {
+     "linesVisible": true,
+     "drawRange": [
+      3882,
+      5160
+     ],
+     "bandSeg": {
+      "hub": [
+       0,
+       1941
+      ],
+      "mid": [
+       1941,
+       4521
+      ],
+      "tip": [
+       4521,
+       18551
+      ]
+     },
+     "wheelAngle": 0,
+     "clock": 100,
+     "liveStreaks": {
+      "hub": 0,
+      "mid": 50,
+      "tip": 0
+     },
+     "heads": {
+      "hub": 0,
+      "mid": 72,
+      "tip": 0
+     },
+     "meshPlain": true,
+     "meshBlueVerts": 0,
+     "meshRedVerts": 0,
+     "streakTotal": 838
+    },
+    "tipHidden": true
+   },
+   "px": {
+    "blue": 14837,
+    "orange": 0,
+    "red": 0,
+    "grey": 116329,
+    "back": 187172,
+    "other": 106,
+    "n": 318444
+   },
+   "legendSpeed": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   }
+  },
+  "tip": {
+   "info": {
+    "state": {
+     "view": "blade",
+     "col": "dir",
+     "band": "tip",
+     "surf": "plain",
+     "playing": false
+    },
+    "pressed": [
+     "viewBlade",
+     "colDir",
+     "bandTip",
+     "surfPlain"
+    ],
+    "play": {
+     "label": "Play",
+     "pressed": "false"
+    },
+    "note": {
+     "title": "Riding with the wheel",
+     "sub": "The wheel stands still and the air sweeps past it."
+    },
+    "legend": {
+     "speed": null,
+     "dir": {
+      "title": "Which way the air is going",
+      "items": [
+       "moving toward the outlet side = rgb(51, 140, 237)",
+       "moving back toward the inlet side = rgb(231, 102, 36)"
+      ]
+     },
+     "p": null
+    },
+    "scene": {
+     "linesVisible": true,
+     "drawRange": [
+      9042,
+      28060
+     ],
+     "bandSeg": {
+      "hub": [
+       0,
+       1941
+      ],
+      "mid": [
+       1941,
+       4521
+      ],
+      "tip": [
+       4521,
+       18551
+      ]
+     },
+     "wheelAngle": 0,
+     "clock": 100,
+     "liveStreaks": {
+      "hub": 0,
+      "mid": 0,
+      "tip": 254
+     },
+     "heads": {
+      "hub": 0,
+      "mid": 0,
+      "tip": 256
+     },
+     "meshPlain": true,
+     "meshBlueVerts": 0,
+     "meshRedVerts": 0,
+     "streakTotal": 838
+    },
+    "tipHidden": true
+   },
+   "px": {
+    "blue": 41578,
+    "orange": 22686,
+    "red": 1554,
+    "grey": 84761,
+    "back": 147532,
+    "other": 20333,
+    "n": 318444
+   },
+   "legendSpeed": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   }
+  },
+  "all": {
+   "info": {
+    "state": {
+     "view": "blade",
+     "col": "dir",
+     "band": "all",
+     "surf": "plain",
+     "playing": false
+    },
+    "pressed": [
+     "viewBlade",
+     "colDir",
+     "bandAll",
+     "surfPlain"
+    ],
+    "play": {
+     "label": "Play",
+     "pressed": "false"
+    },
+    "note": {
+     "title": "Riding with the wheel",
+     "sub": "The wheel stands still and the air sweeps past it."
+    },
+    "legend": {
+     "speed": null,
+     "dir": {
+      "title": "Which way the air is going",
+      "items": [
+       "moving toward the outlet side = rgb(51, 140, 237)",
+       "moving back toward the inlet side = rgb(231, 102, 36)"
+      ]
+     },
+     "p": null
+    },
+    "scene": {
+     "linesVisible": true,
+     "drawRange": [
+      0,
+      37102
+     ],
+     "bandSeg": {
+      "hub": [
+       0,
+       1941
+      ],
+      "mid": [
+       1941,
+       4521
+      ],
+      "tip": [
+       4521,
+       18551
+      ]
+     },
+     "wheelAngle": 0,
+     "clock": 100,
+     "liveStreaks": {
+      "hub": 52,
+      "mid": 50,
+      "tip": 254
+     },
+     "heads": {
+      "hub": 54,
+      "mid": 72,
+      "tip": 256
+     },
+     "meshPlain": true,
+     "meshBlueVerts": 0,
+     "meshRedVerts": 0,
+     "streakTotal": 838
+    },
+    "tipHidden": true
+   },
+   "px": {
+    "blue": 56190,
+    "orange": 21946,
+    "red": 1545,
+    "grey": 73265,
+    "back": 145696,
+    "other": 19802,
+    "n": 318444
+   }
+  },
+  "maskCheck": {
+   "all": 78136,
+   "union": 78874,
+   "inUnionNotAll": 744,
+   "inAllNotUnion": 6,
+   "each": [
+    7510,
+    14837,
+    64264
+   ]
+  },
+  "projected": {
+   "showing_hub": {
+    "points_of_hub": {
+     "pts": 1006,
+     "onLineColour": 644
+    },
+    "points_of_mid": {
+     "pts": 1341,
+     "onLineColour": 134
+    },
+    "points_of_tip": {
+     "pts": 7053,
+     "onLineColour": 351
+    }
+   },
+   "showing_mid": {
+    "points_of_hub": {
+     "pts": 1006,
+     "onLineColour": 197
+    },
+    "points_of_mid": {
+     "pts": 1341,
+     "onLineColour": 906
+    },
+    "points_of_tip": {
+     "pts": 7053,
+     "onLineColour": 720
+    }
+   },
+   "showing_tip": {
+    "points_of_hub": {
+     "pts": 1006,
+     "onLineColour": 230
+    },
+    "points_of_mid": {
+     "pts": 1341,
+     "onLineColour": 406
+    },
+    "points_of_tip": {
+     "pts": 7053,
+     "onLineColour": 4201
+    }
+   },
+   "showing_all": {
+    "points_of_hub": {
+     "pts": 1006,
+     "onLineColour": 747
+    },
+    "points_of_mid": {
+     "pts": 1341,
+     "onLineColour": 1028
+    },
+    "points_of_tip": {
+     "pts": 7053,
+     "onLineColour": 4657
+    }
+   }
+  }
+ },
+ "bandsRoom": {
+  "hub": {
+   "live": {
+    "hub": 110,
+    "mid": 0,
+    "tip": 0
+   },
+   "heads": {
+    "hub": 110,
+    "mid": 0,
+    "tip": 0
+   },
+   "linesVisible": false
+  },
+  "mid": {
+   "live": {
+    "hub": 0,
+    "mid": 260,
+    "tip": 0
+   },
+   "heads": {
+    "hub": 0,
+    "mid": 260,
+    "tip": 0
+   },
+   "linesVisible": false
+  },
+  "tip": {
+   "live": {
+    "hub": 0,
+    "mid": 0,
+    "tip": 468
+   },
+   "heads": {
+    "hub": 0,
+    "mid": 0,
+    "tip": 468
+   },
+   "linesVisible": false
+  },
+  "all": {
+   "live": {
+    "hub": 110,
+    "mid": 260,
+    "tip": 468
+   },
+   "heads": {
+    "hub": 110,
+    "mid": 260,
+    "tip": 468
+   },
+   "linesVisible": false
+  }
+ },
+ "surfP": {
+  "info": {
+   "state": {
+    "view": "blade",
+    "col": "speed",
+    "band": "all",
+    "surf": "p",
+    "playing": false
+   },
+   "pressed": [
+    "viewBlade",
+    "colSpeed",
+    "bandAll",
+    "surfP"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Riding with the wheel",
+    "sub": "The wheel stands still and the air sweeps past it."
+   },
+   "legend": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": {
+     "title": "Pressure on the blade surface (blue = suction)",
+     "ends": [
+      "−100",
+      "+100 Pa"
+     ],
+     "bar": "linear-gradient(90deg, rgb(51, 140, 237), rgb(139, 147, 156), rgb(235, 98, 99))"
+    }
+   },
+   "scene": {
+    "linesVisible": true,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 0,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 52,
+     "mid": 50,
+     "tip": 254
+    },
+    "heads": {
+     "hub": 54,
+     "mid": 72,
+     "tip": 256
+    },
+    "meshPlain": false,
+    "meshBlueVerts": 10696,
+    "meshRedVerts": 347,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 89712,
+   "orange": 0,
+   "red": 7,
+   "grey": 70074,
+   "back": 145696,
+   "other": 12955,
+   "n": 318444
+  }
+ },
+ "surfPDir": {
+  "info": {
+   "state": {
+    "view": "blade",
+    "col": "dir",
+    "band": "all",
+    "surf": "p",
+    "playing": false
+   },
+   "pressed": [
+    "viewBlade",
+    "colDir",
+    "bandAll",
+    "surfP"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Riding with the wheel",
+    "sub": "The wheel stands still and the air sweeps past it."
+   },
+   "legend": {
+    "speed": null,
+    "dir": {
+     "title": "Which way the air is going",
+     "items": [
+      "moving toward the outlet side = rgb(51, 140, 237)",
+      "moving back toward the inlet side = rgb(231, 102, 36)"
+     ]
+    },
+    "p": {
+     "title": "Pressure on the blade surface (blue = suction)",
+     "ends": [
+      "−100",
+      "+100 Pa"
+     ],
+     "bar": "linear-gradient(90deg, rgb(51, 140, 237), rgb(139, 147, 156), rgb(235, 98, 99))"
+    }
+   },
+   "scene": {
+    "linesVisible": true,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 0,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 52,
+     "mid": 50,
+     "tip": 254
+    },
+    "heads": {
+     "hub": 54,
+     "mid": 72,
+     "tip": 256
+    },
+    "meshPlain": false,
+    "meshBlueVerts": 10696,
+    "meshRedVerts": 347,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 62935,
+   "orange": 21898,
+   "red": 1579,
+   "grey": 63538,
+   "back": 145696,
+   "other": 22798,
+   "n": 318444
+  }
+ },
+ "surfPBelow": {
+  "px": {
+   "blue": 44448,
+   "orange": 33143,
+   "red": 2035,
+   "grey": 64286,
+   "back": 151025,
+   "other": 23507,
+   "n": 318444
+  }
+ },
+ "surfPlainAgain": {
+  "info": {
+   "state": {
+    "view": "blade",
+    "col": "speed",
+    "band": "all",
+    "surf": "plain",
+    "playing": false
+   },
+   "pressed": [
+    "viewBlade",
+    "colSpeed",
+    "bandAll",
+    "surfPlain"
+   ],
+   "play": {
+    "label": "Play",
+    "pressed": "false"
+   },
+   "note": {
+    "title": "Riding with the wheel",
+    "sub": "The wheel stands still and the air sweeps past it."
+   },
+   "legend": {
+    "speed": {
+     "title": "Speed relative to the blade",
+     "min": "0",
+     "max": "23 m/s",
+     "bar": "linear-gradient(90deg, rgb(15, 74, 150), rgb(27, 100, 190), rgb(37, 125, 224), rgb(81, 156, 237), rgb(132, 185, 243), rgb(182, 213, 248), rgb(204, 227, 253))"
+    },
+    "dir": null,
+    "p": null
+   },
+   "scene": {
+    "linesVisible": true,
+    "drawRange": [
+     0,
+     37102
+    ],
+    "bandSeg": {
+     "hub": [
+      0,
+      1941
+     ],
+     "mid": [
+      1941,
+      4521
+     ],
+     "tip": [
+      4521,
+      18551
+     ]
+    },
+    "wheelAngle": 0,
+    "clock": 100,
+    "liveStreaks": {
+     "hub": 52,
+     "mid": 50,
+     "tip": 254
+    },
+    "heads": {
+     "hub": 54,
+     "mid": 72,
+     "tip": 256
+    },
+    "meshPlain": true,
+    "meshBlueVerts": 0,
+    "meshRedVerts": 0,
+    "streakTotal": 838
+   },
+   "tipHidden": true
+  },
+  "px": {
+   "blue": 82775,
+   "orange": 0,
+   "red": 0,
+   "grey": 79825,
+   "back": 145696,
+   "other": 10148,
+   "n": 318444
+  },
+  "pixelsChangedVsDefault": 0
+ },
+ "errors": [],
+ "failed": []
+}

@@ -21,8 +21,11 @@ grid=out.GetBlock(0)
 bnd=out.GetBlock(1)
 print('read', round(time.time()-t0,1),'s', grid.GetNumberOfCells(),'cells')
 # cell centres
-cc=vtk.vtkCellCenters(); cc.SetInputData(grid); cc.VertexCellsOff(); cc.Update()
-C=v2n(cc.GetOutput().GetPoints().GetData()).astype(np.float64)
+# cell centre = mean of the cell's points (vtkCellCenters misplaces part of the polyhedral cells)
+_p=v2n(grid.GetPoints().GetData()).astype(np.float64); _conn=v2n(grid.GetCells().GetConnectivityArray()); _off=v2n(grid.GetCells().GetOffsetsArray())
+_n=np.diff(_off); _cid=np.repeat(np.arange(len(_n)),_n)
+C=np.stack([np.bincount(_cid,weights=_p[_conn,k],minlength=len(_n))/_n for k in range(3)],axis=1)
+assert np.abs(C).max()<1.0, 'cell centre outside the mesh'
 cd=grid.GetCellData()
 U=v2n(cd.GetArray('U')).astype(np.float64); p=v2n(cd.GetArray('p')).astype(np.float64)
 k=v2n(cd.GetArray('k')).astype(np.float64); nut=v2n(cd.GetArray('nut')).astype(np.float64)

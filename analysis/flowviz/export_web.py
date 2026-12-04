@@ -35,11 +35,11 @@ rec.append(dict(type='impeller',nv=len(V),nt=len(T),pos=b64(np.round(V*100).asty
                 idx_bytes=2 if len(V)<65536 else 4,p=b64(np.clip(np.round(pv/PMAX*127),-127,127).astype('i1'))))
 # ---- streamlines
 D=pickle.load(open('lines.pkl','rb')); rec[0]['dt_ms']=D['DT']*1e3
-WMAX,UMAX=18.0,12.0; rec[0]['w_scale']=WMAX; rec[0]['u_scale']=UMAX
+WMAX,UMAX=23.0,14.0; rec[0]['w_scale']=WMAX; rec[0]['u_scale']=UMAX
 npts=0
 for L in D['lines']:
     Pm=L['P']*1e3; npts+=len(Pm)
-    ret=(L['uz']>0.3).astype('u1')            # moving back toward the inflow side (+Z)
+    ret=(L['uz']>0.05).astype('u1')           # moving back toward the inflow side (+Z)
     # stretch shown when riding with the wheel: the pass through the blades, without the long spiral of the approach
     rr=np.hypot(Pm[:,0],Pm[:,1]); i0=int(round(-L['t0']/D['DT'])); i0=min(max(i0,0),len(Pm)-1)
     ok=(Pm[:,2]<13.0)&(rr<150.0)&(Pm[:,2]>(-72.0 if L['kind']=='rim' else -47.0))

@@ -1,6 +1,6 @@
 <title>Impeller Flow View</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a test-rig sheet. A dark viewing window with the wheel and the traced air, the controls on its sill, then what the
    picture shows as numbered-by-radius facts and one table. Same sheet language as the airflow report of this project. */
@@ -100,6 +100,8 @@ h2 { font-size: 1.15rem; font-weight: 600; line-height: 1.2; text-wrap: balance;
   font-size: var(--fs-s); color: var(--stage-ink-2);
 }
 .stage-note b { color: var(--stage-ink); font-weight: 500; }
+.stage-note > span, .status { background: rgba(18, 22, 27, .74); box-shadow: 0 0 0 .3rem rgba(18, 22, 27, .74); border-radius: 1px; }
+.status { max-width: calc(100% - 1.6rem); }
 .stage-note .where { text-align: right; }
 .status {
   position: absolute; left: .8rem; bottom: .7rem;
@@ -158,6 +160,11 @@ td { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: v
 thead th { border-bottom: 1px solid var(--rule); vertical-align: bottom; white-space: normal; }
 tr.rev td { color: var(--ink); }
 tr.rev td:nth-child(4) { font-weight: 500; }
+tbody th { font-family: var(--font-data); font-weight: 400; font-size: inherit; letter-spacing: 0; text-transform: none; color: var(--ink); }
+#rampBar { background: linear-gradient(90deg,#0f4a96,#1b64be,#257de0,#519ced,#84b9f3,#b6d5f8,#cce3fd); }
+#pBar { background: linear-gradient(90deg,#338ced,#8b939c,#eb6263); }
+.controls[inert] { opacity: .45; }
+.legend .hint { max-width: 27rem; }
 .block { display: flex; flex-direction: column; gap: .6rem; }
 .foot { border-top: 1px solid var(--rule); padding-top: .8rem; font-size: var(--fs-s); color: var(--ink-3); display: flex; flex-direction: column; gap: .35rem; }
 
@@ -166,40 +173,46 @@ tr.rev td:nth-child(4) { font-weight: 500; }
   h1 { font-size: 1.6rem; }
   .stage { aspect-ratio: 4 / 5; }
   .facts, .two { grid-template-columns: 1fr; }
-  .stage-note .where { display: none; }
+  .stage-note { flex-direction: column; gap: .2rem; }
+  .stage-note .where { text-align: left; }
+  .stage-note .where br { display: none; }
+  th, td { padding: .34rem .28rem; }
+  .seg button, .play { min-height: 2.25rem; }
 }
 </style>
 
 <main class="sheet">
   <header class="head">
-    <p class="eyebrow">Flow simulation · 1250 RPM · counter-clockwise</p>
+    <p class="eyebrow">Flow simulation · 1250 rpm · counter-clockwise seen from the inlet side</p>
     <h1>Air over the blades, traced in 3D</h1>
-    <p class="lead">Each line is the path of a parcel of air through the wheel, taken from the stored flow simulation of one impeller in a plain <span class="nb">9 inch</span> wall opening. Drag to turn the model, scroll or pinch to zoom.</p>
+    <p class="lead">Each line is the path of a small bit of air past the blades, as seen from the turning wheel. It comes from the flow simulation of one impeller in a plain round wall opening <span class="nb">9 inches</span> across. Drag to turn the model. Click it and scroll, or pinch, to zoom. With a mouse, point at a line to read the speed there.</p>
   </header>
 
   <div class="stage" id="stage">
     <img class="poster" id="poster" src="poster.jpg" alt="Still picture of the traced air paths over the six blades, coloured by speed.">
-    <div class="stage-note"><span><b id="viewTitle">Riding with the wheel</b><br><span id="viewSub">The wheel stands still and the air sweeps past it.</span></span><span class="where">Air enters at the top<br>and leaves at the bottom</span></div>
+    <div class="stage-note"><span><b id="viewTitle">Riding with the wheel</b><br><span id="viewSub">The wheel stands still and the air sweeps past it.</span></span><span class="where">Air enters at the top <br>and leaves at the bottom</span></div>
     <div class="status" id="status">Loading the flow field…</div>
+    <noscript><div class="status">The 3D view needs JavaScript. The still picture shows the same flow.</div><style>#status { display: none; }</style></noscript>
     <div class="tip" id="tip" hidden></div>
   </div>
 
   <div class="sill">
     <div class="legend" id="legendSpeed">
       <span class="legend-title" id="legendTitle">Speed relative to the blade</span>
-      <div class="ramp"><span>0</span><span class="bar" id="rampBar"></span><span id="rampMax">18 m/s</span></div>
+      <div class="ramp"><span>0</span><span class="bar" id="rampBar"></span><span id="rampMax">23 m/s</span></div>
+      <span class="hint" id="legendHint">Outside the wheel this is mostly your own turning speed: that air is nearly still in the room.</span>
     </div>
     <div class="legend" id="legendDir" hidden>
       <span class="legend-title">Which way the air is going</span>
-      <div class="swatches"><span><i style="background: var(--through)"></i>through the wheel</span><span><i style="background: var(--back)"></i>back toward the inlet side</span></div>
+      <div class="swatches"><span><i style="background: var(--through)"></i>moving toward the outlet side</span><span><i style="background: var(--back)"></i>moving back toward the inlet side</span></div>
     </div>
     <div class="legend" id="legendP" hidden>
-      <span class="legend-title">Pressure on the blade surface (blue = suction)</span>
+      <span class="legend-title">Pressure on the wheel, compared with the room (blue = suction)</span>
       <div class="ramp"><span>−100</span><span class="bar" id="pBar"></span><span>+100 Pa</span></div>
     </div>
   </div>
 
-  <div class="controls">
+  <div class="controls" id="controls" inert>
     <div class="ctl"><span class="ctl-name" id="lblView">Point of view</span>
       <div class="seg" role="group" aria-labelledby="lblView">
         <button type="button" id="viewBlade" aria-pressed="true">Ride with the wheel</button>
@@ -210,9 +223,9 @@ tr.rev td:nth-child(4) { font-weight: 500; }
         <button type="button" id="colSpeed" aria-pressed="true">Speed</button>
         <button type="button" id="colDir" aria-pressed="false">Through or back</button>
       </div></div>
-    <div class="ctl"><span class="ctl-name" id="lblBand">Show air that starts</span>
+    <div class="ctl"><span class="ctl-name" id="lblBand">Show air that meets the wheel</span>
       <div class="seg" role="group" aria-labelledby="lblBand">
-        <button type="button" id="bandAll" aria-pressed="true">Everywhere</button>
+        <button type="button" id="bandAll" aria-pressed="true">All</button>
         <button type="button" id="bandHub" aria-pressed="false">Near the hub</button>
         <button type="button" id="bandMid" aria-pressed="false">Mid-blade</button>
         <button type="button" id="bandTip" aria-pressed="false">At the rim</button>
@@ -222,17 +235,19 @@ tr.rev td:nth-child(4) { font-weight: 500; }
         <button type="button" id="surfPlain" aria-pressed="true">Plain</button>
         <button type="button" id="surfP" aria-pressed="false">Pressure</button>
       </div></div>
-    <div class="ctl"><span class="ctl-name">Motion, 100 times slower</span>
-      <button type="button" class="play" id="play" aria-pressed="true">Pause</button></div>
+    <div class="ctl"><span class="ctl-name">Motion, about 100 times slower</span>
+      <button type="button" class="play" id="play">Pause</button></div>
+    <div class="ctl"><span class="ctl-name">View</span>
+      <button type="button" class="play" id="reset">Reset</button></div>
   </div>
 
   <section class="facts" aria-label="What the picture shows">
     <div class="fact"><span class="fact-k">Hub to 90 % of the radius</span>
-      <p><strong>The air follows the blades.</strong> It meets the leading edge, stays on both faces and leaves along the trailing edge. No stalled region shows on the inner and middle blade.</p></div>
-    <div class="fact"><span class="fact-k">Outer 10 mm and the gap</span>
-      <p><strong>Air comes back around the rim.</strong> The blade is nearly flat there, and <span class="nb">44 CFM</span> returns through the <span class="nb">9 mm</span> gap from the outlet side, turns over the blade tips and goes through again.</p></div>
+      <p><strong>The air follows the blades.</strong> It meets the leading edge and leaves along the trailing edge. On the upper face a thin slow layer, less than <span class="nb">2 mm</span> thick, sits just behind the leading edge and closes again before the middle of the blade. Nowhere on the inner and middle blade does the air break away from the surface (no stall).</p></div>
+    <div class="fact"><span class="fact-k">Outer 19 mm of the opening</span>
+      <p><strong>Air is drawn back in around the rim.</strong> The blade flattens out there (blade angle <span class="nb">17°</span> at <span class="nb">95 mm</span>, <span class="nb">4°</span> at the tip). About <span class="nb">41 CFM</span> of air from the outlet side rises through the outer <span class="nb">19 mm</span> of the opening: a little over half of it through the <span class="nb">9 mm</span> gap and over the blade tips, the rest between and under the outer ends of the blades. The blades throw all of it down again.</p></div>
     <div class="fact"><span class="fact-k">Balance per impeller</span>
-      <p><strong>218 CFM down, 44 back, 174 net.</strong> Even with no return flow at all, the pair would move about <span class="nb">440 CFM</span>, half of the <span class="nb">870 CFM</span> on the listing.</p></div>
+      <p><strong>220 CFM down, 44 back, 176 net</strong> through the plane <span class="nb">5 mm</span> below the blades (41 of the 44 at the rim, the rest in an eddy under the hub). If all of the downward flow were fresh air, the pair would move about <span class="nb">440 CFM</span>, half of the <span class="nb">870 CFM</span> on the listing. This run does not test that case.</p></div>
   </section>
 
   <figure class="cut">
@@ -240,7 +255,7 @@ tr.rev td:nth-child(4) { font-weight: 500; }
       <source media="(max-width: 760px)" srcset="blade_cuts_tall.png">
       <img src="blade_cuts_wide.png" alt="Three unrolled cuts through the blades at 55, 75 and 102 millimetres radius, with the air paths relative to the blade and the speed as colour." loading="lazy">
     </picture>
-    <figcaption>The same flow on three cylinders around the axis, unrolled flat, as the blade sees it. The blade moves to the right and the air enters from the top.</figcaption>
+    <figcaption>The same flow on three cylinders around the axis, unrolled flat, as the blade sees it. The blade moves to the right and the air enters from the top. Colours and scale as in the 3D view: light blue is fast.</figcaption>
   </figure>
 
   <section class="two">
@@ -249,20 +264,20 @@ tr.rev td:nth-child(4) { font-weight: 500; }
       <div class="tablebox">
         <table>
           <thead><tr><th scope="col">Radius</th><th scope="col">Blade angle</th><th scope="col">Blade speed</th><th scope="col">Air speed along the axis behind the blade</th><th scope="col">Thrust per mm of radius</th></tr></thead>
-          <tbody id="rows"></tbody>
+          <tbody id="rows"><!--ROWS--><tr><th scope="row">45 mm</th><td>34°</td><td>5.9 m/s</td><td>3.1 m/s</td><td>1.1 mN</td></tr><tr><th scope="row">55 mm</th><td>32°</td><td>7.2 m/s</td><td>5.0 m/s</td><td>3.0 mN</td></tr><tr><th scope="row">65 mm</th><td>30°</td><td>8.5 m/s</td><td>5.7 m/s</td><td>5.5 mN</td></tr><tr><th scope="row">75 mm</th><td>28°</td><td>9.8 m/s</td><td>6.1 m/s</td><td>8.0 mN</td></tr><tr><th scope="row">85 mm</th><td>25°</td><td>11.1 m/s</td><td>4.2 m/s</td><td>10.3 mN</td></tr><tr><th scope="row">95 mm</th><td>17°</td><td>12.4 m/s</td><td>0.1 m/s</td><td>14.6 mN</td></tr><tr class="rev"><th scope="row">102 mm</th><td>8°</td><td>13.3 m/s</td><td>−1.6 m/s</td><td>9.9 mN</td></tr><!--END--></tbody>
         </table>
       </div>
     </div>
     <div class="block notes">
       <h2>How to read the table</h2>
-      <p>Speeds are averages around the circle, taken 5 mm behind the blades. A negative air speed means the air is moving back toward the inlet side.</p>
-      <p>Thrust is the pressure force on all six blades together. The outer blade carries the most force per millimetre because it moves fastest, yet the net flow behind it is close to zero or backward.</p>
+      <p>The blade angle is measured from the plane the wheel turns in. Speeds are averages around the circle on one flat plane, <span class="nb">5 mm</span> below the lowest point of the blades. The outer blade ends higher up, so at <span class="nb">95 mm</span> the plane is <span class="nb">18 mm</span> behind the trailing edge and at <span class="nb">102 mm</span> it is <span class="nb">25 mm</span> behind. A negative air speed means the air is moving back toward the inlet side.</p>
+      <p>Thrust is the pressure force on all six blades together. The outer blade carries the most force per millimetre because it moves fastest, yet the net flow behind it is close to zero or backward. A quarter of the blade thrust is made outside <span class="nb">95 mm</span>, where no net flow passes.</p>
     </div>
   </section>
 
   <footer class="foot">
-    <p>Source: stored run <span class="nb">ring_ccw_h077</span> of this project (OpenFOAM, steady, wheel treated as a rotating zone, 0.55 million cells). Lines are traced in the velocity field relative to the wheel. “Stand in the room” turns the same paths with the wheel, which is exact inside the wheel and an approximation outside it.</p>
-    <p>The model is the bare impeller in a plain opening. Grilles, the motor and the real housing are not in it.</p>
+    <p>Source: stored run <span class="nb">ring_ccw_h077</span> of this project (OpenFOAM, steady, wheel treated as a rotating zone, 0.55 million cells). Lines are traced in the velocity field relative to the wheel. “Stand in the room” turns the same paths with the wheel. This matches the simulation inside its rotating zone, a cylinder that just encloses the wheel (about a tenth of each drawn path), and is an approximation outside it: close on the inlet side, where the flow is nearly the same all around, and rougher below the wheel, where the simulation holds the blade wakes still in the room.</p>
+    <p>The model is the bare impeller in a plain opening. Grilles, the motor and the real housing are not in it. The project's reviewed value for the net flow of one impeller is <span class="nb">175 CFM</span>, between 148 and 193.</p>
   </footer>
 </main>
 
@@ -274,18 +289,6 @@ tr.rev td:nth-child(4) { font-weight: 500; }
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), statusEl = $('status'), tip = $('tip');
 
-  /* table: radius, blade angle (deg), blade speed (m/s), axial speed behind the blade (m/s, + = through), thrust (mN per mm) */
-  var ROWS = /*ROWS*/[[45, 33.6, 5.89, 3.04, 1.11], [55, 31.5, 7.2, 4.97, 2.96], [65, 30.1, 8.51, 5.73, 5.55], [75, 28.1, 9.82, 6.12, 7.95], [85, 24.6, 11.13, 4.21, 10.25], [95, 16.7, 12.44, 0.03, 14.55], [102, 7.5, 13.35, -1.62, 9.89]]/*END*/;
-  var tb = $('rows');
-  ROWS.forEach(function (r) {
-    var tr = document.createElement('tr');
-    if (r[3] < 0) tr.className = 'rev';
-    [r[0] + ' mm', r[1].toFixed(0) + '°', r[2].toFixed(1) + ' m/s', (r[3] < 0 ? '−' : '') + Math.abs(r[3]).toFixed(1) + ' m/s', r[4].toFixed(1) + ' mN'].forEach(function (t, i) {
-      var c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.appendChild(c);
-    });
-    tb.appendChild(tr);
-  });
-
   /* colour ramps on the dark stage: one hue, dark = slow, light = fast */
   var RAMP = ['#0f4a96', '#1b64be', '#257de0', '#519ced', '#84b9f3', '#b6d5f8', '#cce3fd'].map(hex);
   var THROUGH = hex('#338ced'), BACK = hex('#e76624');
@@ -296,8 +299,6 @@ tr.rev td:nth-child(4) { font-weight: 500; }
     var i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
     out[o] = a[0] + (b[0] - a[0]) * f; out[o + 1] = a[1] + (b[1] - a[1]) * f; out[o + 2] = a[2] + (b[2] - a[2]) * f;
   }
-  $('rampBar').style.background = 'linear-gradient(90deg,#0f4a96,#1b64be,#257de0,#519ced,#84b9f3,#b6d5f8,#cce3fd)';
-  $('pBar').style.background = 'linear-gradient(90deg,#338ced,#8b939c,#eb6263)';
 
   var state = { view: 'blade', col: 'speed', band: 'all', surf: 'plain', playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches };
   var S = null;            // scene objects once the data are in
@@ -314,15 +315,15 @@ tr.rev td:nth-child(4) { font-weight: 500; }
 
   function apply() {
     $('play').textContent = state.playing ? 'Pause' : 'Play';
-    $('play').setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     $('legendSpeed').hidden = state.col !== 'speed';
     $('legendDir').hidden = state.col !== 'dir';
     $('legendP').hidden = state.surf !== 'p';
     var room = state.view === 'room';
     $('viewTitle').textContent = room ? 'Standing in the room' : 'Riding with the wheel';
-    $('viewSub').textContent = room ? 'The wheel turns and each streak is the true path of the air.' : 'The wheel stands still and the air sweeps past it.';
+    $('viewSub').textContent = room ? 'The wheel turns and each streak is the path of the air in the room, as the simulation gives it.' : 'The wheel stands still and the air sweeps past it.';
     $('legendTitle').textContent = room ? 'Speed of the air in the room' : 'Speed relative to the blade';
-    $('rampMax').textContent = (room ? S ? S.meta.u_scale : 12 : S ? S.meta.w_scale : 18) + ' m/s';
+    $('rampMax').textContent = (room ? S ? S.meta.u_scale : 14 : S ? S.meta.w_scale : 23) + ' m/s';
+    $('legendHint').hidden = room;
     if (S) { S.recolour(); S.draw(); }
   }
 
@@ -334,7 +335,8 @@ tr.rev td:nth-child(4) { font-weight: 500; }
     if (!r.ok) throw new Error('flow field not found');
     return r.json();
   }).then(build).catch(function (e) {
-    statusEl.textContent = 'The 3D view could not load (' + e.message + '). The still picture shows the same flow.';
+    if (window.console) console.warn('3D view: ' + e.message);
+    statusEl.textContent = 'The 3D view could not load. The still picture shows the same flow.';
   });
 
   function build(recs) {
@@ -359,6 +361,10 @@ tr.rev td:nth-child(4) { font-weight: 500; }
     controls.enableDamping = true; controls.dampingFactor = 0.12;
     controls.minDistance = 120; controls.maxDistance = 1100;
     controls.update();
+    controls.enableZoom = false;       // the mouse wheel scrolls the page until the view has been clicked or touched
+    stage.addEventListener('pointerdown', function () { controls.enableZoom = true; });
+    stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') controls.enableZoom = false; });
+    $('reset').addEventListener('click', function () { camera.position.set(250, -330, 205); controls.target.set(0, 0, -28); controls.update(); });
     scene.add(new THREE.HemisphereLight(0xffffff, 0x30363e, 0.85));
     var sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(200, -300, 500); scene.add(sun);
     var fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-300, 200, -300); scene.add(fill);
@@ -449,6 +455,7 @@ tr.rev td:nth-child(4) { font-weight: 500; }
       });
       lg.attributes.color.needsUpdate = true;
       lineObj.visible = state.view === 'blade';
+      lineObj.material.opacity = state.surf === 'p' ? 0.3 : 0.8;
       if (state.band === 'all') lg.setDrawRange(0, segCount * 2);
       else lg.setDrawRange(bandSeg[state.band][0] * 2, (bandSeg[state.band][1] - bandSeg[state.band][0]) * 2);
       for (var v = 0; v < imp.nv; v++) {
@@ -499,12 +506,18 @@ tr.rev td:nth-child(4) { font-weight: 500; }
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      camera.fov = w / h < 1 ? 44 : 32; camera.updateProjectionMatrix(); draw();
+      camera.fov = w / h < 1 ? 54 : 32; camera.updateProjectionMatrix(); draw();
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
 
     /* hover: speed at the point under the pointer */
     var ray = new THREE.Raycaster(); ray.params.Line.threshold = 2.2;
+    var ray2 = new THREE.Raycaster(), dir2 = new THREE.Vector3();
+    function behindWheel(pt) {         // is this point of a line hidden by the wheel, seen from the camera?
+      var len = dir2.copy(pt).sub(camera.position).length();
+      ray2.set(camera.position, dir2.divideScalar(len)); ray2.far = len - 0.5;
+      return ray2.intersectObject(mesh).length > 0;
+    }
     var pending = null;
     stage.addEventListener('pointermove', function (e) { pending = e; });
     stage.addEventListener('pointerleave', function () { pending = null; tip.hidden = true; });
@@ -515,12 +528,17 @@ tr.rev td:nth-child(4) { font-weight: 500; }
       var rect = stage.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
       ray.setFromCamera({ x: x / rect.width * 2 - 1, y: -(y / rect.height) * 2 + 1 }, camera);
       var hits = ray.intersectObject(lineObj), hit = null;
-      for (var h = 0; h < hits.length; h++) { if (shown(lines[segLine[hits[h].index >> 1]])) { hit = hits[h]; break; } }
+      var solid = hits.length ? ray.intersectObject(mesh) : [], dm = solid.length ? solid[0].distance : Infinity;   // the wheel hides what is behind it
+      for (var h = 0; h < hits.length && hits[h].distance < dm + 15; h++) {
+        if (!shown(lines[segLine[hits[h].index >> 1]])) continue;
+        if (hits[h].distance > dm - 3 && behindWheel(hits[h].point)) continue;
+        hit = hits[h]; break;
+      }
       if (!hit) { tip.hidden = true; return; }
       var si = hit.index >> 1, L = lines[segLine[si]], a = segPt[si];
       var px = L.P[a * 3], py = L.P[a * 3 + 1];
       tip.innerHTML = '<b>' + (L.w[a] / 255 * meta.w_scale).toFixed(1) + ' m/s</b> past the blade, <b>' + (L.u[a] / 255 * meta.u_scale).toFixed(1) + ' m/s</b> in the room<br>' +
-        Math.round(Math.sqrt(px * px + py * py)) + ' mm from the axis' + (L.back[a] ? ', heading back toward the inlet side' : '');
+        Math.round(Math.sqrt(px * px + py * py)) + ' mm from the axis' + (L.back[a] ? ', moving back toward the inlet side' : '');
       tip.hidden = false;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
       tip.style.left = Math.max(4, Math.min(rect.width - tw - 4, x + 14)) + 'px';
@@ -538,6 +556,7 @@ tr.rev td:nth-child(4) { font-weight: 500; }
     S = { meta: meta, recolour: recolour, draw: draw };
     recolour(); resize(); apply();
     $('poster').hidden = true;
+    $('controls').removeAttribute('inert');
     statusEl.textContent = lines.length + ' air paths · ' + meta.rpm + ' rpm';
     window.__flowReady = true;
     window.__flow = { state: state, apply: apply, camera: camera, controls: controls, setClock: function (c) { clock = c; } };

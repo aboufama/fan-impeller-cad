@@ -1,0 +1,46 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object sampling;
+}
+
+// raw data for plotting, written at every write time (only the last one is kept by the run script)
+planes
+{
+    type surfaces; libs ("libsampling.so");
+    writeControl writeTime;
+    surfaceFormat raw;
+    interpolationScheme cellPoint;
+    fields (U p k nut);
+    surfaces
+    (
+        planeY0   { type plane; planeType pointAndNormal;      // y = 0.2 mm (y = 0 lies on cell faces)
+                    pointAndNormalDict { point (0 0.0002 0); normal (0 1 0); }
+                    bounds (-0.45 -1 -0.70) (0.45 1 0.70); triangulate false; interpolate true; }
+        planeZexitMinus { type plane; planeType pointAndNormal;  // 1 mm outside the -Z end of the ring
+                    pointAndNormalDict { point (0 0 -0.0411); normal (0 0 1); }
+                    bounds (-0.20 -0.20 -1) (0.20 0.20 1); triangulate false; interpolate true; }
+        planeZexitPlus { type plane; planeType pointAndNormal;   // 1 mm outside the +Z end of the ring
+                    pointAndNormalDict { point (0 0 0.0061); normal (0 0 1); }
+                    bounds (-0.20 -0.20 -1) (0.20 0.20 1); triangulate false; interpolate true; }
+    );
+}
+planesVTK { $planes; surfaceFormat vtk; }
+lines
+{
+    type sets; libs ("libsampling.so");
+    writeControl writeTime;
+    setFormat raw;
+    interpolationScheme cellPoint;
+    fields (U p);
+    sets
+    (
+        exitMinusX { type uniform; axis x; start (-0.20 0.0002 -0.0411); end (0.20 0.0002 -0.0411); nPoints 401; }
+        exitMinusY { type uniform; axis y; start (0.0002 -0.20 -0.0411); end (0.0002 0.20 -0.0411); nPoints 401; }
+        exitPlusX  { type uniform; axis x; start (-0.20 0.0002 0.0061); end (0.20 0.0002 0.0061); nPoints 401; }
+        exitPlusY  { type uniform; axis y; start (0.0002 -0.20 0.0061); end (0.20e-3 0.20 0.0061); nPoints 401; }
+        axis       { type uniform; axis z; start (0.0002 0.0002 -0.66); end (0.0002 0.0002 0.64); nPoints 651; }
+    );
+}

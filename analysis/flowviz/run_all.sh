@@ -15,3 +15,6 @@ python3 export_web.py     # web/flowdata.json
 python3 blade_cuts.py     # web/blade_cuts_wide.png, web/blade_cuts_tall.png
 python3 build_page.py     # fills the table of web/impeller-flow-view.html, writes web/local.html
 node shot.js work/shots   # screenshots of the local copy (headless Chromium)
+# the still picture the page shows before (or instead of) the 3D view
+python3 -c "from PIL import Image; Image.open('work/shots/poster.png').convert('RGB').resize((1600,1002), Image.LANCZOS).save('web/poster.jpg', quality=82)"
+

@@ -1,0 +1,4 @@
+- **Isolated aerofoils.** No blade-to-blade interference (solidity 0.9 at hub, 0.4 outboard).
+- **Two-dimensional strips.** No radial flow, tip gap, tip vortex or wall ring. With the CFD inflow the blade outside r = 85 mm gives {x85:.2f} N in XFOIL and {c85:.2f} N in the simulation; between 55 and 85 mm XFOIL gives less. Nothing was tuned.
+- **Low Reynolds number.** The polars have a sudden lift rise between 0 and 3 deg; the balanced points sit on it, and {gap05:.0f} / {gap118:.0f} / {gap2:.0f} % of their thrust (k_p 0.50 / 1.18 / 2.0) comes from short gaps where XFOIL did not converge and the value is interpolated. Above 8 deg XFOIL converges on either of two branches (Cl about 1.0 or 1.3 at 10 deg), neighbouring sections on different ones: the saw-tooth in the figure. Ncrit 9 instead of 5 lowers the CFD-inflow thrust from {b10:.2f} to {n9:.2f} N.
+- **Geometry, closures.** Tapered, not blunt, trailing edge. k_p is an input, not a result.

@@ -1,0 +1,670 @@
+{
+ "scrollYAtStart": 0,
+ "stageBox": {
+  "x": 181,
+  "y": 245.03125,
+  "width": 918,
+  "height": 573.75
+ },
+ "known": [
+  {
+   "expect": {
+    "band": "hub",
+    "r_mm": 53.9,
+    "z_mm": 10.6,
+    "w": 7.7,
+    "u": 2.7,
+    "wRaw": 85,
+    "back": 0
+   },
+   "at": [
+    576,
+    227
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "7.7 m/s past the blade, 2.7 m/s in the room\n54 mm from the axis",
+    "inside": true,
+    "rect": [
+     590,
+     241,
+     240,
+     62
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  },
+  {
+   "expect": {
+    "band": "mid",
+    "r_mm": 70.9,
+    "z_mm": 9.8,
+    "w": 9.9,
+    "u": 3.1,
+    "wRaw": 110,
+    "back": 0
+   },
+   "at": [
+    613,
+    236
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "9.9 m/s past the blade, 3.1 m/s in the room\n71 mm from the axis",
+    "inside": true,
+    "rect": [
+     627,
+     250,
+     240,
+     62
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  },
+  {
+   "expect": {
+    "band": "tip",
+    "r_mm": 108.3,
+    "z_mm": 11.1,
+    "w": 14.3,
+    "u": 1.9,
+    "wRaw": 159,
+    "back": 0
+   },
+   "at": [
+    694,
+    207
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "14.3 m/s past the blade, 1.9 m/s in the room\n108 mm from the axis",
+    "inside": true,
+    "rect": [
+     674,
+     221,
+     240,
+     62
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  },
+  {
+   "expect": {
+    "band": "tip",
+    "r_mm": 149.3,
+    "z_mm": 11,
+    "w": 19.6,
+    "u": 0.7,
+    "wRaw": 217,
+    "back": 0
+   },
+   "at": [
+    258,
+    378
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "19.6 m/s past the blade, 0.7 m/s in the room\n150 mm from the axis",
+    "inside": true,
+    "rect": [
+     272,
+     392,
+     240,
+     62
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  },
+  {
+   "expect": {
+    "band": "tip",
+    "r_mm": 121.9,
+    "z_mm": 11.6,
+    "w": 16.1,
+    "u": 1.6,
+    "wRaw": 178,
+    "back": 0
+   },
+   "at": [
+    653,
+    154
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "16.1 m/s past the blade, 1.6 m/s in the room\n122 mm from the axis",
+    "inside": true,
+    "rect": [
+     667,
+     168,
+     240,
+     62
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  },
+  {
+   "expect": {
+    "band": "tip",
+    "r_mm": 113.2,
+    "z_mm": -64.3,
+    "w": 14.6,
+    "u": 0.7,
+    "wRaw": 162,
+    "back": 1
+   },
+   "at": [
+    694,
+    377
+   ],
+   "tip": {
+    "hidden": false,
+    "text": "14.6 m/s past the blade, 0.7 m/s in the room\n113 mm from the axis, moving back toward the inlet side",
+    "inside": true,
+    "rect": [
+     674,
+     391,
+     240,
+     79
+    ],
+    "stage": [
+     918,
+     574
+    ]
+   }
+  }
+ ],
+ "emptyCorner": {
+  "hidden": true,
+  "text": "",
+  "inside": null,
+  "rect": null,
+  "stage": [
+   918,
+   574
+  ]
+ },
+ "occlusion": {
+  "gridPointsWithALineHit": 4212,
+  "ofWhichFirstHitIsBehindTheWheel": 118,
+  "examples": [
+   [
+    450,
+    202,
+    13
+   ],
+   [
+    458,
+    202,
+    26
+   ],
+   [
+    466,
+    202,
+    20
+   ],
+   [
+    474,
+    202,
+    12
+   ],
+   [
+    490,
+    202,
+    7
+   ]
+  ]
+ },
+ "occlusionLive": [
+  {
+   "at": [
+    458,
+    202
+   ],
+   "lineIsBehindWheelBy_mm": 26,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 30,
+    "centre": [
+     203,
+     213,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    498,
+    210
+   ],
+   "lineIsBehindWheelBy_mm": 21,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     202,
+     212,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    490,
+    218
+   ],
+   "lineIsBehindWheelBy_mm": 33,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     148,
+     157,
+     168
+    ]
+   }
+  },
+  {
+   "at": [
+    458,
+    226
+   ],
+   "lineIsBehindWheelBy_mm": 46,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     202,
+     212,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    410,
+    234
+   ],
+   "lineIsBehindWheelBy_mm": 47,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     202,
+     212,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    522,
+    234
+   ],
+   "lineIsBehindWheelBy_mm": 42,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     202,
+     212,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    490,
+    242
+   ],
+   "lineIsBehindWheelBy_mm": 61,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     203,
+     213,
+     223
+    ]
+   }
+  },
+  {
+   "at": [
+    490,
+    250
+   ],
+   "lineIsBehindWheelBy_mm": 66,
+   "tip": null,
+   "px": {
+    "bluePixelsIn9x9": 0,
+    "centre": [
+     203,
+     213,
+     224
+    ]
+   }
+  }
+ ],
+ "edges": {
+  "right": [
+   {
+    "at": [
+     915,
+     120
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     134,
+     240,
+     62
+    ],
+    "text": "14.8 m/s past the blade, 1.7 m/s in the room\n113 mm from the axis"
+   },
+   {
+    "at": [
+     915,
+     143
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     157,
+     240,
+     62
+    ],
+    "text": "14.8 m/s past the blade, 1.8 m/s in the room\n112 mm from the axis"
+   },
+   {
+    "at": [
+     915,
+     166
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     180,
+     240,
+     62
+    ],
+    "text": "14.3 m/s past the blade, 2.3 m/s in the room\n106 mm from the axis"
+   },
+   {
+    "at": [
+     915,
+     189
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     203,
+     240,
+     62
+    ],
+    "text": "13.9 m/s past the blade, 2.5 m/s in the room\n103 mm from the axis"
+   }
+  ],
+  "bottom": [
+   {
+    "at": [
+     200,
+     571
+    ],
+    "inside": true,
+    "rect": [
+     214,
+     508,
+     240,
+     62
+    ],
+    "text": "19.0 m/s past the blade, 0.8 m/s in the room\n146 mm from the axis"
+   },
+   {
+    "at": [
+     237,
+     571
+    ],
+    "inside": true,
+    "rect": [
+     251,
+     508,
+     240,
+     62
+    ],
+    "text": "18.9 m/s past the blade, 0.8 m/s in the room\n144 mm from the axis"
+   },
+   {
+    "at": [
+     274,
+     571
+    ],
+    "inside": true,
+    "rect": [
+     288,
+     508,
+     240,
+     62
+    ],
+    "text": "18.6 m/s past the blade, 0.9 m/s in the room\n142 mm from the axis"
+   },
+   {
+    "at": [
+     311,
+     571
+    ],
+    "inside": true,
+    "rect": [
+     325,
+     508,
+     240,
+     62
+    ],
+    "text": "18.6 m/s past the blade, 0.9 m/s in the room\n142 mm from the axis"
+   }
+  ],
+  "corner": [
+   {
+    "at": [
+     915,
+     571
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     508,
+     240,
+     62
+    ]
+   },
+   {
+    "at": [
+     911,
+     567
+    ],
+    "inside": true,
+    "rect": [
+     674,
+     508,
+     240,
+     62
+    ]
+   }
+  ],
+  "stageNoteRect": [
+   [
+    13,
+    11,
+    282,
+    38
+   ],
+   [
+    761,
+    11,
+    144,
+    38
+   ],
+   [
+    13,
+    546,
+    166,
+    17
+   ]
+  ]
+ },
+ "drag": {
+  "tipBefore": "14.3 m/s past the blade, 1.9 m/s in the room\n108 mm from the axis",
+  "tipHiddenAfterPress": true,
+  "tipHiddenDuringDrag": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cameraBefore": [
+   250,
+   -330,
+   205
+  ],
+  "cameraAfter": [
+   -190.7,
+   -243,
+   332.9
+  ],
+  "azimuthChange_deg": -75.3,
+  "distance": [
+   475.1,
+   475.1
+  ]
+ },
+ "roomHover": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "hiddenBandHover": [
+  {
+   "band": "hub",
+   "tip": "shown"
+  },
+  {
+   "band": "mid",
+   "tip": null
+  },
+  {
+   "band": "tip",
+   "tip": null
+  },
+  {
+   "band": "tip",
+   "tip": null
+  },
+  {
+   "band": "tip",
+   "tip": null
+  },
+  {
+   "band": "tip",
+   "tip": null
+  }
+ ],
+ "afterLeave": true,
+ "wheel": {
+  "start": {
+   "d": 475.0673636443275,
+   "sy": 0
+  },
+  "afterWheelUp": {
+   "d": 475.06736364431976,
+   "sy": 0
+  },
+  "afterWheelDown": {
+   "d": 475.06736364431936,
+   "sy": 900
+  },
+  "farthest": {
+   "d": 475.06736364431936,
+   "sy": 1066
+  },
+  "nearest": {
+   "d": 475.06736364431936,
+   "sy": 0
+  },
+  "wheelOverTheHeadingScrollsPageTo": 300
+ },
+ "rightDragPan": [
+  -43.4,
+  -21.2,
+  -11.5
+ ],
+ "desktopErrors": [],
+ "touch": {
+  "stage": {
+   "x": 33,
+   "y": 369.375,
+   "width": 324,
+   "height": 405
+  },
+  "canvas": [
+   648,
+   810,
+   2
+  ],
+  "touchAction": "none",
+  "start": {
+   "az": 37.1466866980217,
+   "polar": 60.62939248893747,
+   "dist": 475.0673636443513,
+   "scrollY": 0,
+   "vvScale": 1
+  },
+  "afterSidewaysDrag": {
+   "az": 161.58389154646667,
+   "polar": 60.62939248893754,
+   "dist": 475.06736364433624,
+   "scrollY": 0,
+   "vvScale": 1
+  },
+  "afterUpwardDragOnStage": {
+   "az": 161.59113110602317,
+   "polar": 179.99994270167375,
+   "dist": 475.0673636443182,
+   "scrollY": 0,
+   "vvScale": 1
+  },
+  "afterUpwardDragOnHeading": {
+   "az": 161.59113112190005,
+   "polar": 179.99994270167375,
+   "dist": 475.06736364431305,
+   "scrollY": 105,
+   "vvScale": 1
+  },
+  "afterPinchOut": {
+   "az": -108.54866739705881,
+   "polar": 179.9999426698784,
+   "dist": 129.56382644844638,
+   "scrollY": 0,
+   "vvScale": 1
+  },
+  "tooltipAfterTap": null,
+  "errors": []
+ }
+}

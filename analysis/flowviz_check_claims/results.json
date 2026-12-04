@@ -1,0 +1,37 @@
+{
+ "source": "own checks of analysis/flowviz/web/impeller-flow-view.html against run ring_ccw_h077 iteration 500; scripts c*.py in this directory",
+ "claim1_balance_CFM": {
+  "page": {"down": 218, "back": 44, "net": 174, "pair_without_return": 440},
+  "solver_face_flux_z-38.1mm": {"down": 220.4, "back": 44.1, "net": 176.3},
+  "own_probe_cell_value_z-39mm": {"down": 221.9, "back": 43.6, "net": 178.3},
+  "own_probe_point_interp_z-39mm": {"down": 218.2, "back": 39.4, "net": 178.8},
+  "page_rule_with_correct_centres_z-39mm": {"down": 219.7, "back": 44.1, "net": 175.6},
+  "run_summary_json": {"inlet_flux_mean_last_200_iter": 176.08, "ring_bottom_plane_z-39.1mm": 177.2, "ring_top_plane": 173.0, "snapshot_iter500_inlet_flux": 176.33},
+  "back_flow_by_plane_own_probe": {"-35": 45.7, "-36": 44.6, "-37": 46.0, "-38": 46.8, "-39": 43.6, "-40": 43.4, "-41": 38.1, "-42": 35.8, "-43": 36.7, "-44": 33.3, "-45": 31.9, "-50": 27.4, "-60": 16.3},
+  "down_flow_by_plane_own_probe_range_z-35_to_-45": [220.9, 222.8],
+  "net_through_disc_below_ring": {"-41": 183.9, "-45": 189.7, "-60": 209.9}
+ },
+ "claim2_return_flow": {
+  "back_flow_at_z-39_by_region_CFM": {"hub_wake_r<40": 2.5, "inside_tip_radius_40-105.4": 18.3, "gap_105.4-114.3": 22.9, "solver_flux": {"hub_wake": 2.3, "inside_tip": 18.7, "gap": 23.1}},
+  "up_flow_at_tip_height_z-12_CFM": {"inside_tip_95.4-105.4": 13.5, "gap": 26.0},
+  "forward_trace_share_percent": {"rise_in_gap_and_over_tips": [51.6, 53.9, 54.9], "rise_inside_tip_radius_and_above_tip_height": [15.6, 19.8, 15.5], "turn_at_blade_height_z-20..-9": [27.4, 21.0, 25.4], "turn_below_z-20": [5.3, 5.3, 4.2], "leave_downward_below_z-100": [91.7, 93.5, 95.9], "escape_to_inlet_side": [0, 0, 0], "order": ["hybrid frame point-interp", "hybrid frame cell value", "relative frame point-interp"]},
+  "leave_again_through_z-39_at_radius_mm_5_50_95": [77, 85, 93],
+  "backward_trace_share_percent": {"from_the_side_below_the_wall_r>200mm": [95.8, 96.0], "from_inlet_side_through_the_wheel": [0.1, 0.1], "lost_or_unfinished": [4.1, 3.9], "order": ["hybrid", "relative"]},
+  "page_own_rim_lines": {"n": 36, "pass_tip_height_in_gap": 18, "inside_tip_radius": 13, "do_not_reach_z-12": 5},
+  "pitch_deg": {"95.4": 16.0, "97": 14.2, "99": 12.1, "100": 10.0, "102": 7.5, "103": 5.4, "104": 3.6, "105": 4.0}
+ },
+ "claim3_suction_face_backward_share_percent": {
+  "bands_mm": ["40-50", "50-60", "60-70", "70-80", "80-90", "90-95", "40-95"],
+  "0.3mm": [13.6, 13.1, 10.1, 12.0, 5.4, 1.3, 9.6],
+  "0.5mm": [9.3, 5.5, 3.5, 6.3, 2.7, 0.5, 4.7],
+  "1.0mm": [3.8, 0.1, 0.1, 0.2, 0.0, 0.1, 0.6],
+  "2.0mm": [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "where": "5 to 40 % of the chord behind the leading edge; mean chordwise speed 0.4-1.5 m/s at 0.3-0.5 mm, 3.5 m/s at 1 mm, 9 m/s at 5 mm",
+  "pressure_face_40-95_0.5mm": 1.7
+ },
+ "claim4_table": {"axial_speed_own_cell_value": [3.12, 5.04, 5.80, 6.23, 4.17, 0.43, -1.62], "axial_speed_own_point_interp": [3.10, 4.98, 5.74, 6.09, 4.11, 0.22, -1.58], "thrust_own_pm2.5mm": [1.12, 3.01, 5.55, 7.97, 10.34, 14.57, 9.80], "plane_behind_trailing_edge_mm": [5.4, 6.5, 7.3, 9.0, 11.3, 17.9, 24.5], "blade_pressure_thrust_N": 0.4675, "thrust_peak": "15.2 mN/mm at 97-99 mm", "thrust_share_outside_95.4mm_percent": 24.1},
+ "claim5_figure": {"figure_rule_minus_own_probe_rms_ms": [0.29, 0.33, 0.39], "share_off_by_more_than_2ms_percent": [0.4, 0.4, 0.2], "r102_mean_wz_below_z-20": 1.46, "r102_share_wz_positive_below_z-20_percent": 99.1},
+ "claim6_room_view": {"stored_points_inside_rotating_zone_percent": 11.3, "inlet_side_percent": 48.7, "outlet_side_percent": 39.9, "velocity_spread_around_circle_median_percent": {"inlet_side": 2.5, "outlet_side": 12.4, "outlet_z-45..-38": 20.8}, "slow_motion_factor": 100, "wheel_deg_per_step": 3.0, "rev_per_min_shown": 12.5},
+ "claim7_flowdata": {"lines": 216, "points": 58111, "max_position_error_mm": 0.005, "back_flag_mismatch": 0, "relative_speed_json_minus_own_max_ms": 0.37, "room_speed_json_minus_own_max_ms": 0.065, "step_length_over_W_dt_range": [0.970, 1.086], "points_above_18ms_scale": 18464, "window_points_clipped_percent": 13.4, "max_relative_speed_ms": 22.27},
+ "extra_stored_cell_centres": {"cells": 545716, "misplaced": 20086, "displacement_mm_median": 53, "true_location": "r 42-99 mm, z -31..-3 mm (next to the blades)", "stored_location": "r 10-26 mm, z -8..0 mm (inside the hub)", "effect_on_page": "balance 218.5/44.4/174.1 -> 219.7/44.1/175.6; table unchanged within 0.06 m/s"}
+}

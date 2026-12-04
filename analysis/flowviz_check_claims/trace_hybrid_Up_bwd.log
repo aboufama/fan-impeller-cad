@@ -1,0 +1,12 @@
+hybrid Up bwd seeds 1913 back flow carried by the seeds (CFM) 40.83960263984771
+250 alive 1008 elapsed 124 s
+500 alive 193 elapsed 142 s
+750 alive 27 elapsed 149 s
+1000 alive 6 elapsed 152 s
+1250 alive 2 elapsed 157 s
+1500 alive 1 elapsed 160 s
+  below z=-100 mm                 :   0.00 CFM =   0.0 %
+  above z=+30 mm                  :   0.05 CFM =   0.1 %
+  beyond r=200 mm                 :  39.13 CFM =  95.8 %
+  lost at a wall                  :   0.57 CFM =   1.4 %
+  still inside after the limit    :   1.10 CFM =   2.7 %

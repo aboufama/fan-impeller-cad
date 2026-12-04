@@ -1,0 +1,412 @@
+{
+ "readyAfterMs": 1562,
+ "files": [
+  {
+   "file": "local.html",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 33348,
+   "decodedBytes": 33164
+  },
+  {
+   "file": "poster.jpg",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 347972,
+   "decodedBytes": 347801
+  },
+  {
+   "file": "https://fonts.googleapis.com/css2",
+   "status": 200,
+   "encoding": "gzip",
+   "transferBytes": 1802,
+   "decodedBytes": 15513
+  },
+  {
+   "file": "blade_cuts_wide.png",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 556571,
+   "decodedBytes": 556401
+  },
+  {
+   "file": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
+   "status": 200,
+   "encoding": "br",
+   "transferBytes": 5450,
+   "decodedBytes": 26375
+  },
+  {
+   "file": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+   "status": 200,
+   "encoding": "br",
+   "transferBytes": 121878,
+   "decodedBytes": 603445
+  },
+  {
+   "file": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 15426,
+   "decodedBytes": 14648
+  },
+  {
+   "file": "https://fonts.gstatic.com/s/ibmplexsanscondensed/v15/Gg8gN4UfRSqiPg7Jn2ZI12V4DCEwkj1E4LVeH",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 20595,
+   "decodedBytes": 19816
+  },
+  {
+   "file": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKY",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 46491,
+   "decodedBytes": 45712
+  },
+  {
+   "file": "flowdata.json",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 1177992,
+   "decodedBytes": 1177814
+  },
+  {
+   "file": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+   "status": 200,
+   "encoding": "",
+   "transferBytes": 15683,
+   "decodedBytes": 14904
+  }
+ ],
+ "totalTransfer": 2343208,
+ "totalDecoded": 2855593,
+ "timing": {
+  "resources": [
+   {
+    "name": "css2?family=IBM+Plex+Mono:wght@400;500&f",
+    "ms": 311
+   },
+   {
+    "name": "poster.jpg",
+    "ms": 11
+   },
+   {
+    "name": "three.min.js",
+    "ms": 369
+   },
+   {
+    "name": "OrbitControls.js",
+    "ms": 350
+   },
+   {
+    "name": "blade_cuts_wide.png",
+    "ms": 6
+   },
+   {
+    "name": "flowdata.json",
+    "ms": 10
+   }
+  ],
+  "dcl": 460
+ },
+ "compress": {
+  "flowdata.json": {
+   "raw": 1177814,
+   "gzip": 694839,
+   "brotli": 634439
+  },
+  "impeller-flow-view.html": {
+   "raw": 32902,
+   "gzip": 11069,
+   "brotli": 9569
+  }
+ },
+ "desktop_1280": {
+  "blade_playing": {
+   "jsPerFrame_ms": {
+    "n": 20,
+    "mean": 1.39,
+    "median": 1.1,
+    "p95": 4.2,
+    "max": 4.2
+   },
+   "frameInterval_ms": {
+    "n": 20,
+    "mean": 127.94,
+    "median": 71.5,
+    "p95": 1034.1,
+    "max": 1034.1
+   }
+  },
+  "blade_playing_pointer_moving": {
+   "jsPerFrame_ms": {
+    "n": 97,
+    "mean": 2.39,
+    "median": 1.6,
+    "p95": 7.6,
+    "max": 19.3
+   },
+   "frameInterval_ms": {
+    "n": 97,
+    "mean": 108.74,
+    "median": 46.4,
+    "p95": 470.1,
+    "max": 1633.4
+   }
+  },
+  "room_playing": {
+   "jsPerFrame_ms": {
+    "n": 21,
+    "mean": 1.88,
+    "median": 1.6,
+    "p95": 3.8,
+    "max": 6.2
+   },
+   "frameInterval_ms": {
+    "n": 21,
+    "mean": 112.4,
+    "median": 72.9,
+    "p95": 448.5,
+    "max": 652.7
+   }
+  },
+  "room_paused": {
+   "jsPerFrame_ms": {
+    "n": 20,
+    "mean": 2.91,
+    "median": 1.7,
+    "p95": 7.6,
+    "max": 7.6
+   },
+   "frameInterval_ms": {
+    "n": 20,
+    "mean": 87.11,
+    "median": 74.2,
+    "p95": 424.2,
+    "max": 424.2
+   }
+  },
+  "clickCost_ms": {
+   "viewBlade": 7.9,
+   "colDir": 4.4,
+   "surfP": 13.1,
+   "bandTip": 2.3,
+   "bandAll": 6.5,
+   "surfPlain": 1,
+   "colSpeed": 9.1
+  }
+ },
+ "phone_390_dpr2": {
+  "blade_playing": {
+   "jsPerFrame_ms": {
+    "n": 47,
+    "mean": 1.42,
+    "median": 1,
+    "p95": 2.7,
+    "max": 12.8
+   },
+   "frameInterval_ms": {
+    "n": 47,
+    "mean": 52.56,
+    "median": 40.7,
+    "p95": 108.9,
+    "max": 130.7
+   }
+  },
+  "blade_playing_pointer_moving": {
+   "jsPerFrame_ms": {
+    "n": 82,
+    "mean": 4.78,
+    "median": 1.8,
+    "p95": 14.3,
+    "max": 78.3
+   },
+   "frameInterval_ms": {
+    "n": 82,
+    "mean": 182.16,
+    "median": 86,
+    "p95": 577,
+    "max": 2043.4
+   }
+  },
+  "room_playing": {
+   "jsPerFrame_ms": {
+    "n": 31,
+    "mean": 3.74,
+    "median": 1.6,
+    "p95": 15.9,
+    "max": 24.6
+   },
+   "frameInterval_ms": {
+    "n": 31,
+    "mean": 76.96,
+    "median": 67.1,
+    "p95": 88.2,
+    "max": 649.2
+   }
+  },
+  "room_paused": {
+   "jsPerFrame_ms": {
+    "n": 21,
+    "mean": 3.43,
+    "median": 1.6,
+    "p95": 15.9,
+    "max": 16.6
+   },
+   "frameInterval_ms": {
+    "n": 21,
+    "mean": 59.43,
+    "median": 30.9,
+    "p95": 152.2,
+    "max": 166.2
+   }
+  },
+  "clickCost_ms": {
+   "viewBlade": 4.5,
+   "colDir": 5.8,
+   "surfP": 29.7,
+   "bandTip": 2.4,
+   "bandAll": 9.4,
+   "surfPlain": 0.9,
+   "colSpeed": 3.7
+  }
+ },
+ "phone_390_dpr2_cpu4x": {
+  "blade_playing": {
+   "jsPerFrame_ms": {
+    "n": 17,
+    "mean": 3.71,
+    "median": 1.4,
+    "p95": 22.3,
+    "max": 22.3
+   },
+   "frameInterval_ms": {
+    "n": 17,
+    "mean": 109.43,
+    "median": 54.7,
+    "p95": 562.2,
+    "max": 562.2
+   }
+  },
+  "blade_playing_pointer_moving": {
+   "jsPerFrame_ms": {
+    "n": 74,
+    "mean": 9.28,
+    "median": 8.1,
+    "p95": 19.9,
+    "max": 114.8
+   },
+   "frameInterval_ms": {
+    "n": 74,
+    "mean": 134.79,
+    "median": 89.7,
+    "p95": 443.7,
+    "max": 850.3
+   }
+  },
+  "room_playing": {
+   "jsPerFrame_ms": {
+    "n": 19,
+    "mean": 18.93,
+    "median": 7,
+    "p95": 147.2,
+    "max": 147.2
+   },
+   "frameInterval_ms": {
+    "n": 19,
+    "mean": 158.34,
+    "median": 65.5,
+    "p95": 1093,
+    "max": 1093
+   }
+  },
+  "room_paused": {
+   "jsPerFrame_ms": {
+    "n": 16,
+    "mean": 7.6,
+    "median": 7.3,
+    "p95": 12.5,
+    "max": 12.5
+   },
+   "frameInterval_ms": {
+    "n": 16,
+    "mean": 90.16,
+    "median": 49.5,
+    "p95": 651.1,
+    "max": 651.1
+   }
+  },
+  "clickCost_ms": {
+   "viewBlade": 10.6,
+   "colDir": 11.7,
+   "surfP": 16.3,
+   "bandTip": 9.9,
+   "bandAll": 23.4,
+   "surfPlain": 11.2,
+   "colSpeed": 13.3
+  }
+ },
+ "parts": {
+  "blade_draw_total_ms": {
+   "median": 0.9,
+   "p95": 2.3,
+   "max": 6.1
+  },
+  "blade_draw_and_gpu_finish_ms": {
+   "median": 0.9,
+   "p95": 2.9,
+   "max": 8.2
+  },
+  "blade_streak_loop_only_ms": {
+   "median": 0.2,
+   "p95": 1.4,
+   "max": 5.5
+  },
+  "room_draw_total_ms": {
+   "median": 1.6,
+   "p95": 3.5,
+   "max": 6.8
+  },
+  "room_draw_and_gpu_finish_ms": {
+   "median": 1.5,
+   "p95": 37.3,
+   "max": 72.3
+  },
+  "room_streak_loop_only_ms": {
+   "median": 0.9,
+   "p95": 8.6,
+   "max": 12.9
+  },
+  "recolour_ms": {
+   "median": 1.8,
+   "p95": 11.7,
+   "max": 15
+  },
+  "ray_lines_ms": {
+   "median": 0.7,
+   "p95": 35,
+   "max": 48.4
+  },
+  "ray_wheel_mesh_ms": {
+   "median": 1.7,
+   "p95": 12,
+   "max": 20.1
+  },
+  "counts": {
+   "lineSegments": 18551,
+   "streaks": 838,
+   "streakSegments": 7542,
+   "wheelTriangles": 36000,
+   "wheelVertices": 18000,
+   "drawCalls": 6,
+   "trianglesDrawn": 36576,
+   "linesDrawn": 26389,
+   "points": 838,
+   "geometries": 6
+  },
+  "memory": {
+   "usedJSHeapMB": 13.6
+  }
+ }
+}

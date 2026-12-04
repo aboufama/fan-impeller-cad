@@ -31,3 +31,18 @@ analysis/**/__pycache__/
 analysis/flowviz/work/
 analysis/flowviz/web/local.html
 :00.bl
+
+# checks of the 3D flow view: bulk arrays, screenshots and copies of the page stay out
+analysis/flowviz_check_claims/*.npz
+analysis/flowviz_check_claims/*.npy
+analysis/flowviz_check_page/shots*/
+analysis/flowviz_check_page/first_version_results/
+analysis/flowviz_check_page/snapshot_v*/
+analysis/flowviz_check_page/patched_v*/
+analysis/flowviz_check_page/fig_fix*/
+
+# XFOIL strip estimates: build B's per-polar files are merged in polars_b.json; logs of the polar runs stay out
+analysis/xfoil_b/polars/
+analysis/xfoil_*/*.log
+analysis/xfoil_*/polars/*.out
+analysis/xfoil_*/polars/*.log

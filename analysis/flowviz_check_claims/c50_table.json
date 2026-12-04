@@ -1,0 +1,121 @@
+[
+ {
+  "r": 45,
+  "pitch_own": 33.61,
+  "uz_page": 3.04,
+  "uz_own_cell": 3.124,
+  "uz_own_point": 3.097,
+  "thrust_page": 1.11,
+  "thrust_own": [
+   1.221,
+   1.074,
+   1.121
+  ],
+  "z_te": -33.60877629446673,
+  "chord": 40.93297750194516,
+  "dist_plane_to_te_mm": 5.4,
+  "uz_5mm_below_te": 3.123
+ },
+ {
+  "r": 55,
+  "pitch_own": 31.54,
+  "uz_page": 4.97,
+  "uz_own_cell": 5.035,
+  "uz_own_point": 4.983,
+  "thrust_page": 2.96,
+  "thrust_own": [
+   2.904,
+   2.998,
+   3.013
+  ],
+  "z_te": -32.464832012207765,
+  "chord": 46.94131914647145,
+  "dist_plane_to_te_mm": 6.5,
+  "uz_5mm_below_te": 4.885
+ },
+ {
+  "r": 65,
+  "pitch_own": 30.12,
+  "uz_page": 5.73,
+  "uz_own_cell": 5.797,
+  "uz_own_point": 5.736,
+  "thrust_page": 5.55,
+  "thrust_own": [
+   5.513,
+   5.508,
+   5.548
+  ],
+  "z_te": -31.679733955418737,
+  "chord": 53.22892537513719,
+  "dist_plane_to_te_mm": 7.3,
+  "uz_5mm_below_te": 5.65
+ },
+ {
+  "r": 75,
+  "pitch_own": 28.08,
+  "uz_page": 6.12,
+  "uz_own_cell": 6.228,
+  "uz_own_point": 6.089,
+  "thrust_page": 7.95,
+  "thrust_own": [
+   7.866,
+   7.933,
+   7.974
+  ],
+  "z_te": -29.958732472157305,
+  "chord": 58.124905993506,
+  "dist_plane_to_te_mm": 9.0,
+  "uz_5mm_below_te": 6.131
+ },
+ {
+  "r": 85,
+  "pitch_own": 24.6,
+  "uz_page": 4.21,
+  "uz_own_cell": 4.168,
+  "uz_own_point": 4.106,
+  "thrust_page": 10.25,
+  "thrust_own": [
+   10.288,
+   10.261,
+   10.339
+  ],
+  "z_te": -27.732397411048563,
+  "chord": 60.66711434861637,
+  "dist_plane_to_te_mm": 11.3,
+  "uz_5mm_below_te": 4.933
+ },
+ {
+  "r": 95,
+  "pitch_own": 16.65,
+  "uz_page": 0.03,
+  "uz_own_cell": 0.428,
+  "uz_own_point": 0.222,
+  "thrust_page": 14.55,
+  "thrust_own": [
+   14.503,
+   14.581,
+   14.575
+  ],
+  "z_te": -21.105818706796473,
+  "chord": 52.24324763454829,
+  "dist_plane_to_te_mm": 17.9,
+  "uz_5mm_below_te": 0.637
+ },
+ {
+  "r": 102,
+  "pitch_own": 7.54,
+  "uz_page": -1.62,
+  "uz_own_cell": -1.619,
+  "uz_own_point": -1.58,
+  "thrust_page": 9.89,
+  "thrust_own": [
+   9.904,
+   9.881,
+   9.804
+  ],
+  "z_te": -14.474187297888705,
+  "chord": 36.17711693450855,
+  "dist_plane_to_te_mm": 24.5,
+  "uz_5mm_below_te": -2.294
+ }
+]

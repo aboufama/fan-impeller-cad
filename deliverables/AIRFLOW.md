@@ -73,14 +73,18 @@ all, so the cause cannot be settled here. Five things can be said.
 | Best of four housings simulated: a close-fitting duct (one coarse run, not reviewed) | 209 | 418 |
 | Blade theory with an ideal duct, an upper bound | 255 (235–271) | 510 (470–542) |
 | 16 industrial catalogue fans in nozzles, wall plates or short ducts (three with guard grilles), scaled to 210.8 mm and 1250 RPM; best value: a typical plain sheet-metal wheel | 269 (221–328) | 538 (442–656) |
+| Eight certified ratings of 200 mm wall fans (KDK, tested to AMCA rules with their shutter, 1228–1410 RPM), scaled the same way | 363 (346–401) | 726 (692–802) |
 | Flow at which the CAD blades would do no work on the air | 430 (386–474) | 860 (772–948) |
 | Published | 435 (half of 870) | 870 |
 
 - The first two rows are this blade in better housings than a window fan is likely to have. The upper bound in row
   two is for this opening and still includes the loss at the free blade tips. In a close-fitting nozzle without that
   tip loss the three theory codes give 276–297 CFM per impeller, and with no losses of any kind 338 CFM.
-- The catalogue row is a comparison with other fans, not a limit for this blade. 435 CFM would be 1.3 times the best
-  of the 16.
+- The two catalogue rows compare with other fans; they are not limits for this blade. 435 CFM would be 1.3 times the
+  best of the 16 industrial fans, but only 1.08 times the best certified 200 mm wall fan (KDK 20AUHT: 338 CFM at
+  1234 RPM and 23.5 W, which scales to 401 CFM). A small wheel with steeper blades in a formed opening can therefore
+  come close to the published figure at this speed. The CAD blade cannot: its pitch is too low, as the next bullet and
+  the XFOIL estimate below show.
 - The published 435 CFM per impeller equals the no-work flow: the flow at which air would pass between the blades
   without being pushed. A fan that has to push air through an opening stays well below that. The no-work figure
   ignores friction, so the real one is lower. The upper end of its range (474 CFM) lies above 435, but that does not
@@ -110,10 +114,16 @@ by side merge and share the room air, so the pair carries less than twice one je
   by theory. Its 1999 formula, since corrected because it read 41 % high, turns that into 340–425 CFM per impeller,
   or 680–850 CFM for the pair. The current formula gives 480–600 CFM for the pair.
 - The peak air speed at the outlet is 6.2 m/s, but the average over the whole opening is 2.0 m/s. Peak speed times
-  opening area gives 538 CFM per impeller, about 1080 CFM for the pair.
+  opening area gives 538 CFM per impeller, about 1080 CFM for the pair. The mean speed in the jet, 5.2 m/s over the
+  middle of the blade span, times the opening area gives about 450 CFM per impeller, 900 CFM for the pair. Read the
+  other way, 870 CFM for the pair is 5.0 m/s over the whole of both openings. An anemometer held in the jet and
+  multiplied by the opening area would therefore land on the published figure, although the jet fills only about half
+  of each opening.
 
 Points 2 and 3 are consistency checks. Known ways of rating a fan turn 350–400 CFM of through-flow into anything
-from about 480 to 1080 CFM. They do not show which method was used, if any. Neither US test procedure the research
+from about 480 to 1080 CFM. Published window-fan figures bear this out: the one maker whose catalogue names a method
+(Air King) rates by the 1999 thrust formula, and nine-inch twin window fans are listed anywhere from 81 to 1762 CFM
+with no method stated. They do not show which method was used, if any. Neither US test procedure the research
 read covers a 65 W window fan: the circulating-fan standard and the federal test procedure both start at 125 W.
 
 **4. One outside test reads higher, and this study does not explain it.** TechGearLab sealed a sibling model
@@ -149,7 +159,12 @@ CAD one. Point 1 shows that speed alone cannot reach 870 CFM.
    housing runs, the bare rotor, the repeats with other turbulence settings, the jet figures and the grille estimate
    come from the first pass only.
 5. **Outside data.** The product manual and listings, an independent test of a sibling fan, 16 industrial catalogue
-   fans and one PC fan, and the rating standards.
+   fans and one PC fan, and the rating standards. A later search added 112 ratings of window, box, portable and small
+   wall fans (99 of them with diameter, speed and airflow read from the maker's own document).
+6. **Audit of the setup.** Because the result is so far below the published figure, a separate pass looked for an
+   error in the simulation setup, working from the raw mesh and field files with its own reader and two new runs.
+7. **Flow over the blades.** Air paths were traced through the stored solution and drawn in 3D.
+8. **XFOIL strip estimate.** A third, independent estimate of the blade thrust from two-dimensional section data.
 
 ![Computed air speed around one impeller in both directions](airflow/flow_field.png)
 
@@ -202,13 +217,111 @@ is not an error band, and this estimate was not reviewed.
 In the figure, the counter-clockwise points above 2.5 Pa did not settle (dashed). The clockwise curve belongs to the
 wall-clinging pattern, which gives 178 CFM at zero back pressure, not to the 161 CFM quoted in the table.
 
+## Check of the simulation setup
+
+The audit found **no error in the setup, the mesh or the post-processing**. The computed 174–176 CFM per impeller in
+the plain opening stands.
+
+| Check | Result |
+|---|---|
+| Wheel as meshed against `fan.stl` | Six blades, same hand, tip radius 105.40 mm. Blade faces lie a median 0.05 mm from the STL and 5 mm from its mirror image |
+| Rotation | 1250.0 RPM about the fan axis, counter-clockwise seen from the closed hub face. Every face of the wheel carries the right speed; no stationary wall lies inside the rotating zone |
+| Boundaries | Free air on both sides: no fixed speed, no resistance |
+| Numerics | Second-order scheme for the velocity. The speed limiter (40 m/s) never acts; the highest speed is 16.6 m/s |
+| Flow rate recomputed three ways from the raw files | 174–178 CFM |
+| New run in a box twice as wide and deep | Flow changes by 0.02 % |
+| New run at twice the speed | Flow × 2.05, thrust × 4.23, shaft power × 8.26 (2, 4 and 8 expected) |
+| Blade loading at mid-span | The air meets the blade at 8–10° and stays attached. It leaves at 40° and 6.1 m/s, the loss-free value for that angle |
+
+The audit corrected one statement in the simulation's own notes (how the run was started), which does not change the
+result. It did not test the inputs: the speed, the plain opening without grilles and motor, and the shape of the CAD
+blade. Its files are in `analysis/cfd/audit/`.
+
+## Flow over the blades
+
+![Air paths over the blades from the simulation, counter-clockwise at 1250 RPM](airflow/flow_3d.png)
+
+Each line is the path of a small bit of air as seen from the turning wheel. Left: all paths, coloured by speed
+relative to the blade. Right: the paths at the rim, blue where the air moves toward the outlet side and orange where
+it moves back.
+
+- **Hub to 90 % of the radius: the air follows the blades.** It meets the leading edge and leaves along the trailing
+  edge. On the upper face a thin slow layer, less than 2 mm thick, sits just behind the leading edge and closes again
+  before the middle of the blade. The air does not break away from the surface (no stall).
+- **Outer 19 mm of the opening: air is drawn back in.** The blade flattens out there: its angle to the plane of
+  rotation is 28° at mid-span, 17° at 95 mm radius and 4° at the tip (105.4 mm). About 41 CFM of air from the outlet
+  side rises through the outer 19 mm of the opening, a little over half of it through the 8.9 mm gap and over the
+  blade tips, the rest between and under the outer ends of the blades. The blades throw all of it down again.
+- **Balance per impeller**, on the plane 5 mm below the blades: 220 CFM down, 44 back (41 at the rim, 3 in an eddy
+  under the hub), 176 net. A quarter of the blade thrust is made outside 95 mm radius, where no net flow passes.
+- **If all of the downward flow were fresh air**, the pair would move about 440 CFM, half of the published 870. The
+  simulation does not test that case.
+
+![The same flow on three cylinders around the axis, unrolled flat](airflow/flow_over_blades.png)
+
+The interactive view (turn, zoom, ride with the wheel or stand in the room) is the page
+`analysis/flowviz/web/impeller-flow-view.html`; `analysis/flowviz/README.md` says how it is built. A separate check
+re-derived its numbers from the solver's own flux files and corrected the first wording of the return flow.
+
+## XFOIL strip estimate
+
+XFOIL is a standard program for the flow around a two-dimensional wing section. Each blade was cut into a few
+hundred narrow strips, XFOIL gave the lift and drag of every strip at its own speed and angle, and the forces were
+added up along the blade. Two builds were made independently, each with its own section cuts, XFOIL settings and
+code: A with 240 sections per blade from the CAD surface, B with 260 sections per blade cut from `fan.stl`.
+
+![Blade thrust from XFOIL section data against air flow, and thrust along the blade](airflow/xfoil_thrust.png)
+
+An even flow pushed through the wheel, without swirl:
+
+| Flow through one impeller | Blade thrust, build A | Blade thrust, build B |
+|---|---|---|
+| 0 CFM (fan blocked) | 1.31 N | 1.26 N |
+| 175 CFM | 1.05 N | 1.07 N |
+| 200 CFM | 1.00 N | 1.02 N |
+| 435 CFM (half of the published 870) | −1.11 N | −1.08 N |
+| Flow at which the thrust falls to zero | 307 CFM | 316 CFM |
+
+The flow the wheel settles at is the one where the blades give just the thrust the air needs. That depends on how
+much the jet narrows behind the wheel, which is set by the housing, so three cases are given. Here every ring of the
+blade is balanced by itself, with the swirl it produces:
+
+| Housing assumption | Flow per impeller, A / B | Blade thrust, A / B | Shaft power, A / B |
+|---|---|---|---|
+| Duct-like: the jet stays as wide as the wheel | 241 / 245 CFM | 0.28 / 0.29 N | 2.1 / 2.1 W |
+| Propeller in a hole: the jet narrows to 65 % (the earlier blade theory's best case for this opening) | 210 / 215 CFM | 0.50 / 0.52 N | 2.9 / 3.0 W |
+| Free rotor: the jet narrows to half | 181 / 185 CFM | 0.64 / 0.66 N | 3.3 / 3.4 W |
+
+- **These blades cannot carry 435 CFM each at 1250 RPM.** Above 307–316 CFM they would brake the air instead of
+  driving it. For the pair that is 614–632 CFM, and a fan that has to speed up the air it moves stays well below it.
+- **The flow agrees with the other two methods.** XFOIL gives 181–245 CFM per impeller depending on the housing
+  assumption; the simulation gives 175 and the earlier blade theory 200. For the pair that is 360–490 CFM, 41–56 % of
+  the published figure.
+- **XFOIL gives more thrust than the simulation at the same flow.** Fed with the simulation's own inflow, the XFOIL
+  strips give 0.62–0.67 N against 0.47 N; the torque agrees (0.019–0.020 against 0.020 N·m). The surplus sits on the
+  outer blade: outside 85 mm radius XFOIL gives 0.48 N and the simulation 0.24 N. XFOIL treats each strip as a wing
+  section with no tip, no gap and no return flow; the simulation has all three. Between 55 and 85 mm XFOIL gives less
+  than the simulation.
+- **Limits.** The blades work at Reynolds numbers of 13 000–54 000, where XFOIL is least reliable. The cambered
+  sections show a sudden rise of lift at an angle of attack of 1–3°, and the balanced points sit on that rise: in
+  build B, 36–59 % of their thrust rests on values interpolated across short gaps where XFOIL did not converge. Assuming
+  a smoother oncoming flow (XFOIL's transition setting Ncrit 9 instead of 5) lowers the propeller-in-a-hole flow by
+  6–8 %. At zero flow the blade stands far beyond XFOIL's range, so 68–80 % of the blocked-fan thrust comes from
+  a flat-plate formula. Neighbouring blades, the tip gap and the housing are not in the estimate; a standard
+  correction for neighbouring blades raises the thrust at a given flow by about 20 % and the balanced flow by 1–2 %.
+
+Files: `analysis/xfoil_a/`, `analysis/xfoil_b/` (each with `report.md`, `results.json` and `run_all.py`) and
+`analysis/xfoil_summary/` (both side by side, and the figure).
+
 ## How far to trust this
 
 - **It is not a measurement.** Simulation and theory share the same CAD blade and the same idealised opening, so
   their agreement does not confirm the geometry. The three blade-theory codes also share one structure.
 - **Housing: the largest unknown.** The simulated housings span 174–209 CFM per impeller counter-clockwise before
   grilles.
-- **Speed.** 1250 RPM is not confirmed for this model.
+- **Speed.** 1250 RPM is not confirmed for this model. Listings of other nine-inch twin window fans give 1350, 2000
+  and 2884 RPM on high (the first and the last seen only in search summaries). Measuring the speed of the real fan,
+  with a tachometer or slow-motion video, would settle the largest open input.
 - **Blade shape.** The impeller was rebuilt from photos. The simulation's error budget allows ±8 % of the flow for
   that; this is an allowance, not a computed figure, and the ranges in the first table do not include it. Computed in
   the blade theory: ±1° of blade pitch changes the flow by ±1.8 %, and ±15 % of blade curvature by about ±1.5 %. Flow
@@ -225,10 +338,14 @@ wall-clinging pattern, which gives 178 CFM at zero back pressure, not to the 161
   settings within 1.4 %; that shows the result is stable, not that it is right.
 - **Simulation against theory.** The two differ by 14 % counter-clockwise (175 against 200 CFM). Their ranges
   overlap between 170 and 193 CFM.
-- **Low against catalogue fans.** The computed flow is 65–75 % of a typical catalogue fan of this size. The reviewers
-  put this down to the sharp-edged opening and the 8.9 mm gap, but even the simulated close-fitting duct stays below
-  all 16 catalogue fans. Either this blade is less effective than catalogue wheels, or the model or the simulation
-  underrates it.
+- **Low against catalogue fans.** The computed flow is 65–75 % of a typical industrial catalogue fan of this size and
+  about half of the certified 200 mm wall fans. It lies inside the range of consumer window and box fans whose rating
+  method is known: scaled to this size and speed, three Air King models give 158–315 CFM per impeller as rated and
+  112–222 CFM after correcting the 1999 thrust formula; this study gives 175–200. The reviewers put the low value down
+  to the sharp-edged opening and the 8.9 mm gap, but even the simulated close-fitting duct stays below all 16
+  industrial fans. The audit found no fault in the simulation, so the remaining explanations are the blade itself:
+  either the real blade works harder than the CAD one (more pitch, above all on the outer third), or the fan really
+  is a low-flow design.
 - **Not done.** No measurement, no simulation of the real housing with grilles and motor, no time-resolved
   simulation, no second impeller alongside.
 
@@ -243,7 +360,12 @@ wall-clinging pattern, which gives 178 CFM at zero back pressure, not to the 161
 | `analysis/review_analytic/` | Review of the theory: `report.md`, `result.json` |
 | `analysis/geomcheck/` | Audit of the blade sections and the no-work flow |
 | `analysis/research_specs/`, `analysis/research_benchmarks/` | Product data, sibling tests, catalogue fans, rating standards |
-| `deliverables/airflow/` | The four figures, made by `analysis/make_figures.py` |
+| `analysis/research_windowfans/` | Ratings of 112 window, box, portable and small wall fans: `notes.md`, `fans.json`, `result.json` |
+| `analysis/cfd/audit/` | Audit of the simulation setup: `README.md`, `result.json`, scripts `a01`–`a12`, logs of the two new runs |
+| `analysis/flowviz/` | Air paths and the 3D view: `README.md`, `run_all.sh`, the page in `web/` |
+| `analysis/xfoil_a/`, `analysis/xfoil_b/`, `analysis/xfoil_summary/` | The two XFOIL strip estimates and their comparison |
+| `analysis/flowviz_check_claims/`, `analysis/flowviz_check_page/` | Checks of the 3D view: its numbers against the solver's files, and the page itself |
+| `deliverables/airflow/` | The four figures of the first study, made by `analysis/make_figures.py`, and the figures of the three later sections |
 | `deliverables/AIRFLOW_onepage.pdf`, `.html` | This report on one page with one chart; source and build script in `analysis/onepage/` |
 
 Rebuild the summary and the figures from the result files, from the repository root (needs numpy, scipy, matplotlib

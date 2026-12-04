@@ -1,0 +1,355 @@
+js_off {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "Loading the flow field…",
+ "statusVisible": false,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [],
+ "failed": []
+}
+js_off_390_dark {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   324,
+   405
+  ],
+  "coversStage": true
+ },
+ "status": "Loading the flow field…",
+ "statusVisible": false,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [],
+ "failed": []
+}
+three_blocked {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "This browser cannot draw the 3D view. The still picture shows the same flow.",
+ "statusVisible": true,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED",
+  "PAGEERROR THREE is not defined"
+ ],
+ "failed": [
+  "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+ ]
+}
+orbit_blocked {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "The 3D view could not load. The still picture shows the same flow.",
+ "statusVisible": true,
+ "canvas": true,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "failed": [
+  "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js net::ERR_FAILED"
+ ]
+}
+data_404 {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "The 3D view could not load. The still picture shows the same flow.",
+ "statusVisible": true,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "failed": [
+  "http://127.0.0.1:37693/flowdata.json HTTP 404"
+ ]
+}
+data_slow {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "Loading the flow field…",
+ "statusVisible": true,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [],
+ "failed": []
+}
+fonts_blocked {
+ "ready": true,
+ "poster": {
+  "hiddenAttr": true,
+  "visible": false,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   0,
+   0
+  ],
+  "coversStage": false
+ },
+ "status": "216 air paths · 1250 rpm",
+ "statusVisible": true,
+ "canvas": true,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "failed": [
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap net::ERR_FAILED"
+ ],
+ "bodyFont": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, -apple-system, \"Helv",
+ "overflowX": 0
+}
+reduced_motion {
+ "ready": true,
+ "poster": {
+  "hiddenAttr": true,
+  "visible": false,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   0,
+   0
+  ],
+  "coversStage": false
+ },
+ "status": "216 air paths · 1250 rpm",
+ "statusVisible": true,
+ "canvas": true,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Play",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [],
+ "failed": [],
+ "clock0": 0,
+ "clock1": 0,
+ "pixelsChangedIn1500ms": 0,
+ "playing": false,
+ "mq": true,
+ "clockAfterPlay": 22.079999999999973,
+ "label": "Pause",
+ "roomPausedLiveStreaks": 838,
+ "clock": 32.07999999999997
+}
+no_gl_flags {
+ "ready": true,
+ "poster": {
+  "hiddenAttr": true,
+  "visible": false,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   0,
+   0
+  ],
+  "coversStage": false
+ },
+ "status": "216 air paths · 1250 rpm",
+ "statusVisible": true,
+ "canvas": true,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [],
+ "failed": [],
+ "webglCtx": true,
+ "hasWebGLRenderingContext": true
+}
+gl_disabled {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   918,
+   574
+  ],
+  "coversStage": true
+ },
+ "status": "This browser cannot draw the 3D view. The still picture shows the same flow.",
+ "statusVisible": true,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "THREE.WebGLRenderer: Error creating WebGL context."
+ ],
+ "failed": [],
+ "webglCtx": false,
+ "hasWebGLRenderingContext": true
+}
+gl_disabled_390_dark {
+ "ready": false,
+ "poster": {
+  "hiddenAttr": false,
+  "visible": true,
+  "loaded": true,
+  "natural": [
+   1600,
+   1002
+  ],
+  "rect": [
+   324,
+   405
+  ],
+  "coversStage": true
+ },
+ "status": "This browser cannot draw the 3D view. The still picture shows the same flow.",
+ "statusVisible": true,
+ "canvas": false,
+ "noscript": 1,
+ "tableRows": 7,
+ "play": "Pause",
+ "playPressed": null,
+ "controlsVisible": true,
+ "legendVisible": true,
+ "note": "Riding with the wheel",
+ "errors": [
+  "THREE.WebGLRenderer: Error creating WebGL context."
+ ],
+ "failed": []
+}

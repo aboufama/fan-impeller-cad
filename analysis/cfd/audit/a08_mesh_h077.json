@@ -1,0 +1,9 @@
+{
+ "mesh": "mesh_h077",
+ "rotor_wall_faces": 114159,
+ "edges": 251136,
+ "edges_used_once": 0,
+ "edges_used_twice": 251136,
+ "edges_used_more": 0,
+ "exact_distance_error": "ModuleNotFoundError(\"No module named 'rtree'\")"
+}

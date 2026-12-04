@@ -13,7 +13,7 @@ A one-piece 6-blade axial fan impeller, modelled from 13 phone photos and one lo
 | `score_video/` | The same check on video frames the fit never used |
 | `renders/` | Shaded views of `fan.stl` |
 | `build_cad.py`, `round_rim.py`, `render_cad.py`, `make_process_video.py` | Scripts that produce all of the above |
-| `AIRFLOW.md`, `airflow/` | Computed airflow of the impeller at 1250 RPM compared with the published 870 CFM, with four figures |
+| `AIRFLOW.md`, `airflow/` | Computed airflow of the impeller at 1250 RPM compared with the published 870 CFM: simulation, blade theory, an audit of the simulation setup, the flow over the blades in 3D and an XFOIL strip estimate, with seven figures |
 | `AIRFLOW_onepage.pdf`, `AIRFLOW_onepage.html` | The airflow result on one page with one chart (source and build script in `analysis/onepage/`) |
 
 ## Main dimensions

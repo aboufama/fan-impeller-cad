@@ -13,12 +13,16 @@ The air paths over the blades, taken from the stored flow simulation `analysis/c
 | `blade_sections_mesh.json` | Chord, pitch and solidity of the blade as meshed, on seven cylinders |
 | `run_all.sh` | Rebuilds everything above (about two minutes) |
 
+Two independent checks of the page are in `analysis/flowviz_check_claims/` (its numbers against the solver's own
+flux files) and `analysis/flowviz_check_page/` (layout, controls, fallbacks); their corrections are applied.
+
 How the air paths are made: the solution is read with VTK, the velocity relative to the wheel is formed
 (`W = U - omega x r`, omega = 130.9 rad/s about +Z) and streamlines of `W` are traced both ways from 216 points
 (180 on ten rings 6 mm above the hub face, 36 on three rings just below the blade tips) with a Runge-Kutta 4/5 tracer.
 Each path is stored at a constant time step of 0.4 ms, so the page can move a marker along it at the right speed.
 "Riding with the wheel" shows these paths as they are. "Standing in the room" turns every point by the angle the
-wheel has turned at that time, which gives the path of the air in the room; this is exact inside the rotating zone
-of the simulation and an approximation outside it, where the simulation holds the flow still in the room.
+wheel has turned at that time, which gives the path of the air in the room; this matches the simulation inside its
+rotating zone (about a tenth of each drawn path) and is an approximation outside it, where the simulation holds the
+flow still in the room.
 
 Bulk intermediates go to `work/` and are not in the repository.

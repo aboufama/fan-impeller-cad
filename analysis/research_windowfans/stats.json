@@ -1,0 +1,680 @@
+{
+ "constants": {
+  "D_m": 0.2108,
+  "rpm": 1250.0,
+  "nD3_m3s": 0.19515,
+  "nD3_cfm": 413.5,
+  "flow_number_for_435_cfm": 1.052
+ },
+ "counts": {
+  "records": 112,
+  "read_directly": 99,
+  "distinct_products_read_directly": 78
+ },
+ "air_king_window_box_high": {
+  "n": 3,
+  "min": 0.383,
+  "median": 0.481,
+  "max": 0.761
+ },
+ "air_king_portable_high": {
+  "n": 17,
+  "min": 0.455,
+  "median": 0.528,
+  "max": 0.88
+ },
+ "air_king_all_high": {
+  "n": 20,
+  "min": 0.383,
+  "median": 0.528,
+  "max": 0.88
+ },
+ "kdk_amca_20cm": {
+  "n": 8,
+  "min": 0.837,
+  "median": 0.878,
+  "max": 0.97
+ },
+ "kdk_amca_25cm": {
+  "n": 8,
+  "min": 0.694,
+  "median": 0.748,
+  "max": 0.839
+ },
+ "kdk_amca_30cm": {
+  "n": 8,
+  "min": 0.614,
+  "median": 0.641,
+  "max": 0.703
+ },
+ "kdk_amca_silent_stream_223_317": {
+  "n": 12,
+  "min": 0.523,
+  "median": 0.601,
+  "max": 0.664
+ },
+ "kdk_amca_all": {
+  "n": 38,
+  "min": 0.523,
+  "median": 0.7,
+  "max": 0.97
+ },
+ "captiveaire_amca": {
+  "n": 4,
+  "min": 0.938,
+  "median": 0.964,
+  "max": 1.0
+ },
+ "iliving": {
+  "n": 11,
+  "min": 0.327,
+  "median": 0.582,
+  "max": 0.859
+ },
+ "iliving_7_to_12in": {
+  "n": 7,
+  "min": 0.475,
+  "median": 0.669,
+  "max": 0.859
+ },
+ "sp_extract": {
+  "n": 6,
+  "min": 0.5,
+  "median": 0.589,
+  "max": 0.659
+ },
+ "reversible_exhaust": {
+  "n": 7,
+  "min": 0.698,
+  "median": 0.892,
+  "max": 0.94
+ },
+ "reversible_intake": {
+  "n": 9,
+  "min": 0.356,
+  "median": 0.596,
+  "max": 0.767
+ },
+ "wall_fans_190_to_260mm_read_directly": {
+  "n": 26,
+  "min": 0.588,
+  "median": 0.766,
+  "max": 0.97
+ },
+ "all_read_directly": {
+  "n": 94,
+  "min": 0.327,
+  "median": 0.657,
+  "max": 1.0
+ },
+ "at_or_above_1p05": [
+  {
+   "product": "HomePointe FW23-8HS 9 in twin window fan (Midea), taken as the whole unit",
+   "condition": "high",
+   "flow_number": 1.671,
+   "read": "fetch",
+   "cfm_method": "not stated",
+   "jet_power_share_of_electrical_input": 0.788
+  },
+  {
+   "product": "Utilitech WDF9-1 / HomePointe WDF9-1D 9 in twin window fan (the fan of this study), whole unit",
+   "condition": "high",
+   "flow_number": 1.052,
+   "read": "prior",
+   "cfm_method": "not stated",
+   "jet_power_share_of_electrical_input": 0.131
+  },
+  {
+   "product": "Princess Auto BP6-9 twin window fan (8.5 in blade, 6 blades), taken as the whole unit",
+   "condition": "high",
+   "flow_number": 1.267,
+   "read": "snippet",
+   "cfm_method": "not stated",
+   "jet_power_share_of_electrical_input": null
+  },
+  {
+   "product": "Air King 9212 / 9312, 12 in pivoting floor fan (steel blade, 1/25 HP)",
+   "condition": "low",
+   "flow_number": 1.122,
+   "read": "pdf",
+   "cfm_method": "AMCA 230-99 (airflow CALCULATED from thrust with the withdra",
+   "jet_power_share_of_electrical_input": 0.191
+  },
+  {
+   "product": "Vornado 683 pedestal circulator (8.98 in blade), CURRENT maker figure",
+   "condition": "high",
+   "flow_number": 1.366,
+   "read": "fetch+snippet",
+   "cfm_method": "not stated",
+   "jet_power_share_of_electrical_input": 0.422
+  }
+ ],
+ "jet_power_share_chamber_rated_kdk": {
+  "n": 38,
+  "min": 0.03,
+  "median": 0.074,
+  "max": 0.118
+ },
+ "jet_power_share_kdk_20cm": {
+  "n": 8,
+  "min": 0.069,
+  "median": 0.089,
+  "max": 0.118
+ },
+ "jet_power_share_sp_havells": {
+  "n": 7,
+  "min": 0.018,
+  "median": 0.055,
+  "max": 0.065
+ },
+ "jet_power_share_air_king_as_rated": {
+  "n": 20,
+  "min": 0.11,
+  "median": 0.297,
+  "max": 0.666
+ },
+ "between_0p90_and_1p05": [
+  {
+   "product": "Amazon Basics WDF9-1S 9 in twin, MEASURED by TechGearLab, whole unit; RPM ASSUMED 1250",
+   "condition": "high",
+   "flow_number": 0.912,
+   "read": "fetch"
+  },
+  {
+   "product": "KDK 20AUHT wall-mount ventilating fan (automatic shutter)",
+   "condition": "60 Hz",
+   "flow_number": 0.938,
+   "read": "pdf"
+  },
+  {
+   "product": "KDK 20AUHT wall-mount ventilating fan (automatic shutter)",
+   "condition": "50 Hz",
+   "flow_number": 0.97,
+   "read": "pdf"
+  },
+  {
+   "product": "KDK 20ALHT wall-mount ventilating fan (inlet grille + damper)",
+   "condition": "60 Hz",
+   "flow_number": 0.906,
+   "read": "pdf"
+  },
+  {
+   "product": "KDK 20RGF REVERSIBLE wall-mount fan, exhaust",
+   "condition": "50 Hz, exhaust",
+   "flow_number": 0.937,
+   "read": "pdf"
+  },
+  {
+   "product": "KDK 20RGF REVERSIBLE wall-mount fan, exhaust",
+   "condition": "60 Hz, exhaust",
+   "flow_number": 0.94,
+   "read": "pdf"
+  },
+  {
+   "product": "KDK 25RGF REVERSIBLE wall-mount fan, exhaust",
+   "condition": "50 Hz, exhaust",
+   "flow_number": 0.9,
+   "read": "pdf"
+  },
+  {
+   "product": "CaptiveAire wall propeller exhaust fan, size 10 (belt drive)",
+   "condition": "max rpm",
+   "flow_number": 0.938,
+   "read": "html"
+  },
+  {
+   "product": "CaptiveAire wall propeller exhaust fan, size 12 (belt drive)",
+   "condition": "max rpm",
+   "flow_number": 0.961,
+   "read": "html"
+  },
+  {
+   "product": "CaptiveAire wall propeller exhaust fan, size 16 (belt drive)",
+   "condition": "max rpm",
+   "flow_number": 0.967,
+   "read": "html"
+  },
+  {
+   "product": "CaptiveAire wall propeller exhaust fan, size 18 (belt drive)",
+   "condition": "max rpm",
+   "flow_number": 1.0,
+   "read": "html"
+  }
+ ],
+ "scaling_examples": {
+  "this study, CFD": {
+   "flow_number": 0.42,
+   "cfm_per_impeller": 174,
+   "cfm_per_pair": 347,
+   "rpm_for_435": 3131
+  },
+  "this study, blade theory": {
+   "flow_number": 0.48,
+   "cfm_per_impeller": 198,
+   "cfm_per_pair": 397,
+   "rpm_for_435": 2740
+  },
+  "published 435 CFM": {
+   "flow_number": 1.052,
+   "cfm_per_impeller": 435,
+   "cfm_per_pair": 870,
+   "rpm_for_435": 1250
+  }
+ },
+ "classes_low_median_high": {
+  "A1 Air King window and box fans, as rated (AMCA 230-99)": {
+   "n": 3,
+   "flow_number": [
+    0.383,
+    0.481,
+    0.761
+   ],
+   "cfm_per_impeller": [
+    158,
+    199,
+    315
+   ],
+   "cfm_per_pair": [
+    317,
+    398,
+    629
+   ],
+   "rpm_for_435": [
+    3433,
+    2734,
+    1728
+   ]
+  },
+  "A2 same, 1999 thrust formula corrected (divide by 1.414)": {
+   "n": 3,
+   "flow_number": [
+    0.271,
+    0.34,
+    0.538
+   ],
+   "cfm_per_impeller": [
+    112,
+    141,
+    222
+   ],
+   "cfm_per_pair": [
+    224,
+    281,
+    445
+   ],
+   "rpm_for_435": [
+    4852,
+    3868,
+    2444
+   ]
+  },
+  "A3 Air King 9166F as measured by TechGearLab (box + anemometer)": {
+   "n": 1,
+   "flow_number": [
+    0.233,
+    0.233,
+    0.233
+   ],
+   "cfm_per_impeller": [
+    96,
+    96,
+    96
+   ],
+   "cfm_per_pair": [
+    193,
+    193,
+    193
+   ],
+   "rpm_for_435": [
+    5644,
+    5644,
+    5644
+   ]
+  },
+  "B1 Air King portable fans 9-30 in, as rated (AMCA 230-99)": {
+   "n": 17,
+   "flow_number": [
+    0.455,
+    0.528,
+    0.88
+   ],
+   "cfm_per_impeller": [
+    188,
+    218,
+    364
+   ],
+   "cfm_per_pair": [
+    376,
+    437,
+    728
+   ],
+   "rpm_for_435": [
+    2890,
+    2491,
+    1494
+   ]
+  },
+  "B2 same, 1999 thrust formula corrected": {
+   "n": 17,
+   "flow_number": [
+    0.322,
+    0.374,
+    0.622
+   ],
+   "cfm_per_impeller": [
+    133,
+    155,
+    257
+   ],
+   "cfm_per_pair": [
+    266,
+    309,
+    514
+   ],
+   "rpm_for_435": [
+    4084,
+    3516,
+    2114
+   ]
+  },
+  "B3 Air King 9 in pivot fans 9525 and 9530, as rated": {
+   "n": 2,
+   "flow_number": [
+    0.461,
+    0.626,
+    0.79
+   ],
+   "cfm_per_impeller": [
+    191,
+    259,
+    327
+   ],
+   "cfm_per_pair": [
+    381,
+    517,
+    653
+   ],
+   "rpm_for_435": [
+    2852,
+    2102,
+    1665
+   ]
+  },
+  "B4 Air King 9 in pivot fans, corrected": {
+   "n": 2,
+   "flow_number": [
+    0.326,
+    0.443,
+    0.559
+   ],
+   "cfm_per_impeller": [
+    135,
+    183,
+    231
+   ],
+   "cfm_per_pair": [
+    270,
+    366,
+    462
+   ],
+   "rpm_for_435": [
+    4034,
+    2972,
+    2352
+   ]
+  },
+  "C1 KDK 200 mm, AMCA-certified chamber rating": {
+   "n": 8,
+   "flow_number": [
+    0.837,
+    0.878,
+    0.97
+   ],
+   "cfm_per_impeller": [
+    346,
+    363,
+    401
+   ],
+   "cfm_per_pair": [
+    692,
+    726,
+    802
+   ],
+   "rpm_for_435": [
+    1571,
+    1498,
+    1356
+   ]
+  },
+  "C2 KDK 250 mm, AMCA-certified": {
+   "n": 8,
+   "flow_number": [
+    0.694,
+    0.748,
+    0.839
+   ],
+   "cfm_per_impeller": [
+    287,
+    309,
+    347
+   ],
+   "cfm_per_pair": [
+    574,
+    619,
+    694
+   ],
+   "rpm_for_435": [
+    1895,
+    1758,
+    1567
+   ]
+  },
+  "C3 KDK 300 mm, AMCA-certified": {
+   "n": 8,
+   "flow_number": [
+    0.614,
+    0.641,
+    0.703
+   ],
+   "cfm_per_impeller": [
+    254,
+    265,
+    291
+   ],
+   "cfm_per_pair": [
+    508,
+    531,
+    581
+   ],
+   "rpm_for_435": [
+    2142,
+    2050,
+    1871
+   ]
+  },
+  "C4 KDK 223-317 mm 'silent stream' wheels, AMCA-certified": {
+   "n": 12,
+   "flow_number": [
+    0.523,
+    0.601,
+    0.664
+   ],
+   "cfm_per_impeller": [
+    216,
+    249,
+    275
+   ],
+   "cfm_per_pair": [
+    433,
+    497,
+    549
+   ],
+   "rpm_for_435": [
+    2514,
+    2186,
+    1980
+   ]
+  },
+  "C5 CaptiveAire 10-18 in belt-drive wall propeller fans, AMCA-certified": {
+   "n": 4,
+   "flow_number": [
+    0.938,
+    0.964,
+    1.0
+   ],
+   "cfm_per_impeller": [
+    388,
+    399,
+    414
+   ],
+   "cfm_per_pair": [
+    776,
+    797,
+    827
+   ],
+   "rpm_for_435": [
+    1402,
+    1364,
+    1315
+   ]
+  },
+  "D1 iLiving shutter fans 7-12 in, catalogue": {
+   "n": 7,
+   "flow_number": [
+    0.475,
+    0.669,
+    0.859
+   ],
+   "cfm_per_impeller": [
+    196,
+    277,
+    355
+   ],
+   "cfm_per_pair": [
+    393,
+    553,
+    710
+   ],
+   "rpm_for_435": [
+    2768,
+    1966,
+    1531
+   ]
+  },
+  "D2 Soler & Palau wall/window fans 150-300 mm, extract, catalogue": {
+   "n": 6,
+   "flow_number": [
+    0.5,
+    0.589,
+    0.659
+   ],
+   "cfm_per_impeller": [
+    207,
+    244,
+    272
+   ],
+   "cfm_per_pair": [
+    414,
+    487,
+    545
+   ],
+   "rpm_for_435": [
+    2630,
+    2233,
+    1995
+   ]
+  },
+  "D3 Havells 200 mm, catalogue": {
+   "n": 1,
+   "flow_number": [
+    0.802,
+    0.802,
+    0.802
+   ],
+   "cfm_per_impeller": [
+    332,
+    332,
+    332
+   ],
+   "cfm_per_pair": [
+    663,
+    663,
+    663
+   ],
+   "rpm_for_435": [
+    1640,
+    1640,
+    1640
+   ]
+  },
+  "E1 reversible wall fans, exhaust direction (KDK)": {
+   "n": 7,
+   "flow_number": [
+    0.698,
+    0.892,
+    0.94
+   ],
+   "cfm_per_impeller": [
+    289,
+    369,
+    389
+   ],
+   "cfm_per_pair": [
+    577,
+    738,
+    777
+   ],
+   "rpm_for_435": [
+    1884,
+    1474,
+    1399
+   ]
+  },
+  "E2 reversible wall fans, intake direction (KDK, S&P)": {
+   "n": 9,
+   "flow_number": [
+    0.356,
+    0.596,
+    0.767
+   ],
+   "cfm_per_impeller": [
+    147,
+    246,
+    317
+   ],
+   "cfm_per_pair": [
+    294,
+    493,
+    634
+   ],
+   "rpm_for_435": [
+    3694,
+    2206,
+    1714
+   ]
+  },
+  "F wall and window propeller fans 190-260 mm, all read directly": {
+   "n": 26,
+   "flow_number": [
+    0.588,
+    0.766,
+    0.97
+   ],
+   "cfm_per_impeller": [
+    243,
+    317,
+    401
+   ],
+   "cfm_per_pair": [
+    486,
+    633,
+    802
+   ],
+   "rpm_for_435": [
+    2236,
+    1718,
+    1356
+   ]
+  }
+ }
+}

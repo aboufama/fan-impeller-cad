@@ -1,0 +1,58 @@
+{
+ "system_dark_then_dataTheme_light": {
+  "before": {
+   "attr": null,
+   "body": "rgb(14, 16, 19)",
+   "paper": "rgb(24, 27, 31)",
+   "ink": "rgb(236, 239, 242)",
+   "stageCss": "rgb(12, 15, 19)",
+   "btnOn": "rgb(236, 239, 242)",
+   "canvasCorner": [
+    12,
+    15,
+    19
+   ]
+  },
+  "after": {
+   "attr": "light",
+   "body": "rgb(233, 237, 241)",
+   "paper": "rgb(255, 255, 255)",
+   "ink": "rgb(20, 24, 29)",
+   "stageCss": "rgb(18, 22, 27)",
+   "btnOn": "rgb(20, 24, 29)",
+   "canvasCorner": [
+    12,
+    15,
+    19
+   ]
+  }
+ },
+ "system_light_then_dataTheme_dark": {
+  "before": {
+   "attr": null,
+   "body": "rgb(233, 237, 241)",
+   "paper": "rgb(255, 255, 255)",
+   "ink": "rgb(20, 24, 29)",
+   "stageCss": "rgb(18, 22, 27)",
+   "btnOn": "rgb(20, 24, 29)",
+   "canvasCorner": [
+    18,
+    22,
+    27
+   ]
+  },
+  "after": {
+   "attr": "dark",
+   "body": "rgb(14, 16, 19)",
+   "paper": "rgb(24, 27, 31)",
+   "ink": "rgb(236, 239, 242)",
+   "stageCss": "rgb(12, 15, 19)",
+   "btnOn": "rgb(236, 239, 242)",
+   "canvasCorner": [
+    18,
+    22,
+    27
+   ]
+  }
+ }
+}

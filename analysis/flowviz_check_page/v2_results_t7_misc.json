@@ -1,0 +1,142 @@
+{
+ "keyboard": {
+  "afterTabFromFirst": "viewRoom",
+  "afterEnter": {
+   "view": "room",
+   "outline": "solid 2px rgb(51, 140, 237)",
+   "focusVisible": true
+  },
+  "tabOrder": [
+   "viewBlade",
+   "viewRoom",
+   "colSpeed",
+   "colDir",
+   "bandAll",
+   "bandHub",
+   "bandMid",
+   "bandTip",
+   "surfPlain",
+   "surfP",
+   "play",
+   "BODY"
+  ],
+  "spaceOnPlay": {
+   "playing": false,
+   "label": "Play"
+  },
+  "canvasFocusable": -1
+ },
+ "resize": [
+  {
+   "vw": 390,
+   "stage": [
+    324,
+    405
+   ],
+   "canvasBuffer": [
+    324,
+    405
+   ],
+   "canvasCss": [
+    324,
+    405
+   ],
+   "aspect": 0.8,
+   "fov": 44,
+   "overflowX": 0
+  },
+  {
+   "vw": 820,
+   "stage": [
+    714,
+    446
+   ],
+   "canvasBuffer": [
+    714,
+    446
+   ],
+   "canvasCss": [
+    714,
+    446
+   ],
+   "aspect": 1.601,
+   "fov": 32,
+   "overflowX": 0
+  },
+  {
+   "vw": 1280,
+   "stage": [
+    918,
+    574
+   ],
+   "canvasBuffer": [
+    918,
+    574
+   ],
+   "canvasCss": [
+    918,
+    574
+   ],
+   "aspect": 1.599,
+   "fov": 32,
+   "overflowX": 0
+  },
+  {
+   "vw": 600,
+   "stage": [
+    534,
+    668
+   ],
+   "canvasBuffer": [
+    534,
+    668
+   ],
+   "canvasCss": [
+    534,
+    668
+   ],
+   "aspect": 0.799,
+   "fov": 44,
+   "overflowX": 0
+  }
+ ],
+ "resizeErrors": [],
+ "system_dark_dataTheme_light": {
+  "body": "rgb(14, 16, 19)",
+  "paper": "rgb(24, 27, 31)",
+  "ink": "rgb(236, 239, 242)",
+  "stageBg": "rgb(12, 15, 19)",
+  "btnOn": "rgb(236, 239, 242)"
+ },
+ "system_light_dataTheme_dark": {
+  "body": "rgb(233, 237, 241)",
+  "paper": "rgb(255, 255, 255)",
+  "ink": "rgb(20, 24, 29)",
+  "stageBg": "rgb(18, 22, 27)",
+  "btnOn": "rgb(20, 24, 29)"
+ },
+ "text_200pct_at_1280": {
+  "overflowX": 0,
+  "tablebox": [
+   684,
+   601
+  ],
+  "stage": [
+   1102,
+   689
+  ],
+  "noteH": 75.375
+ },
+ "text_150pct_at_390": {
+  "overflowX": 0,
+  "tablebox": [
+   513,
+   308
+  ],
+  "stage": [
+   308,
+   385
+  ],
+  "noteH": 84.796875
+ }
+}

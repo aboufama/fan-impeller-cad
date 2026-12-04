@@ -1,0 +1,89 @@
+{
+ "wheel": {
+  "start": {
+   "d": 475.1,
+   "sy": 0,
+   "zoomOn": false
+  },
+  "wheelBeforeClick": {
+   "d": 475.1,
+   "sy": 300,
+   "zoomOn": false
+  },
+  "wheelAfterClick": {
+   "d": 500.1,
+   "sy": 0,
+   "zoomOn": true
+  },
+  "wheelAfterLeavingAndComingBack": {
+   "d": 500.1,
+   "sy": 300,
+   "zoomOn": false
+  }
+ },
+ "reset": {
+  "cameraAfterDrag": [
+   -151.1,
+   -123.9,
+   432.3
+  ],
+  "cameraAfterReset": [
+   250,
+   -330,
+   205
+  ],
+  "target": [
+   0,
+   0,
+   -28
+  ]
+ },
+ "hoverCost": {
+  "onHubFace": {
+   "median_ms": 2.5,
+   "p95_ms": 11.4,
+   "tip": null
+  },
+  "onBlade": {
+   "median_ms": 2.5,
+   "p95_ms": 8.3,
+   "tip": "7.6 m/s past the blade, 3.0 m/s in the room\n54 mm from the axis"
+  },
+  "onOuterRings": {
+   "median_ms": 2.5,
+   "p95_ms": 2.7,
+   "tip": "19.7 m/s past the blade, 0.7 m/s in the room\n150 mm from the axis"
+  },
+  "onBackground": {
+   "median_ms": 0,
+   "p95_ms": 0.1,
+   "tip": null
+  }
+ },
+ "pressureState": {
+  "lineOpacity": 0.3,
+  "legendP": "PRESSURE ON THE WHEEL, COMPARED WITH THE ROOM (BLUE = SUCTION)\n−100\n+100 Pa",
+  "legendSpeed": "SPEED RELATIVE TO THE BLADE\n0\n23 m/s\nOutside the wheel this is mostly your own turning speed: that air is nearly still in the room."
+ },
+ "plainOpacity": 0.8,
+ "roomLegend": {
+  "text": "SPEED OF THE AIR IN THE ROOM\n0\n14 m/s",
+  "hintHidden": true,
+  "sub": "The wheel turns and each streak is the path of the air in the room, as the simulation gives it."
+ },
+ "dirLegend": "WHICH WAY THE AIR IS GOING\nmoving toward the outlet side\nmoving back toward the inlet side",
+ "errors": [],
+ "loading": {
+  "inert": true,
+  "opacity": "0.45",
+  "noteAfterClickOnStandInTheRoom": "Riding with the wheel",
+  "legend": "Speed relative to the blade",
+  "status": "Loading the flow field…",
+  "posterHidden": false
+ },
+ "afterLoad": {
+  "inert": false,
+  "opacity": "1",
+  "noteAfterClick": "Standing in the room"
+ }
+}

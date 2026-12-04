@@ -1,0 +1,660 @@
+{
+ "1280_light": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "bodyScrollW": 1280,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [],
+  "overlaps": [],
+  "scrollers": [],
+  "small": [],
+  "stage": {
+   "w": 918,
+   "h": 574,
+   "top": 220
+  },
+  "canvas": {
+   "w": 918,
+   "h": 574,
+   "cssW": 918,
+   "cssH": 574
+  },
+  "posterHidden": true,
+  "docH": 2070,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_wide.png",
+   "natW": 1890,
+   "natH": 532,
+   "w": 918,
+   "h": 260
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 4,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ },
+ "1280_dark": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "bodyScrollW": 1280,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [],
+  "overlaps": [],
+  "scrollers": [],
+  "small": [],
+  "stage": {
+   "w": 918,
+   "h": 574,
+   "top": 220
+  },
+  "canvas": {
+   "w": 918,
+   "h": 574,
+   "cssW": 918,
+   "cssH": 574
+  },
+  "posterHidden": true,
+  "docH": 2070,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_wide.png",
+   "natW": 1890,
+   "natH": 532,
+   "w": 918,
+   "h": 260
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 0,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ },
+ "820_light": {
+  "vw": 820,
+  "scrollW": 820,
+  "bodyScrollW": 820,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [],
+  "overlaps": [],
+  "scrollers": [],
+  "small": [],
+  "stage": {
+   "w": 714,
+   "h": 446,
+   "top": 220
+  },
+  "canvas": {
+   "w": 714,
+   "h": 446,
+   "cssW": 714,
+   "cssH": 446
+  },
+  "posterHidden": true,
+  "docH": 2042,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_wide.png",
+   "natW": 1890,
+   "natH": 532,
+   "w": 714,
+   "h": 202
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 0,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ },
+ "820_dark": {
+  "vw": 820,
+  "scrollW": 820,
+  "bodyScrollW": 820,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [],
+  "overlaps": [],
+  "scrollers": [],
+  "small": [],
+  "stage": {
+   "w": 714,
+   "h": 446,
+   "top": 220
+  },
+  "canvas": {
+   "w": 714,
+   "h": 446,
+   "cssW": 714,
+   "cssH": 446
+  },
+  "posterHidden": true,
+  "docH": 2042,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_wide.png",
+   "natW": 1890,
+   "natH": 532,
+   "w": 714,
+   "h": 202
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 0,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ },
+ "390_light": {
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [
+   {
+    "el": "th",
+    "text": "Thrust per mm of radius",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "1.1 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "3.0 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "5.5 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "8.0 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "10.3 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "14.6 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "9.9 mN",
+    "by": "div.tablebox"
+   }
+  ],
+  "overlaps": [],
+  "scrollers": [
+   {
+    "el": "div.tablebox",
+    "scrollW": 342,
+    "clientW": 324
+   }
+  ],
+  "small": [],
+  "stage": {
+   "w": 324,
+   "h": 405,
+   "top": 279
+  },
+  "canvas": {
+   "w": 324,
+   "h": 405,
+   "cssW": 324,
+   "cssH": 405
+  },
+  "posterHidden": true,
+  "docH": 3481,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_tall.png",
+   "natW": 735,
+   "natH": 1440,
+   "w": 324,
+   "h": 633
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 0,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ },
+ "390_dark": {
+  "vw": 390,
+  "scrollW": 390,
+  "bodyScrollW": 390,
+  "overflowX": 0,
+  "offscreen": [],
+  "clipped": [
+   {
+    "el": "th",
+    "text": "Thrust per mm of radius",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "1.1 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "3.0 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "5.5 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "8.0 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "10.3 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "14.6 mN",
+    "by": "div.tablebox"
+   },
+   {
+    "el": "td",
+    "text": "9.9 mN",
+    "by": "div.tablebox"
+   }
+  ],
+  "overlaps": [],
+  "scrollers": [
+   {
+    "el": "div.tablebox",
+    "scrollW": 342,
+    "clientW": 324
+   }
+  ],
+  "small": [],
+  "stage": {
+   "w": 324,
+   "h": 405,
+   "top": 279
+  },
+  "canvas": {
+   "w": 324,
+   "h": 405,
+   "cssW": 324,
+   "cssH": 405
+  },
+  "posterHidden": true,
+  "docH": 3481,
+  "fontsBody": "\"IBM Plex Sans\"",
+  "cutImg": {
+   "src": "blade_cuts_tall.png",
+   "natW": 735,
+   "natH": 1440,
+   "w": 324,
+   "h": 633
+  },
+  "buttons": [
+   {
+    "id": "viewBlade",
+    "w": 137,
+    "h": 29
+   },
+   {
+    "id": "viewRoom",
+    "w": 127,
+    "h": 29
+   },
+   {
+    "id": "colSpeed",
+    "w": 59,
+    "h": 29
+   },
+   {
+    "id": "colDir",
+    "w": 118,
+    "h": 29
+   },
+   {
+    "id": "bandAll",
+    "w": 91,
+    "h": 29
+   },
+   {
+    "id": "bandHub",
+    "w": 99,
+    "h": 29
+   },
+   {
+    "id": "bandMid",
+    "w": 83,
+    "h": 29
+   },
+   {
+    "id": "bandTip",
+    "w": 81,
+    "h": 29
+   },
+   {
+    "id": "surfPlain",
+    "w": 51,
+    "h": 29
+   },
+   {
+    "id": "surfP",
+    "w": 75,
+    "h": 29
+   },
+   {
+    "id": "play",
+    "w": 165,
+    "h": 31
+   }
+  ],
+  "errors": [],
+  "failed": [],
+  "warnings": 0,
+  "nonWarnConsole": [],
+  "scrollXAfterTry": 0
+ }
+}

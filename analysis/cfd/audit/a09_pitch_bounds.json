@@ -1,0 +1,153 @@
+{
+ "pitch_by_radius": [
+  {
+   "r_mm": [
+    42.5,
+    47.5
+   ],
+   "mean_pitch_deg": 32.211831762891805,
+   "median_pitch_deg": 32.248138334449706,
+   "projected_coverage": 0.7173975540442169,
+   "axial_velocity_parallel_to_mean_surface_m_s": 3.7111361579974167
+  },
+  {
+   "r_mm": [
+    47.5,
+    52.5
+   ],
+   "mean_pitch_deg": 30.606774673968722,
+   "median_pitch_deg": 29.590256316370468,
+   "projected_coverage": 0.7756054734648407,
+   "axial_velocity_parallel_to_mean_surface_m_s": 3.87173778252827
+  },
+  {
+   "r_mm": [
+    52.5,
+    57.5
+   ],
+   "mean_pitch_deg": 30.06786590790193,
+   "median_pitch_deg": 29.627555947929054,
+   "projected_coverage": 0.6880379741816498,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.168001558310513
+  },
+  {
+   "r_mm": [
+    57.5,
+    62.5
+   ],
+   "mean_pitch_deg": 29.59558149244093,
+   "median_pitch_deg": 28.158825773886562,
+   "projected_coverage": 0.674116881227997,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.460881441145463
+  },
+  {
+   "r_mm": [
+    62.5,
+    67.5
+   ],
+   "mean_pitch_deg": 28.98248099761986,
+   "median_pitch_deg": 27.66526173857805,
+   "projected_coverage": 0.6810391597865417,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.712927165587875
+  },
+  {
+   "r_mm": [
+    67.5,
+    72.5
+   ],
+   "mean_pitch_deg": 28.05838808288024,
+   "median_pitch_deg": 26.741657996890474,
+   "projected_coverage": 0.6515780958247273,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.884026192027075
+  },
+  {
+   "r_mm": [
+    72.5,
+    77.5
+   ],
+   "mean_pitch_deg": 26.329319348408568,
+   "median_pitch_deg": 23.470479334238004,
+   "projected_coverage": 0.6884154584174732,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.8583518784042665
+  },
+  {
+   "r_mm": [
+    77.5,
+    82.5
+   ],
+   "mean_pitch_deg": 26.03711052419229,
+   "median_pitch_deg": 24.162864641250714,
+   "projected_coverage": 0.6269187366673477,
+   "axial_velocity_parallel_to_mean_surface_m_s": 5.115922580746304
+  },
+  {
+   "r_mm": [
+    82.5,
+    87.5
+   ],
+   "mean_pitch_deg": 23.968814668055813,
+   "median_pitch_deg": 20.524437403966513,
+   "projected_coverage": 0.6161383047144809,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.946570681260734
+  },
+  {
+   "r_mm": [
+    87.5,
+    92.5
+   ],
+   "mean_pitch_deg": 21.950256023194402,
+   "median_pitch_deg": 17.284001306702383,
+   "projected_coverage": 0.5615664737338907,
+   "axial_velocity_parallel_to_mean_surface_m_s": 4.747928191543924
+  },
+  {
+   "r_mm": [
+    92.5,
+    97.5
+   ],
+   "mean_pitch_deg": 16.931761833340087,
+   "median_pitch_deg": 12.40852022389186,
+   "projected_coverage": 0.48672367694708885,
+   "axial_velocity_parallel_to_mean_surface_m_s": 3.7857161359172733
+  },
+  {
+   "r_mm": [
+    97.5,
+    102.5
+   ],
+   "mean_pitch_deg": 10.328792635474885,
+   "median_pitch_deg": 5.830070912030784,
+   "projected_coverage": 0.4063096972416674,
+   "axial_velocity_parallel_to_mean_surface_m_s": 2.385646534208197
+  }
+ ],
+ "flow_with_inflow_parallel_to_mean_blade_surface_m3s_r42p5_to_102p5": 0.11703478836611818,
+ "flow_with_inflow_parallel_to_mean_blade_surface_cfm": 247.9826723732005,
+ "momentum_theory": {
+  "thrust_N": 0.429,
+  "disc_area_m2": 0.03490045544355358,
+  "ring_area_m2": 0.041043305806897315,
+  "annulus_area_m2": 0.02987390719780991,
+  "free_propeller_Q_from_thrust_m3s": 0.07898389969186886,
+  "free_propeller_Q_cfm": 167.35740537910712,
+  "filled_ring_jet_Q_from_thrust_m3s": 0.12113208421374491,
+  "filled_ring_jet_Q_cfm": 256.66435059881985,
+  "cfd_Q_m3s": 0.0831,
+  "cfd_mean_velocity_in_ring_m_s": 2.024690710611207,
+  "cfd_mean_velocity_in_annulus_m_s": 2.781691710085119,
+  "flow_coefficient_Q_over_Aann_Utip": 0.201618209705416,
+  "thrust_coefficient_T_over_rho_n2_D4": 0.4171344847685588,
+  "ideal_induced_power_W": 0.9708782460622711,
+  "figure_of_merit": 0.34923677915909035
+ },
+ "published": {
+  "Q_per_impeller_m3s": 0.2052971381107,
+  "mean_velocity_in_9in_ring_m_s": 5.001964000575214,
+  "mean_velocity_in_blade_annulus_m_s": 6.87212210814361,
+  "flow_coefficient": 0.49809436153459524,
+  "thrust_needed_filled_ring_jet_N": 1.232266673101007,
+  "thrust_needed_free_propeller_N": 2.898317357579039,
+  "min_air_power_filled_ring_jet_W": 3.0818767689799107,
+  "rpm_needed_if_Q_scales_with_speed": 3088.1037621946452
+ }
+}

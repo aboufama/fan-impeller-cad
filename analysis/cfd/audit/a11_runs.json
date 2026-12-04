@@ -1,0 +1,63 @@
+{
+ "baseline_ring_ccw_h102 (stored run, 1250 rpm)": {
+  "iterations": [
+   1.0,
+   500.0
+  ],
+  "Q_upstream_boundary_m3s": 0.08204257341950001,
+  "Q_upstream_band": [
+   0.0819798904,
+   0.0820908768
+  ],
+  "Q_downstream_boundary_m3s": 0.08203872717700002,
+  "cfm": 173.8383679671102,
+  "thrust_Fz_N": 0.42974446279000006,
+  "torque_Mz_Nm": -0.021380343416,
+  "shaft_power_W": 2.798680410769315
+ },
+ "audit_ring_ccw_h102_w2 (omega x 2 = 2500 rpm, restart, 400 it)": {
+  "iterations": [
+   501.0,
+   900.0
+  ],
+  "Q_upstream_boundary_m3s": 0.16846082848,
+  "Q_upstream_band": [
+   0.168371676,
+   0.168570031
+  ],
+  "Q_downstream_boundary_m3s": 0.16843186588,
+  "cfm": 356.9482802497024,
+  "thrust_Fz_N": 1.8175153762666665,
+  "torque_Mz_Nm": -0.08826486725266666,
+  "shaft_power_W": 23.107688228649376
+ },
+ "audit_ring_ccw_big_h102 (box 2x wide, 2x deep, fresh, 700 it)": {
+  "iterations": [
+   1.0,
+   700.0
+  ],
+  "Q_upstream_boundary_m3s": 0.082056271973,
+  "Q_upstream_band": [
+   0.081983363,
+   0.0820825286
+  ],
+  "Q_downstream_boundary_m3s": 0.082007145219,
+  "cfm": 173.86739355815024,
+  "thrust_Fz_N": 0.429624556365,
+  "torque_Mz_Nm": -0.021367262493499996,
+  "shaft_power_W": 2.7969681220168265
+ },
+ "ratios_w2_over_baseline": {
+  "Q": 2.0533342807108967,
+  "thrust": 4.229293297851793,
+  "torque": 4.128318499627726,
+  "power": 8.256636999255454,
+  "expected": "2 / 4 / 4 / 8"
+ },
+ "ratios_big_over_baseline": {
+  "Q": 1.0001669688422612,
+  "thrust": 0.9997209820361115,
+  "torque": 0.9993881799629927,
+  "power": 0.9993881799629927
+ }
+}

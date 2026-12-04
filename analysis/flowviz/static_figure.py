@@ -13,8 +13,8 @@ PAD=40; GAP=36; CAP=118; TOP=96
 im=Image.new('RGB',(2*W+GAP+2*PAD,TOP+h+CAP+PAD),'white'); d=ImageDraw.Draw(im)
 INK=(20,24,29); INK2=(72,82,94)
 d.text((PAD,30),'Air paths over the blades at 1250 rpm, counter-clockwise, seen while riding with the wheel',font=font(34,True),fill=INK)
-for k,(img,t1,t2) in enumerate([(a,'All paths, coloured by speed past the blade (dark blue = slow, pale = fast, up to 18 m/s)','The air meets the leading edges at the top, follows the blades and leaves below.'),
-                               (b,'Paths that start at the rim: blue = going through, orange = coming back toward the inlet side','Air returns through the gap between the blade tips and the opening and goes through again.')]):
+for k,(img,t1,t2) in enumerate([(a,'All paths, coloured by speed past the blade (dark blue = slow, pale = fast, up to 23 m/s)','The air meets the leading edges at the top, follows the blades and leaves below.'),
+                               (b,'Paths that start at the rim: blue = moving toward the outlet side, orange = moving back toward the inlet','Air from the outlet side rises around the rim, through the gap and between the blade ends, and is thrown down again.')]):
     x=PAD+k*(W+GAP); im.paste(img,(x,TOP))
     d.text((x,TOP+h+16),t1,font=font(25,True),fill=INK); d.text((x,TOP+h+54),t2,font=font(25),fill=INK2)
 out=os.path.join(HERE,'..','..','deliverables','airflow','flow_3d.png'); im.save(out,optimize=True); print(out,im.size)

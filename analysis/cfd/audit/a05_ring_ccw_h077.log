@@ -1,0 +1,104 @@
+{
+ "run": "ring_ccw_h077",
+ "step": "500",
+ "Q_phi_plenumMinus_m3s": 0.0821322002052075,
+ "Q_phi_plenumPlus_m3s": -0.08321855921599773,
+ "Q_phi_plenumMinus_cfm": 174.0282763708101,
+ "phi_split": {
+  "plenumMinus": {
+   "out": 0.30417805376404755,
+   "inn": -0.2220458535588401,
+   "area_out": 0.6461721633385038,
+   "area_in": 4.550621619012612
+  },
+  "plenumPlus": {
+   "out": 0.0,
+   "inn": -0.08321855921599773,
+   "area_out": 0.0,
+   "area_in": 5.196793777781869
+  }
+ },
+ "phi_by_box_face": {
+  "plenumMinus_end": 0.23723119409556578,
+  "plenumMinus_side": -0.1550989938903583,
+  "plenumPlus_end": -0.02610558147044889,
+  "plenumPlus_side": -0.05711297774554885
+ },
+ "Q_from_U_boundary_values_m3s": {
+  "plenumMinus": 0.08344806999874238,
+  "plenumPlus": -0.08452675446554819
+ },
+ "max_cell_continuity_error_m3s": 1.104171810902304e-05,
+ "Q_slab_m3s": {
+  "z=+1.0..+4.8 mm (above the hub top, inside the wall)": {
+   "Q": -0.08378197517329927,
+   "cfm": -177.52395155520037,
+   "slab_volume_over_ideal": 0.9975843464842731,
+   "Q_scaled_to_ideal_volume": -0.08398485347987575
+  },
+  "z=+3.2..+4.8 mm (between the MRF zone and the +Z wall face)": {
+   "Q": -0.0794149392457432,
+   "cfm": -168.27072646902036,
+   "slab_volume_over_ideal": 1.0027236679588503,
+   "Q_scaled_to_ideal_volume": -0.0791992268492083
+  },
+  "z=-39.8..-35.0 mm (below the blades, inside the wall)": {
+   "Q": -0.08424354567371362,
+   "cfm": -178.50196405711833,
+   "slab_volume_over_ideal": 1.0085829189782687,
+   "Q_scaled_to_ideal_volume": -0.08352664326206853
+  },
+  "z=-39.8..-38.2 mm (between the MRF zone and the -Z wall face)": {
+   "Q": -0.07679032870903586,
+   "cfm": -162.70949169500193,
+   "slab_volume_over_ideal": 0.9829155556208898,
+   "Q_scaled_to_ideal_volume": -0.07812505181132148
+  }
+ },
+ "max_magU_m_s": 16.599695421657405,
+ "n_cells_magU_gt_39.9": 0,
+ "max_magU_location": [
+  -0.09697057841868531,
+  -0.025510230876170412,
+  -0.016619015413794652
+ ],
+ "p_min_max_m2s2": [
+  -149.4112534161443,
+  52.58182335456747
+ ],
+ "nut_over_nu": {
+  "zone_volume_mean": 8.88662891092939,
+  "zone_median_by_volume": 5.489716149317539,
+  "zone_p95_by_volume": 30.391405038296696,
+  "zone_max": 65.86011955825427,
+  "domain_max": 510.4543256688944,
+  "domain_volume_mean": 25.797322110345846,
+  "jet_region_r<0.12_z-0.34..-0.04_mean": 84.01829073547958
+ },
+ "k_zone_mean_m2s2": 0.23891878233706074,
+ "k_min": 5.941438262641475e-05,
+ "omega_min": 1.1426067086290632,
+ "yPlus": {
+  "rotorBlades": {
+   "area_mean": 7.238206048469371,
+   "median": 7.027300579580604,
+   "p95": 16.944707482998766,
+   "max": 33.93691031129402,
+   "frac_faces_between_5_and_30": 0.7042159203400687
+  },
+  "rotorHub": {
+   "area_mean": 10.450633788322692,
+   "median": 8.962729960319383,
+   "p95": 19.36145029277208,
+   "max": 27.701797699873328,
+   "frac_faces_between_5_and_30": 0.8278680151190111
+  },
+  "baffleRing": {
+   "area_mean": 10.595232773901694,
+   "median": 10.028906260775951,
+   "p95": 20.269592064942906,
+   "max": 37.106619397871846,
+   "frac_faces_between_5_and_30": 0.894151376146789
+  }
+ }
+}

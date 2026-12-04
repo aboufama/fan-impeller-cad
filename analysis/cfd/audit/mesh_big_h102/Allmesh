@@ -1,0 +1,11 @@
+#!/bin/bash
+# audit mesh: blockMesh -> decomposePar -> snappyHexMesh (parallel) -> checkMesh, multi-core steps under the shared CPU lock
+cd "$(dirname "$0")" && export WM_PROJECT_DIR=/usr/share/openfoam
+LOCK=/home/user/fan-impeller-cad/analysis/cfd/.cpu.lock
+MPI="mpirun --allow-run-as-root --oversubscribe -np 4"
+rm -rf processor* constant/polyMesh log.*
+blockMesh > log.blockMesh 2>&1 || exit 1
+decomposePar > log.decomposePar 2>&1 || exit 1
+flock $LOCK $MPI snappyHexMesh -parallel -overwrite > log.snappyHexMesh 2>&1 || exit 1
+flock $LOCK $MPI checkMesh -parallel -constant > log.checkMesh 2>&1
+echo MESH_DONE >> log.checkMesh
