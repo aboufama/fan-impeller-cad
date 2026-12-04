@@ -26,3 +26,8 @@ analysis/**/*.vtk
 analysis/**/*.so
 analysis/**/__pycache__/
 .cpu.lock
+
+# 3D flow view: bulk intermediates (rebuilt by analysis/flowviz/run_all.sh) and the local test copy of the page
+analysis/flowviz/work/
+analysis/flowviz/web/local.html
+:00.bl
