@@ -1,0 +1,32 @@
+{
+ "A_trip": {
+  "common_converged_points": 12,
+  "within_0p01_in_cl": 12,
+  "max_abs_dcl": 0.0
+ },
+ "B_turb": {
+  "common_converged_points": 25,
+  "within_0p01_in_cl": 25,
+  "max_abs_dcl": 0.0
+ },
+ "B_n9": {
+  "common_converged_points": 21,
+  "within_0p01_in_cl": 11,
+  "max_abs_dcl": 0.2147
+ },
+ "A_n9": {
+  "common_converged_points": 1,
+  "within_0p01_in_cl": 1,
+  "max_abs_dcl": 0.0
+ },
+ "A_trip_stored_transition": {
+  "points": 2017,
+  "max_xtr": 0.05,
+  "share_at_or_ahead_of_0p0501": 1.0
+ },
+ "B_turb_stored_transition": {
+  "points": 6989,
+  "max_xtr": 0.05,
+  "share_at_or_ahead_of_0p0501": 1.0
+ }
+}

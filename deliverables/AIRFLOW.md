@@ -13,6 +13,13 @@ reasons, and one outside test that this study does not explain.
 
 These are calculations on a CAD model that was rebuilt from photos. Nothing was measured on the real fan.
 
+Because the gap to the published figure is so large, three things were added later: an audit of the simulation
+setup, which found no error; a 3D tracing of the flow over the blades; and a third estimate from XFOIL section data,
+which gives 181–245 CFM per impeller and shows that these blades stop pushing at 307–316 CFM. With these blade
+sections at 1250 RPM, no change of blade pitch that the photos would allow reaches 435 CFM per impeller. A speed of
+about 2200–3000 RPM would. The sections "Check of the simulation setup", "Flow over the blades" and "XFOIL strip
+estimate" give the details.
+
 ![Computed airflow of the twin fan against the published and measured figures](airflow/comparison.png)
 
 Black bars show each row's own range. For the computed rows that is the method's error band as judged by its
@@ -171,7 +178,8 @@ CAD one. Point 1 shows that speed alone cannot reach 870 CFM.
 **Counter-clockwise** the air leaves as a ring-shaped jet at 4–6 m/s. The outer 14 mm of the opening, at the blade
 tips and in the gap, carries air backwards: the blades push about 225 CFM forward and about 50 CFM returns
 along the wall of the opening. Blade theory has no such return flow; its 200 CFM lies between the simulation's
-forward flow and its net flow.
+forward flow and its net flow. The section "Flow over the blades" traces this return flow; its figures are counted
+on one plane 5 mm below the blades and differ slightly from the ones here.
 
 **Clockwise** the discharge is slower and wider, and the simulation finds two patterns with different flow: one clings
 to the wall (176–178 CFM), the other is a free swirling cone (157–163 CFM). The quoted 161 CFM is the cone; the range
@@ -293,25 +301,65 @@ blade is balanced by itself, with the swirl it produces:
 | Free rotor: the jet narrows to half | 181 / 185 CFM | 0.64 / 0.66 N | 3.3 / 3.4 W |
 
 - **These blades cannot carry 435 CFM each at 1250 RPM.** Above 307–316 CFM they would brake the air instead of
-  driving it. For the pair that is 614–632 CFM, and a fan that has to speed up the air it moves stays well below it.
+  driving it (about 290–320 CFM over all the settings tried). For the pair that is 614–632 CFM, and a fan that has to speed
+  up the air it moves stays well below it.
 - **The flow agrees with the other two methods.** XFOIL gives 181–245 CFM per impeller depending on the housing
   assumption; the simulation gives 175 and the earlier blade theory 200. For the pair that is 360–490 CFM, 41–56 % of
-  the published figure.
-- **XFOIL gives more thrust than the simulation at the same flow.** Fed with the simulation's own inflow, the XFOIL
-  strips give 0.62–0.67 N against 0.47 N; the torque agrees (0.019–0.020 against 0.020 N·m). The surplus sits on the
-  outer blade: outside 85 mm radius XFOIL gives 0.48 N and the simulation 0.24 N. XFOIL treats each strip as a wing
-  section with no tip, no gap and no return flow; the simulation has all three. Between 55 and 85 mm XFOIL gives less
-  than the simulation.
-- **Limits.** The blades work at Reynolds numbers of 13 000–54 000, where XFOIL is least reliable. The cambered
-  sections show a sudden rise of lift at an angle of attack of 1–3°, and the balanced points sit on that rise: in
-  build B, 36–59 % of their thrust rests on values interpolated across short gaps where XFOIL did not converge. Assuming
-  a smoother oncoming flow (XFOIL's transition setting Ncrit 9 instead of 5) lowers the propeller-in-a-hole flow by
-  6–8 %. At zero flow the blade stands far beyond XFOIL's range, so 68–80 % of the blocked-fan thrust comes from
-  a flat-plate formula. Neighbouring blades, the tip gap and the housing are not in the estimate; a standard
-  correction for neighbouring blades raises the thrust at a given flow by about 20 % and the balanced flow by 1–2 %.
+  the published figure. The housing assumption, not XFOIL, sets where in that range the answer falls.
+- **Thrust along the blade: an open difference.** The lower panel feeds the XFOIL strips with the simulation's own
+  flow, averaged between the planes just above and just below the blades. The totals (0.62–0.67 N against 0.47 N) are
+  not a firm comparison, because the answer swings from −0.04 to 1.2 N depending on which of the two planes is used.
+  One thing holds for either choice: outside 85 mm radius the strips give about twice the simulation's thrust
+  (0.48 against 0.24 N). XFOIL treats each strip as a wing section with no tip, no gap and no return flow, and this is
+  where that is least true. The files cannot show which of the two is closer to the real blade there.
+- **Limits.** The blades work at Reynolds numbers of about 13 000–54 000, where XFOIL is least reliable.
+  - The cambered sections show a sudden rise of lift at an angle of attack of 1–4°, and the balanced points sit on
+    it: 10–59 % of their thrust rests on values interpolated across gaps where XFOIL did not converge. The two builds
+    place that rise half a degree apart, because they round the leading edge differently.
+  - XFOIL finds two different solutions for many sections, and neighbouring strips land on different ones (the
+    saw-tooth in the lower panel). This moves the thrust at 175–200 CFM by 5–10 % either way and the balanced flow by
+    about 1 CFM.
+  - Assuming a smoother oncoming flow (XFOIL's transition setting Ncrit 9 instead of 5) lowers the thrust at
+    200 CFM by about 8 % and the balanced flow by 5–6 %.
+  - At zero flow the blade stands far beyond XFOIL's range, so 68–80 % of the blocked-fan thrust comes from a
+    flat-plate formula, as does a quarter to a half of the negative thrust at 435 CFM. The zero-thrust flow itself lies
+    inside XFOIL's range.
+  - Neighbouring blades, the tip gap and the housing are not in the estimate. A standard correction for neighbouring
+    blades raises the thrust at a given flow by about 20 % and the balanced flow by 1–2 %; a standard tip-loss
+    correction lowers the balanced thrust by 8 %.
+- **Review.** A separate pass re-cut the blade from `fan.stl`, re-ran XFOIL and re-solved the strip equations with
+  its own code. It reproduced both builds' numbers, confirmed the orientation of the sections (leading edge, suction
+  side, camber) and judged build B the better founded, with build A confirming it within 7 % by a different route.
+  A second pass re-ran XFOIL on 12 sections of each build with its own driver (97 % of the points came out
+  identical), re-added the forces and found nothing tuned toward the simulation. The limits above are their
+  corrections.
 
-Files: `analysis/xfoil_a/`, `analysis/xfoil_b/` (each with `report.md`, `results.json` and `run_all.py`) and
-`analysis/xfoil_summary/` (both side by side, and the figure).
+**What it would take to reach 435 CFM per impeller.** The same strip codes were asked how far the two unmeasured
+inputs, the blade pitch and the speed, would have to move. Sections, chords and XFOIL data stay as they are.
+
+| Change | Duct-like | Propeller in a hole | Free rotor |
+|---|---|---|---|
+| More pitch on the whole blade, 1250 RPM | reached, only just, at +22° (B) to +24° (A) | not reached: at most 275 CFM, at +16° | not reached: at most 205 CFM, at +10° |
+| More pitch on the outer half only | not reached: 366–374 CFM at +40° at the tip | not reached: at most 276–281 CFM | not reached: at most 219–221 CFM |
+| More speed, pitch as built | 2170–2260 RPM | 2510–2580 RPM | 2920–3000 RPM |
+| Shaft power at that speed | 11–12 W | 24–25 W | 44–46 W |
+
+- **A pitch error cannot explain the gap.** Moving 435 CFM through this opening takes 0.85 N of blade thrust in the
+  duct-like case, 2.0 N as a propeller in a hole and 3.4 N as a free rotor. At 1250 RPM these blade sections give
+  less than 1 N in balance at any pitch: more pitch helps at first, then the inner blade stalls and the flow falls
+  again. Only the duct-like case gets there, with 22–24° more pitch on the whole blade. The blade would then stand
+  at about 50° at mid-span instead of 28°, and its deepest section would reach about 47 mm along the axis instead
+  of 28 mm. The photos fix the depth of the wheel far more closely than that.
+- **Speed could.** 435 CFM needs about 2200–3000 RPM, depending on the housing, and 11–46 W at the shaft; each motor
+  draws 32.5 W in all, so the free-rotor case is out. This agrees with the 2700–3100 RPM found from the simulation
+  for the plain opening. These speeds are a plain scaling (flow with speed, power with speed cubed), because the
+  XFOIL data stop at the Reynolds numbers of 1250 RPM.
+- The strip codes give more thrust than the simulation on the outer blade, so these offsets and speeds are more
+  likely too small than too large. Files: `analysis/xfoil_whatif_a/`, `analysis/xfoil_whatif_b/`.
+
+Files: `analysis/xfoil_a/`, `analysis/xfoil_b/` (each with `report.md`, `results.json` and `run_all.py`),
+`analysis/xfoil_summary/` (both side by side, and the figure) and `analysis/xfoil_review_method/`,
+`analysis/xfoil_review_numbers/` (the reviews).
 
 ## How far to trust this
 
@@ -364,6 +412,8 @@ Files: `analysis/xfoil_a/`, `analysis/xfoil_b/` (each with `report.md`, `results
 | `analysis/cfd/audit/` | Audit of the simulation setup: `README.md`, `result.json`, scripts `a01`–`a12`, logs of the two new runs |
 | `analysis/flowviz/` | Air paths and the 3D view: `README.md`, `run_all.sh`, the page in `web/` |
 | `analysis/xfoil_a/`, `analysis/xfoil_b/`, `analysis/xfoil_summary/` | The two XFOIL strip estimates and their comparison |
+| `analysis/xfoil_review_method/`, `analysis/xfoil_review_numbers/` | Reviews of the XFOIL estimates |
+| `analysis/xfoil_whatif_a/`, `analysis/xfoil_whatif_b/` | What pitch or speed 435 CFM per impeller would need |
 | `analysis/flowviz_check_claims/`, `analysis/flowviz_check_page/` | Checks of the 3D view: its numbers against the solver's files, and the page itself |
 | `deliverables/airflow/` | The four figures of the first study, made by `analysis/make_figures.py`, and the figures of the three later sections |
 | `deliverables/AIRFLOW_onepage.pdf`, `.html` | This report on one page with one chart; source and build script in `analysis/onepage/` |

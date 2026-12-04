@@ -1,0 +1,14 @@
+{
+ "thrust_total": 0.665766842163158,
+ "torque_total": 0.020413778362093342,
+ "friction_part_of_thrust": -0.0062343775610970795,
+ "friction_part_of_torque": 0.0013014968554358752,
+ "median_friction_cd": 0.018208441358948273,
+ "median_cd": 0.06421518351125659,
+ "pressure_only_torque": 0.019112281506657468,
+ "A_torque_total": 0.01872753603703433,
+ "A_friction_part_of_torque": 0.0012835097276338895,
+ "A_friction_part_of_thrust": -0.006341083819404612,
+ "A_pressure_only_torque": 0.01744402630940044,
+ "cfd_pressure_torque": 0.02003
+}

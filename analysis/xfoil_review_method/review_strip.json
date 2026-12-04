@@ -1,0 +1,210 @@
+{
+ "A_recomputed": {
+  "T_0": 1.3112951977229423,
+  "P_0": 5.258476794806912,
+  "T_175": 1.0472929052121462,
+  "P_175": 4.822513572069757,
+  "T_200": 1.0015877127246187,
+  "P_200": 4.887369096508829,
+  "T_435": -1.1065400466026565,
+  "P_435": -3.6205832930187234,
+  "zero_thrust_cfm": 306.8906920848119,
+  "op_0.5": {
+   "cfm": 240.6222887382788,
+   "thrust_N": 0.2764071522734358,
+   "shaft_power_W": 2.059281345622713,
+   "momentum_thrust_N": 0.27644663211331855,
+   "torque_Nm": 0.01573175065789366,
+   "angular_momentum_torque_Nm": 0.01573175065789365,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 0,
+   "other_root_cfm": 240.6222887382788,
+   "other_root_thrust_N": 0.2764071522734358
+  },
+  "op_1.18": {
+   "cfm": 210.4483705339803,
+   "thrust_N": 0.5009617217412277,
+   "shaft_power_W": 2.8595882655699865,
+   "momentum_thrust_N": 0.5009345233170932,
+   "torque_Nm": 0.02184564516830606,
+   "angular_momentum_torque_Nm": 0.02184564516830607,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 7,
+   "other_root_cfm": 210.27313662921026,
+   "other_root_thrust_N": 0.5004001434186187
+  },
+  "op_2": {
+   "cfm": 181.29014010221988,
+   "thrust_N": 0.6392412425849903,
+   "shaft_power_W": 3.2933793198340378,
+   "momentum_thrust_N": 0.6392285996322834,
+   "torque_Nm": 0.02515956471495414,
+   "angular_momentum_torque_Nm": 0.025159564714954147,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 2,
+   "other_root_cfm": 181.20414026426712,
+   "other_root_thrust_N": 0.638782423711246
+  },
+  "cfd_inflow": {
+   "thrust_N": 0.6235095468236044,
+   "torque_Nm": 0.018727536037034337,
+   "flow_cfm": 178.7343849404185
+  }
+ },
+ "B_recomputed": {
+  "T_0": 1.256837874731068,
+  "P_0": 4.932650168380363,
+  "T_175": 1.0672356836901646,
+  "P_175": 4.908203188857125,
+  "T_200": 1.022311450913262,
+  "P_200": 4.984203095331394,
+  "T_435": -1.0815267310024983,
+  "P_435": -3.436261417466754,
+  "zero_thrust_cfm": 315.622057752055,
+  "op_0.5": {
+   "cfm": 245.90298210105783,
+   "thrust_N": 0.28770856509255816,
+   "shaft_power_W": 2.1168423831290357,
+   "momentum_thrust_N": 0.2875798882022308,
+   "torque_Nm": 0.016171484593027863,
+   "angular_momentum_torque_Nm": 0.016171484593027877,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 2,
+   "other_root_cfm": 245.74588756826577,
+   "other_root_thrust_N": 0.28748276892514907
+  },
+  "op_1.18": {
+   "cfm": 214.93025154445,
+   "thrust_N": 0.5196988254102453,
+   "shaft_power_W": 2.9549104936889603,
+   "momentum_thrust_N": 0.5197697567360793,
+   "torque_Nm": 0.02257385335030612,
+   "angular_momentum_torque_Nm": 0.022573853350306136,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 0,
+   "other_root_cfm": 214.93025154445,
+   "other_root_thrust_N": 0.5196988254102453
+  },
+  "op_2": {
+   "cfm": 185.3612341118236,
+   "thrust_N": 0.6643061096339065,
+   "shaft_power_W": 3.4189530533463426,
+   "momentum_thrust_N": 0.6642657539067411,
+   "torque_Nm": 0.026118877374681552,
+   "angular_momentum_torque_Nm": 0.026118877374681538,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 3,
+   "other_root_cfm": 185.24187758084156,
+   "other_root_thrust_N": 0.6635669966056347
+  },
+  "cfd_inflow": {
+   "thrust_N": 0.6657668388785645,
+   "torque_Nm": 0.020413778255524827,
+   "flow_cfm": 178.4084446593093
+  }
+ },
+ "B_strips_with_A_polars": {
+  "T_0": 1.3181923848773565,
+  "P_0": 5.290197104353184,
+  "T_175": 1.0503227807474698,
+  "P_175": 4.846461885190816,
+  "T_200": 1.0062522067051805,
+  "P_200": 4.9167539605858765,
+  "T_435": -1.1170394813624616,
+  "P_435": -3.64457924196417,
+  "zero_thrust_cfm": 306.8100786392732,
+  "op_0.5": {
+   "cfm": 241.0568082415013,
+   "thrust_N": 0.27655267889325374,
+   "shaft_power_W": 2.0670538462234225,
+   "momentum_thrust_N": 0.2766056576961143,
+   "torque_Nm": 0.015791128188651464,
+   "angular_momentum_torque_Nm": 0.015791128188651467,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 0,
+   "other_root_cfm": 241.0568082415013,
+   "other_root_thrust_N": 0.27655267889325374
+  },
+  "op_1.18": {
+   "cfm": 211.0543742752253,
+   "thrust_N": 0.5020480820710271,
+   "shaft_power_W": 2.8700593547939945,
+   "momentum_thrust_N": 0.5020158412157306,
+   "torque_Nm": 0.0219256383975648,
+   "angular_momentum_torque_Nm": 0.021925638397564826,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 11,
+   "other_root_cfm": 210.82047530365858,
+   "other_root_thrust_N": 0.5013040430846327
+  },
+  "op_2": {
+   "cfm": 181.96464723464484,
+   "thrust_N": 0.6416200294604997,
+   "shaft_power_W": 3.309733814569719,
+   "momentum_thrust_N": 0.6416050755023721,
+   "torque_Nm": 0.025284503851543932,
+   "angular_momentum_torque_Nm": 0.025284503851543932,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 3,
+   "other_root_cfm": 181.86933022084656,
+   "other_root_thrust_N": 0.6410843660835619
+  },
+  "cfd_inflow": {
+   "thrust_N": 0.6278254286782942,
+   "torque_Nm": 0.018800842185795013,
+   "flow_cfm": 178.4084446593093
+  }
+ },
+ "A_strips_with_B_polars": {
+  "T_0": 1.24767600630132,
+  "P_0": 4.90054732116248,
+  "T_175": 1.0653085315495419,
+  "P_175": 4.8878018755580825,
+  "T_200": 1.0198180494270488,
+  "P_200": 4.959912462720953,
+  "T_435": -1.0729940855421547,
+  "P_435": -3.4230905277202552,
+  "zero_thrust_cfm": 315.716426728374,
+  "op_0.5": {
+   "cfm": 245.27153344352433,
+   "thrust_N": 0.2874521339793191,
+   "shaft_power_W": 2.1089911460746658,
+   "momentum_thrust_N": 0.28730758364247266,
+   "torque_Nm": 0.016111505560071578,
+   "angular_momentum_torque_Nm": 0.016111505560071585,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 2,
+   "other_root_cfm": 245.1027837934445,
+   "other_root_thrust_N": 0.28720967080546633
+  },
+  "op_1.18": {
+   "cfm": 214.41956345596395,
+   "thrust_N": 0.5193757081349177,
+   "shaft_power_W": 2.9472520176376653,
+   "momentum_thrust_N": 0.5193979838309387,
+   "torque_Nm": 0.022515346902940624,
+   "angular_momentum_torque_Nm": 0.022515346902940606,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 1,
+   "other_root_cfm": 214.39287809421123,
+   "other_root_thrust_N": 0.5192941120543477
+  },
+  "op_2": {
+   "cfm": 184.83703530514646,
+   "thrust_N": 0.6632463495477909,
+   "shaft_power_W": 3.4092414486212164,
+   "momentum_thrust_N": 0.6632343326591434,
+   "torque_Nm": 0.026044686179608346,
+   "angular_momentum_torque_Nm": 0.026044686179608343,
+   "strips_without_root": 0,
+   "strips_with_several_roots": 3,
+   "other_root_cfm": 184.70724471866728,
+   "other_root_thrust_N": 0.6624467616530572
+  },
+  "cfd_inflow": {
+   "thrust_N": 0.6617597256306003,
+   "torque_Nm": 0.020291991098762698,
+   "flow_cfm": 178.7343849404185
+  }
+ }
+}
