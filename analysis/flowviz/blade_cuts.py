@@ -67,7 +67,7 @@ def figure(layout,path):
     axs[0].text(0.015,0.045,'air comes in from the top',transform=axs[0].transAxes,fontsize=fs,color=INK,bbox=dict(fc='white',ec='none',alpha=0.82,pad=2),zorder=7)
     axs[2].text(0.015,0.045,'below the tip the air drifts up: return flow',transform=axs[2].transAxes,fontsize=fs,color=INK,bbox=dict(fc='white',ec='none',alpha=0.82,pad=2),zorder=7)
     if wide:
-        fig.subplots_adjust(left=0.045,right=0.992,top=0.915,bottom=0.265,wspace=0.11)
+        fig.subplots_adjust(left=0.058,right=0.992,top=0.915,bottom=0.265,wspace=0.11)
         cax=fig.add_axes([0.40,0.075,0.30,0.028]); fig.text(0.392,0.089,'speed past the blade (m/s)',ha='right',va='center',fontsize=fs,color=INK2)
     else:
         fig.subplots_adjust(left=0.125,right=0.985,top=0.972,bottom=0.115,hspace=0.2)

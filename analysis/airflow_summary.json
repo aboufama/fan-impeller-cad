@@ -622,6 +622,17 @@
   "cfd_ring": 0.09,
   "theory_ring": 0.11
  },
+ "xfoil_strip_estimate_twin_unit_cfm": {
+  "best": 425,
+  "low": 363,
+  "high": 491,
+  "basis": "best = mean of the two builds as a propeller in a hole, low = free rotor, high = duct-like; the range is the housing assumption, not an error band"
+ },
+ "certified_wall_fans_scaled_twin_unit_cfm": {
+  "low": 692,
+  "best": 726,
+  "high": 802
+ },
  "compare": {
   "title": "Airflow of the twin fan at 1250 RPM: computed against published",
   "xmax": 1000,
@@ -649,6 +660,14 @@
     "best": 400,
     "low": 340,
     "high": 480
+   },
+   {
+    "label": "XFOIL strip estimate, three housing cases",
+    "note": "counter-clockwise; bar: propeller in a hole",
+    "kind": "ccw",
+    "best": 425,
+    "low": 363,
+    "high": 491
    },
    {
     "label": "Simulation, close-fitting rounded duct",
@@ -697,6 +716,14 @@
     "best": 538,
     "low": 442,
     "high": 656
+   },
+   {
+    "label": "Certified 200 mm wall fans at 1250 RPM",
+    "note": "eight KDK ratings to AMCA rules, scaled",
+    "kind": "outside",
+    "best": 726,
+    "low": 692,
+    "high": 802
    }
   ]
  },

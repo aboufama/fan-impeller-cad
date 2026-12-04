@@ -179,6 +179,15 @@ rows = [
      "best": tw["cfd_ring"]["CW"]["cfm"], "low": tw["cfd_ring"]["CW"]["cfm_low"], "high": tw["cfd_ring"]["CW"]["cfm_high"]},
     {"label": "Blade-element theory, same opening", "note": "counter-clockwise", "kind": "ccw",
      "best": tw["theory_ring"]["CCW"]["cfm"], "low": tw["theory_ring"]["CCW"]["cfm_low"], "high": tw["theory_ring"]["CCW"]["cfm_high"]}]
+# third estimate (added later): XFOIL strip estimate, two builds, three housing assumptions (analysis/xfoil_summary/summary.json)
+xf = json.load(open(A("xfoil_summary", "summary.json")))["operating_points"]
+xf_cfm = {o["closure"]: (o["A"]["cfm"], o["B"]["cfm"]) for o in xf}
+S["xfoil_strip_estimate_twin_unit_cfm"] = {"best": round(sum(xf_cfm["propeller in a hole"])), "low": round(2 * min(min(v) for v in xf_cfm.values())),
+                                           "high": round(2 * max(max(v) for v in xf_cfm.values())),
+                                           "basis": "best = mean of the two builds as a propeller in a hole, low = free rotor, high = duct-like; "
+                                                    "the range is the housing assumption, not an error band"}
+rows.append({"label": "XFOIL strip estimate, three housing cases", "note": "counter-clockwise; bar: propeller in a hole", "kind": "ccw",
+             **{k: S["xfoil_strip_estimate_twin_unit_cfm"][k] for k in ("best", "low", "high")}})
 if duct:
     rows.append({"label": "Simulation, close-fitting rounded duct", "note": "counter-clockwise; best of four housings tried", "kind": "ccw",
                  "best": 2 * round(duct["cfm"]), "low": None, "high": None})
@@ -194,6 +203,11 @@ rows += [
     {"label": "Catalogue fans of this size at 1250 RPM", "note": "16 industrial fans in nozzles or wall plates, scaled", "kind": "outside",
      "best": S["catalogue_fans_scaled"]["twin_unit_cfm"]["best"], "low": S["catalogue_fans_scaled"]["twin_unit_cfm"]["low"],
      "high": S["catalogue_fans_scaled"]["twin_unit_cfm"]["high"]}]
+# certified wall fans of 200 mm (added later, analysis/research_windowfans/result.json): lowest, median and highest of eight ratings
+kdk = json.load(open(A("research_windowfans", "result.json")))["answers"]["a_flow_numbers_of_real_fans"]["kdk_200mm_amca_certified"]["cfm_per_pair"]
+S["certified_wall_fans_scaled_twin_unit_cfm"] = {"low": kdk[0], "best": kdk[1], "high": kdk[2]}
+rows.append({"label": "Certified 200 mm wall fans at 1250 RPM", "note": "eight KDK ratings to AMCA rules, scaled", "kind": "outside",
+             "best": kdk[1], "low": kdk[0], "high": kdk[2]})
 S["compare"] = {"title": "Airflow of the twin fan at 1250 RPM: computed against published", "xmax": 1000, "rows": rows}
 S["published"]["sibling_listing_note"] += "; seen in search-result snippets only, another reseller lists 870 CFM for the same model"
 

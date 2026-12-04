@@ -47,3 +47,5 @@ analysis/xfoil_*/*.log
 analysis/xfoil_*/polars/*.out
 analysis/xfoil_*/polars/*.log
 analysis/xfoil_review_numbers/t[0-9]*/
+analysis/report_check_reader/*.png
+analysis/report_check_reader/*.py

@@ -1,0 +1,200 @@
+{
+ "verdict": "Both builds pass on physics, signs, geometry and bookkeeping, and their headline numbers reproduce with my own solver. A and B agree within 10 % on every headline number; B is the better-founded of the two. Three reported claims do not hold as stated: A's Ncrit 9, Reynolds and nose-shape sensitivities (artefacts of its rule for gaps in the polar), the precision of the operating points in both builds (they sit on XFOIL's non-converged lift rise), and the CFD-inflow comparison in both builds (the result runs from -0.04 to 1.2 N depending on which plane supplies the inflow).",
+ "summary": "Everything below was checked by running code: my own STL cuts at 45, 60, 75, 90 and 102 mm, my own XFOIL runner and my own strip solver. The builders' files are untouched.\n\nConfirmed for both builds:\n- The high-z edge leads, the +Z face is the suction side, and camber and pitch have the right sign. A flipped or reversed profile would move the zero-lift inflow angle by 5 to 31 degrees; both builds sit within 2 degrees of my independent value.\n- The strip equations, the three closures and the units are right. Zero lift gives exactly zero thrust, and a flat untwisted blade matches the closed form to six digits.\n- The stored polars are genuine XFOIL output, and both sets of headline numbers reproduce to about 0.2 %.\n\nNo headline number differs by more than 10 % between A and B:\n- Static thrust: 1.31 vs 1.26 N.\n- Thrust at 175 CFM: 1.05 vs 1.07 N.\n- Zero-thrust flow: 307 vs 316 CFM.\n- Operating points: 2 % apart in flow, 4 % in thrust.\n- Thrust with CFD inflow: 0.62 vs 0.67 N.\n\nSwapping the polar sets between the builds swaps the results, so the differences come from the polars, not from geometry tables or solvers. B is the better reference: its chord is within 0.03 mm and its pitch within 0.04 degrees of my cut, its nose is closer to the solid, and it sets Reynolds number per flow.\n\nWhat does not hold:\n- A's Ncrit 9, Re x0.8 and nose-shape sensitivities are artefacts of its rule that drops a polar after a 2 degree gap. Its -28 % for Ncrit 9 becomes -8 % without the rule, which matches B.\n- In both builds 10 to 59 % of the operating-point thrust is interpolated across angles where XFOIL did not converge.\n- Static thrust is 68 to 80 % flat-plate model.\n- The CFD-inflow thrust depends on the inflow plane, so 0.62-0.67 N against the CFD's 0.47 N is not a robust comparison.",
+ "agreed_numbers": {
+  "static_thrust_N": "About 1.3 N (B 1.26, A 1.31). 68 % (B) to 80 % (A) of it comes from the flat-plate post-stall model, not from XFOIL; treat as +/-0.1 N at best.",
+  "thrust_at_435_cfm_N": "About -1.1 N (B -1.08, A -1.11): at the seller's flow the blades would brake the air. For reference, 175 CFM gives 1.05-1.07 N and 200 CFM gives 1.00-1.02 N.",
+  "zero_thrust_flow_cfm": "300-320 CFM (B 316, A 307, the difference being A's sharper nose). Ncrit 9 lowers it to about 290 in A's 24-section subset; tripped flow raises it to about 319.",
+  "operating_point_cfm": "Set by the outlet-loss closure, not by XFOIL: k_p 0.50 gives 241-246 CFM, k_p 1.18 gives 210-215 CFM, k_p 2.0 gives 181-185 CFM (A-B). Ncrit 9 lowers these by 5-8 %. Tip loss changes them by 0 to -9 % depending only on how the flow is summed.",
+  "operating_point_thrust_N": "0.28-0.29 N / 0.50-0.52 N / 0.64-0.66 N for k_p 0.50 / 1.18 / 2.0, at 2.1 / 2.9-3.0 / 3.3-3.4 W shaft power. 10-59 % of this thrust is interpolated across angles where XFOIL did not converge.",
+  "thrust_with_cfd_inflow_N": "0.62 N (A) to 0.67 N (B) and 0.0187-0.0204 N m with the mean of the two CFD planes, against 0.467 N and 0.0200 N m in the CFD. Not robust: the upstream plane alone gives 1.2 N and the downstream plane alone gives -0.04 N."
+ },
+ "findings": [
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "Sign conventions and orientation: the high-z edge leads for counter-clockwise rotation seen from +Z, the +Z face is the suction side, and positive camber is handed to XFOIL the right way up and the right way round.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/r01_cut.py: in my own cut of deliverables/fan.stl the high-z edge is at larger theta at all five radii. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_overlay.json: both builders' XFOIL coordinates, placed at their own chord and pitch, lie on the solid with 0.007-0.014 mm rms over 12-75 % chord and a residual rotation of at most 0.027 deg (A) and 0.016 deg (B); the first half of both coordinate files is the +Z side. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_xfoil.json and r04.log: zero-lift inflow angle at 45/60/75/90/102 mm is A 39.3/41.8/42.9/38.0/16.3 deg, B 38.9/41.4/42.5/37.9/15.9, mine from thin-aerofoil theory on the solid's mid-line 38.3/40.4/41.1/36.1/15.2. Upside down would give 28.6/21.2/14.4/6.8/-0.5 and back to front 26.3/28.8/29.3/25.3/10.8.",
+   "effect": "None. A wrong orientation would have changed every headline number by a large factor; it is excluded."
+  },
+  {
+   "which": "B",
+   "severity": "confirmed correct",
+   "what": "B's chord, pitch and thickness agree with my independent cut of the STL at all five radii.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_cuts.json. Chord at 45/60/75/90/102 mm: mine 40.965/50.265/58.151/58.286/36.199 mm, B 40.989/50.281/58.156/58.275/36.211 (within 0.03 mm). Pitch of the chord through the edge-circle centres: mine 34.29/31.25/28.13/21.46/7.13 deg, B 34.28/31.25/28.12/21.46/7.09 (within 0.04 deg). Thickness: mine 2.112/2.016/1.883/1.690/1.612 mm, B 2.098/2.007/1.865/1.665/1.603.",
+   "effect": "None."
+  },
+  {
+   "which": "A",
+   "severity": "minor",
+   "what": "A's chord is 0.15-0.32 mm (0.4-0.8 %) shorter than the solid's, and its pitch is 0.5-0.9 deg larger than B's. The pitch offset is only a different chord-line definition and is compensated in A's camber line.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_cuts.json: A chord 40.671/49.971/57.831/57.992/36.043 mm, A pitch 35.20/31.98/28.77/22.00/7.20 deg. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_overlay.json: A's profile at its own pitch sits on the solid with residual rotation of at most 0.027 deg. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_strip.json: A's strips with B's polars give 1.248/1.065/1.020/-1.073 N at 0/175/200/435 CFM against B's own 1.257/1.067/1.022/-1.082.",
+   "effect": "Under 0.7 % on every headline number. A's geometry table is not the cause of any A-B difference.",
+   "fix": "None needed. If A is kept, state that its pitch refers to the CAD mid-surface chord."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "Strip equations, the three closures, units, and limiting cases. Zero lift gives zero thrust and torque; drag only gives zero thrust at zero flow and a small negative thrust otherwise; a flat untwisted blade matches the closed form.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_limits.json, from the builders' own functions fed synthetic polars and blades. Cl=Cd=0 gives thrust and torque exactly 0 (B shows a 1.1 CFM operating-flow artefact from its 0.1 deg clamp, thrust still 0). Cl=0, Cd=0.05 gives 0 N at zero flow and -0.0187/-0.0477 N (A), -0.0188/-0.0480 N (B) at 200/435 CFM, equal to direct quadrature to 6 digits. Flat blade c=50 mm, pitch 20 deg, Cl=2 pi sin(alpha): static A 2.408657 vs closed form 2.408659 N, B 2.446572 vs 2.446574; operating points equal an independent solve of the two strip equations to about 1e-6. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_strip.json: my own solver on their data gives A 1.3113/1.0473/1.0016/-1.1065 N and B 1.2568/1.0672/1.0223/-1.0815 N at 0/175/200/435 CFM, with blade thrust equal to momentum thrust and torque equal to angular-momentum flux to 4 digits. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_dims_counts.json: density x2 gives forces x2.000 and flow x1.000; rpm x2 gives thrust x4.000 and flow x2.000.",
+   "effect": "None. Both builders' headline numbers are reproduced: prescribed-flow thrusts and A's operating points to four digits, B's operating points to about 0.2 %."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "The stored polars are genuine XFOIL 6.99 output with the stated settings, including the tripped and Ncrit 9 cases. The Debian XFOIL crash with graphics off is real, and both work-arounds give the same numbers.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/r04.log and review_xfoil.json: with each builder's own panel count and Reynolds number my runner matches A within 0.02 in Cl at 36/37, 40/41, 25/29, 38/38, 35/37 common points and B at 79/79, 48/79, 77/77, 32/76, 72/76 (median difference 0.000 except B at 90 mm; the mismatches are the second solution branch, see the branch finding). /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_spot.json: tripped polars reproduce exactly (A 12/12, B 25/25), and stored transition is at or ahead of 5 % chord on all 2017 (A) and 6989 (B) points. /home/user/fan-impeller-cad/analysis/xfoil_review_method/r03_xf.py run directly: without the shim XFOIL exits with signal 8; with it NACA 0012 gives inviscid CL 0.4829 at 4 deg.",
+   "effect": "None."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "Reynolds numbers are right. A fixes Re per section at an axial speed of 3.2 m/s for all flows; B interpolates between two levels per section.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_xfoil.json: A stored 12,790-47,350 equals my W c/nu exactly; B stored 5,372-53,654. Actual over fixed Re for A is 0.85-0.97 at 0 CFM, 0.965-0.993 at 175, 1.03-1.15 at 300 and 1.09-1.41 at 435 CFM. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json: A's own Re x0.8 polars, with all gaps interpolated, change thrust at 200 CFM by +0.9 %.",
+   "effect": "Within about 1 % near 175-200 CFM. Not shown at 435 CFM, where the actual Re is 9-41 % above A's fixed value.",
+   "fix": "Use B's per-flow Reynolds number."
+  },
+  {
+   "which": "A",
+   "severity": "wrong result",
+   "what": "A's rule 'a gap wider than 2 deg between converged angles ends the polar, flat plate from there' corrupts A's sensitivity runs. The reported effects of Ncrit 9, Re x0.8 and the semicircular nose are mostly artefacts of that rule.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section a_gap_rule), from A's own thrust.py with gap_max switched between 2 deg and unlimited on the same 24 sections. Ncrit 9: thrust at 200 CFM -27.8 % with the rule, -8.3 % without (B reports -8 %); CFD-inflow thrust -40 % vs -30 % (B -25 %); operating flow at k_p 1.18 -8.1 % vs -5.0 %. Re x0.8: -11.1 % vs +0.9 %. Semicircular nose: -0.4 % vs +3.0 %. Tripped: unchanged at +9.4 %. The rule cuts 7, 3 and 2 of the 24 sections in the Ncrit 9, Re x0.8 and semicircle sets.",
+   "effect": "A's baseline is affected by about 2 % only (15 of 240 sections cut): 175 CFM 1.047 vs 1.076 N, 200 CFM 1.002 vs 1.023 N, static 1.311 vs 1.323 N, k_p 1.18 point 210.5 CFM/0.501 N vs 211.5/0.506, CFD inflow 0.624 vs 0.632 N. A's sensitivity table overstates the Ncrit effect by a factor of three and invents an 11 % Reynolds effect. B's -8 % for Ncrit 9 is the right size.",
+   "fix": "Interpolate across gaps and flag those strips, as B does. Quote Ncrit 9 as about -8 % in thrust at 200 CFM and -5 % in operating flow."
+  },
+  {
+   "which": "A",
+   "severity": "weakens a claim",
+   "what": "The profile A hands to XFOIL has a 2:1 elliptic nose that is sharper than the solid's edge. This delays XFOIL's lift rise by about 0.5 deg relative to B's semicircular nose and is the cause of every A-B difference in the baseline. Neither builder models the solid's actual blunt edge.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_overlay.json, review_overlay.png and review_edges.png: nose deviation from the solid is 0.19-0.38 mm for A and 0.08-0.19 mm for B; the solid's edge is a blunt face with roughly 0.6 mm corner rounds; both tails are reshaped by 0.6-0.85 mm, with trailing-edge gap 0.29-0.51 % chord (A) and 0.2 % (B). /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section e): the angle at which Cl reaches half its rise is 2.13 deg (A) against 1.50 deg (B), median over 55-100 mm in a common frame. A's own semicircle polars and B's own ellipse polars show the same shift, e.g. A section 125 at 2.0 deg has Cl 0.345 with the ellipse and 0.830 with the semicircle. B's profile run at A's Reynolds number and 220 panels reproduces B, so panels and Reynolds number are not the cause. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_strip.json: B's strips with A's polars give A's numbers (1.318/1.050/1.006/-1.117 N, zero thrust 306.8 CFM).",
+   "effect": "Zero-thrust flow 307 (A) vs 316 CFM (B). Thrust at 275 CFM 0.60 vs 0.67 N and at 300 CFM 0.18 vs 0.33 N. CFD-inflow thrust 0.624 vs 0.666 N, with the 55-70 mm band at 0.018 vs 0.033 N and the 70-85 mm band at 0.095 vs 0.114 N. Operating points differ by 2 % in flow and 4 % in thrust. B is the better choice because its nose is closer to the solid, but the lift-rise position is uncertain by about half a degree either way.",
+   "fix": "Use B's sections. A section with the solid's real blunt edge would settle it, if XFOIL converges on it."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "The operating points sit on XFOIL's steep lift rise at 1-4 deg, where XFOIL often does not converge. A large share of the operating-point thrust comes from interpolation between converged angles more than 0.75 deg apart. A does not report this share.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section b). A: 9.6 % / 22.4 % / 45.4 % of the thrust at k_p 0.50 / 1.18 / 2.0 is interpolated, on 19 / 42 / 67 strips, plus about 2 % flat plate; median strip incidence 1.70 / 2.69 / 4.05 deg. B, from its own code: 36.3 % / 58.8 % / 50.4 % interpolated; median incidence 0.59 / 1.67 / 3.20 deg. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_dims_counts.json: of B's 2,370 non-converged points, 1,174 lie between 0 and 4 deg.",
+   "effect": "The operating-point flow and thrust are not XFOIL results to the precision quoted. The 2-4 % A-B agreement there is agreement between two interpolations of the same rise, not independent confirmation.",
+   "fix": "State the interpolated share next to each operating point. Present the operating points as a band set by the closure and the lift-rise position."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "XFOIL has two solution branches at these Reynolds numbers, and which one a section lands on depends on the marching path. Neighbouring sections 1 mm apart sit on different branches.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section f): at 6 deg, 51 of 170 B sections and 43 of 159 A sections (60-103 mm) are more than 0.05 in Cl below the local top within 1 mm. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_xfoil.json: at 90 mm B's stored Cl is 1.36 at 6 deg and 1.09 at 10 deg marching down from 6 deg; my upward march of B's own profile from 1 deg gives 1.47 and 1.30. B's own envelope sensitivity spans 0.93-1.16 N at 175 CFM and 0.60-0.71 N with CFD inflow.",
+   "effect": "About +/-10 % on thrust at 175-200 CFM and on the CFD-inflow thrust, larger than the whole A-B difference.",
+   "fix": "Quote B's envelope range with the headline numbers."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "The comparison with the CFD inflow uses the velocities with consistent signs, but the result depends on which plane supplies the inflow. Both builds use the mean of a plane 4 mm above and a plane 39 mm below the origin. A does not report the sensitivity.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_cfd_inflow.json. Mean of the two planes: A 0.624 N / 0.0187 N m, B 0.666 / 0.0204. Upstream plane alone: A 1.194 N / 0.0376, B 1.207 / 0.0379. Downstream plane alone: A -0.040 N, B -0.038 N. CFD: 0.4675 N / 0.02003 N m. Flow through the bladed annulus is 156-157 CFM on the upper plane, 200-201 on the lower and 178-179 for the mean. With the mean inflow the mid-span incidence is 0-1 deg, just below the lift rise; with the upper plane it is 10-12 deg. In the upper plane the radial velocity at 90-104 mm (-2.1 to -2.4 m/s) is as large as the axial velocity (1.2-2.2 m/s); the lower plane is reversed from 95.5 mm.",
+   "effect": "'XFOIL sections carry 33-42 % more thrust than the CFD at the CFD's own inflow' is not established; the figure can be anything from -0.04 to 1.2 N. Only the outboard excess is stable (see the finding on 85-105 mm).",
+   "fix": "Report all three inflow choices, or sample the CFD on the blade's own leading-edge surface. Do not quote a single CFD-inflow thrust."
+  },
+  {
+   "which": "neither",
+   "severity": "weakens a claim",
+   "what": "Outboard of 85 mm the strip calculation gives about twice the CFD's blade thrust for either the mean or the upstream inflow. The files cannot show whether XFOIL sections or the CFD is right there, because this is where strip theory is least valid.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_cfd_inflow.json: thrust in the 85-95 and 95-105 mm bands is 0.251 + 0.227 N (A) and 0.252 + 0.232 N (B) with the mean inflow, and 0.344 + 0.225 N (A), 0.348 + 0.242 N (B) with the upstream plane, against 0.125 + 0.118 N in the CFD. /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_cuts.json: between 90 and 102 mm the chord falls from 58.3 to 36.2 mm and the leading edge sweeps strongly; the mean axial velocity is negative from about 101 mm.",
+   "effect": "Not shown that the CFD under-predicts tip loading, and not shown that the strip model over-predicts it. The outboard 20 mm carries about three quarters of the XFOIL thrust with the mean inflow.",
+   "fix": "Present this as an open discrepancy, not as a correction to either method."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "Static thrust is mostly the Hoerner flat-plate post-stall model, not XFOIL: most sections sit beyond the end of their XFOIL polar at zero flow.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_dims_counts.json: 206 of A's 240 sections have pitch beyond their XFOIL range at zero flow (median range end 18 deg). From the builders' own outputs, the flat-plate share of static thrust is 79.9 % for A; for B it is 55.7 % plate plus 12.7 % blend, with 31.5 % converged XFOIL. At 435 CFM a third to half of the negative thrust is also blend or plate.",
+   "effect": "The 1.26-1.31 N static figure and the -1.1 N at 435 CFM are mainly a flat-plate estimate with XFOIL geometry. The 4 % A-B difference comes from the sweep end (18 vs 20 deg) and the hand-over model.",
+   "fix": "Label the static and 435 CFM numbers as post-stall model values."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "The post-stall model is implemented as described (Hoerner separated plate) and joins the XFOIL data without a jump.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_dims_counts.json: both tables equal C_N = 1/(0.222 + 0.283/|sin alpha|) at 30/45/60/90/-30 deg (B exactly; A's Cl within its fading offset and Cd +0.02). Largest step beyond the XFOIL range is 0.07 per deg (A) and 0.21 per deg (B), against 2.3 per deg on the lift rise itself.",
+   "effect": "None."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "The effect of tip loss on the operating flow is -9 % in A and +1 % in B. This is bookkeeping, not physics: A sums F times axial velocity, B sums the plain axial velocity.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section c). A as reported: 217.8/192.3/166.3 CFM; A with the plain sum: 241.3/211.8/182.9. B as reported: 245.8/216.5/187.0; B with the F-weighted sum: 220.9/195.4/169.0. Thrust with tip loss falls 8 % in both (A 0.253/0.464/0.593 N, B 0.262/0.480/0.613 N).",
+   "effect": "The low ends of A's operating-flow ranges (218/192/166 CFM) come only from this choice. B's plain sum is the conventional one, and its low end comes from Ncrit 9 instead.",
+   "fix": "State the convention, and quote tip loss as -8 % on thrust with flow essentially unchanged."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "The torque comparison with the CFD mixes bases: the XFOIL torque includes skin friction, while the CFD curve is the pressure force only.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_friction.json: with the mean CFD inflow the XFOIL torque contains about 0.0013 N m of friction (6-7 %) in both builds. Pressure-only torque is 0.01744 N m for A (-13 % against the CFD's 0.02003; A reports -7 %) and 0.01911 N m for B (-4.6 %; B reports +2 %). The friction part of thrust is -0.006 N.",
+   "effect": "Shifts the torque comparison by 6-7 points; negligible for thrust.",
+   "fix": "Compare pressure-only torque, or add the CFD wall shear."
+  },
+  {
+   "which": "A",
+   "severity": "confirmed correct",
+   "what": "A stops 0.5 mm short of the tip; the missing strip is negligible.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_attribution.json (section d): B's two strips beyond A's range carry +0.001/-0.0008/-0.0008/-0.0037 N at 0/175/200/435 CFM, 0.4-0.5 CFM of operating flow and 0.001 N with CFD inflow (1.1 % of the annulus area).",
+   "effect": "Under 0.4 % on any headline number."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "The convergence counts in both reports are correct, and neither build was tuned to the CFD.",
+   "evidence": "/home/user/fan-impeller-cad/analysis/xfoil_review_method/review_dims_counts.json. A: 20,628 of 22,895 attempts converged, 594 of 14,640 grid points never converged, 13,682 used, 497 interpolated, 15 sections cut, 40 restarts. B: 68,870 of 71,240 (96.7 %), 2,370 failures, 3 polars with a hole over 2 deg, 23 hangs. A grep of both builders' scripts finds the CFD numbers (176, 0.467, 0.0200) only in comparison lines and figure labels.",
+   "effect": "None. The 0.847 (A) vs 0.963 (B) converged fractions use different definitions and are not comparable."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "Differences larger than 10 % between A and B: none in the headline numbers. Eight secondary numbers do differ by more than 10 %, and each is traced.",
+   "evidence": "Headline, A vs B, from /home/user/fan-impeller-cad/analysis/xfoil_review_method/review_strip.json: static 1.311 vs 1.257 N (4 %); 175 CFM 1.047 vs 1.067; 435 CFM -1.107 vs -1.082; zero thrust 307 vs 316 CFM (3 %); operating points 2 % in flow and 4 % in thrust; CFD inflow 0.624 vs 0.666 N (7 %) and 0.0187 vs 0.0204 N m (9 %). Secondary, with cause and which is right: (1) thrust at 262-320 CFM and the 55-85 mm bands of the CFD-inflow thrust: nose shape, B. (2) Tip-loss effect on flow, -9 % vs +1 %: bookkeeping, B's is conventional. (3) Ncrit 9 effect, -28 % vs -8 %: A's gap rule, B. (4) Reynolds sensitivity, -11 % vs about 0: A's gap rule, B. (5) Nose-shape sensitivity, -0.4 % vs -7 %: A's is contaminated by the gap rule (+3.0 % without it); the two builds then still differ in sign at 200 CFM, though both show the ellipse delaying the lift rise. (6) Flat-plate share of static thrust, 80 % vs 68 %: sweep end and hand-over, neither wrong. (7) Converged fraction, 0.847 vs 0.963: different definitions. (8) Low end of the operating-flow range, 192 vs 202 CFM at k_p 1.18: A's is the tip-loss bookkeeping, B's is Ncrit 9.",
+   "effect": "B's numbers are the ones to quote; A confirms them to within 7 % by an independent geometry route.",
+   "fix": "Quote B with the A-B spread shown, not an average."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "Small presentation and data slips that do not move a headline number.",
+   "evidence": "A: the innermost section (r 40.02 mm) has camber +0.022 where the next has -0.03, and A ignores the root fillet (the STL is 3.07 mm thick at r 40.03 mm in B's sections). B: the top panel of fig_thrust_xfoil_b.png is clipped at -0.25 N, so the -1.08 N at 435 CFM is not visible; the report's 'about 4.9 W from 0 to 200 CFM' is 4.45-4.98 W in B's own results (4.93-4.98 W in my solver).",
+   "effect": "Under 0.5 % on thrust (the hub strip carries almost nothing).",
+   "fix": "Correct A's first section, and extend B's figure axis or annotate the 435 CFM value."
+  }
+ ],
+ "files_written": [
+  "analysis/xfoil_review_method/run_all.py",
+  "analysis/xfoil_review_method/r01_cut.py",
+  "analysis/xfoil_review_method/r02_overlay.py",
+  "analysis/xfoil_review_method/r03_xf.py",
+  "analysis/xfoil_review_method/r04_xfoil_checks.py",
+  "analysis/xfoil_review_method/r05_load.py",
+  "analysis/xfoil_review_method/r06_strip.py",
+  "analysis/xfoil_review_method/r07_limits.py",
+  "analysis/xfoil_review_method/r08_orientation.py",
+  "analysis/xfoil_review_method/r09_attribution.py",
+  "analysis/xfoil_review_method/r10_spot.py",
+  "analysis/xfoil_review_method/r11_cfd_inflow.py",
+  "analysis/xfoil_review_method/r12_dims_counts.py",
+  "analysis/xfoil_review_method/r13_friction.py",
+  "analysis/xfoil_review_method/rv_nofpe.c",
+  "analysis/xfoil_review_method/rv_nofpe.so",
+  "analysis/xfoil_review_method/r04.log",
+  "analysis/xfoil_review_method/review_cuts.json",
+  "analysis/xfoil_review_method/review_cuts.npz",
+  "analysis/xfoil_review_method/review_overlay.json",
+  "analysis/xfoil_review_method/review_overlay.png",
+  "analysis/xfoil_review_method/review_edges.png",
+  "analysis/xfoil_review_method/review_xfoil.json",
+  "analysis/xfoil_review_method/review_strip.json",
+  "analysis/xfoil_review_method/review_limits.json",
+  "analysis/xfoil_review_method/review_attribution.json",
+  "analysis/xfoil_review_method/review_spot.json",
+  "analysis/xfoil_review_method/review_cfd_inflow.json",
+  "analysis/xfoil_review_method/review_dims_counts.json",
+  "analysis/xfoil_review_method/review_friction.json",
+  "analysis/xfoil_review_method/__pycache__/"
+ ]
+}

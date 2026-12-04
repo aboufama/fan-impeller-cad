@@ -1,0 +1,391 @@
+{
+ "what": "Check of deliverables/AIRFLOW.md before the corrections of the same commit were applied; quotes are from the report as it stood then",
+ "verdict": "The numbers in the new parts match their sources and the opening \"Result\" still tells the truth, but the document is not yet consistent or easy enough for a student and teacher. Report checked: /home/user/fan-impeller-cad/deliverables/AIRFLOW.md (md5 f068dd8e..., unchanged while I worked). Nothing outside /home/user/fan-impeller-cad/analysis/report_check_reader/ was written.\n\nMost serious, in order:\n1. `deliverables/airflow/flow_over_blades.png` is a stale copy from before the page check's correction. Its colour scale runs the opposite way to `flow_3d.png` directly above it.\n2. Speed is contradicted: point 5 says speed alone cannot reach 870 CFM, while the intro and the what-if say a speed of 2200-3000 RPM would. Both are right for different housings, and the report does not say so.\n3. Three pairs of numbers for the same thing appear without a link: return flow 225/50 CFM over 14 mm against 220/44 CFM over 19 mm; simulation thrust 0.43 N against 0.47 N; no-work flow 430 CFM against 307-316 CFM.\n4. The XFOIL section shows 1.05 N at 175 CFM in one table and 0.28-0.66 N at 181-245 CFM in the next, and in the figure the circles do not sit on the blue curve. Nothing explains why.\n5. About a dozen terms are used before or without definition (pitch, section, chord, camber, angle of attack, span, tip gap, Reynolds number, Ncrit, balanced, AMCA, certified).\n6. The Files table and the rebuild commands do not cover the three new figures, and the one-page version is still the first study only.\n\nNo sentence says that no real fan of this size could move this much air; only the first chart still implies it, because it has no row for the certified wall fans.\n\nReplacement text is wrapped at about 118 characters like the report; \"\\n\" in a quote is the report's own line break. Figure fixes are tested diffs and ready renders in /home/user/fan-impeller-cad/analysis/report_check_reader/: make_figure.diff with xfoil_thrust_v1.png, static_figure.diff with flow_3d_proposed.png, blade_cuts.diff with cuts_wide_left058.png.",
+ "findings": [
+  {
+   "severity": "wrong",
+   "quote": "![The same flow on three cylinders around the axis, unrolled flat](airflow/flow_over_blades.png)",
+   "problem": "The delivered figure is a stale copy. It is the version from before the page check corrected the colour scale: its bar runs 0-16 m/s with pale = slow and dark = fast, the opposite of flow_3d.png right above it (dark blue = slow, pale = fast, up to 23 m/s) and of the corrected figure on the page. A reader who carries the colour meaning from one picture to the next reads the slow layer on the blade as fast air. The corrected page figure has one flaw of its own: the y-axis label 'along the axis (mm)' is clipped at the left edge. The figure also has no visible caption, because Markdown alt text is not shown. To fix: in analysis/flowviz/blade_cuts.py, wide layout, change fig.subplots_adjust(left=0.045, ...) to left=0.058, run it, and copy analysis/flowviz/web/blade_cuts_wide.png to deliverables/airflow/flow_over_blades.png (nothing does this copy today). Then add the caption below.",
+   "evidence": "md5 of deliverables/airflow/flow_over_blades.png = e44f2d1a..., identical to analysis/flowviz_check_page/snapshot_v2/blade_cuts_wide.png (the pre-correction snapshot); the current analysis/flowviz/web/blade_cuts_wide.png is 78333a37... (0-23 m/s, dark = slow). Tested change: /home/user/fan-impeller-cad/analysis/report_check_reader/blade_cuts.diff; ready render: /home/user/fan-impeller-cad/analysis/report_check_reader/cuts_wide_left058.png (1890 x 532, same size as the delivered file).",
+   "replacement": "![The same flow on three cylinders around the axis, unrolled flat](airflow/flow_over_blades.png)\n\nThe same flow on three cylinders around the axis, unrolled flat: 55 mm from the axis (near the hub), 75 mm (mid-blade)\nand 102 mm (3 mm inside the tip). The air comes in from the top and the blades move to the right. Colours as in the\nfirst picture above: dark blue is slow, pale is fast, relative to the blade."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "A speed of\nabout 2200–3000 RPM would.",
+   "problem": "Contradicts point 5 ('Speed can explain part of the gap, not all of it', 'speed alone cannot reach 870 CFM'). Both are right, for different housings. In the plain opening the speed needed takes more shaft power than the motor draws in the simulation and the earlier theory, and 75-78 % of the motor's input in the XFOIL estimate. Only the duct-like assumption gets there at a third of the input. The bare sentence in the opening summary therefore overclaims.",
+   "evidence": "analysis/airflow_summary.json: plain opening needs 3110 RPM / 43 W (simulation), 2720 RPM / 38 W (theory); motor input 32.5 W. analysis/xfoil_whatif_a/README.md and analysis/xfoil_whatif_b/README.md: 2173-2260 RPM, 11.3-12.2 W (35-37 %) duct-like; 2507-2583 RPM, 24.4-25.2 W (75-78 %) propeller in a hole; 2918-2999 RPM, 44.0-45.5 W (135-140 %) free rotor.",
+   "replacement": "More speed would, but\nnot by itself: about 2200 RPM would do if the housing guided the air like a duct, while in a plain opening the speed\nneeded (about 2500–3100 RPM) takes three quarters or more of the electrical power each motor draws."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "CAD one. Point 1 shows that speed alone cannot reach 870 CFM.",
+   "problem": "Old sentence, now contradicted by the new bullet 'Speed could.' and by the intro. It is true for the plain opening only and should say so and point to the what-if.",
+   "evidence": "Report lines 100-101 (2700-3100 RPM, 38-43 W, more than 32.5 W) against the what-if table (duct-like 2170-2260 RPM, 11-12 W). Sources as in the previous finding.",
+   "replacement": "CAD one. Point 1 shows that speed alone cannot reach 870 CFM in the plain opening, because the shaft power needed is\nmore than the motor draws. With a housing that works like a duct, the XFOIL what-if below needs about 2200 RPM and\n11–12 W at the shaft."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "**5. Speed can explain part of the gap, not all of it.**",
+   "problem": "The heading says 'not all of it'; the what-if bullet is headed 'Speed could.' The heading should carry the condition that makes both true.",
+   "evidence": "Same sources as the two findings above.",
+   "replacement": "**5. Speed can explain part of the gap; all of it only with a better housing as well.**"
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "- **Speed could.** 435 CFM needs about 2200–3000 RPM, depending on the housing, and 11–46 W at the shaft; each motor\n  draws 32.5 W in all, so the free-rotor case is out. This agrees with the 2700–3100 RPM found from the simulation\n  for the plain opening.",
+   "problem": "(1) The bold claim contradicts point 5. (2) It rules out only the free-rotor case, but the propeller-in-a-hole case, which is this report's best case for the plain opening, needs 75-78 % of the motor's electrical input at the shaft; that should be stated. (3) '2700-3100 RPM found from the simulation' is imprecise: 3100 is the simulation and 2700 the blade theory, and both need more power than the motor draws.",
+   "evidence": "analysis/xfoil_whatif_b/README.md: 'the three speeds need 35 / 75 / 135 % of it at the shaft and the last is impossible'; analysis/xfoil_whatif_a/README.md: 37 / 78 / 140 %. analysis/airflow_summary.json: 3110 RPM / 43 W (simulation), 2720 RPM / 38 W (theory).",
+   "replacement": "- **Speed could, but only with a better housing.** 435 CFM needs about 2200–3000 RPM, depending on the housing, and\n  11–46 W at the shaft. Each motor draws 32.5 W of electricity in all, so the free-rotor case is out. The propeller in\n  a hole would need 75–78 % of that at the shaft and the duct-like case 35–37 %. For the plain opening, the simulation\n  (about 3100 RPM, 43 W) and the earlier blade theory (about 2700 RPM, 38 W) need more than the motor draws."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "The no-work figure\n  ignores friction, so the real one is lower.",
+   "problem": "The report now gives two flows at which the blades stop working, 430 (386-474) CFM here and 307-316 CFM in the intro and the XFOIL section, with no link. A reader takes them for a contradiction. Both are right: 430 is without friction, 307-316 is XFOIL with friction. One clause joins them.",
+   "evidence": "analysis/geomcheck/result.json: 'The bound is inviscid ... The real CCW no-load flow lies between 274 and 430 CFM'. analysis/xfoil_summary/summary.json: zero_thrust_flow_cfm A 307.1, B 315.6.",
+   "replacement": "The no-work figure\n  ignores friction, so the real one is lower: the XFOIL estimate below, which includes friction, puts it at\n  307–316 CFM."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "The section \"Flow over the blades\" traces this return flow; its figures are counted\non one plane 5 mm below the blades and differ slightly from the ones here.",
+   "problem": "Two sets of numbers for the same return flow: here 'outer 14 mm', 'about 225 CFM forward and about 50 CFM returns'; in 'Flow over the blades' 'outer 19 mm', '220 CFM down, 44 back'. Both are right on different planes. 'Differ slightly' hides that the band width differs by a third. Give the other numbers and the reason.",
+   "evidence": "analysis/review_cfd/result.json: 'outer 14 mm (blade tip plus gap) recirculates: the rotor passes 0.104-0.108 m3/s forward and 0.021-0.025 back', 'Forward / back flow at mid rotor 0.108 / 0.025'. analysis/flowviz/cfd_radial_profiles.json: plane z = -39 mm, 219.7 CFM down, 44.1 back, 175.6 net, sign change at r = 95.3 mm (114.3 - 95.3 = 19 mm).",
+   "replacement": "The section \"Flow over the blades\" traces this return flow. It counts on one\nplane 5 mm below the blades, where the band of returning air is wider (19 mm instead of 14 mm) and the flows are a\nlittle smaller (220 CFM forward, 44 back); the figures here were counted at mid-height of the wheel."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "The totals (0.62–0.67 N against 0.47 N) are",
+   "problem": "The simulation's thrust is 0.43 N in 'The numbers' (and 0.44 N for the whole fan in point 3) but 0.47 N here and in the figure legend. Both are right: 0.47 N is the pressure force on the six blades alone, 0.43 N is the whole wheel, whose flat hub cap is pushed about 0.05 N the other way. The reader is not told.",
+   "evidence": "analysis/xfoil_summary/summary.json: with_cfd_inflow.cfd.thrust_N 0.4675. analysis/review_cfd/result.json: 'Rotor thrust 0.42-0.45 N ... it includes -0.047 N on the cap disc that closes the cup'. analysis/airflow_summary.json: thrust of the wheel 0.43 N.",
+   "replacement": "The totals (0.62–0.67 N against 0.47 N, the pressure force on the six blades alone; the 0.43 N given earlier is for\n  the whole wheel, where the cap that closes the hub is pushed about 0.05 N the other way) are"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "An even flow pushed through the wheel, without swirl:",
+   "problem": "Sentence fragment. It does not say that this table is the blue curve of the figure, nor that it is not a state the fan takes up by itself. Without that, the 1.05-1.07 N at 175 CFM looks like a contradiction of the next table (0.64-0.66 N at 181-185 CFM) and of the simulation (0.47 N at 176 CFM).",
+   "evidence": "analysis/xfoil_summary/summary.json: thrust_at_uniform_flow_N at 175 CFM 1.047 / 1.067; balanced operating points 0.28-0.66 N.",
+   "replacement": "First, an even flow pushed through the wheel: the same air speed at every radius and no swirl (the two blue curves in\nthe upper panel). This is not a state the fan takes up by itself:"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "The flow the wheel settles at is the one where the blades give just the thrust the air needs. That depends on how\nmuch the jet narrows behind the wheel, which is set by the housing, so three cases are given. Here every ring of the\nblade is balanced by itself, with the swirl it produces:",
+   "problem": "'Balanced' and 'housing assumption' are used from here on but never named as terms. The paragraph also leaves open why the balanced thrust is half of the even-flow thrust at the same flow, and why the circles in the figure lie on the dashed curves but well below the blue curve (the blue curve crosses the dashed ones at 231-296 CFM, the circles sit at 181-245 CFM). A reader will expect the circles at the crossings and suspect a plotting error.",
+   "evidence": "analysis/xfoil_a/report.md line 24: 'uniform inflow at 200 CFM puts the sections between 55 and 85 mm at 9 to 11 degrees; strip by strip (k_p 1.18) they draw up to 4.2 m/s plus 1.4 m/s of swirl and sit near 2.7 degrees'. Even 210 CFM over the annulus of 0.0299 m2 is 3.3 m/s. analysis/xfoil_a/results.json and xfoil_b/results.json, thrust_vs_flow interpolated at 210-215 CFM: 0.99-1.01 N, against 0.50-0.52 N balanced.",
+   "replacement": "The flow the wheel settles at is the one where the blades give just the thrust the air needs; below this is called the\nbalanced flow. How much thrust the air needs depends on how much the jet narrows behind the wheel, which is set by\nthe housing, so three cases are given (the housing assumption). The balance is found for every ring of the blade by\nitself, with the swirl that ring produces, so the air speed is no longer the same at every radius: in the middle case\nthe middle of the blade draws up to 4.2 m/s, where an even 210 CFM would be 3.3 m/s. This is why the circles in the\nupper panel lie on the dashed curves but below the blue ones, and why the thrust here is lower than in the table\nabove at the same flow (0.50–0.52 N against about 1.0 N at 210–215 CFM):"
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "would settle the largest open input.",
+   "problem": "Two bullets above, and in 'Housing and grilles', the housing is called 'the largest unknown'. Now the speed is 'the largest open input'. Pick one; the smallest change is to drop the ranking here.",
+   "evidence": "Report line 191 'The real housing is the largest unknown' and line 368 '**Housing: the largest unknown.**'.",
+   "replacement": "would settle this input."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "The audit found no fault in the simulation, so the remaining explanations are the blade itself:\n  either the real blade works harder than the CAD one (more pitch, above all on the outer third), or the fan really\n  is a low-flow design.",
+   "problem": "'The remaining explanations are the blade itself ... more pitch' sits badly with the what-if two sections earlier ('A pitch error cannot explain the gap', 'Speed could') and leaves out speed and housing, which the same list names as open inputs. More pitch can explain why the result is low against catalogue fans, but not the gap to 435 CFM. Say both.",
+   "evidence": "analysis/xfoil_whatif_b/README.md: more pitch peaks at 276 CFM (whole blade) and 281 CFM (outer blade) as a propeller in a hole; analysis/xfoil_whatif_a/README.md: 275 and 276 CFM. analysis/airflow_summary.json: typical catalogue fan 269 CFM per impeller. analysis/research_windowfans/notes.md line 300: 'either the real blade is steeper than the CAD model or the real speed is higher'.",
+   "replacement": "The audit found no fault in the simulation, so the remaining explanations lie in the inputs: the\n  real blade works harder than the CAD one (more pitch, above all on the outer third), the real fan turns faster, its\n  housing guides the air better, or the fan really is a low-flow design. More pitch alone could lift the flow to the\n  level of a typical catalogue fan (the XFOIL what-if peaks at about 275–280 CFM per impeller in this kind of opening,\n  against 269), but not to 435."
+  },
+  {
+   "severity": "overstated",
+   "quote": "- **The flow agrees with the other two methods.**",
+   "problem": "'Agrees' reads as an independent confirmation. The XFOIL flow (181-245 CFM) is set by the housing assumption, which is an input, and the middle case takes its jet narrowing from the earlier blade theory. The bullet's own last sentence says so. The heading should not claim more than the text.",
+   "evidence": "Report line 300: 'the jet narrows to 65 % (the earlier blade theory's best case for this opening)'; line 308: 'The housing assumption, not XFOIL, sets where in that range the answer falls.' analysis/bemt/report.md: 'ring B (best) 0.65 | 1.18 ... Propeller in a hole'.",
+   "replacement": "- **The flow is in the same range as the other two methods.**"
+  },
+  {
+   "severity": "overstated",
+   "quote": "8. **XFOIL strip estimate.** A third, independent estimate of the blade thrust from two-dimensional section data.",
+   "problem": "'Independent' overstates: it uses the same CAD blade, and its middle housing case comes from the earlier theory. 'Two-dimensional section data' is not something a student can follow at this point.",
+   "evidence": "Report lines 276-279 and 300; analysis/xfoil_a/ cuts the sections from the CAD surface, analysis/xfoil_b/ from deliverables/fan.stl.",
+   "replacement": "8. **XFOIL strip estimate.** A third estimate of the blade thrust, made with its own code and its own lift and drag\n   data: the program XFOIL computes the flow around each cross-section of the blade as if it were a slice of a long\n   wing. It starts from the same CAD blade as the other two."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "- **It is not a measurement.** Simulation and theory share the same CAD blade and the same idealised opening, so\n  their agreement does not confirm the geometry. The three blade-theory codes also share one structure.",
+   "problem": "Written when there were two methods. There are now three: the XFOIL estimate shares the CAD blade too and borrows its middle housing case from the theory. 'The three blade-theory codes' is now ambiguous, because the XFOIL builds are strip codes as well.",
+   "evidence": "Report 'How it was done' items 3, 4 and 8; line 300.",
+   "replacement": "- **It is not a measurement.** Simulation, blade theory and the XFOIL estimate share the same CAD blade, and the first\n  two the same idealised opening, so their agreement does not confirm the geometry. The three codes of the earlier\n  blade theory also share one structure, and the XFOIL estimate takes its middle housing case from that theory."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "Blade theory: cutting the blade into strips and adding\nup the lift of each.",
+   "problem": "This definition now fits the XFOIL strip estimate just as well, so 'blade theory' and 'the earlier blade theory' no longer tell the reader which of the two is meant. Say what separates them: where the lift comes from.",
+   "evidence": "analysis/bemt/report.md: section lift from formulas (Cl = eta_a 2 pi K sin(alpha - eta_0 alpha0), with caps on Cl); analysis/xfoil_a/report.md and analysis/xfoil_b/report.md: lift and drag of each section computed with XFOIL.",
+   "replacement": "Blade theory: cutting the blade into strips and adding\nup the lift of each, with the lift taken from textbook formulas for thin curved blades. XFOIL strip estimate: the same\nsum, with the lift and drag of each strip computed for its own shape by the program XFOIL."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "Sibling: a fan of the same design family sold under another brand; whether it has the\nsame impeller is not known.",
+   "problem": "Terms used in the new parts but not defined here or at first use: pitch (first used in the opening summary), section, leading and trailing edge, chord, camber, span and mid-span, angle of attack, tip gap, Reynolds number (first used under 'Limits', defined only later under 'Simulation'), AMCA and certified (table row on the wall fans, before AMCA 230 is introduced). Defined well enough where used: stall, swirl, shaft power, strip. 'Balanced' and 'housing assumption' are fixed in place by another finding, Ncrit likewise. Solidity is not used in the report. Add the missing ones to 'Terms used'.",
+   "evidence": "First uses at report lines 17, 19, 83, 242, 256, 315, 316, 327, 332, 338. AMCA wording from analysis/research_windowfans/notes.md line 166: 'licensed to bear the AMCA Seal. The ratings shown are based on tests and procedures performed in accordance ...'. Tip gap 8.9 mm from report line 261.",
+   "replacement": "Sibling: a fan of the same design family sold under another brand; whether it has the\nsame impeller is not known. Pitch: the angle at which a blade is tilted out of the plane it turns in; a steeper blade\nmoves more air per turn. Section: the outline of the blade where a cylinder around the axis cuts it, like the\ncross-section of a wing. Leading and trailing edge: the edges of a section that meet the air first and last. Chord:\nthe width of a section from leading to trailing edge. Camber: the curvature of a section. Span: the length of the\nblade from hub to tip; mid-span is halfway along it. Angle of attack: the angle between a section and the air coming\nat it. Stall: the air breaks away from the blade surface and the lift stops rising. Tip gap: the space between the\nblade tips and the wall of the opening, 8.9 mm here. Reynolds number: a number that compares the inertia of the air\nwith its viscosity; at low values the thin layer of air on the blade is hard to predict. AMCA: the Air Movement and\nControl Association, a trade body that publishes fan test standards; a certified rating is an airflow measured in a\nlaboratory by its rules and listed under its seal."
+  },
+  {
+   "severity": "minor",
+   "quote": "(20 000–50 000; the Reynolds number compares the inertia of the air with its viscosity)",
+   "problem": "Two ranges for the Reynolds number of the same blades at the same speed: 13 000-54 000 under 'Limits' and 20 000-50 000 here. The XFOIL builds computed it section by section; the simulation review itself wrote 15 000-50 000. Use one range.",
+   "evidence": "analysis/review_cfd/result.json line 122: 'chord Reynolds numbers of 1.5e4-5e4'. XFOIL builds: 12 790-47 350 (A), up to 53 654 (B); analysis/xfoil_whatif_b/README.md: 'XFOIL ran to 54 thousand'.",
+   "replacement": "(about 13 000–54 000; the Reynolds number compares the inertia of the air with its viscosity)"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "and a third estimate from XFOIL section data,\nwhich gives 181–245 CFM per impeller and shows that these blades stop pushing at 307–316 CFM.",
+   "problem": "'XFOIL section data' means nothing to a student in the opening summary. The paragraph also gives the XFOIL result per impeller only, while the Result above it speaks of the pair (350-400 CFM, 300-480 CFM); the pair value 360-490 CFM appears only deep in the XFOIL section.",
+   "evidence": "Report line 307: 'For the pair that is 360–490 CFM, 41–56 % of the published figure.' analysis/xfoil_summary/summary.json: 181.3-245.5 CFM.",
+   "replacement": "and a third estimate, which adds up the lift of blade cross-sections\ncomputed with the wing-section program XFOIL. It gives 181–245 CFM per impeller (360–490 CFM for the pair, depending on\nthe housing assumed) and shows that these blades stop pushing at 307–316 CFM per impeller."
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "The bars do not cover the unknown housing, the grilles, errors in the rebuilt blade shape or\na different speed.",
+   "problem": "The first chart is the one place that still implies no real fan of this size comes near 870 CFM: its only outside row is 'Catalogue fans of this size at 1250 RPM 538 (442-656)'. The text now says certified 200 mm wall fans scale to 726 (692-802) CFM for a pair and that 435 is only 1.08 times the best of them. The chart also has no row for the XFOIL estimate. The smallest fix is a caption sentence; the alternative is to add two rows in analysis/make_figures.py.",
+   "evidence": "deliverables/airflow/comparison.png (rows as listed). Report line 83: '363 (346–401) | 726 (692–802)'; lines 90-92. analysis/research_windowfans/result.json: KDK 200 mm, n = 8, 346 / 363 / 401 CFM per impeller.",
+   "replacement": "The bars do not cover the unknown housing, the grilles, errors in the rebuilt blade shape or\na different speed. The chart shows the first study only: it has no bar for the later XFOIL estimate (360–490 CFM for\nthe pair) or for the certified 200 mm wall fans (726 CFM, range 692–802), which come much closer to 870 than the\ncatalogue row shown; see point 1 below."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "with no method stated. They do not show which method was used, if any.",
+   "problem": "'They' used to refer to 'Points 2 and 3'. The inserted sentence about published window-fan figures now stands in between, so 'They' reads as 'the window fans listed'.",
+   "evidence": "Report lines 130-133.",
+   "replacement": "with no method stated. Points 2 and 3 do not show which method was used for this fan, if any."
+  },
+  {
+   "severity": "minor",
+   "quote": "An anemometer held in the jet and\n  multiplied by the opening area would therefore land on the published figure, although the jet fills only about half\n  of each opening.",
+   "problem": "Grammar: an anemometer is not multiplied, its reading is. 'Land on' is too exact: the sentence before gives 900 CFM for the pair, against 870.",
+   "evidence": "analysis/cfd/audit/result.json: jet 5.16 m/s gives 449 CFM per impeller; 435 CFM corresponds to 5.0 m/s.",
+   "replacement": "An anemometer reading taken in the jet\n  and multiplied by the opening area would therefore land close to the published figure, although the jet fills only\n  about half of each opening."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "A small wheel with steeper blades in a formed opening can therefore",
+   "problem": "'Formed opening' is the research note's 'formed orifice' shortened; a student cannot know that it means an opening shaped to guide the air, as opposed to the sharp-edged hole simulated here.",
+   "evidence": "analysis/research_windowfans/result.json: 'The wall fans sit in a formed orifice with a shutter or guard.'",
+   "replacement": "A small wheel with steeper blades in an opening shaped to guide the air (a formed orifice) can therefore"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "| Six blades, same hand, tip radius 105.40 mm. Blade faces lie a median 0.05 mm from the STL and 5 mm from its mirror image |",
+   "problem": "'Same hand' is workshop jargon, and the point of the mirror-image distance (the mesh is not a mirrored wheel) is left for the reader to work out.",
+   "evidence": "analysis/cfd/audit/README.md and result.json (blade count, handedness, distance to the STL and to its mirror image).",
+   "replacement": "| Six blades, curved the same way round as in the STL (not mirrored), tip radius 105.40 mm. Blade faces lie a median 0.05 mm from the STL surface; from its mirror image they would lie 5 mm away |"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "| Numerics | Second-order scheme for the velocity. The speed limiter (40 m/s) never acts; the highest speed is 16.6 m/s |",
+   "problem": "'Numerics', 'second-order scheme' and 'speed limiter' are solver jargon. Also, the figure in the next section says 'up to 23 m/s'; that is speed relative to the blade, while this 16.6 m/s is speed in the room, and nothing says so. I did not re-check in the solver files that the limiter acts on the room-frame velocity; it is how this rotating-frame method normally works.",
+   "evidence": "analysis/cfd/audit/result.json (limiter 40 m/s never active, highest speed 16.6 m/s); analysis/flowviz/static_figure.py line 16: 'up to 23 m/s' for speed past the blade.",
+   "replacement": "| Solver settings | The velocity is computed with the more accurate (second-order) scheme. The safety limit on air speed (40 m/s) is never reached; the highest air speed, seen from the room, is 16.6 m/s |"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "| Blade loading at mid-span | The air meets the blade at 8–10° and stays attached. It leaves at 40° and 6.1 m/s, the loss-free value for that angle |",
+   "problem": "'Blade loading', 'mid-span' and 'loss-free value' are not explained; a student cannot tell what this row checks.",
+   "evidence": "analysis/cfd/audit/README.md (check of the blade section at mid-span).",
+   "replacement": "| How hard the blade works halfway along its length | The air meets the blade at an angle of 8–10° and stays attached to it. It leaves at 40° and 6.1 m/s, the speed it would have at that angle if nothing were lost |"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "  - The cambered sections show a sudden rise of lift at an angle of attack of 1–4°, and the balanced points sit on\n    it: 10–59 % of their thrust rests on values interpolated across gaps where XFOIL did not converge. The two builds\n    place that rise half a degree apart, because they round the leading edge differently.",
+   "problem": "Four undefined terms in one sentence (cambered, angle of attack, interpolated, converge). The numbers can stay; the wording can be plain.",
+   "evidence": "analysis/xfoil_b/report.md line 63: 'sudden lift rise ... 36 / 59 / 50 % of their thrust ... comes from short gaps where XFOIL did not converge and the value is interpolated'.",
+   "replacement": "  - The curved sections show a sudden rise of lift when the air meets them at an angle of 1–4° (the angle of attack),\n    and the balanced points sit on that rise: 10–59 % of their thrust rests on values filled in between neighbouring\n    angles, because XFOIL found no solution there. The two builds place the rise half a degree apart, because they\n    round the leading edge differently."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "  - Assuming a smoother oncoming flow (XFOIL's transition setting Ncrit 9 instead of 5) lowers the thrust at",
+   "problem": "'Transition setting Ncrit' is not explained.",
+   "evidence": "Review of the numbers: Ncrit 9 lowers the thrust at 200 CFM by about 8 % and the balanced flow by 5-6 % (analysis/xfoil_review_numbers/check_ncrit_builders.json).",
+   "replacement": "  - Assuming a smoother oncoming flow (XFOIL's setting Ncrit, which fixes how easily the thin layer of air on the\n    blade turns turbulent: 9 instead of 5) lowers the thrust at"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "  - At zero flow the blade stands far beyond XFOIL's range, so",
+   "problem": "'The blade stands far beyond XFOIL's range' does not say range of what. It is the angle at which the air meets the blade.",
+   "evidence": "analysis/xfoil_whatif_b/README.md: 'Plate model: a separated flat plate, used above the 20 deg end of the XFOIL sweep.'",
+   "replacement": "  - At zero flow the air meets the blade at angles far beyond XFOIL's range, so"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "confirmed the orientation of the sections (leading edge, suction\n  side, camber) and judged build B the better founded, with build A confirming it within 7 % by a different route.\n  A second pass re-ran XFOIL on 12 sections of each build with its own driver",
+   "problem": "'Orientation (leading edge, suction side, camber)' and 'driver' are specialist words. The check was that the sections were not fed to XFOIL back to front or upside down.",
+   "evidence": "analysis/xfoil_review_method/r08_orientation.py; analysis/xfoil_review_numbers/rxf.py and run_polars.py (the second reviewer's own XFOIL runner).",
+   "replacement": "confirmed that the sections were the right way round (which edge leads,\n  which face is the low-pressure side, which way they curve) and judged build B the better founded, with build A\n  confirming it within 7 % by a different route.\n  A second pass re-ran XFOIL on 12 sections of each build with its own script"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "The same strip codes were asked how far the two unmeasured\ninputs, the blade pitch and the speed, would have to move. Sections, chords and XFOIL data stay as they are.",
+   "problem": "'The two unmeasured inputs' jars with 'The photos fix the depth of the wheel' a few lines on: nothing was measured on the real fan, but the pitch was rebuilt from photos. 'Strip codes', 'move', 'sections, chords and XFOIL data' are shorthand.",
+   "evidence": "Report line 14: 'Nothing was measured on the real fan.'; analysis/xfoil_whatif_b/README.md: 'the sections and their lift and drag curves (polars) stay'.",
+   "replacement": "The two XFOIL builds were asked how far the two inputs\nthat were not measured on the real fan, the blade pitch (rebuilt from photos) and the speed (taken from listings),\nwould have to change. The shape and width of the blade sections and their XFOIL lift and drag data stay as they are."
+  },
+  {
+   "severity": "minor",
+   "quote": "- **A pitch error cannot explain the gap.**",
+   "problem": "Say whose error: an error of the CAD model against the real blade.",
+   "evidence": "Report lines 347-352.",
+   "replacement": "- **A pitch error in the CAD model cannot explain the gap.**"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "of 28 mm. The photos fix the depth of the wheel far more closely than that.",
+   "problem": "The argument needs the actual depth of the wheel to be convincing: 47 mm is more than the whole wheel is deep. The number is in the repository but not in the report.",
+   "evidence": "deliverables/README.md line 25: 'Overall height | 35.1 mm'.",
+   "replacement": "of 28 mm. The whole wheel is only 35 mm deep, and the photos fix that depth far more closely."
+  },
+  {
+   "severity": "minor",
+   "quote": "- The strip codes give more thrust than the simulation on the outer blade, so these offsets and speeds are more",
+   "problem": "'Strip codes' and 'offsets' are not used anywhere else in the report; the table calls them 'more pitch'.",
+   "evidence": "Report table at lines 340-345.",
+   "replacement": "- The XFOIL strips give more thrust than the simulation on the outer part of the blade, so these pitch changes and\n  speeds are more"
+  },
+  {
+   "severity": "minor",
+   "quote": "not reached: at most 275 CFM, at +16° | not reached: at most 205 CFM, at +10° |",
+   "problem": "This row gives build A only, while the rows below give the A-B range (276-281, 219-221).",
+   "evidence": "analysis/xfoil_whatif_b/README.md: 'peak 276 CFM at 16 deg', 'peak 207 CFM at 10 deg'; analysis/xfoil_whatif_a/README.md: 275 CFM at 16.5 deg, 205 CFM at 10 deg.",
+   "replacement": "not reached: at most 275–276 CFM, at about +16° | not reached: at most 205–207 CFM, at +10° |"
+  },
+  {
+   "severity": "wrong",
+   "quote": "The interactive view (turn, zoom, ride with the wheel or stand in the room) is the page\n`analysis/flowviz/web/impeller-flow-view.html`; `analysis/flowviz/README.md` says how it is built.",
+   "problem": "A reader who opens the named file from disk does not get the interactive view. It shows only the still picture and 'The 3D view could not load', because the browser blocks loading flowdata.json from a file:// address. Served over a local web server, `local.html` works ('216 air paths · 1250 rpm'), while `impeller-flow-view.html` (the publishing source, no charset) shows garbled characters. The page also loads three.js from the internet.",
+   "evidence": "Playwright tests /home/user/fan-impeller-cad/analysis/report_check_reader/open_from_disk.js and open_from_http.js against analysis/flowviz/web/impeller-flow-view.html and local.html.",
+   "replacement": "The interactive view (turn, zoom, ride with the wheel or stand in the room) is the page\n`analysis/flowviz/web/local.html`. Opened straight from disk it shows only a still picture; it needs a local web\nserver and an internet connection: run `python3 -m http.server` in `analysis/flowviz/web/` and open\n`http://localhost:8000/local.html`. `analysis/flowviz/README.md` says how it is built."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "re-derived its numbers from the solver's own flux files and corrected the first wording of the return flow.",
+   "problem": "'Flux files' is solver jargon.",
+   "evidence": "analysis/flowviz_check_claims/results.json (flows recomputed from the solver's face flow rates).",
+   "replacement": "recomputed its numbers from the flow rates the solver stored for every cell face and corrected the first wording of\nthe return flow."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "Each line is the path of a small bit of air as seen from the turning wheel. Left: all paths, coloured by speed\nrelative to the blade. Right: the paths at the rim, blue where the air moves toward the outlet side and orange where\nit moves back.",
+   "problem": "Figure flow_3d.png: (1) it is 3116 px wide with its explanations baked in at 25 px (title 34 px), so at a normal page width of about 790 px they come out about 6 px high and cannot be read. Stack the two pictures instead of placing them side by side; the tested change to analysis/flowviz/static_figure.py does this and writes the title as 'RPM' like the report (it says 'rpm'). (2) The text under the figure lacks what the unreadable captions carried: the colour key and that the air enters at the top, on which 'down', 'rises' and 'upper face' in the bullets depend. (3) The wide pale rings look like fast air circling outside the wheel; they are nearly still room air seen from the turning wheel. The page check added that hint to the page, the report lacks it. The replacement says 'first/second picture' so that it fits either layout.",
+   "evidence": "deliverables/airflow/flow_3d.png is 3116 x 1191 px; analysis/flowviz/static_figure.py lines 15-16 (fonts 34 and 25 px; 'dark blue = slow, pale = fast, up to 23 m/s'; 'The air meets the leading edges at the top ... and leaves below'). Tested change: /home/user/fan-impeller-cad/analysis/report_check_reader/static_figure.diff; ready render flow_3d_proposed.png (1580 x 2242); comparison at page width: flow_3d_orig_at790.png and flow_3d_stacked_at790.png in the same directory.",
+   "replacement": "Each line is the path of a small bit of air as seen from the turning wheel. The air comes in from the top and leaves\nat the bottom, so \"down\" below means toward the outlet. First picture: all paths, coloured by speed relative to the\nblade (dark blue is slow, pale is fast, up to 23 m/s). The wide pale rings are nearly still room air, which only\nseems to circle because the view turns with the wheel. Second picture: the paths at the rim, blue where the air moves\ntoward the outlet side and orange where it moves back."
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "![Blade thrust from XFOIL section data against air flow, and thrust along the blade](airflow/xfoil_thrust.png)",
+   "problem": "Figure xfoil_thrust.png, upper panel: (1) the label '210-215 CFM' runs into the blue curves; (2) the note 'blade thrust falls to zero at 307-316 CFM' crosses the dotted 435 CFM line; (3) the label 'propeller in a hole' sits midway between two dashed curves, so it is not clear which one it names; (4) the legend says 'Flow simulation: 176 CFM, 0.47 N' without saying that this is the pressure force on the blades, while the report gives 0.43 N for the wheel. Lower panel: (5) the note 'air flows back below the blades' is wider than the shaded band it labels. The legend line styles do match the curves. Fix in analysis/xfoil_summary/make_figure.py: put each housing label on its own dashed curve with a white backing; drop 'CFM' from the three point labels (the axis says it); move the zero-thrust note to the lower left of the crossing; extend the legend entry to '0.47 N pressure force on the blades'; break the band note into four short lines. The report text does not change.",
+   "evidence": "deliverables/airflow/xfoil_thrust.png as delivered; analysis/xfoil_summary/make_figure.py lines 51-52, 67, 70, 73-74, 88. Tested change: /home/user/fan-impeller-cad/analysis/report_check_reader/make_figure.diff (full script make_figure_proposed.py); result xfoil_thrust_v1.png in the same directory, same size 1469 x 2113.",
+   "replacement": ""
+  },
+  {
+   "severity": "minor",
+   "quote": "A quarter of the blade thrust is made outside 95 mm radius, where no net flow passes.",
+   "problem": "'No net flow passes' reads as zero. On that plane all the air outside 95 mm is moving back (41 CFM).",
+   "evidence": "analysis/flowviz/cfd_radial_profiles.json: sign change at r = 95.3 mm; analysis/flowviz_check_claims/results.json: rim back flow 18.3 + 22.9 CFM, thrust share outside 95.4 mm 24.1 %.",
+   "replacement": "A quarter of the blade thrust is made outside 95 mm radius, where the air on that plane is moving back."
+  },
+  {
+   "severity": "wrong",
+   "quote": "scripts `a01`–`a12`",
+   "problem": "There are eleven audit scripts, a01 to a11. `a12_blade_count.json` is an output file without a script of that number.",
+   "evidence": "ls analysis/cfd/audit/: a01_stl.py ... a11_runs.py; a12_blade_count.json only.",
+   "replacement": "scripts `a01`–`a11` and their outputs"
+  },
+  {
+   "severity": "wrong",
+   "quote": "| `deliverables/airflow/` | The four figures of the first study, made by `analysis/make_figures.py`, and the figures of the three later sections |",
+   "problem": "The three later figures belong to two sections; the audit section has no figure. The row also does not say what makes them: none is made by make_figures.py, and flow_over_blades.png is a hand copy that no script writes.",
+   "evidence": "analysis/flowviz/static_figure.py line 20 writes deliverables/airflow/flow_3d.png; analysis/flowviz/blade_cuts.py writes analysis/flowviz/web/blade_cuts_wide.png only; analysis/xfoil_summary/make_figure.py line 96 writes deliverables/airflow/xfoil_thrust.png.",
+   "replacement": "| `deliverables/airflow/` | The four figures of the first study, made by `analysis/make_figures.py`, and three later ones: `flow_3d.png` (made by `analysis/flowviz/static_figure.py`), `flow_over_blades.png` (a copy of `analysis/flowviz/web/blade_cuts_wide.png`, made by `analysis/flowviz/blade_cuts.py`) and `xfoil_thrust.png` (made by `analysis/xfoil_summary/make_figure.py`) |"
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "| `deliverables/AIRFLOW_onepage.pdf`, `.html` | This report on one page with one chart; source and build script in `analysis/onepage/` |",
+   "problem": "The one-page version is dated 3 December 2026 and covers the first study only. It says the airflow was 'computed two ways' and has nothing on the audit, the flow over the blades, the XFOIL estimate or the certified wall fans. It is no longer 'this report on one page'. Either rebuild it or say so here.",
+   "evidence": "deliverables/AIRFLOW_onepage.html: dated 3 December 2026, text 'computed two ways'.",
+   "replacement": "| `deliverables/AIRFLOW_onepage.pdf`, `.html` | The first study on one page with one chart (dated 3 December 2026; it does not yet include the audit, the flow over the blades or the XFOIL estimate); source and build script in `analysis/onepage/` |"
+  },
+  {
+   "severity": "unclear to a reader",
+   "quote": "| `analysis/xfoil_review_method/`, `analysis/xfoil_review_numbers/` | Reviews of the XFOIL estimates |",
+   "problem": "The two directories hold the reviewers' scripts and check outputs, but no file that states a verdict. A teacher who opens them looking for 'the reviews' finds only code and JSON. Either save the two verdicts there or say what the directories hold.",
+   "evidence": "ls analysis/xfoil_review_method/ (r01-r13 scripts, review_*.json, run_all.py) and analysis/xfoil_review_numbers/ (check_*.py and .json, compare_*.py); no README or report in either.",
+   "replacement": "| `analysis/xfoil_review_method/`, `analysis/xfoil_review_numbers/` | Scripts and check outputs of the two reviews of the XFOIL estimates; their verdicts are summarised under \"Review\" in the XFOIL section |"
+  },
+  {
+   "severity": "minor",
+   "quote": "`analysis/xfoil_summary/` (both side by side, and the figure)",
+   "problem": "The directory holds `summary.json` and the script that draws the figure; the figure itself is in deliverables/airflow/.",
+   "evidence": "ls analysis/xfoil_summary/: make_figure.py, summary.json.",
+   "replacement": "`analysis/xfoil_summary/` (both side by side in `summary.json`, and `make_figure.py`, which draws the figure)"
+  },
+  {
+   "severity": "minor",
+   "quote": "| `analysis/airflow_summary.json` | The headline numbers and everything in the three chart figures,",
+   "problem": "With three more figures and a third estimate in the report, 'the headline numbers' and 'the three chart figures' now mean those of the first study only; the XFOIL numbers are in analysis/xfoil_summary/summary.json.",
+   "evidence": "analysis/airflow_summary.json has no XFOIL or audit entries; analysis/xfoil_summary/summary.json holds the XFOIL headline numbers.",
+   "replacement": "| `analysis/airflow_summary.json` | The headline numbers of the first study and everything in its three chart figures,"
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "Rebuild the summary and the figures from the result files, from the repository root (needs numpy, scipy, matplotlib",
+   "problem": "The two commands that follow rebuild only the four figures of the first study. 'The figures' now reads as all seven.",
+   "evidence": "analysis/make_figures.py draws the four first-study figures only.",
+   "replacement": "Rebuild the summary and the four figures of the first study from the result files, from the repository root (needs numpy, scipy, matplotlib"
+  },
+  {
+   "severity": "inconsistent",
+   "quote": "```bash\npython3 analysis/make_figures.py\n```",
+   "problem": "There are no rebuild commands for the three later figures. analysis/flowviz/run_all.sh does not call static_figure.py, its default screenshot jobs do not include the 'figure' job that static_figure.py needs, and nothing copies blade_cuts_wide.png to deliverables/airflow/. I ran make_figure.py, static_figure.py and blade_cuts.py as scratch copies with redirected output; I did not run shot.js or the full chain end to end.",
+   "evidence": "analysis/flowviz/run_all.sh (no static_figure.py; 'node shot.js work/shots' with default jobs desk,room,dir,tip,phone,poster); analysis/flowviz/shot.js lines 4, 23 and 39 (output directory and job list from the command line; job 'figure'); analysis/flowviz/static_figure.py lines 5-6 (reads work/shots/fig_speed.png and fig_rim.png).",
+   "replacement": "```bash\npython3 analysis/make_figures.py\n```\n\nThe three later figures have their own scripts. The XFOIL figure is drawn from the stored results of the two builds:\n\n```bash\npython3 analysis/xfoil_summary/make_figure.py\n```\n\nThe two flow figures need `analysis/flowviz/run_all.sh` to have been run first (it needs the stored run\n`ring_ccw_h077`, Node and Playwright):\n\n```bash\nnode analysis/flowviz/shot.js analysis/flowviz/work/shots figure\npython3 analysis/flowviz/static_figure.py\ncp analysis/flowviz/web/blade_cuts_wide.png deliverables/airflow/flow_over_blades.png\n```"
+  },
+  {
+   "severity": "confirmed",
+   "quote": "# Airflow of the fan at 1250 RPM",
+   "problem": "Checked and found in order. (1) Numbers in the new parts against their sources: audit table (174-178 CFM, 0.02 %, x2.05 / 4.23 / 8.26, 16.6 m/s, 8-10 deg, 40 deg, 6.1 m/s); flow balance 220 / 44 / 176 CFM, 41 + 3, 19 mm, angles 28 / 17 / 4 deg, a quarter of the thrust outside 95 mm; both XFOIL tables; 290-320, 614-632, 360-490 CFM = 41-56 %; the what-if table apart from the A-only row noted above; 0.85 / 2.0 / 3.4 N; 22-24 deg; wall-fan row 363 (346-401) / 726 (692-802); 1.3 times and 1.08 times; KDK 20AUHT 338 CFM at 1234 RPM and 23.5 W scaling to 401; 5.2 m/s giving 450 / 900 CFM and 5.0 m/s; 81-1762 CFM; 1350 / 2000 / 2884 RPM; Air King 158-315 and 112-222; review statements 7 % and 97 %. (2) The opening Result (175 / 200 CFM per impeller, 350-400 CFM, 40-46 %, '870 CFM cannot be air passing through the impellers at 1250 RPM') still holds and is strengthened by the audit and the XFOIL estimate. (3) No sentence says or implies that no real fan of this size could move this much air; only the first chart does, see the finding on its caption. (4) Seven figures exist in deliverables/airflow/ and all are embedded, matching 'seven figures' in deliverables/README.md. (5) Legend line styles in xfoil_thrust.png match the curves; 176 CFM in the figure against 175 CFM in the text is explained in the report (medium mesh against the mean of four runs). (6) All paths in the Files table exist. (7) Stall, swirl, shaft power and strip are defined where used; solidity is not used.",
+   "evidence": "analysis/cfd/audit/result.json; analysis/flowviz/cfd_radial_profiles.json and blade_sections_mesh.json; analysis/flowviz_check_claims/results.json; analysis/xfoil_summary/summary.json; analysis/xfoil_a/report.md and xfoil_b/report.md; analysis/xfoil_whatif_a/README.md and xfoil_whatif_b/README.md with pitch_table.md; analysis/research_windowfans/result.json and fans.json; analysis/airflow_summary.json; deliverables/README.md.",
+   "replacement": ""
+  }
+ ],
+ "claims_checked": [
+  {
+   "claim": "At 1250 RPM counter-clockwise the CAD model moves about 175 CFM per impeller in the simulation and about 200 CFM by blade theory; 350-400 CFM for the pair, 40-46 % of the published 870 CFM.",
+   "holds": true,
+   "note": "Unchanged by the later work. The audit recomputed 174-178 CFM and found no setup error; the XFOIL estimate gives 181-245 CFM per impeller depending on the housing assumed."
+  },
+  {
+   "claim": "If the CAD blades are close to the real ones, 870 CFM cannot be air passing through the impellers at 1250 RPM.",
+   "holds": true,
+   "note": "Strengthened: with friction the blades stop pushing at 307-316 CFM per impeller, and no pitch change the photos allow reaches 435 CFM at 1250 RPM."
+  },
+  {
+   "claim": "A speed of about 2200-3000 RPM would reach 435 CFM per impeller.",
+   "holds": false,
+   "note": "Holds only with a condition the sentence omits. About 2200 RPM needs a duct-like housing (11-12 W at the shaft). In the plain opening the speed needed takes 75-78 % of the motor's 32.5 W in the XFOIL estimate and more than all of it in the simulation and the earlier theory (38-43 W). Point 5 of the report says the opposite ('speed alone cannot reach 870 CFM')."
+  },
+  {
+   "claim": "The third estimate from XFOIL gives 181-245 CFM per impeller and shows the blades stop pushing at 307-316 CFM.",
+   "holds": true,
+   "note": "Matches analysis/xfoil_summary/summary.json. The report should link it to the older no-work figure of 430 CFM (without friction) and give the pair value 360-490 CFM in the opening."
+  },
+  {
+   "claim": "The flow from XFOIL agrees with the other two methods.",
+   "holds": false,
+   "note": "Overstated: where in 181-245 CFM the answer falls is set by the housing assumption, an input, and the middle case is taken from the earlier blade theory. 'In the same range' is what the sources support."
+  },
+  {
+   "claim": "The audit found no error in the setup, the mesh or the post-processing.",
+   "holds": true,
+   "note": "Matches analysis/cfd/audit/README.md and result.json; the audit did not test the inputs (speed, opening, blade shape), which the report says."
+  },
+  {
+   "claim": "No sentence in the report says or implies that no real fan of this size could move this much air.",
+   "holds": true,
+   "note": "True of the text. The first chart still implies it, because its only outside row is the 16 catalogue fans (538 CFM, 442-656) and it has no row for the certified 200 mm wall fans (726 CFM, 692-802)."
+  },
+  {
+   "claim": "The Files table and rebuild instructions describe what is in the repository.",
+   "holds": false,
+   "note": "All paths exist, but: audit scripts are a01-a11, not a12; the three later figures are not made by the commands given and one is a stale hand copy; the one-page version covers the first study only; the interactive page named does not work when opened from disk."
+  }
+ ]
+}

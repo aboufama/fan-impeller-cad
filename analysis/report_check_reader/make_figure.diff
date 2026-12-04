@@ -1,0 +1,43 @@
+--- analysis/xfoil_summary/make_figure.py
++++ analysis/xfoil_summary/make_figure.py (proposed)
+@@ -48,8 +48,10 @@
+ for kp, name in CLOSURES:
+     need = RHO * kp * va ** 2 * AREA
+     ax.plot(q, need, color=INK3, lw=1.3, ls=(0, (5, 3)))
+-LBL = {0.5: (455, 0.80, 'duct-like', 'left'), 1.18: (337, 1.34, 'propeller\nin a hole', 'right'), 2.0: (262, 1.36, 'free\nrotor', 'right')}
+-for kp, (x, y, t, ha) in LBL.items(): ax.text(x, y, t, color=INK2, fontsize=9.5, ha=ha, va='center', linespacing=1.15)
++LBL = {0.5: (468, 'duct-like'), 1.18: (340, 'propeller\nin a hole'), 2.0: (262, 'free\nrotor')}
++for kp, (x, t) in LBL.items():
++    ax.text(x, RHO * kp * (x / CFM / AREA) ** 2 * AREA, t, color=INK2, fontsize=9.5, ha='center', va='center', linespacing=1.15,
++            bbox=dict(fc='white', ec='none', pad=1.5), zorder=3)
+ qa = np.array([p['cfm'] for p in A['thrust_vs_flow']]); ta = np.array([p['thrust_N'] for p in A['thrust_vs_flow']])
+ qb = np.array([p['cfm'] for p in B['thrust_vs_flow']]); tb = np.array([p['thrust_N'] for p in B['thrust_vs_flow']])
+ ax.axhline(0, color=INK3, lw=0.9)
+@@ -64,14 +66,14 @@
+     first = False
+     lo, hi = sorted([oa['cfm'], ob['cfm']])
+     off, ha, va = {0.5: ((0, -11), 'center', 'top'), 1.18: ((9, -5), 'left', 'top'), 2.0: ((-10, 7), 'right', 'bottom')}[kp]
+-    ax.annotate('%.0f–%.0f CFM' % (lo, hi), ((oa['cfm'] + ob['cfm']) / 2, (oa['thrust_N'] + ob['thrust_N']) / 2), xytext=off,
++    ax.annotate('%.0f–%.0f' % (lo, hi), ((oa['cfm'] + ob['cfm']) / 2, (oa['thrust_N'] + ob['thrust_N']) / 2), xytext=off,
+                 textcoords='offset points', ha=ha, va=va, fontsize=9.0, color=INK)
+ ax.plot([176], [S['with_cfd_inflow']['cfd']['thrust_N']], ls='none', marker='D', ms=7.5, color=ORANGE, mec='white', mew=1.2,
+-        label='Flow simulation: 176 CFM, 0.47 N', zorder=7)
++        label='Flow simulation: 176 CFM, 0.47 N pressure force on the blades', zorder=7)
+ ax.annotate('simulation', (176, S['with_cfd_inflow']['cfd']['thrust_N']), xytext=(-9, -1), textcoords='offset points', ha='right', va='center', fontsize=9.5, color=INK)
+ z = (A['zero_thrust_flow_cfm'], B['zero_thrust_flow_cfm'])
+-ax.annotate('blade thrust falls to zero\nat %.0f–%.0f CFM' % (min(z), max(z)), (np.mean(z), 0), xytext=(332, 0.36), fontsize=9.5,
+-            ha='left', va='center', arrowprops=dict(arrowstyle='-', color=INK3, lw=0.8, shrinkB=3))
++ax.annotate('blade thrust falls to zero\nat %.0f–%.0f CFM' % (min(z), max(z)), (np.mean(z), 0), xytext=(292, -0.30), fontsize=9.5,
++            ha='right', va='center', arrowprops=dict(arrowstyle='-', color=INK3, lw=0.8, shrinkB=3))
+ ax.axvline(435, color=INK3, lw=0.9, ls=(0, (1, 2)))
+ ax.text(439, -0.62, 'published:\n435 CFM\nper impeller', fontsize=9.5, color=INK2, ha='left', va='center', linespacing=1.15)
+ ax.set_xlim(0, 500); ax.set_ylim(-1.45, 1.5)
+@@ -85,7 +87,7 @@
+ rb = np.array(B['section_loads']['r_mm']); db = np.array(B['section_loads']['cfd_inflow']['dT_dr'])
+ rev = A['with_cfd_inflow']['reversed_flow_below_blades_from_r_mm']
+ ax2.axvspan(rev, 105.4, color='#eef1f4', lw=0)
+-ax2.text((rev + 105.4) / 2, 37.2, 'simulation:\nair flows back\nbelow the blades', fontsize=9, color=INK2, ha='center', va='top', linespacing=1.15)
++ax2.text((rev + 105.4) / 2, 37.2, 'simulation:\nair flows\nback below\nthe blades', fontsize=9, color=INK2, ha='center', va='top', linespacing=1.15)
+ ax2.plot(rb, db, color=BLUE, lw=1.8, label='XFOIL strips fed with the simulation\'s flow (mean of the planes above and below\nthe blades), build B (total %.2f N)' % B['with_cfd_inflow']['thrust_N'])
+ ax2.plot(ra, da, color=BLUE2, lw=1.4, ls=(0, (2, 1.6)), label='The same, build A (total %.2f N)' % A['with_cfd_inflow']['thrust_N'])
+ ax2.plot(cr, cf, color=ORANGE, lw=2.2, label='Flow simulation: pressure force on the blades (total %.2f N)' % S['with_cfd_inflow']['cfd']['thrust_N'])

@@ -11,7 +11,11 @@ The air paths over the blades, taken from the stored flow simulation `analysis/c
 | `web/poster.jpg` | Still picture shown before the 3D view has loaded |
 | `cfd_radial_profiles.json` | Averages around the circle just above and below the blades, blade force per unit radius, flow split by direction |
 | `blade_sections_mesh.json` | Chord, pitch and solidity of the blade as meshed, on seven cylinders |
-| `run_all.sh` | Rebuilds everything above (about two minutes) |
+| `static_figure.py` | Puts two screenshots of the 3D view together as `deliverables/airflow/flow_3d.png` |
+| `run_all.sh` | Rebuilds everything above (about two minutes) and copies `web/blade_cuts_wide.png` to `deliverables/airflow/flow_over_blades.png` |
+
+To look at the page locally, run `python3 -m http.server` in `web/` and open `http://localhost:8000/local.html`
+(it loads three.js from the internet; opened straight from disk the browser blocks its data file).
 
 Two independent checks of the page are in `analysis/flowviz_check_claims/` (its numbers against the solver's own
 flux files) and `analysis/flowviz_check_page/` (layout, controls, fallbacks); their corrections are applied.

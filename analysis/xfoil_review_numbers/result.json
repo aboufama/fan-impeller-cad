@@ -1,0 +1,181 @@
+{
+ "verdict": "Both builders' estimates reproduce and I found no tuning toward the simulation. The headline stands: about 210-215 CFM and 0.50-0.52 N per impeller at k_p 1.18. It carries a transition-assumption uncertainty of about -13 / +3 CFM on top of the k_p range of 181-246 CFM. Three things should not be quoted as they stand: the CFD-inflow comparison, builder A's Ncrit 9 and Re x 0.8 sensitivity rows, and the tip-loss flow figures, which the two builders define differently.",
+ "summary": "Both builders' numbers reproduce. With my own XFOIL driver on 12 sections per builder, 7733 of 8000 of their converged points (96.7 %) came out identical (|dCl| <= 0.005, |dCd| <= 0.0005). Most of the rest are a second converged XFOIL solution at the same angle; under 1 % I could not converge.\n\nRe-integrating their per-section tables reproduces the thrust at 0/175/200/435 CFM to four decimals (A) and within 0.002 N (B), the zero-thrust flow within 0.2 CFM, and all operating points. The CFD-inflow thrust (A 0.62 N, B 0.67 N) also reproduces. I found no constant, cut-off or exclusion that pulls the result toward the simulation; A's results follow exactly from its raw XFOIL records.\n\nWhat is weaker than stated:\n1. The CFD-inflow thrust swings from -0.04 N to 1.2 N depending on which measuring plane supplies the inflow, so it does not test the method.\n2. A's Ncrit 9 and Re x 0.8 sensitivity rows are mostly an artifact of A's 2-degree gap cut (-26 % becomes -7 %; -11 % becomes +1 %).\n3. Between 22 % (A) and 62 % (B) of the operating-point thrust sits on linearly bridged gaps in the lift rise.\n4. Static and 435 CFM thrust come 25-80 % from the flat-plate model, not from XFOIL.\n5. A and B report tip-loss flow under different definitions.\n\nHow far the headline moves under my settings:\n- Driver, panel count or solution branch: operating point at most 1.5 CFM; prescribed-flow thrust 2-5 % (up to 14 % at 300 panels on four sections).\n- Ncrit 9: operating point down 11-13 CFM, its thrust down about 10 %.\n- Forced transition: operating point up 1-3 CFM.\n\nLimits: 12 of 240/260 sections per builder; the nose-shape runs were not repeated.",
+ "agreed_numbers": {
+  "operating_point_cfm": "About 210-215 CFM at k_p 1.18 (A 210.5, B 214.9). Range 181-246 CFM over k_p 2.0 to 0.5 (A 181.3 / 240.6, B 185.2 / 245.9). With Ncrit 9 about 200-203 CFM at k_p 1.18. With tip loss counted as net through-flow, 192-195 CFM.",
+  "operating_point_thrust_N": "0.50-0.52 N at k_p 1.18 (A 0.501, B 0.520), about 2.9 W shaft power (A 2.86). 0.28-0.29 N at k_p 0.5 and 0.64-0.66 N at k_p 2.0. Ncrit 9 lowers these by about 10 %; tip loss by about 8 %.",
+  "static_thrust_N": "About 1.3 N (A 1.31, B 1.26). 70-80 % of it comes from the separated flat-plate model rather than XFOIL, and it moves about +-6 % with the hand-over rule, so treat it as a rough figure.",
+  "thrust_at_435_cfm_N": "About -1.1 N (A -1.11, B -1.08): at the seller's 435 CFM the blades would brake the flow. -0.86 to -0.89 N with forced transition, -0.97 N with Ncrit 9 (A's sections). 25-31 % of it comes from the flat-plate model.",
+  "thrust_with_cfd_inflow_N": "0.62 N (A) to 0.67 N (B) against the simulation's 0.467 N; 0.45-0.52 N with Ncrit 9. Not a usable validation: the same calculation gives -0.04 N with the downstream plane alone and 1.2 N with the upstream plane alone.",
+  "zero_thrust_flow_cfm": "About 310 CFM (A 307, B 316). 290-303 CFM with Ncrit 9, 319-323 CFM with forced transition."
+ },
+ "findings": [
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "Thrust integration, zero-thrust flow and operating points reproduce from each builder's per-section table with my own strip script.",
+   "evidence": "check_integration.py -> check_integration.json. A reported 1.3113 / 1.0473 / 1.0016 / -1.1065 N at 0 / 175 / 200 / 435 CFM: identical with midpoint strips; pure trapezoid gives 1.3105 / 1.0478 / 1.0019 / -1.1038; whole 101-point curve differs by at most 0.00002 N. B reported 1.2568 / 1.0672 / 1.0223 / -1.0815: identical from its dT/dr column; trapezoid 1.2563 / 1.0671 / 1.0222 / -1.0800; curve differs by at most 0.0018 N. Zero-thrust flow: A 306.9 (reported 307.1), B 315.64 (reported 315.62). Operating points with my own solver: A 240.6 / 210.5 / 181.3 CFM and 0.276 / 0.501 / 0.639 N (identical); B 245.9 / 214.9 / 185.2 CFM and 0.288 / 0.520 / 0.663 N (B reports 245.5 at k_p 0.5). Uniform-flow crossings also reproduce (check_misc.json: A 290.3 / 263.2 / 230.8; B 296.3 / 267.1 / 233.6).",
+   "effect": "None. Quadrature choice moves the totals by at most 0.3 %.",
+   "fix": "A could quote the zero-thrust flow from a root find (306.9) rather than interpolation on its 5-CFM grid (307.1)."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "The builders' converged XFOIL points are real: an independent batch-mode driver on 12 sections per builder, from their coordinate files, returns the same values.",
+   "evidence": "run_polars.py (168 polar files in mypolars/, 21 522 attempts, 0 hangs) and compare_polars.py -> compare_polars.out. Identical within |dCl| <= 0.005 and |dCd| <= 0.0005: A base 1015 of 1041 (97.5 %; 24 on another converged solution, 2 not converged); A Ncrit 9 671 of 690 (6 other, 13 not converged); A tripped 741 of 741; B base 3066 of 3176 (96.5 %; 110 other solution, 0 not converged); B Ncrit 9 1021 of 1122 (91.0 %; 73 other, 21 not converged; my march was 0.5 deg against their 0.25 deg); B tripped 1219 of 1230 (99.1 %). Total 7733 of 8000. Of the angles the builders could not converge, I converged 2 of 25 (A) and 24 of 111 (B). At the working angle (compare_working.out) my Cl minus the builder's is -0.003 mean, 0.030 max for A and +0.013 mean, 0.064 max for B. Highest Cl in 3-14 deg: equal to A's; B +0.008 mean, 0.105 max.",
+   "effect": "Replacing the 12 sections' polars with mine at builder settings (headline_sens.out): A within 0.2 % on everything. B +1.1 % at 175 CFM, +2.0 % at 200 CFM, operating points within 0.2 CFM, CFD-inflow thrust +1.3 %."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "XFOIL is not single-valued on these thin cambered plates inside the working range (2-7 deg), not only past stall. Which converged solution lands in the table depends on march step and direction.",
+   "evidence": "compare_polars.out: re-marching A's geometry at 0.25 deg instead of 0.5 deg puts 12.8 % of A's points on a different converged solution, with Cl differences near 0.1 at 2-7 deg. headline_sens.out rows '0.25-deg march' and 'high- / low-lift solution'.",
+   "effect": "A with a 0.25-deg march: static thrust -4.1 %, 175 CFM -1.3 %, 200 CFM -0.6 %, operating points within 0.7 CFM, CFD-inflow thrust -4.8 %. Always taking the highest or lowest converged lift: +5.0 / -6.1 % at 175 CFM, operating points within 0.8 CFM.",
+   "fix": "State a branch band of about +-5 % on prescribed-flow thrust and about +-1 CFM on the operating point. Do not present the per-section Cl as unique."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "Prescribed-flow thrust is not panel-converged to better than about 5 %, and convergence gets worse as panels are added. The operating point is insensitive.",
+   "evidence": "headline_sens.out, check_p300.json. A geometry at 160 panels (A used 220): 175 CFM +4.0 %, 200 CFM +1.7 %, operating points within 1.5 CFM, CFD-inflow thrust -5.0 %. B geometry at 220 panels (B used 160): 175 CFM +5.1 %, 200 CFM +4.3 %, operating points +1.2 / -0.3 / -0.7 CFM, CFD-inflow thrust -3.2 %. 300 panels on four sections: B within +-1.5 % and +-1.5 CFM; A (without its gap cut) 175 CFM +13.9 %, 200 CFM +9.2 %, zero-thrust -2.5 CFM, operating points -0.5 / -1.6 / +1.8 CFM. Share of angles converged at 160 / 220 / 300 panels: A geometry 97.5 / 96.7 / 93.9 %, B geometry 98.2 / 95.1 / 88.4 %. Paneling itself is acceptable (t3 run: maximum panel corner angle 4-12 deg for both).",
+   "effect": "Operating-point flow moves at most 1.5 CFM. Thrust at a prescribed flow near the operating range moves 2-5 %, up to 14 % at 300 panels on A's four sections.",
+   "fix": "Quote prescribed-flow thrust to two significant figures with about +-5 %."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "The transition assumption is the largest XFOIL-side uncertainty. The headline uses Ncrit 5. With Ncrit 9 the lift rise moves from about 2-2.5 deg to 3-4.5 deg, which sits on the operating angles.",
+   "evidence": "headline_sens.out (my runs on all 12 sections) and compare_working.out. Ncrit 9 minus base at the working angle: Cl -0.35 (A) and -0.39 (B) on average. Ncrit 9, A sections: 200 CFM -7.8 %, 435 CFM -0.97 N, zero-thrust 290.5 CFM (-17), operating points 226.8 / 200.5 / 175.9 CFM (-14.0 / -11.3 / -5.9), operating thrust -11 / -10 / -7 %, CFD-inflow thrust 0.453 N (-29 %). B sections: 200 CFM -6.3 %, zero-thrust 303.2 (-12.6), operating points 234.0 / 202.9 / 179.7 (-11.9 / -12.7 / -5.7), CFD-inflow thrust 0.524 N (-23 %). Forced transition at 5 % chord: A 175 CFM +9.4 %, 200 CFM +7.6 %, 435 CFM -0.894 N, zero-thrust 319.0, operating points +7.7 / +2.8 / +3.7 CFM, CFD-inflow thrust 0.696 N; B 175 CFM +8.5 %, 435 CFM -0.857 N, zero-thrust 322.9, operating points +2.9 / +0.8 / +2.3 CFM, CFD-inflow thrust 0.728 N.",
+   "effect": "Operating point at k_p 1.18: -11 to -13 CFM (Ncrit 9) and +1 to +3 CFM (tripped). Zero-thrust flow 290-323 CFM. Ncrit 9 would have brought the CFD-inflow thrust close to the simulation, and neither builder chose it as the baseline, so this is not tuning.",
+   "fix": "Give the operating point as 210-215 CFM with a transition band of about 200-218 CFM."
+  },
+  {
+   "which": "A",
+   "severity": "wrong result",
+   "what": "A's Ncrit 9 and Re x 0.8 sensitivity rows are mostly produced by A's own rule of cutting a polar at the first gap wider than 2 deg, which hands those sections to the flat-plate model. They do not show the aerodynamic effect.",
+   "evidence": "check_ncrit_builders.py -> check_ncrit_builders.json, using A's own 24 tenth-section polars. Ncrit 9: thrust at 200 CFM -26 % with the cut, -6.8 % without (B's equivalent: -7.9 %); CFD-inflow thrust -40 % against -30 %. Re x 0.8: thrust at 200 CFM -10.9 % with the cut, +0.8 % without; CFD-inflow thrust -21.6 % against -15.4 %. check_p300.json shows the same mechanism: one section's polar cut at a 2.5-5.5 deg gap turns +9.2 % into -11.6 %.",
+   "effect": "Headline numbers are unaffected. A's reported Ncrit sensitivity of prescribed-flow thrust is about four times too large, and the Re sensitivity has the wrong sign. The Ncrit 9 shift of the operating flow (-10 to -17 CFM) holds either way.",
+   "fix": "Recompute both rows bridging gaps as in the baseline, or report them with and without the cut."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "The CFD-inflow thrust (A 0.62 N, B 0.67 N against the simulation's 0.467 N) reproduces arithmetically but does not test the blade-element method. It depends almost entirely on which plane supplies the inflow and on about 1 deg of flow angle.",
+   "evidence": "check_cfd.py -> check_cfd.json. A 0.6235 N and 0.01873 N m reproduced exactly. B 0.6667 N and 0.02045 N m against 0.6658 / 0.02041 reported (the difference is B's neighbour fill of 3 holes). Upstream plane only: 1.19 N (A), 1.21 N (B). Downstream plane only: -0.040 / -0.038 N. Upstream axial velocity with mean swirl: 0.92 / 0.95 N. Angle of attack shifted by 1 deg: 0.539-0.742 N (A), 0.591-0.815 N (B). Reversed region (mean axial flow reverses from r about 101 mm) excluded: 0.541 / 0.588 N. Radius by radius the rms difference from the simulation's blade force is 7.7 N/m against a mean of 7.2 N/m (correlation 0.83-0.85). By band the outer two bands are about twice the simulation (A 0.251 against 0.125 N and 0.227 against 0.118 N) and the second band a quarter of it (0.018 against 0.073 N).",
+   "effect": "The '33-43 % above the simulation' figure could be anything from -0.04 N to 1.2 N under equally defensible inflow choices. It neither supports nor contradicts the 0.50-0.52 N headline.",
+   "fix": "Present it as a plausibility check with the 0.54-0.82 N range, or drop it. Do not call it validation."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "A large part of the operating-point thrust sits on angles where XFOIL did not converge and the builders bridge linearly across the lift rise. A does not report this share.",
+   "evidence": "check_shares.py -> check_shares.json. Share of operating-point thrust on bridged gaps at k_p 0.5 / 1.18 / 2.0: A 10 / 22 / 45 % (not in A's report); B 42 / 62 / 54 % (B reports 36 / 59 / 50). Gap test in compare_working.out, where I converged inside a builder's gap between -2 and 6 deg: my Cl minus the bridged Cl is +0.020 mean, 0.051 rms, 0.122 max over 13 angles (A) and +0.033 mean, 0.066 rms, 0.143 max over 17 angles (B).",
+   "effect": "Where it could be tested the bridge is slightly low (Cl 0.02-0.03 low on average, about 0.06 rms). That is worth a few percent of thrust and under 1 CFM, inside the branch and panel scatter.",
+   "fix": "A should report the bridged share. Both should state that the operating points sit on the lift rise, where XFOIL converges worst."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "Static thrust and thrust at 435 CFM are largely flat-plate model output, not XFOIL output.",
+   "evidence": "check_shares.json. Flat-plate share of absolute thrust: at 0 CFM A 80 %, B 69 %; at 100 CFM A 51 %, B 3 %; at 175-200 CFM A 4 %, B 0 %; at 435 CFM A 31 %, B 25 %. check_tuning_A.json and check_tuning_B.json: blend width 3 / 12 deg moves A's static thrust -4.5 / +6.0 %; A's hand-over rule applied to B's polars gives +5.8 % (1.33 N).",
+   "effect": "Static thrust of about 1.3 N carries roughly +-6 % from the hand-over rule alone, plus the unknown error of a plate model on a rotating cascade. The 175-200 CFM numbers are almost pure XFOIL.",
+   "fix": "Label the static and 435 CFM figures as plate-model dominated."
+  },
+  {
+   "which": "both",
+   "severity": "weakens a claim",
+   "what": "The tip-loss flow figures of A and B look 25 CFM apart but differ only in bookkeeping.",
+   "evidence": "check_tiploss.py -> check_tiploss.json. A reports the sum of F*v_a*dA (218 / 192 / 166 CFM); B reports the sum of v_a*dA (246 / 216 / 187 CFM). My solver gives both for each: A 241.3 / 211.8 / 182.9 against 217.9 / 192.3 / 166.3; B 246.1 / 216.5 / 186.9 against 221.2 / 195.4 / 169.0. Thrust falls about 8 % in both.",
+   "effect": "No real disagreement. With one definition the tip-loss operating point is 192-195 CFM net, or 212-217 CFM through the blade row, at k_p 1.18.",
+   "fix": "Use one definition and say which."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "No tuning toward the simulation found. No constant, cut-off, smoothing or exclusion was chosen in a way that moves the result toward 176 CFM / 0.467 N.",
+   "evidence": "check_tuning_A.py -> check_tuning_A.json: A's results.json follows exactly from A's raw XFOIL records with my own selection and assembly (13 965 points used; 373 converged points beyond a gap wider than 2 deg unused; 0 rejected by the Cd/Cl filter). Varying A's constants: gap limit 1 deg gives 200 CFM -20 %, CFD-inflow thrust 0.507 N, operating points 0 / -2.4 / -8.4 CFM; no gap limit +2.1 % and +1.4 %; stall-side preferred within 0.6 %; no second pass -5.2 % at 200 CFM; flat plate without the +0.02 within 0.2 %. check_tuning_B.py -> check_tuning_B.json: polars_b.json is identical to the 654 raw files; 0 of 68 870 points unphysical; largest-angle root +0.1 CFM; blend width 0.5-8 deg moves static thrust -1.6 to +2.5 %; cutting at holes wider than 2 deg negligible; cutting at gaps wider than 1 deg -2.9 % at 200 CFM.",
+   "effect": "The only choice that would move the numbers materially toward the simulation (a tighter gap cut in A, or Ncrit 9) was not taken. A's 2-deg limit is close to neutral against no limit (about 2 %)."
+  },
+  {
+   "which": "both",
+   "severity": "confirmed correct",
+   "what": "The two independent geometries (A from the CAD surface, B from the STL) agree, and both builders' statement that XFOIL 6.99 crashes headless is true.",
+   "evidence": "check_AvsB.py output: B's chord is 0.2-0.35 mm longer; leading-to-trailing-edge pitch agrees within 0.1 deg for r = 59-102 mm; B is 0.3-0.55 deg lower inboard of 50 mm. t1/out.txt: the plain headless recipe exits with code 136 (floating-point exception) at the first operating point on a NACA 0012. t1/out_shim.txt and t1/out_xvfb.txt: my own trap-disabling shim and the X-server route give the same first point (CL 0.3091, CD 0.01065).",
+   "effect": "The 4-5 CFM and 0.02 N difference between A and B comes from polar assembly and Reynolds-number treatment, not geometry. The two crash workarounds do not alter results."
+  },
+  {
+   "which": "A",
+   "severity": "minor",
+   "what": "Small bookkeeping items in A: the zero-thrust flow is interpolated on a 5-CFM grid, the strips stop 0.5 mm inside the tip, and 15 sections have polars cut at 1.75 deg (disclosed by A).",
+   "evidence": "check_integration.json: zero-thrust 306.9 by root find against 307.1 reported; the uncovered outer 0.5 mm is worth +0.001 / -0.003 / -0.001 / -0.007 N at 0 / 175 / 200 / 435 CFM. check_misc.json: A's strips cover 98.87 % of the annulus.",
+   "effect": "0.1-0.6 % of thrust; 0.2 CFM on the zero-thrust flow."
+  },
+  {
+   "which": "B",
+   "severity": "minor",
+   "what": "B's first four sections carry root-fillet thickness although its caveat says sections have the median plate thickness. The top panel of B's figure is clipped so the 435 CFM value is off the axis.",
+   "evidence": "check_misc.json: thickness 3.07 / 2.96 / 2.66 / 2.33 mm on sections 0-3 (t/c 9.5 % at section 0; the XFOIL geometry readout in the t3 run gives maximum thickness 0.0987 chord for section 0). fig_thrust_xfoil_b.png: axis lower limit -0.28 N against a reported -1.08 N.",
+   "effect": "The inner 4 of 260 strips carry negligible thrust. The figure issue is presentation only.",
+   "fix": "Correct the caveat; extend the axis."
+  },
+  {
+   "which": "both",
+   "severity": "minor",
+   "what": "The builders disagree on the nose-shape effect (A: -0.4 % at 200 CFM for semicircle against ellipse on 24 sections; B: -7 % at 175 CFM for a 2:1 ellipse on 5 sections). I did not rerun either, so the size of this effect is not shown.",
+   "evidence": "Builders' reports only (xfoil_a/report.md, xfoil_b/report.md). No independent run in my directory.",
+   "effect": "Unknown, between 0 and about -7 % on prescribed-flow thrust.",
+   "fix": "Run one common nose variant on the same sections in both pipelines."
+  },
+  {
+   "which": "neither",
+   "severity": "minor",
+   "what": "Limits of this review.",
+   "evidence": "run_polars.py: 12 of 240 (A) and 12 of 260 (B) sections were rerun. Headline shifts are computed by replacing those 12 polars and interpolating linearly in radius, compared against the builder's polars on the same 12 sections. 300 panels were run on 4 sections per builder only. My Ncrit 9 and tripped runs for B used a 0.5-deg march against B's 0.25 deg.",
+   "effect": "The percentage shifts quoted are for a 12-section rotor, not the full 240/260-section one."
+  }
+ ],
+ "files_written": [
+  "analysis/xfoil_review_numbers/rxf.py",
+  "analysis/xfoil_review_numbers/nofpe_rev.c",
+  "analysis/xfoil_review_numbers/nofpe_rev.so",
+  "analysis/xfoil_review_numbers/run_polars.py",
+  "analysis/xfoil_review_numbers/run_polars.log",
+  "analysis/xfoil_review_numbers/mypolars/",
+  "analysis/xfoil_review_numbers/mystrip.py",
+  "analysis/xfoil_review_numbers/check_integration.py",
+  "analysis/xfoil_review_numbers/check_integration.json",
+  "analysis/xfoil_review_numbers/check_cfd.py",
+  "analysis/xfoil_review_numbers/check_cfd.json",
+  "analysis/xfoil_review_numbers/compare_polars.py",
+  "analysis/xfoil_review_numbers/compare_polars.json",
+  "analysis/xfoil_review_numbers/compare_polars.out",
+  "analysis/xfoil_review_numbers/compare_working.py",
+  "analysis/xfoil_review_numbers/compare_working.json",
+  "analysis/xfoil_review_numbers/compare_working.out",
+  "analysis/xfoil_review_numbers/headline_sens.py",
+  "analysis/xfoil_review_numbers/headline_sens.json",
+  "analysis/xfoil_review_numbers/headline_sens.out",
+  "analysis/xfoil_review_numbers/check_tuning_A.py",
+  "analysis/xfoil_review_numbers/check_tuning_A.json",
+  "analysis/xfoil_review_numbers/check_tuning_B.py",
+  "analysis/xfoil_review_numbers/check_tuning_B.json",
+  "analysis/xfoil_review_numbers/check_tiploss.py",
+  "analysis/xfoil_review_numbers/check_tiploss.json",
+  "analysis/xfoil_review_numbers/check_shares.py",
+  "analysis/xfoil_review_numbers/check_shares.json",
+  "analysis/xfoil_review_numbers/check_AvsB.py",
+  "analysis/xfoil_review_numbers/check_ncrit_builders.py",
+  "analysis/xfoil_review_numbers/check_ncrit_builders.json",
+  "analysis/xfoil_review_numbers/check_p300.py",
+  "analysis/xfoil_review_numbers/check_p300.json",
+  "analysis/xfoil_review_numbers/check_misc.py",
+  "analysis/xfoil_review_numbers/check_misc.json",
+  "analysis/xfoil_review_numbers/test1.py",
+  "analysis/xfoil_review_numbers/test2.py",
+  "analysis/xfoil_review_numbers/t1/",
+  "analysis/xfoil_review_numbers/t2/",
+  "analysis/xfoil_review_numbers/t3/",
+  "analysis/xfoil_review_numbers/tmp/",
+  "analysis/xfoil_review_numbers/__pycache__/"
+ ]
+}
