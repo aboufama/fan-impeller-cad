@@ -1,0 +1,1810 @@
+[
+ {
+  "label": "03",
+  "rc": 0,
+  "Re": 36875.26338073595,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.05099",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.8036,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 0.7315,
+  "CLmax": 0.9807,
+  "a_CLmax": 12.0,
+  "CDmin": 0.03569,
+  "a_CDmin": -2.5,
+  "missing": [
+   7.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2485,
+    0.03716
+   ],
+   [
+    -3.5,
+    -0.1927,
+    0.03656
+   ],
+   [
+    -3.0,
+    -0.1338,
+    0.03603
+   ],
+   [
+    -2.5,
+    -0.0745,
+    0.03569
+   ],
+   [
+    -2.0,
+    -0.0237,
+    0.03699
+   ],
+   [
+    -1.5,
+    0.0226,
+    0.03919
+   ],
+   [
+    -1.0,
+    0.0866,
+    0.04065
+   ],
+   [
+    -0.5,
+    0.1534,
+    0.04201
+   ],
+   [
+    0.0,
+    0.2152,
+    0.04351
+   ],
+   [
+    0.5,
+    0.2699,
+    0.04509
+   ],
+   [
+    1.0,
+    0.3352,
+    0.04776
+   ],
+   [
+    1.5,
+    0.4186,
+    0.05192
+   ],
+   [
+    2.0,
+    0.5375,
+    0.05157
+   ],
+   [
+    2.5,
+    0.6031,
+    0.05713
+   ],
+   [
+    3.0,
+    0.6542,
+    0.06384
+   ],
+   [
+    3.5,
+    0.6903,
+    0.07167
+   ],
+   [
+    4.0,
+    0.7315,
+    0.07906
+   ],
+   [
+    4.5,
+    0.7694,
+    0.0884
+   ],
+   [
+    5.0,
+    0.8106,
+    0.09403
+   ],
+   [
+    5.5,
+    0.8423,
+    0.1019
+   ],
+   [
+    6.0,
+    0.8681,
+    0.11064
+   ],
+   [
+    6.5,
+    0.8894,
+    0.11904
+   ],
+   [
+    7.0,
+    0.8987,
+    0.12672
+   ],
+   [
+    8.0,
+    0.9088,
+    0.14327
+   ],
+   [
+    8.5,
+    0.9018,
+    0.15065
+   ],
+   [
+    9.0,
+    0.9278,
+    0.16158
+   ],
+   [
+    9.5,
+    0.9165,
+    0.16725
+   ],
+   [
+    10.0,
+    0.9243,
+    0.17443
+   ],
+   [
+    10.5,
+    0.9438,
+    0.18406
+   ],
+   [
+    11.0,
+    0.9479,
+    0.18949
+   ],
+   [
+    11.5,
+    0.9627,
+    0.19684
+   ],
+   [
+    12.0,
+    0.9807,
+    0.20544
+   ]
+  ],
+  "n_conv_failed_msgs": 873,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.05099\n\n Maximum panel corner angle =  5.542   at  i,x,y  = 118   0.0159  -0.0236\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.05099\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "04",
+  "rc": 0,
+  "Re": 36875.26338073595,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.04987",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.9302,
+  "conv": 31,
+  "frac": 0.9393939393939394,
+  "CL4": 0.7979,
+  "CLmax": 1.0366,
+  "a_CLmax": 12.0,
+  "CDmin": 0.03556,
+  "a_CDmin": -3.5,
+  "missing": [
+   3.5,
+   9.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.1909,
+    0.03614
+   ],
+   [
+    -3.5,
+    -0.1275,
+    0.03556
+   ],
+   [
+    -3.0,
+    -0.0856,
+    0.03811
+   ],
+   [
+    -2.5,
+    -0.0415,
+    0.04014
+   ],
+   [
+    -2.0,
+    0.0285,
+    0.04095
+   ],
+   [
+    -1.5,
+    0.1031,
+    0.04196
+   ],
+   [
+    -1.0,
+    0.1769,
+    0.04354
+   ],
+   [
+    -0.5,
+    0.2439,
+    0.04505
+   ],
+   [
+    0.0,
+    0.3086,
+    0.04727
+   ],
+   [
+    0.5,
+    0.3748,
+    0.04967
+   ],
+   [
+    1.0,
+    0.4622,
+    0.05001
+   ],
+   [
+    1.5,
+    0.5526,
+    0.04966
+   ],
+   [
+    2.0,
+    0.6139,
+    0.05256
+   ],
+   [
+    2.5,
+    0.668,
+    0.05862
+   ],
+   [
+    3.0,
+    0.7123,
+    0.06712
+   ],
+   [
+    4.0,
+    0.7979,
+    0.08253
+   ],
+   [
+    4.5,
+    0.8373,
+    0.09201
+   ],
+   [
+    5.0,
+    0.8769,
+    0.09786
+   ],
+   [
+    5.5,
+    0.9078,
+    0.10591
+   ],
+   [
+    6.0,
+    0.9343,
+    0.1163
+   ],
+   [
+    6.5,
+    0.9507,
+    0.1224
+   ],
+   [
+    7.0,
+    0.9616,
+    0.13104
+   ],
+   [
+    7.5,
+    0.9675,
+    0.13912
+   ],
+   [
+    8.0,
+    0.9717,
+    0.14799
+   ],
+   [
+    8.5,
+    0.96,
+    0.15507
+   ],
+   [
+    9.5,
+    0.9736,
+    0.17199
+   ],
+   [
+    10.0,
+    0.9831,
+    0.17964
+   ],
+   [
+    10.5,
+    0.999,
+    0.18856
+   ],
+   [
+    11.0,
+    1.0069,
+    0.19485
+   ],
+   [
+    11.5,
+    1.0262,
+    0.20375
+   ],
+   [
+    12.0,
+    1.0366,
+    0.20974
+   ]
+  ],
+  "n_conv_failed_msgs": 798,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.04987\n\n Maximum panel corner angle =  5.785   at  i,x,y  = 118   0.0142  -0.0225\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04987\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "06",
+  "rc": 0,
+  "Re": 44727.44785325352,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.03173",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.2649,
+  "conv": 30,
+  "frac": 0.9090909090909091,
+  "CL4": 0.9799,
+  "CLmax": 1.1222,
+  "a_CLmax": 12.0,
+  "CDmin": 0.04115,
+  "a_CDmin": -3.0,
+  "missing": [
+   1.5,
+   4.5,
+   8.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.1105,
+    0.04554
+   ],
+   [
+    -3.5,
+    -0.0754,
+    0.04249
+   ],
+   [
+    -3.0,
+    -0.0344,
+    0.04115
+   ],
+   [
+    -2.5,
+    -0.0056,
+    0.04246
+   ],
+   [
+    -2.0,
+    0.0333,
+    0.04377
+   ],
+   [
+    -1.5,
+    0.0945,
+    0.0445
+   ],
+   [
+    -1.0,
+    0.2023,
+    0.04374
+   ],
+   [
+    -0.5,
+    0.4783,
+    0.04435
+   ],
+   [
+    0.0,
+    0.5392,
+    0.04863
+   ],
+   [
+    0.5,
+    0.5754,
+    0.05263
+   ],
+   [
+    1.0,
+    0.6445,
+    0.05697
+   ],
+   [
+    2.0,
+    0.7861,
+    0.06878
+   ],
+   [
+    2.5,
+    0.8443,
+    0.07178
+   ],
+   [
+    3.0,
+    0.8939,
+    0.07818
+   ],
+   [
+    3.5,
+    0.9351,
+    0.08546
+   ],
+   [
+    4.0,
+    0.9799,
+    0.08917
+   ],
+   [
+    5.0,
+    1.0428,
+    0.10412
+   ],
+   [
+    5.5,
+    1.0654,
+    0.11032
+   ],
+   [
+    6.0,
+    1.0825,
+    0.12417
+   ],
+   [
+    6.5,
+    1.0901,
+    0.12685
+   ],
+   [
+    7.0,
+    1.0888,
+    0.13293
+   ],
+   [
+    7.5,
+    1.0837,
+    0.14039
+   ],
+   [
+    8.5,
+    1.0881,
+    0.16031
+   ],
+   [
+    9.0,
+    1.0681,
+    0.16557
+   ],
+   [
+    9.5,
+    1.0644,
+    0.17276
+   ],
+   [
+    10.0,
+    1.0718,
+    0.18085
+   ],
+   [
+    10.5,
+    1.0853,
+    0.18958
+   ],
+   [
+    11.0,
+    1.1065,
+    0.20128
+   ],
+   [
+    11.5,
+    1.1104,
+    0.20594
+   ],
+   [
+    12.0,
+    1.1222,
+    0.21207
+   ]
+  ],
+  "n_conv_failed_msgs": 968,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.03173\n\n Maximum panel corner angle =  8.361   at  i,x,y  =  89   0.0102   0.0148\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03173\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "07",
+  "rc": 0,
+  "Re": 43120.56817076255,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.03542",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5603,
+  "conv": 30,
+  "frac": 0.9090909090909091,
+  "CL4": 1.2983,
+  "CLmax": 1.4264,
+  "a_CLmax": 6.5,
+  "CDmin": 0.04999,
+  "a_CDmin": -2.5,
+  "missing": [
+   -1.5,
+   1.5,
+   3.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4951,
+    0.09978
+   ],
+   [
+    -3.5,
+    -0.232,
+    0.0703
+   ],
+   [
+    -3.0,
+    -0.0475,
+    0.06379
+   ],
+   [
+    -2.5,
+    0.232,
+    0.04999
+   ],
+   [
+    -2.0,
+    0.2889,
+    0.05141
+   ],
+   [
+    -1.0,
+    0.314,
+    0.05907
+   ],
+   [
+    -0.5,
+    0.3249,
+    0.06134
+   ],
+   [
+    0.0,
+    0.3852,
+    0.06156
+   ],
+   [
+    0.5,
+    0.5312,
+    0.0587
+   ],
+   [
+    1.0,
+    0.8936,
+    0.05827
+   ],
+   [
+    2.0,
+    1.0652,
+    0.0508
+   ],
+   [
+    2.5,
+    1.1763,
+    0.06259
+   ],
+   [
+    3.0,
+    1.2196,
+    0.07076
+   ],
+   [
+    4.0,
+    1.2983,
+    0.0831
+   ],
+   [
+    4.5,
+    1.3341,
+    0.08946
+   ],
+   [
+    5.0,
+    1.3655,
+    0.09577
+   ],
+   [
+    5.5,
+    1.3917,
+    0.10717
+   ],
+   [
+    6.0,
+    1.4087,
+    0.10942
+   ],
+   [
+    6.5,
+    1.4264,
+    0.12471
+   ],
+   [
+    7.0,
+    1.4208,
+    0.12435
+   ],
+   [
+    7.5,
+    1.4152,
+    0.13143
+   ],
+   [
+    8.0,
+    1.4112,
+    0.14115
+   ],
+   [
+    8.5,
+    1.415,
+    0.15463
+   ],
+   [
+    9.0,
+    1.3771,
+    0.15837
+   ],
+   [
+    9.5,
+    1.3379,
+    0.16358
+   ],
+   [
+    10.0,
+    1.308,
+    0.1703
+   ],
+   [
+    10.5,
+    1.2917,
+    0.17859
+   ],
+   [
+    11.0,
+    1.2888,
+    0.18775
+   ],
+   [
+    11.5,
+    1.3237,
+    0.2019
+   ],
+   [
+    12.0,
+    1.3114,
+    0.20872
+   ]
+  ],
+  "n_conv_failed_msgs": 2047,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.03542\n\n Maximum panel corner angle =  8.775   at  i,x,y  =  89   0.0139   0.0173\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03542\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "08",
+  "rc": 0,
+  "Re": 36373.27403616746,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.03560",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.2651,
+  "conv": 29,
+  "frac": 0.8787878787878788,
+  "CL4": null,
+  "CLmax": 1.2875,
+  "a_CLmax": 8.0,
+  "CDmin": 0.04363,
+  "a_CDmin": -2.0,
+  "missing": [
+   -2.5,
+   -1.0,
+   4.0,
+   4.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2817,
+    0.06251
+   ],
+   [
+    -3.5,
+    -0.1647,
+    0.0565
+   ],
+   [
+    -3.0,
+    -0.0966,
+    0.05492
+   ],
+   [
+    -2.0,
+    0.2249,
+    0.04363
+   ],
+   [
+    -1.5,
+    0.2535,
+    0.04596
+   ],
+   [
+    -0.5,
+    0.3184,
+    0.05192
+   ],
+   [
+    0.0,
+    0.3513,
+    0.05383
+   ],
+   [
+    0.5,
+    0.4898,
+    0.05328
+   ],
+   [
+    1.0,
+    0.7015,
+    0.05495
+   ],
+   [
+    1.5,
+    0.7923,
+    0.05747
+   ],
+   [
+    2.0,
+    0.9126,
+    0.05451
+   ],
+   [
+    2.5,
+    0.9922,
+    0.05624
+   ],
+   [
+    3.0,
+    1.0518,
+    0.06204
+   ],
+   [
+    3.5,
+    1.0884,
+    0.06918
+   ],
+   [
+    5.0,
+    1.1921,
+    0.0898
+   ],
+   [
+    5.5,
+    1.2211,
+    0.09671
+   ],
+   [
+    6.0,
+    1.2445,
+    0.10617
+   ],
+   [
+    6.5,
+    1.2618,
+    0.11192
+   ],
+   [
+    7.0,
+    1.2731,
+    0.12138
+   ],
+   [
+    7.5,
+    1.2706,
+    0.12661
+   ],
+   [
+    8.0,
+    1.2875,
+    0.14168
+   ],
+   [
+    8.5,
+    1.2602,
+    0.14481
+   ],
+   [
+    9.0,
+    1.227,
+    0.15018
+   ],
+   [
+    9.5,
+    1.2033,
+    0.15782
+   ],
+   [
+    10.0,
+    1.1933,
+    0.16677
+   ],
+   [
+    10.5,
+    1.231,
+    0.182
+   ],
+   [
+    11.0,
+    1.2103,
+    0.18835
+   ],
+   [
+    11.5,
+    1.2017,
+    0.19549
+   ],
+   [
+    12.0,
+    1.2071,
+    0.20317
+   ]
+  ],
+  "n_conv_failed_msgs": 741,
+  "load_text": ",y  =  -0.00000  -0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.03560\n\n Maximum panel corner angle =-11.858   at  i,x,y  =   2   0.9938   0.0191\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03560\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "09",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.04233",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.5463,
+  "conv": 33,
+  "frac": 1.0,
+  "CL4": 0.6903,
+  "CLmax": 1.1388,
+  "a_CLmax": 8.0,
+  "CDmin": 0.0516,
+  "a_CDmin": 2.0,
+  "missing": [],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.5351,
+    0.10588
+   ],
+   [
+    -3.5,
+    -0.4932,
+    0.09764
+   ],
+   [
+    -3.0,
+    -0.4482,
+    0.09014
+   ],
+   [
+    -2.5,
+    -0.3805,
+    0.08095
+   ],
+   [
+    -2.0,
+    -0.3033,
+    0.07277
+   ],
+   [
+    -1.5,
+    -0.2314,
+    0.06742
+   ],
+   [
+    -1.0,
+    -0.1485,
+    0.06313
+   ],
+   [
+    -0.5,
+    -0.0686,
+    0.06067
+   ],
+   [
+    0.0,
+    0.0007,
+    0.05963
+   ],
+   [
+    0.5,
+    0.0689,
+    0.05928
+   ],
+   [
+    1.0,
+    0.1242,
+    0.05943
+   ],
+   [
+    1.5,
+    0.2688,
+    0.0538
+   ],
+   [
+    2.0,
+    0.3039,
+    0.0516
+   ],
+   [
+    2.5,
+    0.3749,
+    0.05375
+   ],
+   [
+    3.0,
+    0.4762,
+    0.05588
+   ],
+   [
+    3.5,
+    0.5871,
+    0.05893
+   ],
+   [
+    4.0,
+    0.6903,
+    0.06245
+   ],
+   [
+    4.5,
+    0.7816,
+    0.06682
+   ],
+   [
+    5.0,
+    0.8584,
+    0.07183
+   ],
+   [
+    5.5,
+    0.9279,
+    0.07788
+   ],
+   [
+    6.0,
+    0.9873,
+    0.08379
+   ],
+   [
+    6.5,
+    1.037,
+    0.09129
+   ],
+   [
+    7.0,
+    1.077,
+    0.09847
+   ],
+   [
+    7.5,
+    1.1092,
+    0.10596
+   ],
+   [
+    8.0,
+    1.1388,
+    0.11444
+   ],
+   [
+    8.5,
+    1.1309,
+    0.1227
+   ],
+   [
+    9.0,
+    1.1059,
+    0.13306
+   ],
+   [
+    9.5,
+    1.0591,
+    0.14562
+   ],
+   [
+    10.0,
+    1.0213,
+    0.15788
+   ],
+   [
+    10.5,
+    0.9744,
+    0.16845
+   ],
+   [
+    11.0,
+    0.7302,
+    0.17735
+   ],
+   [
+    11.5,
+    0.7219,
+    0.18405
+   ],
+   [
+    12.0,
+    0.7296,
+    0.18933
+   ]
+  ],
+  "n_conv_failed_msgs": 232,
+  "load_text": ",y  =  -0.00000  -0.00005  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.04233\n\n Maximum panel corner angle =-10.245   at  i,x,y  =   2   0.9868   0.0184\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04233\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "10",
+  "rc": 0,
+  "Re": 20277.946727614344,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.05416",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5397,
+  "conv": 29,
+  "frac": 0.8787878787878788,
+  "CL4": 1.2005,
+  "CLmax": 1.4577,
+  "a_CLmax": 5.5,
+  "CDmin": 0.05611,
+  "a_CDmin": -2.5,
+  "missing": [
+   2.5,
+   3.5,
+   8.0,
+   11.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4215,
+    0.09642
+   ],
+   [
+    -3.5,
+    -0.3197,
+    0.0865
+   ],
+   [
+    -3.0,
+    -0.1872,
+    0.07826
+   ],
+   [
+    -2.5,
+    0.2137,
+    0.05611
+   ],
+   [
+    -2.0,
+    0.2427,
+    0.05857
+   ],
+   [
+    -1.5,
+    0.2456,
+    0.06179
+   ],
+   [
+    -1.0,
+    0.2496,
+    0.06593
+   ],
+   [
+    -0.5,
+    0.2688,
+    0.06724
+   ],
+   [
+    0.0,
+    0.3267,
+    0.06725
+   ],
+   [
+    0.5,
+    0.4033,
+    0.06679
+   ],
+   [
+    1.0,
+    0.5048,
+    0.06598
+   ],
+   [
+    1.5,
+    0.6574,
+    0.06587
+   ],
+   [
+    2.0,
+    0.8165,
+    0.06763
+   ],
+   [
+    3.0,
+    1.0386,
+    0.07562
+   ],
+   [
+    4.0,
+    1.2005,
+    0.0847
+   ],
+   [
+    4.5,
+    1.2909,
+    0.08646
+   ],
+   [
+    5.0,
+    1.3952,
+    0.08463
+   ],
+   [
+    5.5,
+    1.4577,
+    0.08431
+   ],
+   [
+    6.0,
+    1.4556,
+    0.09224
+   ],
+   [
+    6.5,
+    1.357,
+    0.10592
+   ],
+   [
+    7.0,
+    1.2242,
+    0.12666
+   ],
+   [
+    7.5,
+    1.1673,
+    0.14424
+   ],
+   [
+    8.5,
+    1.1544,
+    0.16795
+   ],
+   [
+    9.0,
+    1.1734,
+    0.17587
+   ],
+   [
+    9.5,
+    1.2254,
+    0.18294
+   ],
+   [
+    10.0,
+    1.2614,
+    0.19048
+   ],
+   [
+    10.5,
+    1.2725,
+    0.19916
+   ],
+   [
+    11.5,
+    1.2844,
+    0.21531
+   ],
+   [
+    12.0,
+    1.3138,
+    0.22707
+   ]
+  ],
+  "n_conv_failed_msgs": 334,
+  "load_text": ",y  =  -0.00000   0.00001  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.05416\n\n Maximum panel corner angle =  6.076   at  i,x,y  = 119   0.0198  -0.0261\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.05416\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "11",
+  "rc": 0,
+  "Re": 28899.826619532774,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.04390",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.382,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 1.182,
+  "CLmax": 1.2464,
+  "a_CLmax": 7.0,
+  "CDmin": 0.04669,
+  "a_CDmin": -3.0,
+  "missing": [
+   -3.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2035,
+    0.0583
+   ],
+   [
+    -3.0,
+    0.1124,
+    0.04669
+   ],
+   [
+    -2.5,
+    0.1189,
+    0.04944
+   ],
+   [
+    -2.0,
+    0.1463,
+    0.05393
+   ],
+   [
+    -1.5,
+    0.1584,
+    0.05697
+   ],
+   [
+    -1.0,
+    0.1841,
+    0.05814
+   ],
+   [
+    -0.5,
+    0.2734,
+    0.05772
+   ],
+   [
+    0.0,
+    0.4442,
+    0.05728
+   ],
+   [
+    0.5,
+    0.6068,
+    0.05859
+   ],
+   [
+    1.0,
+    0.7226,
+    0.06095
+   ],
+   [
+    1.5,
+    0.8112,
+    0.06405
+   ],
+   [
+    2.0,
+    0.9245,
+    0.06175
+   ],
+   [
+    2.5,
+    1.0231,
+    0.05977
+   ],
+   [
+    3.0,
+    1.0949,
+    0.06354
+   ],
+   [
+    3.5,
+    1.1489,
+    0.06992
+   ],
+   [
+    4.0,
+    1.182,
+    0.07914
+   ],
+   [
+    4.5,
+    1.1947,
+    0.08932
+   ],
+   [
+    5.0,
+    1.2109,
+    0.09935
+   ],
+   [
+    5.5,
+    1.227,
+    0.10814
+   ],
+   [
+    6.0,
+    1.2359,
+    0.11547
+   ],
+   [
+    6.5,
+    1.2404,
+    0.12357
+   ],
+   [
+    7.0,
+    1.2464,
+    0.1336
+   ],
+   [
+    7.5,
+    1.2316,
+    0.13999
+   ],
+   [
+    8.0,
+    1.2293,
+    0.14997
+   ],
+   [
+    8.5,
+    1.1933,
+    0.15561
+   ],
+   [
+    9.0,
+    1.2136,
+    0.16808
+   ],
+   [
+    9.5,
+    1.1797,
+    0.17383
+   ],
+   [
+    10.0,
+    1.1696,
+    0.18167
+   ],
+   [
+    10.5,
+    1.1899,
+    0.1927
+   ],
+   [
+    11.0,
+    1.1834,
+    0.1992
+   ],
+   [
+    11.5,
+    1.1935,
+    0.20641
+   ],
+   [
+    12.0,
+    1.215,
+    0.21723
+   ]
+  ],
+  "n_conv_failed_msgs": 317,
+  "load_text": ",y  =  -0.00000  -0.00005  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.04390\n\n Maximum panel corner angle =  6.579   at  i,x,y  =  86   0.0181   0.0216\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04390\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "12",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.03405",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.8679,
+  "conv": 33,
+  "frac": 1.0,
+  "CL4": 1.1286,
+  "CLmax": 1.4798,
+  "a_CLmax": 7.0,
+  "CDmin": 0.06166,
+  "a_CDmin": 1.5,
+  "missing": [],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.5036,
+    0.11948
+   ],
+   [
+    -3.5,
+    -0.442,
+    0.10912
+   ],
+   [
+    -3.0,
+    -0.3712,
+    0.10036
+   ],
+   [
+    -2.5,
+    -0.2794,
+    0.09192
+   ],
+   [
+    -2.0,
+    -0.1353,
+    0.08304
+   ],
+   [
+    -1.5,
+    0.0591,
+    0.07685
+   ],
+   [
+    -1.0,
+    0.2113,
+    0.07539
+   ],
+   [
+    -0.5,
+    0.3244,
+    0.07588
+   ],
+   [
+    0.0,
+    0.4112,
+    0.077
+   ],
+   [
+    0.5,
+    0.4609,
+    0.0779
+   ],
+   [
+    1.0,
+    0.4748,
+    0.0783
+   ],
+   [
+    1.5,
+    0.5317,
+    0.06166
+   ],
+   [
+    2.0,
+    0.5506,
+    0.06308
+   ],
+   [
+    2.5,
+    0.6152,
+    0.06642
+   ],
+   [
+    3.0,
+    0.7139,
+    0.06885
+   ],
+   [
+    3.5,
+    0.8777,
+    0.07156
+   ],
+   [
+    4.0,
+    1.1286,
+    0.07898
+   ],
+   [
+    4.5,
+    1.2785,
+    0.08709
+   ],
+   [
+    5.0,
+    1.3682,
+    0.09532
+   ],
+   [
+    5.5,
+    1.4269,
+    0.10382
+   ],
+   [
+    6.0,
+    1.4661,
+    0.11263
+   ],
+   [
+    6.5,
+    1.4768,
+    0.11985
+   ],
+   [
+    7.0,
+    1.4798,
+    0.12817
+   ],
+   [
+    7.5,
+    1.4677,
+    0.13627
+   ],
+   [
+    8.0,
+    1.4396,
+    0.14448
+   ],
+   [
+    8.5,
+    1.4046,
+    0.15377
+   ],
+   [
+    9.0,
+    1.3666,
+    0.16544
+   ],
+   [
+    9.5,
+    1.3317,
+    0.18016
+   ],
+   [
+    10.0,
+    1.3008,
+    0.19582
+   ],
+   [
+    10.5,
+    1.2287,
+    0.20766
+   ],
+   [
+    11.0,
+    1.1803,
+    0.22097
+   ],
+   [
+    11.5,
+    1.199,
+    0.22955
+   ],
+   [
+    12.0,
+    1.2324,
+    0.23464
+   ]
+  ],
+  "n_conv_failed_msgs": 506,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.03405\n\n Maximum panel corner angle =  8.759   at  i,x,y  = 114   0.0149  -0.0169\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03405\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "13",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 200,
+  "te": "Blunt trailing edge.  Gap =  0.03485",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5256,
+  "conv": 31,
+  "frac": 0.9393939393939394,
+  "CL4": 1.0842,
+  "CLmax": 1.3935,
+  "a_CLmax": 7.0,
+  "CDmin": 0.05867,
+  "a_CDmin": 2.0,
+  "missing": [
+   5.5,
+   10.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4408,
+    0.10581
+   ],
+   [
+    -3.5,
+    -0.3821,
+    0.09747
+   ],
+   [
+    -3.0,
+    -0.2949,
+    0.08868
+   ],
+   [
+    -2.5,
+    -0.1813,
+    0.08021
+   ],
+   [
+    -2.0,
+    0.0016,
+    0.07179
+   ],
+   [
+    -1.5,
+    0.13,
+    0.06833
+   ],
+   [
+    -1.0,
+    0.231,
+    0.06701
+   ],
+   [
+    -0.5,
+    0.3125,
+    0.06676
+   ],
+   [
+    0.0,
+    0.3872,
+    0.06708
+   ],
+   [
+    0.5,
+    0.447,
+    0.06759
+   ],
+   [
+    1.0,
+    0.4817,
+    0.06891
+   ],
+   [
+    1.5,
+    0.542,
+    0.06796
+   ],
+   [
+    2.0,
+    0.534,
+    0.05867
+   ],
+   [
+    2.5,
+    0.6327,
+    0.06087
+   ],
+   [
+    3.0,
+    0.7369,
+    0.06368
+   ],
+   [
+    3.5,
+    0.9292,
+    0.06826
+   ],
+   [
+    4.0,
+    1.0842,
+    0.07459
+   ],
+   [
+    4.5,
+    1.1948,
+    0.08188
+   ],
+   [
+    5.0,
+    1.2686,
+    0.08926
+   ],
+   [
+    6.0,
+    1.3581,
+    0.10518
+   ],
+   [
+    6.5,
+    1.3842,
+    0.11428
+   ],
+   [
+    7.0,
+    1.3935,
+    0.12272
+   ],
+   [
+    7.5,
+    1.3915,
+    0.13123
+   ],
+   [
+    8.0,
+    1.3776,
+    0.14004
+   ],
+   [
+    8.5,
+    1.3499,
+    0.14897
+   ],
+   [
+    9.0,
+    1.3154,
+    0.1599
+   ],
+   [
+    9.5,
+    1.2782,
+    0.17424
+   ],
+   [
+    10.0,
+    1.2398,
+    0.18839
+   ],
+   [
+    11.0,
+    1.1278,
+    0.21063
+   ],
+   [
+    11.5,
+    1.151,
+    0.21836
+   ],
+   [
+    12.0,
+    1.1924,
+    0.22428
+   ]
+  ],
+  "n_conv_failed_msgs": 290,
+  "load_text": ",y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n    Present paneling parameters...\n  N  i   Number of panel nodes       160\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \nChange what ? (<cr> if nothing else)   c>  \n Blunt trailing edge.  Gap =  0.03485\n\n Maximum panel corner angle =  8.173   at  i,x,y  =  88   0.0100   0.0158\n\n    Present paneling parameters...\n  N  i   Number of panel nodes       200\n  P  r   Panel bunching parameter    1.000\n  T  r   TE/LE panel density ratio   0.150\n  R  r   Refined area/LE  panel density ratio   0.200\n  XT rr  Top    side refined area x/c limits    1.000 1.000\n  XB rr  Bottom side refined area x/c limits    1.000 1.000\n  Z oom\n  U nzoom\n  H ardcopy\n\nChange what ? (<cr> if nothing else)   c>  \n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03485\n\n Paneling parameters used...\n   Number of panel nodes       200\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ }
+]

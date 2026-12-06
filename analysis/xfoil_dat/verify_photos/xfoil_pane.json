@@ -1,0 +1,1831 @@
+[
+ {
+  "label": "03",
+  "rc": 0,
+  "Re": 36875.26338073595,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.05099",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.8006,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 0.7301,
+  "CLmax": 0.9703,
+  "a_CLmax": 12.0,
+  "CDmin": 0.03568,
+  "a_CDmin": -2.5,
+  "missing": [
+   4.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2493,
+    0.03719
+   ],
+   [
+    -3.5,
+    -0.1938,
+    0.03657
+   ],
+   [
+    -3.0,
+    -0.1352,
+    0.03612
+   ],
+   [
+    -2.5,
+    -0.0753,
+    0.03568
+   ],
+   [
+    -2.0,
+    -0.0234,
+    0.037
+   ],
+   [
+    -1.5,
+    0.0223,
+    0.03913
+   ],
+   [
+    -1.0,
+    0.0854,
+    0.04062
+   ],
+   [
+    -0.5,
+    0.1525,
+    0.04206
+   ],
+   [
+    0.0,
+    0.2137,
+    0.04349
+   ],
+   [
+    0.5,
+    0.2687,
+    0.0453
+   ],
+   [
+    1.0,
+    0.3346,
+    0.04781
+   ],
+   [
+    1.5,
+    0.4189,
+    0.05141
+   ],
+   [
+    2.0,
+    0.5385,
+    0.05094
+   ],
+   [
+    2.5,
+    0.6024,
+    0.05666
+   ],
+   [
+    3.0,
+    0.6499,
+    0.06441
+   ],
+   [
+    3.5,
+    0.6883,
+    0.07173
+   ],
+   [
+    4.0,
+    0.7301,
+    0.07922
+   ],
+   [
+    5.0,
+    0.8044,
+    0.09703
+   ],
+   [
+    5.5,
+    0.84,
+    0.10325
+   ],
+   [
+    6.0,
+    0.8663,
+    0.11003
+   ],
+   [
+    6.5,
+    0.8909,
+    0.12227
+   ],
+   [
+    7.0,
+    0.8957,
+    0.12653
+   ],
+   [
+    7.5,
+    0.914,
+    0.1366
+   ],
+   [
+    8.0,
+    0.9159,
+    0.14499
+   ],
+   [
+    8.5,
+    0.8996,
+    0.15112
+   ],
+   [
+    9.0,
+    0.9036,
+    0.15906
+   ],
+   [
+    9.5,
+    0.9305,
+    0.17077
+   ],
+   [
+    10.0,
+    0.9211,
+    0.17536
+   ],
+   [
+    10.5,
+    0.9301,
+    0.18234
+   ],
+   [
+    11.0,
+    0.9493,
+    0.1915
+   ],
+   [
+    11.5,
+    0.9637,
+    0.2
+   ],
+   [
+    12.0,
+    0.9703,
+    0.20463
+   ]
+  ],
+  "n_conv_failed_msgs": 599,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 03 cut 1|2 traced (same face as 04)       \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.053060  at x =   1.005\n Max camber    =     0.022680  at x =   0.769\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.05099\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "04",
+  "rc": 0,
+  "Re": 36875.26338073595,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.04987",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.9298,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 0.7968,
+  "CLmax": 1.0307,
+  "a_CLmax": 12.0,
+  "CDmin": 0.03555,
+  "a_CDmin": -3.5,
+  "missing": [
+   3.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.1914,
+    0.0362
+   ],
+   [
+    -3.5,
+    -0.1278,
+    0.03555
+   ],
+   [
+    -3.0,
+    -0.0849,
+    0.03816
+   ],
+   [
+    -2.5,
+    -0.042,
+    0.0401
+   ],
+   [
+    -2.0,
+    0.0275,
+    0.0409
+   ],
+   [
+    -1.5,
+    0.1018,
+    0.04194
+   ],
+   [
+    -1.0,
+    0.1768,
+    0.04336
+   ],
+   [
+    -0.5,
+    0.243,
+    0.04503
+   ],
+   [
+    0.0,
+    0.3067,
+    0.04766
+   ],
+   [
+    0.5,
+    0.3744,
+    0.04978
+   ],
+   [
+    1.0,
+    0.4607,
+    0.05055
+   ],
+   [
+    1.5,
+    0.5528,
+    0.04922
+   ],
+   [
+    2.0,
+    0.6142,
+    0.05239
+   ],
+   [
+    2.5,
+    0.6671,
+    0.05846
+   ],
+   [
+    3.0,
+    0.7087,
+    0.06763
+   ],
+   [
+    4.0,
+    0.7968,
+    0.08302
+   ],
+   [
+    4.5,
+    0.8346,
+    0.09326
+   ],
+   [
+    5.0,
+    0.872,
+    0.10157
+   ],
+   [
+    5.5,
+    0.9071,
+    0.10653
+   ],
+   [
+    6.0,
+    0.9312,
+    0.11416
+   ],
+   [
+    6.5,
+    0.954,
+    0.12503
+   ],
+   [
+    7.0,
+    0.9579,
+    0.1308
+   ],
+   [
+    7.5,
+    0.9673,
+    0.13958
+   ],
+   [
+    8.0,
+    0.9762,
+    0.14949
+   ],
+   [
+    8.5,
+    0.9591,
+    0.1557
+   ],
+   [
+    9.0,
+    0.9607,
+    0.16382
+   ],
+   [
+    9.5,
+    0.9838,
+    0.17492
+   ],
+   [
+    10.0,
+    0.9787,
+    0.18044
+   ],
+   [
+    10.5,
+    0.9895,
+    0.1879
+   ],
+   [
+    11.0,
+    1.0139,
+    0.1991
+   ],
+   [
+    11.5,
+    1.0181,
+    0.20394
+   ],
+   [
+    12.0,
+    1.0307,
+    0.21041
+   ]
+  ],
+  "n_conv_failed_msgs": 392,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 04 cut 1|2 traced (same face as 03)       \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.051438  at x =   1.005\n Max camber    =     0.024786  at x =   0.783\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04987\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "06",
+  "rc": 0,
+  "Re": 44727.44785325352,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.03173",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.2643,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": null,
+  "CLmax": 1.1263,
+  "a_CLmax": 12.0,
+  "CDmin": 0.0424,
+  "a_CDmin": -2.5,
+  "missing": [
+   4.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.0966,
+    0.04498
+   ],
+   [
+    -3.5,
+    -0.0759,
+    0.04246
+   ],
+   [
+    -3.0,
+    -0.1093,
+    0.04518
+   ],
+   [
+    -2.5,
+    -0.006,
+    0.0424
+   ],
+   [
+    -2.0,
+    0.0334,
+    0.04373
+   ],
+   [
+    -1.5,
+    0.0935,
+    0.04451
+   ],
+   [
+    -1.0,
+    0.195,
+    0.04391
+   ],
+   [
+    -0.5,
+    0.4834,
+    0.04428
+   ],
+   [
+    0.0,
+    0.5433,
+    0.04875
+   ],
+   [
+    0.5,
+    0.5773,
+    0.05286
+   ],
+   [
+    1.0,
+    0.6454,
+    0.0567
+   ],
+   [
+    1.5,
+    0.7145,
+    0.06186
+   ],
+   [
+    2.0,
+    0.7888,
+    0.06762
+   ],
+   [
+    2.5,
+    0.8436,
+    0.07174
+   ],
+   [
+    3.0,
+    0.8859,
+    0.08167
+   ],
+   [
+    3.5,
+    0.9387,
+    0.0829
+   ],
+   [
+    4.5,
+    1.0072,
+    0.09939
+   ],
+   [
+    5.0,
+    1.0427,
+    0.10291
+   ],
+   [
+    5.5,
+    1.0616,
+    0.11474
+   ],
+   [
+    6.0,
+    1.0787,
+    0.12292
+   ],
+   [
+    6.5,
+    1.0866,
+    0.1259
+   ],
+   [
+    7.0,
+    1.0863,
+    0.13287
+   ],
+   [
+    7.5,
+    1.0818,
+    0.14061
+   ],
+   [
+    8.0,
+    1.0756,
+    0.14886
+   ],
+   [
+    8.5,
+    1.1044,
+    0.16496
+   ],
+   [
+    9.0,
+    1.0779,
+    0.16889
+   ],
+   [
+    9.5,
+    1.0642,
+    0.17432
+   ],
+   [
+    10.0,
+    1.0664,
+    0.18142
+   ],
+   [
+    10.5,
+    1.0769,
+    0.18945
+   ],
+   [
+    11.0,
+    1.0912,
+    0.19799
+   ],
+   [
+    11.5,
+    1.1238,
+    0.21444
+   ],
+   [
+    12.0,
+    1.1263,
+    0.21843
+   ]
+  ],
+  "n_conv_failed_msgs": 575,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 06 cut 2|3 traced                         \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.033445  at x =   0.944\n Max camber    =     0.056250  at x =   0.760\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03173\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "07",
+  "rc": 0,
+  "Re": 43120.56817076255,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.03542",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5606,
+  "conv": 31,
+  "frac": 0.9393939393939394,
+  "CL4": 1.2965,
+  "CLmax": 1.4367,
+  "a_CLmax": 7.0,
+  "CDmin": 0.05008,
+  "a_CDmin": -2.5,
+  "missing": [
+   -0.5,
+   3.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4834,
+    0.09824
+   ],
+   [
+    -3.5,
+    -0.4068,
+    0.08791
+   ],
+   [
+    -3.0,
+    -0.0663,
+    0.06433
+   ],
+   [
+    -2.5,
+    0.2297,
+    0.05008
+   ],
+   [
+    -2.0,
+    0.285,
+    0.0515
+   ],
+   [
+    -1.5,
+    0.306,
+    0.05441
+   ],
+   [
+    -1.0,
+    0.3196,
+    0.05889
+   ],
+   [
+    0.0,
+    0.3864,
+    0.06156
+   ],
+   [
+    0.5,
+    0.5752,
+    0.0575
+   ],
+   [
+    1.0,
+    0.8828,
+    0.05747
+   ],
+   [
+    1.5,
+    1.0243,
+    0.0537
+   ],
+   [
+    2.0,
+    1.1067,
+    0.05677
+   ],
+   [
+    2.5,
+    1.1728,
+    0.06268
+   ],
+   [
+    3.5,
+    1.2572,
+    0.07703
+   ],
+   [
+    4.0,
+    1.2965,
+    0.08518
+   ],
+   [
+    4.5,
+    1.3316,
+    0.09222
+   ],
+   [
+    5.0,
+    1.3635,
+    0.09575
+   ],
+   [
+    5.5,
+    1.3895,
+    0.11015
+   ],
+   [
+    6.0,
+    1.4062,
+    0.10961
+   ],
+   [
+    6.5,
+    1.4186,
+    0.1174
+   ],
+   [
+    7.0,
+    1.4367,
+    0.13702
+   ],
+   [
+    7.5,
+    1.416,
+    0.13459
+   ],
+   [
+    8.0,
+    1.3945,
+    0.13892
+   ],
+   [
+    8.5,
+    1.3688,
+    0.14574
+   ],
+   [
+    9.0,
+    1.341,
+    0.15328
+   ],
+   [
+    9.5,
+    1.3224,
+    0.162
+   ],
+   [
+    10.0,
+    1.3695,
+    0.18225
+   ],
+   [
+    10.5,
+    1.3365,
+    0.18745
+   ],
+   [
+    11.0,
+    1.3102,
+    0.19329
+   ],
+   [
+    11.5,
+    1.2944,
+    0.20013
+   ],
+   [
+    12.0,
+    1.2933,
+    0.20818
+   ]
+  ],
+  "n_conv_failed_msgs": 279,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 07 cut 3|4 traced                         \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.044472  at x =   0.933\n Max camber    =     0.087882  at x =   0.692\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03542\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "08",
+  "rc": 0,
+  "Re": 36373.27403616746,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.03560",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.2785,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 1.1269,
+  "CLmax": 1.2856,
+  "a_CLmax": 7.5,
+  "CDmin": 0.04228,
+  "a_CDmin": -2.5,
+  "missing": [
+   -1.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2451,
+    0.06064
+   ],
+   [
+    -3.5,
+    -0.1597,
+    0.05663
+   ],
+   [
+    -3.0,
+    -0.094,
+    0.05511
+   ],
+   [
+    -2.5,
+    0.1879,
+    0.04228
+   ],
+   [
+    -2.0,
+    0.2254,
+    0.04396
+   ],
+   [
+    -1.5,
+    0.266,
+    0.0459
+   ],
+   [
+    -0.5,
+    0.3245,
+    0.05198
+   ],
+   [
+    0.0,
+    0.3582,
+    0.05383
+   ],
+   [
+    0.5,
+    0.5106,
+    0.05335
+   ],
+   [
+    1.0,
+    0.705,
+    0.05488
+   ],
+   [
+    1.5,
+    0.7986,
+    0.05848
+   ],
+   [
+    2.0,
+    0.9205,
+    0.05525
+   ],
+   [
+    2.5,
+    0.9962,
+    0.05763
+   ],
+   [
+    3.0,
+    1.0551,
+    0.06198
+   ],
+   [
+    3.5,
+    1.0945,
+    0.06988
+   ],
+   [
+    4.0,
+    1.1269,
+    0.07805
+   ],
+   [
+    4.5,
+    1.1614,
+    0.08395
+   ],
+   [
+    5.0,
+    1.1954,
+    0.09043
+   ],
+   [
+    5.5,
+    1.2233,
+    0.10125
+   ],
+   [
+    6.0,
+    1.2481,
+    0.10518
+   ],
+   [
+    6.5,
+    1.2657,
+    0.11666
+   ],
+   [
+    7.0,
+    1.2708,
+    0.11945
+   ],
+   [
+    7.5,
+    1.2856,
+    0.13356
+   ],
+   [
+    8.0,
+    1.2751,
+    0.1395
+   ],
+   [
+    8.5,
+    1.2478,
+    0.14374
+   ],
+   [
+    9.0,
+    1.2192,
+    0.1505
+   ],
+   [
+    9.5,
+    1.1988,
+    0.15872
+   ],
+   [
+    10.0,
+    1.1902,
+    0.16794
+   ],
+   [
+    10.5,
+    1.2445,
+    0.18692
+   ],
+   [
+    11.0,
+    1.2206,
+    0.19269
+   ],
+   [
+    11.5,
+    1.2067,
+    0.19904
+   ],
+   [
+    12.0,
+    1.2051,
+    0.20558
+   ]
+  ],
+  "n_conv_failed_msgs": 534,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 08 cut 4|5 traced                         \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.040503  at x =   0.972\n Max camber    =     0.073831  at x =   0.671\n\n  LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03560\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "09",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.04233",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 0.5517,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 0.6928,
+  "CLmax": 1.1317,
+  "a_CLmax": 8.5,
+  "CDmin": 0.05124,
+  "a_CDmin": 2.0,
+  "missing": [
+   1.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.5359,
+    0.10621
+   ],
+   [
+    -3.5,
+    -0.4891,
+    0.09719
+   ],
+   [
+    -3.0,
+    -0.4464,
+    0.08995
+   ],
+   [
+    -2.5,
+    -0.3901,
+    0.08244
+   ],
+   [
+    -2.0,
+    -0.3217,
+    0.07497
+   ],
+   [
+    -1.5,
+    -0.2392,
+    0.06815
+   ],
+   [
+    -1.0,
+    -0.1509,
+    0.06332
+   ],
+   [
+    -0.5,
+    -0.0713,
+    0.0608
+   ],
+   [
+    0.0,
+    -0.0004,
+    0.0597
+   ],
+   [
+    0.5,
+    0.0692,
+    0.05933
+   ],
+   [
+    1.5,
+    0.2693,
+    0.05419
+   ],
+   [
+    2.0,
+    0.3035,
+    0.05124
+   ],
+   [
+    2.5,
+    0.3752,
+    0.05378
+   ],
+   [
+    3.0,
+    0.4776,
+    0.0559
+   ],
+   [
+    3.5,
+    0.5867,
+    0.05885
+   ],
+   [
+    4.0,
+    0.6928,
+    0.06251
+   ],
+   [
+    4.5,
+    0.782,
+    0.06688
+   ],
+   [
+    5.0,
+    0.8587,
+    0.07193
+   ],
+   [
+    5.5,
+    0.9281,
+    0.07787
+   ],
+   [
+    6.0,
+    0.9884,
+    0.08428
+   ],
+   [
+    6.5,
+    1.0361,
+    0.09097
+   ],
+   [
+    7.0,
+    1.0771,
+    0.09864
+   ],
+   [
+    7.5,
+    1.1066,
+    0.10625
+   ],
+   [
+    8.0,
+    1.1279,
+    0.1144
+   ],
+   [
+    8.5,
+    1.1317,
+    0.1231
+   ],
+   [
+    9.0,
+    1.102,
+    0.13338
+   ],
+   [
+    9.5,
+    1.054,
+    0.14583
+   ],
+   [
+    10.0,
+    1.0186,
+    0.15812
+   ],
+   [
+    10.5,
+    0.975,
+    0.16912
+   ],
+   [
+    11.0,
+    0.7136,
+    0.17383
+   ],
+   [
+    11.5,
+    0.7057,
+    0.18
+   ],
+   [
+    12.0,
+    0.7152,
+    0.18513
+   ]
+  ],
+  "n_conv_failed_msgs": 188,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 09 cut root traced                        \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.048519  at x =   1.007\n Max camber    =     0.068819  at x =   0.636\n\n  LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04233\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "10",
+  "rc": 0,
+  "Re": 20277.946727614344,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.05416",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5386,
+  "conv": 32,
+  "frac": 0.9696969696969697,
+  "CL4": 1.1984,
+  "CLmax": 1.4699,
+  "a_CLmax": 6.0,
+  "CDmin": 0.05619,
+  "a_CDmin": -2.5,
+  "missing": [
+   3.5
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4368,
+    0.09838
+   ],
+   [
+    -3.5,
+    -0.3462,
+    0.089
+   ],
+   [
+    -3.0,
+    -0.1753,
+    0.07773
+   ],
+   [
+    -2.5,
+    0.2105,
+    0.05619
+   ],
+   [
+    -2.0,
+    0.2392,
+    0.05859
+   ],
+   [
+    -1.5,
+    0.2454,
+    0.06184
+   ],
+   [
+    -1.0,
+    0.2504,
+    0.06569
+   ],
+   [
+    -0.5,
+    0.2663,
+    0.06725
+   ],
+   [
+    0.0,
+    0.3249,
+    0.06716
+   ],
+   [
+    0.5,
+    0.4013,
+    0.06666
+   ],
+   [
+    1.0,
+    0.5038,
+    0.06595
+   ],
+   [
+    1.5,
+    0.6593,
+    0.06587
+   ],
+   [
+    2.0,
+    0.8129,
+    0.06754
+   ],
+   [
+    2.5,
+    0.9439,
+    0.07122
+   ],
+   [
+    3.0,
+    1.0332,
+    0.07449
+   ],
+   [
+    4.0,
+    1.1984,
+    0.08381
+   ],
+   [
+    4.5,
+    1.2863,
+    0.08733
+   ],
+   [
+    5.0,
+    1.4026,
+    0.08511
+   ],
+   [
+    5.5,
+    1.4591,
+    0.08467
+   ],
+   [
+    6.0,
+    1.4699,
+    0.09279
+   ],
+   [
+    6.5,
+    1.3868,
+    0.10527
+   ],
+   [
+    7.0,
+    1.2342,
+    0.12624
+   ],
+   [
+    7.5,
+    1.1543,
+    0.14478
+   ],
+   [
+    8.0,
+    1.1305,
+    0.15819
+   ],
+   [
+    8.5,
+    1.137,
+    0.16821
+   ],
+   [
+    9.0,
+    1.1739,
+    0.17598
+   ],
+   [
+    9.5,
+    1.2148,
+    0.18338
+   ],
+   [
+    10.0,
+    1.2483,
+    0.19092
+   ],
+   [
+    10.5,
+    1.2803,
+    0.20159
+   ],
+   [
+    11.0,
+    1.2912,
+    0.21135
+   ],
+   [
+    11.5,
+    1.2835,
+    0.21774
+   ],
+   [
+    12.0,
+    1.2941,
+    0.22621
+   ]
+  ],
+  "n_conv_failed_msgs": 947,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 10 cut 6|7 traced                         \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.058883  at x =   1.010\n Max camber    =     0.070901  at x =   0.631\n\n  LE  x,y  =  -0.00000   0.00001  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.05416\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "11",
+  "rc": 0,
+  "Re": 28899.826619532774,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.04390",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.3812,
+  "conv": 30,
+  "frac": 0.9090909090909091,
+  "CL4": 1.1795,
+  "CLmax": 1.2469,
+  "a_CLmax": 7.0,
+  "CDmin": 0.04671,
+  "a_CDmin": -3.0,
+  "missing": [
+   -3.5,
+   -2.5,
+   5.0
+  ],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.2066,
+    0.05844
+   ],
+   [
+    -3.0,
+    0.111,
+    0.04671
+   ],
+   [
+    -2.0,
+    0.1486,
+    0.05372
+   ],
+   [
+    -1.5,
+    0.1609,
+    0.05694
+   ],
+   [
+    -1.0,
+    0.1833,
+    0.05812
+   ],
+   [
+    -0.5,
+    0.271,
+    0.05773
+   ],
+   [
+    0.0,
+    0.4417,
+    0.05712
+   ],
+   [
+    0.5,
+    0.6124,
+    0.05891
+   ],
+   [
+    1.0,
+    0.7257,
+    0.06182
+   ],
+   [
+    1.5,
+    0.8118,
+    0.06452
+   ],
+   [
+    2.0,
+    0.9237,
+    0.0631
+   ],
+   [
+    2.5,
+    1.0244,
+    0.05973
+   ],
+   [
+    3.0,
+    1.0922,
+    0.06459
+   ],
+   [
+    3.5,
+    1.1445,
+    0.07095
+   ],
+   [
+    4.0,
+    1.1795,
+    0.07892
+   ],
+   [
+    4.5,
+    1.1956,
+    0.08979
+   ],
+   [
+    5.5,
+    1.2211,
+    0.1071
+   ],
+   [
+    6.0,
+    1.2326,
+    0.11532
+   ],
+   [
+    6.5,
+    1.2392,
+    0.12421
+   ],
+   [
+    7.0,
+    1.2469,
+    0.13423
+   ],
+   [
+    7.5,
+    1.2315,
+    0.14108
+   ],
+   [
+    8.0,
+    1.209,
+    0.14781
+   ],
+   [
+    8.5,
+    1.2257,
+    0.16103
+   ],
+   [
+    9.0,
+    1.1838,
+    0.16586
+   ],
+   [
+    9.5,
+    1.1633,
+    0.17326
+   ],
+   [
+    10.0,
+    1.1999,
+    0.18739
+   ],
+   [
+    10.5,
+    1.1787,
+    0.19307
+   ],
+   [
+    11.0,
+    1.176,
+    0.19992
+   ],
+   [
+    11.5,
+    1.1872,
+    0.20746
+   ],
+   [
+    12.0,
+    1.2175,
+    0.22135
+   ]
+  ],
+  "n_conv_failed_msgs": 286,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 11 cut 5|6 traced                         \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.046296  at x =   0.995\n Max camber    =     0.063725  at x =   0.688\n\n  LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.04390\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "12",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.03405",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.8658,
+  "conv": 29,
+  "frac": 0.8787878787878788,
+  "CL4": 1.0387,
+  "CLmax": 1.3551,
+  "a_CLmax": 6.0,
+  "CDmin": 0.06985,
+  "a_CDmin": 3.5,
+  "missing": [
+   -4.0,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "alpha_CL": [
+   [
+    -3.5,
+    -0.4232,
+    0.10865
+   ],
+   [
+    -3.0,
+    -0.3747,
+    0.10063
+   ],
+   [
+    -2.5,
+    -0.3029,
+    0.09247
+   ],
+   [
+    -2.0,
+    -0.1938,
+    0.08393
+   ],
+   [
+    -1.5,
+    -0.0708,
+    0.07786
+   ],
+   [
+    -1.0,
+    0.0927,
+    0.07441
+   ],
+   [
+    -0.5,
+    0.2246,
+    0.07402
+   ],
+   [
+    0.0,
+    0.3166,
+    0.07456
+   ],
+   [
+    0.5,
+    0.3779,
+    0.0752
+   ],
+   [
+    1.0,
+    0.4065,
+    0.07583
+   ],
+   [
+    1.5,
+    0.4163,
+    0.07214
+   ],
+   [
+    3.5,
+    0.7681,
+    0.06985
+   ],
+   [
+    4.0,
+    1.0387,
+    0.07646
+   ],
+   [
+    4.5,
+    1.1895,
+    0.08436
+   ],
+   [
+    5.0,
+    1.2847,
+    0.09335
+   ],
+   [
+    5.5,
+    1.3175,
+    0.1003
+   ],
+   [
+    6.0,
+    1.3551,
+    0.11019
+   ],
+   [
+    6.5,
+    1.3405,
+    0.11717
+   ],
+   [
+    7.0,
+    1.3295,
+    0.12576
+   ],
+   [
+    7.5,
+    1.31,
+    0.13515
+   ],
+   [
+    8.0,
+    1.2258,
+    0.14142
+   ],
+   [
+    8.5,
+    1.1679,
+    0.15034
+   ],
+   [
+    9.0,
+    1.1172,
+    0.15996
+   ],
+   [
+    9.5,
+    1.0753,
+    0.17086
+   ],
+   [
+    10.0,
+    1.0223,
+    0.18205
+   ],
+   [
+    10.5,
+    1.2277,
+    0.20762
+   ],
+   [
+    11.0,
+    1.1728,
+    0.22091
+   ],
+   [
+    11.5,
+    1.1971,
+    0.23181
+   ],
+   [
+    12.0,
+    1.2287,
+    0.23625
+   ]
+  ],
+  "n_conv_failed_msgs": 401,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 12 cut root traced (same face as 13)      \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.039717  at x =   0.995\n Max camber    =     0.081959  at x =   0.710\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03405\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ },
+ {
+  "label": "13",
+  "rc": 0,
+  "Re": 15940.155058895172,
+  "n_in": 201,
+  "panels": 160,
+  "te": "Blunt trailing edge.  Gap =  0.03485",
+  "warn": [],
+  "inv_n": 17,
+  "inv_CL4": 1.5247,
+  "conv": 33,
+  "frac": 1.0,
+  "CL4": 1.0836,
+  "CLmax": 1.3872,
+  "a_CLmax": 7.0,
+  "CDmin": 0.05707,
+  "a_CDmin": 2.0,
+  "missing": [],
+  "alpha_CL": [
+   [
+    -4.0,
+    -0.4494,
+    0.1065
+   ],
+   [
+    -3.5,
+    -0.3821,
+    0.09762
+   ],
+   [
+    -3.0,
+    -0.297,
+    0.08886
+   ],
+   [
+    -2.5,
+    -0.1611,
+    0.07929
+   ],
+   [
+    -2.0,
+    -0.0272,
+    0.07277
+   ],
+   [
+    -1.5,
+    0.1241,
+    0.06847
+   ],
+   [
+    -1.0,
+    0.2286,
+    0.06707
+   ],
+   [
+    -0.5,
+    0.3112,
+    0.0668
+   ],
+   [
+    0.0,
+    0.3857,
+    0.06711
+   ],
+   [
+    0.5,
+    0.4474,
+    0.06764
+   ],
+   [
+    1.0,
+    0.4819,
+    0.06893
+   ],
+   [
+    1.5,
+    0.5254,
+    0.06888
+   ],
+   [
+    2.0,
+    0.5756,
+    0.05707
+   ],
+   [
+    2.5,
+    0.6318,
+    0.06087
+   ],
+   [
+    3.0,
+    0.7356,
+    0.06359
+   ],
+   [
+    3.5,
+    0.9282,
+    0.06818
+   ],
+   [
+    4.0,
+    1.0836,
+    0.07466
+   ],
+   [
+    4.5,
+    1.194,
+    0.0819
+   ],
+   [
+    5.0,
+    1.2675,
+    0.08937
+   ],
+   [
+    5.5,
+    1.3173,
+    0.0969
+   ],
+   [
+    6.0,
+    1.3576,
+    0.1059
+   ],
+   [
+    6.5,
+    1.3764,
+    0.11365
+   ],
+   [
+    7.0,
+    1.3872,
+    0.12231
+   ],
+   [
+    7.5,
+    1.3866,
+    0.13138
+   ],
+   [
+    8.0,
+    1.3711,
+    0.14008
+   ],
+   [
+    8.5,
+    1.3409,
+    0.14919
+   ],
+   [
+    9.0,
+    1.3082,
+    0.1605
+   ],
+   [
+    9.5,
+    1.2709,
+    0.17501
+   ],
+   [
+    10.0,
+    1.2323,
+    0.18923
+   ],
+   [
+    10.5,
+    0.8605,
+    0.18947
+   ],
+   [
+    11.0,
+    1.1214,
+    0.21109
+   ],
+   [
+    11.5,
+    1.1514,
+    0.22171
+   ],
+   [
+    12.0,
+    1.1879,
+    0.22504
+   ]
+  ],
+  "n_conv_failed_msgs": 234,
+  "load_text": "wup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>   ...............................................\n\n  G raphics-enable flag:        F\n  S ize of plot object          10.00\"\n  A spect ratio of plot object   0.5500\n  P age dimensions              11.00 x  8.50\"\n  M argins from page edges       0.00\",  0.00\"\n  F ont size (relative)          0.0150\n  W indow/screen size fraction   0.8000\n  B lowup input method:        Cursor    \n  O rientation of plot:        Landscape \n  C olor PostScript output?     T\n  L ine colors for top,bottom    8  3\n\n      Option, Value   (or <Return>)    c>  \n XFOIL   c>  \n Labeled airfoil file.  Name:  Photo 13 cut root traced (same face as 12)      \n\n Number of input coordinate points: 201\n Counterclockwise ordering\n Max thickness =     0.037101  at x =   1.006\n Max camber    =     0.073590  at x =   0.697\n\n  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000\n  TE  x,y  =   1.00000   0.00000  |\n\n Current airfoil nodes set from buffer airfoil nodes ( 201 )\n\n XFOIL   c>  \n Blunt trailing edge.  Gap =  0.03485\n\n Paneling parameters used...\n   Number of panel nodes       160\n   Panel bunching parameter    1.000\n   TE/LE panel density ratio   0.150\n   Refined-area/LE panel density ratio    0.200\n   Top    side refined area x/c limits  1.000 1.000\n   Bottom side refined area x/c limits  1.000 1.000\n\n XFOIL   c>  \n"
+ }
+]
