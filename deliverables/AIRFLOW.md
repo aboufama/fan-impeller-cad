@@ -18,9 +18,9 @@ setup, which found no error; a 3D tracing of the flow over the blades; and a thi
 of blade cross-sections computed with the wing-section program XFOIL. It gives 181–245 CFM per impeller (360–490 CFM
 for the pair, depending on the housing assumed) and shows that these blades stop pushing at 307–316 CFM per impeller.
 With these blade sections at 1250 RPM, no change of blade pitch that the photos would allow reaches 435 CFM per
-impeller. More speed would, but not by itself: about 2200 RPM would do if the housing guided the air like a duct,
-while in a plain opening the speed needed (about 2500–3100 RPM) takes three quarters or more of the electrical power
-each motor draws. The sections "Check of the simulation setup", "Flow over the blades" and "XFOIL strip estimate"
+impeller. More speed would on paper: about 2200 RPM would do if the housing guided the air like a duct, while in a
+plain opening the speed needed (about 2500–3100 RPM) takes three quarters or more of the electrical power each motor
+draws. The sections "Check of the simulation setup", "Flow over the blades" and "XFOIL strip estimate"
 give the details.
 
 ![Computed airflow of the twin fan against the published and measured figures](airflow/comparison.png)
@@ -28,8 +28,9 @@ give the details.
 Black bars show each row's own range. For the computed rows that is the method's error band as judged by its
 reviewer (for the ideal duct, the spread of the three theory codes). The XFOIL row is different: its range is the
 three housing cases of that estimate and its bar the middle one. For the two rows of other fans the range is the
-lowest and highest of the 16 catalogue fans and of the eight certified ratings. The bars do not cover the unknown
-housing, the grilles, errors in the rebuilt blade shape or a different speed.
+lowest and highest of the 16 catalogue fans and of the eight certified ratings. Apart from the XFOIL
+row, the bars do not cover the unknown housing; none of them covers the grilles, errors in the rebuilt blade shape or
+a different speed.
 
 **Terms used.** CFM: cubic feet of air per minute (1 CFM is 1.7 m³/h). Impeller: the bladed wheel. Simulation (CFD):
 computing the air flow on a three-dimensional mesh of cells. Blade theory: cutting the blade into strips and adding
@@ -102,15 +103,15 @@ all, so the cause cannot be settled here. Five things can be said.
   two is for this opening and still includes the loss at the free blade tips. In a close-fitting nozzle without that
   tip loss the three theory codes give 276–297 CFM per impeller, and with no losses of any kind 338 CFM.
 - The two catalogue rows compare with other fans; they are not limits for this blade. 435 CFM would be 1.3 times the
-  best of the 16 industrial fans, but only 1.08 times the best certified 200 mm wall fan (KDK 20AUHT: 338 CFM at
+  highest of the 16 industrial fans (328 CFM), but only 1.08 times the best certified 200 mm wall fan (KDK 20AUHT: 338 CFM at
   1234 RPM and 23.5 W, which scales to 401 CFM). A small wheel with steeper blades in an opening shaped to guide the
   air (a formed orifice) can therefore come close to the published figure at this speed. The CAD blade cannot, as the
   next bullet and the XFOIL estimate below show: at 435 CFM it would add no energy to the air, or brake it. More pitch
   alone would not be enough either (see the what-if at the end of the XFOIL section).
 - The published 435 CFM per impeller equals the no-work flow: the flow at which air would pass between the blades
   without being pushed. A fan that has to push air through an opening stays well below that. The no-work figure
-  ignores friction and lets every ring of the blade pass its own no-work flow, so the real one is lower: in the XFOIL
-  estimate below, with friction and an even flow, the blade thrust falls to zero at 307–316 CFM. The upper end of its range (474 CFM) lies above 435, but that does not
+  ignores friction, so the real one is lower: in the XFOIL estimate below, which counts friction, the blade thrust
+  falls to zero at 307–316 CFM with an even flow. The upper end of its range (474 CFM) lies above 435, but that does not
   rescue the published figure: at the no-work flow the blades add no energy, while a jet of 435 CFM carries about 6 W
   per impeller that only the blades can supply. In the simulation the blades pass 52 % of their no-work flow.
 - Put the other way round, the plain opening would need about 2700–3100 RPM to pass 870 CFM. Shaft power rises with
@@ -118,7 +119,7 @@ all, so the cause cannot be settled here. Five things can be said.
 
 **2. Fan airflow is often measured in the jet, and the jet carries room air along.** The Indian standard for table
 fans (IS 555:1979), the one standard of this kind the research could read, measures "air delivery" with an
-anemometer moved across the jet three fan diameters downstream. By then the jet has drawn in room air. The
+anemometer (an air-speed meter) moved across the jet three fan diameters downstream. By then the jet has drawn in room air. The
 international household-fan standard IEC 60879 is taken to use the same kind of test, but it could not be read.
 IS 555 demands at least 494 CFM of a single 200 mm table fan on that measure, so 435 CFM per impeller would be an
 ordinary figure there.
@@ -160,12 +161,13 @@ table and 1.27 N in its text, that is 0.33 or 0.64 N per fan. The computed thrus
 disagree with each other: one gives 363.8 CFM, another 870. Both were seen only in search-result snippets, so the
 closeness of 363.8 to the computed flow may be coincidence.
 
-**5. Speed can explain part of the gap; all of it only with a better housing as well.** The 1250 RPM figure comes from listings of sibling models,
+**5. Speed can explain part of the gap. All of it would take a better housing as well, or a motor that delivers three quarters or more of its power to the shaft.** The 1250 RPM figure comes from listings of sibling models,
 and the same sentence appears on a listing of an older fan from another maker, so it may be inherited text. Airflow
 rises in step with speed. A shaft power of 9–11 % of the electrical input is within what small fan motors of this
 kind deliver, so it neither confirms nor rules out a higher real speed or a real blade that works harder than the
-CAD one. Point 1 shows that speed alone cannot reach 870 CFM in the plain opening, because the shaft power needed is
-more than the motor draws. With a housing that works like a duct, the XFOIL what-if below needs about 2200 RPM and
+CAD one. In the plain opening the simulation and the blade theory need more shaft power than the motor draws to reach
+870 CFM (point 1); the XFOIL what-if below needs 75–78 % of it as a propeller in a hole, which would take a motor that
+turns three quarters of its electricity into shaft power; how much this motor delivers is not known. With a housing that works like a duct, the XFOIL what-if below needs about 2200 RPM and
 11–12 W at the shaft.
 
 ## How it was done
@@ -300,7 +302,8 @@ and 102 mm (3 mm inside the tip). The air comes in from the top and the blades m
 first picture above: dark blue is slow, pale is fast, relative to the blade.
 
 The interactive view (turn, zoom, ride with the wheel or stand in the room) is the page
-`analysis/flowviz/web/local.html`. Opened straight from disk it shows only a still picture; it needs a local web
+`analysis/flowviz/web/local.html`. It is not stored in the repository; `python3 analysis/flowviz/build_page.py` writes it
+from the stored data. Opened straight from disk it shows only a still picture; it needs a local web
 server and an internet connection: run `python3 -m http.server` in `analysis/flowviz/web/` and open
 `http://localhost:8000/local.html`. `impeller-flow-view.html` is the same page without its outer frame, for
 publishing. `analysis/flowviz/README.md` says how it is built. A separate check recomputed its numbers from the flow
@@ -343,9 +346,10 @@ above at the same flow (0.50–0.52 N against about 1.0 N at 210–215 CFM):
 - **These blades cannot carry 435 CFM each at 1250 RPM.** Above 307–316 CFM they would brake the air instead of
   driving it (about 290–320 CFM over all the settings tried). For the pair that is 614–632 CFM, and a fan that has to
   speed up the air it moves stays well below it. This flow is lower than the no-work flow of 430 CFM in the section
-  "Why the published figure is higher". That figure ignores friction and lets every ring of the blade pass the flow
-  at which it neither pushes nor brakes. Here the flow is spread evenly and friction is counted, so the flat outer
-  blade already brakes while the inner blade still pushes. The shaft power falls to zero at 334–340 CFM.
+  "Why the published figure is higher". That figure ignores friction. With friction counted, these thin curved
+  sections stop lifting at a much smaller angle (about −2° at mid-span instead of about −12°), so every ring stops
+  pushing at a lower flow. At the zero-thrust flow the flat outer blade and the blade root brake while the middle of
+  the blade still pushes. The shaft power falls to zero at 334–340 CFM.
 - **The flow is in the same range as the other two methods.** XFOIL gives 181–245 CFM per impeller depending on the
   housing assumption; the simulation gives 175 and the earlier blade theory 200. All three XFOIL cases lie above the
   simulation: by 4–6 % as a free rotor, 20–23 % as a propeller in a hole and 37–40 % in the duct-like case. For the
@@ -410,13 +414,14 @@ have to change. The shape and width of the blade sections and their XFOIL lift a
   again. Only the duct-like case gets there, with 22–24° more pitch on the whole blade. The blade would then stand
   at about 50–53° at mid-span instead of 28°, and its deepest section would reach about 47 mm along the axis instead
   of 28 mm. The whole wheel is only 35 mm deep, and the photos fix that depth far more closely.
-- **Speed could on paper, but only with a better housing.** 435 CFM needs about 2200–3000 RPM, depending on the
+- **Speed could on paper: with a better housing, or in a plain opening with three quarters or more of the motor's
+  power at the shaft.** 435 CFM needs about 2200–3000 RPM, depending on the
   housing, and 11–46 W at the shaft. Each motor draws 32.5 W of electricity in all. The shaft would need 35–37 % of
   that in the duct-like case, 75–78 % as a propeller in a hole and 135–140 % as a free rotor. The last is impossible.
   The second would need a motor that turns three quarters of its electricity into shaft power; how much this motor
   delivers is not known. For the plain opening, the simulation (about 3100 RPM, 43 W) and the earlier blade theory
-  (about 2700 RPM, 38 W) need more than the motor draws, so point 5 above stands: speed alone cannot reach 870 CFM
-  there. These speeds are a plain scaling (flow with speed, power with speed cubed), because the XFOIL data stop at
+  (about 2700 RPM, 38 W) need more than the motor draws, so of the three estimates only XFOIL leaves speed alone a
+  chance there, and only with such a motor. These speeds are a plain scaling (flow with speed, power with speed cubed), because the XFOIL data stop at
   the Reynolds numbers of 1250 RPM.
 - With the simulation's own flow the XFOIL strips give more thrust than the simulation at the settings used. If the
   simulation is nearer the truth, these pitch changes and speeds are too small; the files cannot show which is
@@ -459,8 +464,9 @@ Files: `analysis/xfoil_a/`, `analysis/xfoil_b/` (each with `report.md`, `results
   to the sharp-edged opening and the 8.9 mm gap, but even the simulated close-fitting duct stays below all 16
   industrial fans. The audit found no fault in the simulation setup, so the remaining explanations lie in the inputs:
   the real blade works harder than the CAD one, the real fan turns faster, its housing guides the air better, or the
-  fan really is a low-flow design. More pitch alone could lift the flow to the level of a typical catalogue fan (the
-  XFOIL what-if peaks at about 275–280 CFM per impeller in this kind of opening, against 269), but not to 435.
+  fan really is a low-flow design. On the XFOIL estimate's own level, which in this
+  kind of opening is 20–23 % above the simulation, more pitch alone could just reach a typical catalogue fan (the
+  what-if peaks at about 275–280 CFM per impeller, against 269); it could not reach 435.
 - **Not done.** No measurement, no simulation of the real housing with grilles and motor, no time-resolved
   simulation, no second impeller alongside.
 
@@ -503,8 +509,9 @@ The three later figures have their own scripts. The XFOIL figure is drawn from t
 python3 analysis/xfoil_summary/make_figure.py
 ```
 
-The two flow figures are made at the end of `analysis/flowviz/run_all.sh`, which needs the stored run
-`ring_ccw_h077`, Node and Playwright:
+The two flow figures are made at the end of `analysis/flowviz/run_all.sh`, which needs the field files of
+the run `ring_ccw_h077` (its `processor*/` folders; they are not in the repository, and the simulation rerun below
+makes them), the Python packages vtk and Pillow, and Node with Playwright under `/opt/node-tools/node_modules`:
 
 ```bash
 analysis/flowviz/run_all.sh
