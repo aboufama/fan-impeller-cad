@@ -1,0 +1,366 @@
+{
+ "root": {
+  "max_diff_pct_chord_dat_to_mine": 0.10987893671589749,
+  "rms_pct": 0.03072860885201787,
+  "x_at_max": [
+   0.740223,
+   -0.047504
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.10967380481327242,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.03488023440000261,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.043219078830839384,
+  "LE_offset_mm": 0.007157327945077287,
+  "TE_offset_mm": 0.01658451703724339,
+  "plane_angle_deg": 0.0012914643684209092,
+  "plane_offset_mm": 6.070969970166293e-05,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -10.967271785244876,
+  "TE_z": -33.547535476367486,
+  "LE_theta": 53.08496352486938,
+  "TE_theta": 9.838890191655338,
+  "chord_mine": 39.33325755298241,
+  "chord_builder": 39.322312256418115,
+  "t_max_pct_mine_from_dat": 7.491475468990477,
+  "x_tmax": 0.6488957193722926,
+  "t_builder": 7.491475468990477,
+  "camber_absmax_pct": -4.9741095991391395,
+  "x_cmax": 0.31411353572289397,
+  "camber_builder": -4.9741095991391395,
+  "r_mid_mine": 40.589794810394146,
+  "r_mid_builder": 40.5902122131463,
+  "Re_mine": 16400.916379346832,
+  "Re_builder": 16396.47415759219,
+  "Re_from_builder_numbers": 16396.47415759219,
+  "chord_angle_mine": 35.03492203614891,
+  "chord_angle_builder": 35.06528501799606,
+  "outline_r": [
+   40.31739125652943,
+   45.00035548924246
+  ],
+  "outline_r_builder": [
+   40.317342964137396,
+   45.0027426913849
+  ],
+  "outline_z": [
+   -34.29120721181242,
+   -10.278396123538418
+  ],
+  "outline_z_builder": [
+   -34.28650591530018,
+   -10.280097229536006
+  ]
+ },
+ "6|7": {
+  "max_diff_pct_chord_dat_to_mine": 0.08236101006514462,
+  "rms_pct": 0.04262277585255582,
+  "x_at_max": [
+   0.971667,
+   0.018299
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.08369299609684915,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.14363224685935375,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.03591965275942611,
+  "LE_offset_mm": 0.033849925312013855,
+  "TE_offset_mm": 0.11073669799091454,
+  "plane_angle_deg": 1.2682561432911539,
+  "plane_offset_mm": 0.053215072603064226,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -9.301839585664318,
+  "TE_z": -32.73098868690357,
+  "LE_theta": 52.15809133731519,
+  "TE_theta": 9.84088323000746,
+  "chord_mine": 43.612409245296995,
+  "chord_builder": 43.573210201265816,
+  "t_max_pct_mine_from_dat": 5.038062766335904,
+  "x_tmax": 0.9724030232334391,
+  "t_builder": 5.038062766335904,
+  "camber_absmax_pct": -3.863012553300976,
+  "x_cmax": 0.2712570176813698,
+  "camber_builder": -3.863012553300976,
+  "r_mid_mine": 47.47602551375815,
+  "r_mid_builder": 47.42856898175484,
+  "Re_mine": 20458.35106347224,
+  "Re_builder": 20424.027108730785,
+  "Re_from_builder_numbers": 20424.027108730785,
+  "chord_angle_mine": 32.49411005977078,
+  "chord_angle_builder": 32.489017461706055,
+  "outline_r": [
+   47.44717835973098,
+   51.63426580133798
+  ],
+  "outline_r_builder": [
+   47.397891386168475,
+   51.51401728714564
+  ],
+  "outline_z": [
+   -33.55322786329035,
+   -8.52761713651265
+  ],
+  "outline_z_builder": [
+   -33.564528555605165,
+   -8.544174336886243
+  ]
+ },
+ "5|6": {
+  "max_diff_pct_chord_dat_to_mine": 0.08215074126306504,
+  "rms_pct": 0.04107453609508084,
+  "x_at_max": [
+   0.971983,
+   0.020434
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.08220930394254011,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.03503491154554571,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.04241609878498498,
+  "LE_offset_mm": 0.0333750833521609,
+  "TE_offset_mm": 0.016867832414816316,
+  "plane_angle_deg": 0.32622717632389525,
+  "plane_offset_mm": 0.011545877218629836,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -5.931574424074412,
+  "TE_z": -31.547253350398268,
+  "LE_theta": 50.89286402896426,
+  "TE_theta": 9.720616682326593,
+  "chord_mine": 51.63141515240487,
+  "chord_builder": 51.62160451140245,
+  "t_max_pct_mine_from_dat": 4.451628289801788,
+  "x_tmax": 0.9724030232334391,
+  "t_builder": 4.451628289801788,
+  "camber_absmax_pct": 4.817760951045598,
+  "x_cmax": 0.7545207078751857,
+  "camber_builder": 4.817760951045598,
+  "r_mid_mine": 59.49941696854815,
+  "r_mid_builder": 59.48895626439732,
+  "Re_mine": 29115.73150164385,
+  "Re_builder": 29105.86022621223,
+  "Re_from_builder_numbers": 29105.86022621223,
+  "chord_angle_mine": 29.744016567605588,
+  "chord_angle_builder": 29.763272537099624,
+  "outline_r": [
+   59.22983876424662,
+   65.47204163782222
+  ],
+  "outline_r_builder": [
+   59.21769510937056,
+   65.45971660020592
+  ],
+  "outline_z": [
+   -32.27088443310146,
+   -5.093730244568815
+  ],
+  "outline_z_builder": [
+   -32.26746061683368,
+   -5.098207292641559
+  ]
+ },
+ "4|5": {
+  "max_diff_pct_chord_dat_to_mine": 0.13405552704462229,
+  "rms_pct": 0.06283769416944966,
+  "x_at_max": [
+   0.016203,
+   0.019928
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.14289770098868568,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.03149974818610069,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.07622790500930457,
+  "LE_offset_mm": 0.07894849560760273,
+  "TE_offset_mm": 0.033035498078558864,
+  "plane_angle_deg": 0.07393447975125628,
+  "plane_offset_mm": 0.006817137253984118,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -3.5068335680042186,
+  "TE_z": -29.704286590409374,
+  "LE_theta": 49.51747626012464,
+  "TE_theta": 9.638773286731501,
+  "chord_mine": 56.86292657143659,
+  "chord_builder": 56.861931249485195,
+  "t_max_pct_mine_from_dat": 4.21486306383415,
+  "x_tmax": 0.9749178396404589,
+  "t_builder": 4.21486306383415,
+  "camber_absmax_pct": 6.585828614579491,
+  "x_cmax": 0.7408768370508577,
+  "camber_builder": 6.585828614579491,
+  "r_mid_mine": 69.3433687698858,
+  "r_mid_builder": 69.35176065975622,
+  "Re_mine": 36613.20910718764,
+  "Re_builder": 36616.48182584231,
+  "Re_from_builder_numbers": 36616.48182584231,
+  "chord_angle_mine": 27.43308426400633,
+  "chord_angle_builder": 27.543336176483898,
+  "outline_r": [
+   68.95847085929672,
+   76.04592610208225
+  ],
+  "outline_r_builder": [
+   68.96855152470113,
+   76.03969317265783
+  ],
+  "outline_z": [
+   -30.40174377835625,
+   -2.6578480301126732
+  ],
+  "outline_z_builder": [
+   -30.397903260281105,
+   -2.6553598036684667
+  ]
+ },
+ "3|4": {
+  "max_diff_pct_chord_dat_to_mine": 0.23866979623640877,
+  "rms_pct": 0.1290650382399236,
+  "x_at_max": [
+   0.017815,
+   -0.01326
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.23917758699323188,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.03045212590436428,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.1436550033358228,
+  "LE_offset_mm": 0.13504543891102663,
+  "TE_offset_mm": 0.017189384371067474,
+  "plane_angle_deg": 0.14582384266054993,
+  "plane_offset_mm": 0.0036522798957186586,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -2.2397199641232874,
+  "TE_z": -27.472464595099378,
+  "LE_theta": 48.038384848547594,
+  "TE_theta": 9.789550351297013,
+  "chord_mine": 60.18977874832368,
+  "chord_builder": 60.19062552415052,
+  "t_max_pct_mine_from_dat": 3.845218043217314,
+  "x_tmax": 0.9761313434206977,
+  "t_builder": 3.845218043217314,
+  "camber_absmax_pct": 7.918994719509259,
+  "x_cmax": 0.7287429823186302,
+  "camber_builder": 7.918994719509259,
+  "r_mid_mine": 78.55627022887697,
+  "r_mid_builder": 78.56375349567107,
+  "Re_mine": 43334.76787463261,
+  "Re_builder": 43339.12021715399,
+  "Re_from_builder_numbers": 43339.12021715399,
+  "chord_angle_mine": 24.78533750732937,
+  "chord_angle_builder": 24.911425243926843,
+  "outline_r": [
+   78.10490514343697,
+   85.59423776869649
+  ],
+  "outline_r_builder": [
+   78.1125782860548,
+   85.57738041921928
+  ],
+  "outline_z": [
+   -28.22854573656041,
+   -1.4002342486117643
+  ],
+  "outline_z_builder": [
+   -28.228979144775412,
+   -1.399279827679647
+  ]
+ },
+ "2|3": {
+  "max_diff_pct_chord_dat_to_mine": 0.31713160177057526,
+  "rms_pct": 0.19182107576166776,
+  "x_at_max": [
+   0.031834,
+   0.014031
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.31706667049875875,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.03967868418911528,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.17741428928899794,
+  "LE_offset_mm": 0.17154239793405457,
+  "TE_offset_mm": 0.03785803545435774,
+  "plane_angle_deg": 0.13136386766172012,
+  "plane_offset_mm": 0.011606831073984336,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -3.942870435005314,
+  "TE_z": -21.66361419554324,
+  "LE_theta": 45.07679322122127,
+  "TE_theta": 11.709691750467055,
+  "chord_mine": 55.94336440507709,
+  "chord_builder": 55.94168198931837,
+  "t_max_pct_mine_from_dat": 3.63386673143674,
+  "x_tmax": 0.9827931027521204,
+  "t_builder": 3.63386673143674,
+  "camber_absmax_pct": 7.13535367803866,
+  "x_cmax": 0.7217311573161294,
+  "camber_builder": 7.13535367803866,
+  "r_mid_mine": 88.27625719988171,
+  "r_mid_builder": 88.29230074218283,
+  "Re_mine": 44819.25457209614,
+  "Re_builder": 44825.43784904037,
+  "Re_from_builder_numbers": 44825.43784904037,
+  "chord_angle_mine": 18.467229647422172,
+  "chord_angle_builder": 18.604687658786226,
+  "outline_r": [
+   87.86440820307081,
+   94.37734839740425
+  ],
+  "outline_r_builder": [
+   87.88309476817139,
+   94.36631524777425
+  ],
+  "outline_z": [
+   -22.50391678891668,
+   -3.1116596944518866
+  ],
+  "outline_z_builder": [
+   -22.51741961839398,
+   -3.1089177228732208
+  ]
+ },
+ "1|2": {
+  "max_diff_pct_chord_dat_to_mine": 0.34392629620291504,
+  "rms_pct": 0.22262804949837872,
+  "x_at_max": [
+   0.016262,
+   0.015429
+  ],
+  "max_diff_pct_chord_mine_to_dat": 0.3372528025147904,
+  "max_dist_mm_dat_in_builder_frame_to_my_3d": 0.07380713537267623,
+  "max_dist_mm_dat_in_my_frame_to_my_3d": 0.14375625056358635,
+  "LE_offset_mm": 0.15343888335318204,
+  "TE_offset_mm": 0.08157016865607794,
+  "plane_angle_deg": 0.14156872777840782,
+  "plane_offset_mm": 0.017205312904241987,
+  "upper_mid_points_on_top_face": 1.0,
+  "lower_mid_points_on_bot_face": 1.0,
+  "LE_z": -7.994432713053357,
+  "TE_z": -14.794250570152553,
+  "LE_theta": 39.55520729083851,
+  "TE_theta": 15.844935956076531,
+  "chord_mine": 41.79993844754014,
+  "chord_builder": 41.76782152143578,
+  "t_max_pct_mine_from_dat": 4.247466933662265,
+  "x_tmax": 0.9773154771768955,
+  "t_builder": 4.247466933662265,
+  "camber_absmax_pct": 4.65458620217565,
+  "x_cmax": 0.7075451243369157,
+  "camber_builder": 4.65458620217565,
+  "r_mid_mine": 98.05675286620587,
+  "r_mid_builder": 98.07406354839608,
+  "Re_mine": 36931.70108544292,
+  "Re_builder": 36909.43558809474,
+  "Re_from_builder_numbers": 36909.43558809474,
+  "chord_angle_mine": 9.362214912376626,
+  "chord_angle_builder": 9.278117238461075,
+  "outline_r": [
+   97.77947318280548,
+   101.5594764919215
+  ],
+  "outline_r_builder": [
+   97.80322620454079,
+   101.55015936402273
+  ],
+  "outline_z": [
+   -15.595669587510955,
+   -7.605982366410089
+  ],
+  "outline_z_builder": [
+   -15.598627060264105,
+   -7.6126299601581815
+  ]
+ }
+}

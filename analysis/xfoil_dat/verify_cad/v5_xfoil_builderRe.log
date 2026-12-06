@@ -1,0 +1,28 @@
+deliverables/xfoil_dat/cad/cut_root.dat                 Re= 16396 pane     loads=True n=201 nodes=[160] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 2.1s
+deliverables/xfoil_dat/cad/cut_root.dat                 Re= 16396 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 3.2s
+deliverables/xfoil_dat/cad_sharp_te/cut_root.dat        Re= 16396 pane     loads=True n=200 nodes=[160] inv=17 halted=False conv=31/33 (0.94) CL4=0.4334 CLmax=0.4482@2.5 CDmin=0.04974 killed=False 1.5s
+deliverables/xfoil_dat/cad_sharp_te/cut_root.dat        Re= 16396 ppar200  loads=True n=200 nodes=[160, 200] inv=17 halted=False conv=32/33 (0.97) CL4=0.426 CLmax=0.4468@3.0 CDmin=0.04948 killed=False 2.6s
+deliverables/xfoil_dat/cad/cut_6-7.dat                  Re= 20424 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=28/33 (0.85) CL4=0.3148 CLmax=0.6874@12.0 CDmin=0.04793 killed=False 3.7s
+deliverables/xfoil_dat/cad/cut_6-7.dat                  Re= 20424 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 2.7s
+deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat         Re= 20424 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=32/33 (0.97) CL4=0.436 CLmax=0.6828@12.0 CDmin=0.04778 killed=False 1.0s
+deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat         Re= 20424 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=False conv=27/33 (0.82) CL4=None CLmax=0.6793@12.0 CDmin=0.04806 killed=False 4.8s
+deliverables/xfoil_dat/cad/cut_5-6.dat                  Re= 29106 pane     loads=True n=201 nodes=[160] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 1.9s
+deliverables/xfoil_dat/cad/cut_5-6.dat                  Re= 29106 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 3.2s
+deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat         Re= 29106 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=30/33 (0.91) CL4=0.7379 CLmax=0.8948@12.0 CDmin=0.0452 killed=False 2.5s
+deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat         Re= 29106 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=False conv=32/33 (0.97) CL4=0.7428 CLmax=0.8886@11.5 CDmin=0.04479 killed=False 1.7s
+deliverables/xfoil_dat/cad/cut_4-5.dat                  Re= 36616 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=30/33 (0.91) CL4=0.8045 CLmax=0.9986@12.0 CDmin=0.04724 killed=False 2.5s
+deliverables/xfoil_dat/cad/cut_4-5.dat                  Re= 36616 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 2.6s
+deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat         Re= 36616 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=30/33 (0.91) CL4=0.8976 CLmax=1.0347@9.0 CDmin=0.04795 killed=False 2.3s
+deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat         Re= 36616 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=False conv= 3/33 (0.09) CL4=None CLmax=-0.4331@-3.0 CDmin=0.05257 killed=True 240.0s
+deliverables/xfoil_dat/cad/cut_3-4.dat                  Re= 43339 pane     loads=True n=201 nodes=[160] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 2.0s
+deliverables/xfoil_dat/cad/cut_3-4.dat                  Re= 43339 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 3.4s
+deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat         Re= 43339 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=30/33 (0.91) CL4=1.0525 CLmax=1.1871@8.5 CDmin=0.04947 killed=False 2.7s
+deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat         Re= 43339 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv=10/33 (0.30) CL4=None CLmax=0.1792@0.5 CDmin=0.04962 killed=False 3.9s
+deliverables/xfoil_dat/cad/cut_2-3.dat                  Re= 44825 pane     loads=True n=201 nodes=[160] inv=17 halted=False conv=30/33 (0.91) CL4=0.9906 CLmax=1.168@9.0 CDmin=0.04138 killed=False 2.9s
+deliverables/xfoil_dat/cad/cut_2-3.dat                  Re= 44825 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 3.4s
+deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat         Re= 44825 pane     loads=True n=201 nodes=[160] inv=17 halted=True conv=11/33 (0.33) CL4=None CLmax=0.846@1.5 CDmin=0.04321 killed=False 3.0s
+deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat         Re= 44825 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=False conv=29/33 (0.88) CL4=1.0952 CLmax=1.1955@7.5 CDmin=0.04449 killed=False 4.3s
+deliverables/xfoil_dat/cad/cut_1-2.dat                  Re= 36909 pane     loads=True n=201 nodes=[160] inv=17 halted=True conv= 2/33 (0.06) CL4=None CLmax=-0.2473@-3.5 CDmin=0.05233 killed=False 2.0s
+deliverables/xfoil_dat/cad/cut_1-2.dat                  Re= 36909 ppar200  loads=True n=201 nodes=[160, 200] inv=17 halted=True conv= 0/33 (0.00) CL4=None CLmax=None@None CDmin=None killed=False 3.1s
+deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat         Re= 36909 pane     loads=True n=200 nodes=[160] inv=17 halted=False conv=32/33 (0.97) CL4=0.9407 CLmax=1.0159@8.0 CDmin=0.03117 killed=False 2.0s
+deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat         Re= 36909 ppar200  loads=True n=200 nodes=[160, 200] inv=17 halted=False conv=30/33 (0.91) CL4=0.9485 CLmax=1.017@8.0 CDmin=0.03114 killed=False 3.5s

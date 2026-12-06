@@ -1,0 +1,4078 @@
+[
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_root.dat",
+  "re": 16396.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.1,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.074918  at x =   0.650",
+   "Max camber    =    -0.049749  at x =   0.315",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.12121299019607838,
+  "inv_alpha_L0": 3.967145823770749,
+  "inv_cl4": 0.004,
+  "halted": true,
+  "n_conv_fail_msgs": 18138,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_root.dat",
+  "re": 16396.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.2,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.074918  at x =   0.650",
+   "Max camber    =    -0.049749  at x =   0.315",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 23.927   at  i,x,y  =   2   0.9989   0.0057",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.12117132352941173,
+  "inv_alpha_L0": 4.010048970526663,
+  "inv_cl4": -0.0012,
+  "halted": true,
+  "n_conv_fail_msgs": 20469,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_root.dat",
+  "re": 16396.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 1.5,
+  "loads": true,
+  "n_input": 200,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut root r40-45mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.074984  at x =   0.646",
+   "Max camber    =    -0.047523  at x =   0.307",
+   "LE  x,y  =  -0.00000   0.00015  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.1180321078431372,
+  "inv_alpha_L0": 0.9631393916992513,
+  "inv_cl4": 0.3598,
+  "halted": false,
+  "n_conv_fail_msgs": 109,
+  "n_conv": 31,
+  "frac": 0.939,
+  "failed": [
+   6.5,
+   8.5
+  ],
+  "cl4": 0.4334,
+  "clmax": 0.4482,
+  "a_clmax": 2.5,
+  "cdmin": 0.04974,
+  "a_cdmin": 0.0,
+  "polar": [
+   [
+    -4.0,
+    -0.3791,
+    0.06529
+   ],
+   [
+    -3.5,
+    -0.3133,
+    0.0637
+   ],
+   [
+    -3.0,
+    -0.2412,
+    0.06217
+   ],
+   [
+    -2.5,
+    -0.1626,
+    0.06075
+   ],
+   [
+    -2.0,
+    -0.0599,
+    0.05873
+   ],
+   [
+    -1.5,
+    0.0592,
+    0.05625
+   ],
+   [
+    -1.0,
+    0.1679,
+    0.05364
+   ],
+   [
+    -0.5,
+    0.2289,
+    0.05131
+   ],
+   [
+    0.0,
+    0.2974,
+    0.04974
+   ],
+   [
+    0.5,
+    0.3526,
+    0.05032
+   ],
+   [
+    1.0,
+    0.3957,
+    0.05272
+   ],
+   [
+    1.5,
+    0.4254,
+    0.05621
+   ],
+   [
+    2.0,
+    0.4397,
+    0.0602
+   ],
+   [
+    2.5,
+    0.4482,
+    0.06498
+   ],
+   [
+    3.0,
+    0.4442,
+    0.06966
+   ],
+   [
+    3.5,
+    0.4412,
+    0.07483
+   ],
+   [
+    4.0,
+    0.4334,
+    0.07991
+   ],
+   [
+    4.5,
+    0.4191,
+    0.08464
+   ],
+   [
+    5.0,
+    0.4132,
+    0.09037
+   ],
+   [
+    5.5,
+    0.3963,
+    0.09545
+   ],
+   [
+    6.0,
+    0.3899,
+    0.1031
+   ],
+   [
+    7.0,
+    0.3719,
+    0.1134
+   ],
+   [
+    7.5,
+    0.358,
+    0.11672
+   ],
+   [
+    8.0,
+    0.3515,
+    0.12086
+   ],
+   [
+    9.0,
+    0.3407,
+    0.12725
+   ],
+   [
+    9.5,
+    0.3476,
+    0.13209
+   ],
+   [
+    10.0,
+    0.3634,
+    0.13878
+   ],
+   [
+    10.5,
+    0.3674,
+    0.14197
+   ],
+   [
+    11.0,
+    0.3803,
+    0.14747
+   ],
+   [
+    11.5,
+    0.3928,
+    0.15234
+   ],
+   [
+    12.0,
+    0.4089,
+    0.15847
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_root.dat",
+  "re": 16396.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.6,
+  "loads": true,
+  "n_input": 200,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut root r40-45mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.074984  at x =   0.646",
+   "Max camber    =    -0.047523  at x =   0.307",
+   "LE  x,y  =  -0.00000   0.00015  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 11.337   at  i,x,y  =  85   0.0209   0.0343",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11802647058823526,
+  "inv_alpha_L0": 0.963941289341873,
+  "inv_cl4": 0.3597,
+  "halted": false,
+  "n_conv_fail_msgs": 437,
+  "n_conv": 32,
+  "frac": 0.97,
+  "failed": [
+   6.5
+  ],
+  "cl4": 0.426,
+  "clmax": 0.4468,
+  "a_clmax": 3.0,
+  "cdmin": 0.04948,
+  "a_cdmin": 0.0,
+  "polar": [
+   [
+    -4.0,
+    -0.3942,
+    0.0652
+   ],
+   [
+    -3.5,
+    -0.327,
+    0.0635
+   ],
+   [
+    -3.0,
+    -0.2537,
+    0.06196
+   ],
+   [
+    -2.5,
+    -0.1698,
+    0.06033
+   ],
+   [
+    -2.0,
+    -0.0683,
+    0.05862
+   ],
+   [
+    -1.5,
+    0.0491,
+    0.0563
+   ],
+   [
+    -1.0,
+    0.157,
+    0.05327
+   ],
+   [
+    -0.5,
+    0.2184,
+    0.05115
+   ],
+   [
+    0.0,
+    0.2862,
+    0.04948
+   ],
+   [
+    0.5,
+    0.3429,
+    0.05021
+   ],
+   [
+    1.0,
+    0.3885,
+    0.0525
+   ],
+   [
+    1.5,
+    0.4195,
+    0.05569
+   ],
+   [
+    2.0,
+    0.4384,
+    0.05979
+   ],
+   [
+    2.5,
+    0.4462,
+    0.0644
+   ],
+   [
+    3.0,
+    0.4468,
+    0.06922
+   ],
+   [
+    3.5,
+    0.4363,
+    0.07384
+   ],
+   [
+    4.0,
+    0.426,
+    0.07866
+   ],
+   [
+    4.5,
+    0.4197,
+    0.08399
+   ],
+   [
+    5.0,
+    0.4078,
+    0.0891
+   ],
+   [
+    5.5,
+    0.4057,
+    0.09587
+   ],
+   [
+    6.0,
+    0.3877,
+    0.10201
+   ],
+   [
+    7.0,
+    0.3606,
+    0.111
+   ],
+   [
+    7.5,
+    0.3602,
+    0.11647
+   ],
+   [
+    8.0,
+    0.3476,
+    0.11948
+   ],
+   [
+    8.5,
+    0.3439,
+    0.12327
+   ],
+   [
+    9.0,
+    0.3472,
+    0.12771
+   ],
+   [
+    9.5,
+    0.3548,
+    0.13259
+   ],
+   [
+    10.0,
+    0.3662,
+    0.13803
+   ],
+   [
+    10.5,
+    0.382,
+    0.14437
+   ],
+   [
+    11.0,
+    0.3866,
+    0.14726
+   ],
+   [
+    11.5,
+    0.4024,
+    0.15319
+   ],
+   [
+    12.0,
+    0.4147,
+    0.15763
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_6-7.dat",
+  "re": 20424.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.7,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.050386  at x =   0.972",
+   "Max camber    =    -0.038637  at x =   0.273",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11993333333333331,
+  "inv_alpha_L0": 1.9443972141385741,
+  "inv_cl4": 0.2475,
+  "halted": false,
+  "n_conv_fail_msgs": 673,
+  "n_conv": 28,
+  "frac": 0.848,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   4.5,
+   5.0
+  ],
+  "cl4": 0.3148,
+  "clmax": 0.6874,
+  "a_clmax": 12.0,
+  "cdmin": 0.04793,
+  "a_cdmin": 1.0,
+  "polar": [
+   [
+    -2.5,
+    -0.4987,
+    0.05651
+   ],
+   [
+    -2.0,
+    -0.3713,
+    0.05607
+   ],
+   [
+    -1.5,
+    -0.2921,
+    0.05497
+   ],
+   [
+    -1.0,
+    -0.1996,
+    0.05445
+   ],
+   [
+    -0.5,
+    -0.116,
+    0.05366
+   ],
+   [
+    0.0,
+    -0.0417,
+    0.05201
+   ],
+   [
+    0.5,
+    0.0361,
+    0.05007
+   ],
+   [
+    1.0,
+    0.1176,
+    0.04793
+   ],
+   [
+    1.5,
+    0.1878,
+    0.04839
+   ],
+   [
+    2.0,
+    0.2451,
+    0.05052
+   ],
+   [
+    2.5,
+    0.2916,
+    0.05372
+   ],
+   [
+    3.0,
+    0.336,
+    0.05847
+   ],
+   [
+    3.5,
+    0.3741,
+    0.06458
+   ],
+   [
+    4.0,
+    0.3148,
+    0.05877
+   ],
+   [
+    5.5,
+    0.4694,
+    0.09775
+   ],
+   [
+    6.0,
+    0.4884,
+    0.10467
+   ],
+   [
+    6.5,
+    0.5015,
+    0.10983
+   ],
+   [
+    7.0,
+    0.5127,
+    0.11564
+   ],
+   [
+    7.5,
+    0.5438,
+    0.12569
+   ],
+   [
+    8.0,
+    0.5416,
+    0.12875
+   ],
+   [
+    8.5,
+    0.5632,
+    0.13661
+   ],
+   [
+    9.0,
+    0.5797,
+    0.14381
+   ],
+   [
+    9.5,
+    0.5907,
+    0.14895
+   ],
+   [
+    10.0,
+    0.6169,
+    0.15839
+   ],
+   [
+    10.5,
+    0.6304,
+    0.16428
+   ],
+   [
+    11.0,
+    0.6425,
+    0.16907
+   ],
+   [
+    11.5,
+    0.6631,
+    0.17668
+   ],
+   [
+    12.0,
+    0.6874,
+    0.1866
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_6-7.dat",
+  "re": 20424.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.7,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.050386  at x =   0.972",
+   "Max camber    =    -0.038637  at x =   0.273",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 24.532   at  i,x,y  =   2   0.9985   0.0058",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11989387254901955,
+  "inv_alpha_L0": 1.9754644119492946,
+  "inv_cl4": 0.2436,
+  "halted": true,
+  "n_conv_fail_msgs": 910,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat",
+  "re": 20424.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 1.0,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 6|7 r47-51mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.049096  at x =   0.665",
+   "Max camber    =    -0.035682  at x =   0.265",
+   "LE  x,y  =  -0.00000  -0.00009  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11634436274509799,
+  "inv_alpha_L0": -3.1621559560550683,
+  "inv_cl4": 0.8363,
+  "halted": false,
+  "n_conv_fail_msgs": 6,
+  "n_conv": 32,
+  "frac": 0.97,
+  "failed": [
+   7.0
+  ],
+  "cl4": 0.436,
+  "clmax": 0.6828,
+  "a_clmax": 12.0,
+  "cdmin": 0.04778,
+  "a_cdmin": 1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.6274,
+    0.04878
+   ],
+   [
+    -3.5,
+    -0.5826,
+    0.0531
+   ],
+   [
+    -3.0,
+    -0.5342,
+    0.05756
+   ],
+   [
+    -2.5,
+    -0.4478,
+    0.05613
+   ],
+   [
+    -2.0,
+    -0.3384,
+    0.0554
+   ],
+   [
+    -1.5,
+    -0.2312,
+    0.05524
+   ],
+   [
+    -1.0,
+    -0.138,
+    0.05496
+   ],
+   [
+    -0.5,
+    -0.05,
+    0.05422
+   ],
+   [
+    0.0,
+    0.0316,
+    0.05234
+   ],
+   [
+    0.5,
+    0.1187,
+    0.04985
+   ],
+   [
+    1.0,
+    0.201,
+    0.04778
+   ],
+   [
+    1.5,
+    0.2663,
+    0.04853
+   ],
+   [
+    2.0,
+    0.3185,
+    0.05137
+   ],
+   [
+    2.5,
+    0.3561,
+    0.05416
+   ],
+   [
+    3.0,
+    0.3871,
+    0.05824
+   ],
+   [
+    3.5,
+    0.4103,
+    0.06242
+   ],
+   [
+    4.0,
+    0.436,
+    0.0689
+   ],
+   [
+    4.5,
+    0.4516,
+    0.07761
+   ],
+   [
+    5.0,
+    0.4641,
+    0.08474
+   ],
+   [
+    5.5,
+    0.4837,
+    0.09111
+   ],
+   [
+    6.0,
+    0.5117,
+    0.09967
+   ],
+   [
+    6.5,
+    0.5325,
+    0.10626
+   ],
+   [
+    7.5,
+    0.5528,
+    0.11633
+   ],
+   [
+    8.0,
+    0.5782,
+    0.12561
+   ],
+   [
+    8.5,
+    0.5726,
+    0.1284
+   ],
+   [
+    9.0,
+    0.599,
+    0.13818
+   ],
+   [
+    9.5,
+    0.5965,
+    0.14114
+   ],
+   [
+    10.0,
+    0.6154,
+    0.1488
+   ],
+   [
+    10.5,
+    0.6291,
+    0.15537
+   ],
+   [
+    11.0,
+    0.6373,
+    0.15962
+   ],
+   [
+    11.5,
+    0.6536,
+    0.16597
+   ],
+   [
+    12.0,
+    0.6828,
+    0.17741
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat",
+  "re": 20424.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 4.8,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 6|7 r47-51mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.049096  at x =   0.665",
+   "Max camber    =    -0.035682  at x =   0.265",
+   "LE  x,y  =  -0.00000  -0.00009  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 14.639   at  i,x,y  =  88   0.0162   0.0307",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11630318627450976,
+  "inv_alpha_L0": -3.1636801210494045,
+  "inv_cl4": 0.8362,
+  "halted": false,
+  "n_conv_fail_msgs": 79,
+  "n_conv": 27,
+  "frac": 0.818,
+  "failed": [
+   -2.0,
+   4.0,
+   5.0,
+   5.5,
+   6.5,
+   7.0
+  ],
+  "cl4": null,
+  "clmax": 0.6793,
+  "a_clmax": 12.0,
+  "cdmin": 0.04806,
+  "a_cdmin": 1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.6247,
+    0.04932
+   ],
+   [
+    -3.5,
+    -0.583,
+    0.05367
+   ],
+   [
+    -3.0,
+    -0.5332,
+    0.0576
+   ],
+   [
+    -2.5,
+    -0.4474,
+    0.05603
+   ],
+   [
+    -1.5,
+    -0.2302,
+    0.05524
+   ],
+   [
+    -1.0,
+    -0.1397,
+    0.05475
+   ],
+   [
+    -0.5,
+    -0.0496,
+    0.05413
+   ],
+   [
+    0.0,
+    0.032,
+    0.05244
+   ],
+   [
+    0.5,
+    0.1147,
+    0.05028
+   ],
+   [
+    1.0,
+    0.1959,
+    0.04806
+   ],
+   [
+    1.5,
+    0.2703,
+    0.04874
+   ],
+   [
+    2.0,
+    0.3246,
+    0.05068
+   ],
+   [
+    2.5,
+    0.362,
+    0.05311
+   ],
+   [
+    3.0,
+    0.3941,
+    0.05701
+   ],
+   [
+    3.5,
+    0.4207,
+    0.06163
+   ],
+   [
+    4.5,
+    0.461,
+    0.07722
+   ],
+   [
+    6.0,
+    0.5107,
+    0.09778
+   ],
+   [
+    7.5,
+    0.5603,
+    0.1167
+   ],
+   [
+    8.0,
+    0.577,
+    0.12402
+   ],
+   [
+    8.5,
+    0.584,
+    0.12938
+   ],
+   [
+    9.0,
+    0.597,
+    0.13614
+   ],
+   [
+    9.5,
+    0.6071,
+    0.14187
+   ],
+   [
+    10.0,
+    0.6254,
+    0.14954
+   ],
+   [
+    10.5,
+    0.6334,
+    0.15411
+   ],
+   [
+    11.0,
+    0.6591,
+    0.1637
+   ],
+   [
+    11.5,
+    0.6653,
+    0.16703
+   ],
+   [
+    12.0,
+    0.6793,
+    0.17241
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_5-6.dat",
+  "re": 29106.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 1.9,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.044527  at x =   0.973",
+   "Max camber    =     0.048198  at x =   0.755",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11824852941176467,
+  "inv_alpha_L0": -1.7716424778320843,
+  "inv_cl4": 0.685,
+  "halted": true,
+  "n_conv_fail_msgs": 8815,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_5-6.dat",
+  "re": 29106.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.2,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.044527  at x =   0.973",
+   "Max camber    =     0.048198  at x =   0.755",
+   "LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 27.951   at  i,x,y  =   2   0.9985   0.0055",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11820563725490188,
+  "inv_alpha_L0": -1.7373097315039647,
+  "inv_cl4": 0.6807,
+  "halted": true,
+  "n_conv_fail_msgs": 17688,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat",
+  "re": 29106.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.5,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 5|6 r59-65mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.040701  at x =   0.831",
+   "Max camber    =     0.057483  at x =   0.760",
+   "LE  x,y  =  -0.00000  -0.00009  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11428676470588227,
+  "inv_alpha_L0": -7.8357588625104615,
+  "inv_cl4": 1.3576,
+  "halted": false,
+  "n_conv_fail_msgs": 1768,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   -0.5,
+   0.0,
+   3.5
+  ],
+  "cl4": 0.7379,
+  "clmax": 0.8948,
+  "a_clmax": 12.0,
+  "cdmin": 0.0452,
+  "a_cdmin": -2.5,
+  "polar": [
+   [
+    -4.0,
+    -0.5993,
+    0.05094
+   ],
+   [
+    -3.5,
+    -0.4553,
+    0.0483
+   ],
+   [
+    -3.0,
+    -0.41,
+    0.04719
+   ],
+   [
+    -2.5,
+    -0.3351,
+    0.0452
+   ],
+   [
+    -2.0,
+    -0.2594,
+    0.04597
+   ],
+   [
+    -1.5,
+    -0.2117,
+    0.0498
+   ],
+   [
+    -1.0,
+    -0.1804,
+    0.05303
+   ],
+   [
+    0.5,
+    0.3115,
+    0.05093
+   ],
+   [
+    1.0,
+    0.4348,
+    0.05038
+   ],
+   [
+    1.5,
+    0.5681,
+    0.05502
+   ],
+   [
+    2.0,
+    0.6187,
+    0.05995
+   ],
+   [
+    2.5,
+    0.6448,
+    0.0665
+   ],
+   [
+    3.0,
+    0.6773,
+    0.07224
+   ],
+   [
+    4.0,
+    0.7379,
+    0.08342
+   ],
+   [
+    4.5,
+    0.7671,
+    0.08981
+   ],
+   [
+    5.0,
+    0.7912,
+    0.09691
+   ],
+   [
+    5.5,
+    0.8071,
+    0.09845
+   ],
+   [
+    6.0,
+    0.8289,
+    0.1084
+   ],
+   [
+    6.5,
+    0.8332,
+    0.11032
+   ],
+   [
+    7.0,
+    0.8412,
+    0.11675
+   ],
+   [
+    7.5,
+    0.8661,
+    0.12956
+   ],
+   [
+    8.0,
+    0.8527,
+    0.13185
+   ],
+   [
+    8.5,
+    0.8395,
+    0.13568
+   ],
+   [
+    9.0,
+    0.8367,
+    0.14161
+   ],
+   [
+    9.5,
+    0.8421,
+    0.14867
+   ],
+   [
+    10.0,
+    0.8586,
+    0.15764
+   ],
+   [
+    10.5,
+    0.8789,
+    0.16819
+   ],
+   [
+    11.0,
+    0.8762,
+    0.17203
+   ],
+   [
+    11.5,
+    0.8812,
+    0.17633
+   ],
+   [
+    12.0,
+    0.8948,
+    0.18179
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat",
+  "re": 29106.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 1.7,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 5|6 r59-65mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.040701  at x =   0.831",
+   "Max camber    =     0.057483  at x =   0.760",
+   "LE  x,y  =  -0.00000  -0.00009  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 15.140   at  i,x,y  =  89   0.0126   0.0245",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11425392156862732,
+  "inv_alpha_L0": -7.841169050704066,
+  "inv_cl4": 1.3579,
+  "halted": false,
+  "n_conv_fail_msgs": 368,
+  "n_conv": 32,
+  "frac": 0.97,
+  "failed": [
+   12.0
+  ],
+  "cl4": 0.7428,
+  "clmax": 0.8886,
+  "a_clmax": 11.5,
+  "cdmin": 0.04479,
+  "a_cdmin": -2.5,
+  "polar": [
+   [
+    -4.0,
+    -0.5937,
+    0.05097
+   ],
+   [
+    -3.5,
+    -0.4481,
+    0.0482
+   ],
+   [
+    -3.0,
+    -0.4004,
+    0.04697
+   ],
+   [
+    -2.5,
+    -0.3189,
+    0.04479
+   ],
+   [
+    -2.0,
+    -0.2531,
+    0.04668
+   ],
+   [
+    -1.5,
+    -0.2115,
+    0.05077
+   ],
+   [
+    -1.0,
+    -0.167,
+    0.05333
+   ],
+   [
+    -0.5,
+    0.0159,
+    0.05282
+   ],
+   [
+    0.0,
+    0.2277,
+    0.05428
+   ],
+   [
+    0.5,
+    0.3248,
+    0.05129
+   ],
+   [
+    1.0,
+    0.4427,
+    0.05018
+   ],
+   [
+    1.5,
+    0.5684,
+    0.05419
+   ],
+   [
+    2.0,
+    0.6222,
+    0.05975
+   ],
+   [
+    2.5,
+    0.6513,
+    0.06685
+   ],
+   [
+    3.0,
+    0.6811,
+    0.07303
+   ],
+   [
+    3.5,
+    0.7127,
+    0.07873
+   ],
+   [
+    4.0,
+    0.7428,
+    0.08235
+   ],
+   [
+    4.5,
+    0.7706,
+    0.08753
+   ],
+   [
+    5.0,
+    0.795,
+    0.09326
+   ],
+   [
+    5.5,
+    0.8174,
+    0.10103
+   ],
+   [
+    6.0,
+    0.8324,
+    0.10562
+   ],
+   [
+    6.5,
+    0.8421,
+    0.11141
+   ],
+   [
+    7.0,
+    0.8475,
+    0.11696
+   ],
+   [
+    7.5,
+    0.8652,
+    0.12728
+   ],
+   [
+    8.0,
+    0.8518,
+    0.13033
+   ],
+   [
+    8.5,
+    0.8441,
+    0.13541
+   ],
+   [
+    9.0,
+    0.8462,
+    0.14216
+   ],
+   [
+    9.5,
+    0.8749,
+    0.15417
+   ],
+   [
+    10.0,
+    0.8677,
+    0.15845
+   ],
+   [
+    10.5,
+    0.8679,
+    0.16343
+   ],
+   [
+    11.0,
+    0.8749,
+    0.16906
+   ],
+   [
+    11.5,
+    0.8886,
+    0.17556
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_4-5.dat",
+  "re": 36616.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.5,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.042264  at x =   0.973",
+   "Max camber    =     0.065894  at x =   0.741",
+   "LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11703137254901952,
+  "inv_alpha_L0": -4.633984518982682,
+  "inv_cl4": 1.0142,
+  "halted": false,
+  "n_conv_fail_msgs": 1104,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   -1.0,
+   0.0,
+   3.5
+  ],
+  "cl4": 0.8045,
+  "clmax": 0.9986,
+  "a_clmax": 12.0,
+  "cdmin": 0.04724,
+  "a_cdmin": -1.5,
+  "polar": [
+   [
+    -4.0,
+    -0.511,
+    0.0545
+   ],
+   [
+    -3.5,
+    -0.4664,
+    0.0523
+   ],
+   [
+    -3.0,
+    -0.2974,
+    0.0473
+   ],
+   [
+    -2.5,
+    -0.2646,
+    0.04761
+   ],
+   [
+    -2.0,
+    -0.2242,
+    0.04786
+   ],
+   [
+    -1.5,
+    -0.1616,
+    0.04724
+   ],
+   [
+    -0.5,
+    0.024,
+    0.0502
+   ],
+   [
+    0.5,
+    0.4255,
+    0.0498
+   ],
+   [
+    1.0,
+    0.5502,
+    0.05175
+   ],
+   [
+    1.5,
+    0.6149,
+    0.05725
+   ],
+   [
+    2.0,
+    0.6518,
+    0.06304
+   ],
+   [
+    2.5,
+    0.6926,
+    0.06757
+   ],
+   [
+    3.0,
+    0.7342,
+    0.07319
+   ],
+   [
+    4.0,
+    0.8045,
+    0.08185
+   ],
+   [
+    4.5,
+    0.8283,
+    0.0929
+   ],
+   [
+    5.0,
+    0.859,
+    0.09237
+   ],
+   [
+    5.5,
+    0.8824,
+    0.10177
+   ],
+   [
+    6.0,
+    0.8994,
+    0.10944
+   ],
+   [
+    6.5,
+    0.9115,
+    0.11095
+   ],
+   [
+    7.0,
+    0.9197,
+    0.11723
+   ],
+   [
+    7.5,
+    0.9266,
+    0.12507
+   ],
+   [
+    8.0,
+    0.9583,
+    0.14259
+   ],
+   [
+    8.5,
+    0.9428,
+    0.14468
+   ],
+   [
+    9.0,
+    0.9254,
+    0.1483
+   ],
+   [
+    9.5,
+    0.9183,
+    0.15411
+   ],
+   [
+    10.0,
+    0.9226,
+    0.16167
+   ],
+   [
+    10.5,
+    0.934,
+    0.17003
+   ],
+   [
+    11.0,
+    0.9512,
+    0.17909
+   ],
+   [
+    11.5,
+    0.9936,
+    0.19638
+   ],
+   [
+    12.0,
+    0.9986,
+    0.20158
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_4-5.dat",
+  "re": 36616.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.6,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.042264  at x =   0.973",
+   "Max camber    =     0.065894  at x =   0.741",
+   "LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 24.291   at  i,x,y  =   2   0.9991   0.0048",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11701789215686267,
+  "inv_alpha_L0": -4.514937174430759,
+  "inv_cl4": 1.0001,
+  "halted": true,
+  "n_conv_fail_msgs": 724,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat",
+  "re": 36616.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.3,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 4|5 r69-76mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.036925  at x =   0.856",
+   "Max camber    =     0.074192  at x =   0.742",
+   "LE  x,y  =  -0.00000  -0.00007  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.1130563725490195,
+  "inv_alpha_L0": -10.268415461660206,
+  "inv_cl4": 1.6191,
+  "halted": false,
+  "n_conv_fail_msgs": 1569,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   0.5,
+   1.5,
+   2.0
+  ],
+  "cl4": 0.8976,
+  "clmax": 1.0347,
+  "a_clmax": 9.0,
+  "cdmin": 0.04795,
+  "a_cdmin": -1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.5453,
+    0.05766
+   ],
+   [
+    -3.5,
+    -0.4876,
+    0.05436
+   ],
+   [
+    -3.0,
+    -0.4406,
+    0.05246
+   ],
+   [
+    -2.5,
+    -0.2798,
+    0.04884
+   ],
+   [
+    -2.0,
+    -0.2429,
+    0.04926
+   ],
+   [
+    -1.5,
+    -0.1822,
+    0.04911
+   ],
+   [
+    -1.0,
+    -0.0704,
+    0.04795
+   ],
+   [
+    -0.5,
+    0.021,
+    0.05085
+   ],
+   [
+    0.0,
+    0.1399,
+    0.05295
+   ],
+   [
+    1.0,
+    0.5807,
+    0.05226
+   ],
+   [
+    2.5,
+    0.7827,
+    0.07171
+   ],
+   [
+    3.0,
+    0.8204,
+    0.07379
+   ],
+   [
+    3.5,
+    0.8668,
+    0.07925
+   ],
+   [
+    4.0,
+    0.8976,
+    0.08459
+   ],
+   [
+    4.5,
+    0.934,
+    0.09105
+   ],
+   [
+    5.0,
+    0.9563,
+    0.09745
+   ],
+   [
+    5.5,
+    0.9795,
+    0.10061
+   ],
+   [
+    6.0,
+    0.9956,
+    0.10892
+   ],
+   [
+    6.5,
+    1.0142,
+    0.12092
+   ],
+   [
+    7.0,
+    1.0097,
+    0.12161
+   ],
+   [
+    7.5,
+    0.9985,
+    0.12545
+   ],
+   [
+    8.0,
+    0.9899,
+    0.13158
+   ],
+   [
+    8.5,
+    0.9836,
+    0.13867
+   ],
+   [
+    9.0,
+    1.0347,
+    0.15836
+   ],
+   [
+    9.5,
+    1.014,
+    0.16182
+   ],
+   [
+    10.0,
+    0.9991,
+    0.16609
+   ],
+   [
+    10.5,
+    0.9935,
+    0.17133
+   ],
+   [
+    11.0,
+    0.9962,
+    0.17734
+   ],
+   [
+    11.5,
+    1.0066,
+    0.18409
+   ],
+   [
+    12.0,
+    1.0198,
+    0.19102
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat",
+  "re": 36616.0,
+  "paneling": "ppar200",
+  "rc": -9,
+  "killed": true,
+  "secs": 240.0,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 4|5 r69-76mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.036925  at x =   0.856",
+   "Max camber    =     0.074192  at x =   0.742",
+   "LE  x,y  =  -0.00000  -0.00007  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 14.538   at  i,x,y  = 111   0.0047  -0.0104",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11303921568627442,
+  "inv_alpha_L0": -10.274327840416316,
+  "inv_cl4": 1.6195,
+  "halted": false,
+  "n_conv_fail_msgs": 1425,
+  "n_conv": 3,
+  "frac": 0.091,
+  "failed": [
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": -0.4331,
+  "a_clmax": -3.0,
+  "cdmin": 0.05257,
+  "a_cdmin": -3.0,
+  "polar": [
+   [
+    -4.0,
+    -0.5281,
+    0.05711
+   ],
+   [
+    -3.5,
+    -0.4754,
+    0.05421
+   ],
+   [
+    -3.0,
+    -0.4331,
+    0.05257
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_3-4.dat",
+  "re": 43339.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.0,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.038723  at x =   0.978",
+   "Max camber    =     0.079228  at x =   0.729",
+   "LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11656200980392145,
+  "inv_alpha_L0": -5.321975806027682,
+  "inv_cl4": 1.0906,
+  "halted": true,
+  "n_conv_fail_msgs": 18187,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_3-4.dat",
+  "re": 43339.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.4,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.038723  at x =   0.978",
+   "Max camber    =     0.079228  at x =   0.729",
+   "LE  x,y  =  -0.00000  -0.00005  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 21.570   at  i,x,y  =   2   0.9991   0.0042",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.1165218137254901,
+  "inv_alpha_L0": -5.296466831717538,
+  "inv_cl4": 1.0872,
+  "halted": true,
+  "n_conv_fail_msgs": 20683,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat",
+  "re": 43339.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.7,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 3|4 r78-85mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.033068  at x =   0.870",
+   "Max camber    =     0.087224  at x =   0.731",
+   "LE  x,y  =  -0.00000  -0.00007  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.111992156862745,
+  "inv_alpha_L0": -12.233909937670717,
+  "inv_cl4": 1.8248,
+  "halted": false,
+  "n_conv_fail_msgs": 1293,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   1.5,
+   2.0,
+   3.5
+  ],
+  "cl4": 1.0525,
+  "clmax": 1.1871,
+  "a_clmax": 8.5,
+  "cdmin": 0.04947,
+  "a_cdmin": -1.5,
+  "polar": [
+   [
+    -4.0,
+    -0.6751,
+    0.10087
+   ],
+   [
+    -3.5,
+    -0.5298,
+    0.07038
+   ],
+   [
+    -3.0,
+    -0.3749,
+    0.06009
+   ],
+   [
+    -2.5,
+    -0.2883,
+    0.05707
+   ],
+   [
+    -2.0,
+    -0.2407,
+    0.05554
+   ],
+   [
+    -1.5,
+    -0.072,
+    0.04947
+   ],
+   [
+    -1.0,
+    -0.0297,
+    0.05066
+   ],
+   [
+    -0.5,
+    0.0432,
+    0.05164
+   ],
+   [
+    0.0,
+    0.1607,
+    0.0525
+   ],
+   [
+    0.5,
+    0.1836,
+    0.05383
+   ],
+   [
+    1.0,
+    0.6294,
+    0.05057
+   ],
+   [
+    2.5,
+    0.9163,
+    0.06865
+   ],
+   [
+    3.0,
+    0.9651,
+    0.0765
+   ],
+   [
+    4.0,
+    1.0525,
+    0.08293
+   ],
+   [
+    4.5,
+    1.087,
+    0.09653
+   ],
+   [
+    5.0,
+    1.1175,
+    0.09431
+   ],
+   [
+    5.5,
+    1.1376,
+    0.10218
+   ],
+   [
+    6.0,
+    1.1576,
+    0.11469
+   ],
+   [
+    6.5,
+    1.1585,
+    0.11339
+   ],
+   [
+    7.0,
+    1.1584,
+    0.11926
+   ],
+   [
+    7.5,
+    1.1536,
+    0.12638
+   ],
+   [
+    8.0,
+    1.1446,
+    0.13412
+   ],
+   [
+    8.5,
+    1.1871,
+    0.15558
+   ],
+   [
+    9.0,
+    1.1647,
+    0.1596
+   ],
+   [
+    9.5,
+    1.1423,
+    0.16418
+   ],
+   [
+    10.0,
+    1.1241,
+    0.16933
+   ],
+   [
+    10.5,
+    1.1125,
+    0.17502
+   ],
+   [
+    11.0,
+    1.1087,
+    0.18124
+   ],
+   [
+    11.5,
+    1.1131,
+    0.1881
+   ],
+   [
+    12.0,
+    1.1245,
+    0.19544
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat",
+  "re": 43339.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.9,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 3|4 r78-85mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.033068  at x =   0.870",
+   "Max camber    =     0.087224  at x =   0.731",
+   "LE  x,y  =  -0.00000  -0.00007  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 13.664   at  i,x,y  =  91   0.0083   0.0168",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11196960784313718,
+  "inv_alpha_L0": -12.240226251871578,
+  "inv_cl4": 1.8251,
+  "halted": true,
+  "n_conv_fail_msgs": 8890,
+  "n_conv": 10,
+  "frac": 0.303,
+  "failed": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": 0.1792,
+  "a_clmax": 0.5,
+  "cdmin": 0.04962,
+  "a_cdmin": -1.5,
+  "polar": [
+   [
+    -4.0,
+    -0.6717,
+    0.0986
+   ],
+   [
+    -3.5,
+    -0.4931,
+    0.06706
+   ],
+   [
+    -3.0,
+    -0.3561,
+    0.05921
+   ],
+   [
+    -2.5,
+    -0.2859,
+    0.0566
+   ],
+   [
+    -2.0,
+    -0.2385,
+    0.05543
+   ],
+   [
+    -1.5,
+    -0.0624,
+    0.04962
+   ],
+   [
+    -1.0,
+    -0.0214,
+    0.05089
+   ],
+   [
+    -0.5,
+    0.0596,
+    0.05184
+   ],
+   [
+    0.0,
+    0.1523,
+    0.05303
+   ],
+   [
+    0.5,
+    0.1792,
+    0.05434
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_2-3.dat",
+  "re": 44825.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.9,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.036354  at x =   0.983",
+   "Max camber    =     0.071379  at x =   0.723",
+   "LE  x,y  =  -0.00000  -0.00001  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11655833333333328,
+  "inv_alpha_L0": -4.407756782558597,
+  "inv_cl4": 0.9836,
+  "halted": false,
+  "n_conv_fail_msgs": 2892,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   0.0,
+   2.5,
+   8.5
+  ],
+  "cl4": 0.9906,
+  "clmax": 1.168,
+  "a_clmax": 9.0,
+  "cdmin": 0.04138,
+  "a_cdmin": -1.5,
+  "polar": [
+   [
+    -4.0,
+    -0.5291,
+    0.07846
+   ],
+   [
+    -3.5,
+    -0.3861,
+    0.058
+   ],
+   [
+    -3.0,
+    -0.2914,
+    0.0515
+   ],
+   [
+    -2.5,
+    -0.2257,
+    0.04892
+   ],
+   [
+    -2.0,
+    -0.1641,
+    0.04771
+   ],
+   [
+    -1.5,
+    0.0509,
+    0.04138
+   ],
+   [
+    -1.0,
+    0.0971,
+    0.04259
+   ],
+   [
+    -0.5,
+    0.1645,
+    0.0439
+   ],
+   [
+    0.5,
+    0.3133,
+    0.04524
+   ],
+   [
+    1.0,
+    0.5689,
+    0.04788
+   ],
+   [
+    1.5,
+    0.683,
+    0.0521
+   ],
+   [
+    2.0,
+    0.8133,
+    0.04988
+   ],
+   [
+    3.0,
+    0.9044,
+    0.0629
+   ],
+   [
+    3.5,
+    0.9465,
+    0.06889
+   ],
+   [
+    4.0,
+    0.9906,
+    0.07451
+   ],
+   [
+    4.5,
+    1.0277,
+    0.08104
+   ],
+   [
+    5.0,
+    1.0577,
+    0.09228
+   ],
+   [
+    5.5,
+    1.0917,
+    0.09381
+   ],
+   [
+    6.0,
+    1.1152,
+    0.10303
+   ],
+   [
+    6.5,
+    1.1337,
+    0.11762
+   ],
+   [
+    7.0,
+    1.1428,
+    0.11694
+   ],
+   [
+    7.5,
+    1.1462,
+    0.12418
+   ],
+   [
+    8.0,
+    1.1452,
+    0.13269
+   ],
+   [
+    9.0,
+    1.168,
+    0.15949
+   ],
+   [
+    9.5,
+    1.1403,
+    0.16405
+   ],
+   [
+    10.0,
+    1.1187,
+    0.16988
+   ],
+   [
+    10.5,
+    1.1125,
+    0.17758
+   ],
+   [
+    11.0,
+    1.1205,
+    0.1865
+   ],
+   [
+    11.5,
+    1.1343,
+    0.19564
+   ],
+   [
+    12.0,
+    1.1526,
+    0.20562
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_2-3.dat",
+  "re": 44825.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.4,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.036354  at x =   0.983",
+   "Max camber    =     0.071379  at x =   0.723",
+   "LE  x,y  =  -0.00000  -0.00001  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 20.239   at  i,x,y  =   4   0.9954   0.0104",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11651397058823523,
+  "inv_alpha_L0": -4.461343312781227,
+  "inv_cl4": 0.9895,
+  "halted": true,
+  "n_conv_fail_msgs": 19099,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat",
+  "re": 44825.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.0,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 2|3 r88-94mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.032218  at x =   0.878",
+   "Max camber    =     0.077552  at x =   0.723",
+   "LE  x,y  =  -0.00000  -0.00002  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11218627450980383,
+  "inv_alpha_L0": -10.92722188237351,
+  "inv_cl4": 1.6808,
+  "halted": true,
+  "n_conv_fail_msgs": 2471,
+  "n_conv": 11,
+  "frac": 0.333,
+  "failed": [
+   -1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": 0.846,
+  "a_clmax": 1.5,
+  "cdmin": 0.04321,
+  "a_cdmin": -1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.6115,
+    0.09326
+   ],
+   [
+    -3.5,
+    -0.554,
+    0.07982
+   ],
+   [
+    -3.0,
+    -0.3113,
+    0.05456
+   ],
+   [
+    -2.5,
+    -0.2078,
+    0.05059
+   ],
+   [
+    -2.0,
+    -0.1452,
+    0.04904
+   ],
+   [
+    -1.0,
+    0.1195,
+    0.04321
+   ],
+   [
+    -0.5,
+    0.1864,
+    0.0443
+   ],
+   [
+    0.0,
+    0.274,
+    0.04514
+   ],
+   [
+    0.5,
+    0.3222,
+    0.04637
+   ],
+   [
+    1.0,
+    0.6827,
+    0.05035
+   ],
+   [
+    1.5,
+    0.846,
+    0.04746
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat",
+  "re": 44825.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 4.3,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 2|3 r88-94mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.032218  at x =   0.878",
+   "Max camber    =     0.077552  at x =   0.723",
+   "LE  x,y  =  -0.00000  -0.00002  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 11.724   at  i,x,y  = 111   0.0071  -0.0136",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11217769607843131,
+  "inv_alpha_L0": -10.932505981187939,
+  "inv_cl4": 1.6813,
+  "halted": false,
+  "n_conv_fail_msgs": 1257,
+  "n_conv": 29,
+  "frac": 0.879,
+  "failed": [
+   -4.0,
+   -1.5,
+   -1.0,
+   2.5
+  ],
+  "cl4": 1.0952,
+  "clmax": 1.1955,
+  "a_clmax": 7.5,
+  "cdmin": 0.04449,
+  "a_cdmin": -0.5,
+  "polar": [
+   [
+    -3.5,
+    -0.5477,
+    0.0792
+   ],
+   [
+    -3.0,
+    -0.2932,
+    0.0539
+   ],
+   [
+    -2.5,
+    -0.2008,
+    0.05053
+   ],
+   [
+    -2.0,
+    -0.1351,
+    0.04916
+   ],
+   [
+    -0.5,
+    0.1966,
+    0.04449
+   ],
+   [
+    0.0,
+    0.275,
+    0.04547
+   ],
+   [
+    0.5,
+    0.3198,
+    0.04669
+   ],
+   [
+    1.0,
+    0.6737,
+    0.04924
+   ],
+   [
+    1.5,
+    0.8561,
+    0.04858
+   ],
+   [
+    2.0,
+    0.938,
+    0.05268
+   ],
+   [
+    3.0,
+    1.0202,
+    0.06616
+   ],
+   [
+    3.5,
+    1.0588,
+    0.07161
+   ],
+   [
+    4.0,
+    1.0952,
+    0.07732
+   ],
+   [
+    4.5,
+    1.1257,
+    0.08306
+   ],
+   [
+    5.0,
+    1.1484,
+    0.09197
+   ],
+   [
+    5.5,
+    1.1681,
+    0.09675
+   ],
+   [
+    6.0,
+    1.1812,
+    0.10366
+   ],
+   [
+    6.5,
+    1.1862,
+    0.10856
+   ],
+   [
+    7.0,
+    1.1926,
+    0.11802
+   ],
+   [
+    7.5,
+    1.1955,
+    0.12846
+   ],
+   [
+    8.0,
+    1.1685,
+    0.13132
+   ],
+   [
+    8.5,
+    1.1423,
+    0.13668
+   ],
+   [
+    9.0,
+    1.1228,
+    0.1437
+   ],
+   [
+    9.5,
+    1.1124,
+    0.15181
+   ],
+   [
+    10.0,
+    1.1466,
+    0.16651
+   ],
+   [
+    10.5,
+    1.1265,
+    0.17201
+   ],
+   [
+    11.0,
+    1.1166,
+    0.17836
+   ],
+   [
+    11.5,
+    1.1193,
+    0.18535
+   ],
+   [
+    12.0,
+    1.1291,
+    0.19282
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_1-2.dat",
+  "re": 36909.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.0,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.042493  at x =   0.977",
+   "Max camber    =     0.046536  at x =   0.707",
+   "LE  x,y  =  -0.00000   0.00004  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.1174740196078431,
+  "inv_alpha_L0": -3.3556689630998946,
+  "inv_cl4": 0.8672,
+  "halted": true,
+  "n_conv_fail_msgs": 1098,
+  "n_conv": 2,
+  "frac": 0.061,
+  "failed": [
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": -0.2473,
+  "a_clmax": -3.5,
+  "cdmin": 0.05233,
+  "a_cdmin": -3.5,
+  "polar": [
+   [
+    -4.0,
+    -0.3994,
+    0.0608
+   ],
+   [
+    -3.5,
+    -0.2473,
+    0.05233
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad/cut_1-2.dat",
+  "re": 36909.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.1,
+  "loads": true,
+  "n_input": 201,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Counterclockwise ordering",
+   "Max thickness =     0.042493  at x =   0.977",
+   "Max camber    =     0.046536  at x =   0.707",
+   "LE  x,y  =  -0.00000   0.00004  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 14.471   at  i,x,y  =   2   0.9995   0.0050",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.1174446078431372,
+  "inv_alpha_L0": -3.3419342451802487,
+  "inv_cl4": 0.8654,
+  "halted": true,
+  "n_conv_fail_msgs": 2048,
+  "n_conv": 0,
+  "frac": 0.0,
+  "failed": [
+   -4.0,
+   -3.5,
+   -3.0,
+   -2.5,
+   -2.0,
+   -1.5,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "cl4": null,
+  "clmax": null,
+  "a_clmax": null,
+  "cdmin": null,
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat",
+  "re": 36909.0,
+  "paneling": "pane",
+  "rc": 0,
+  "killed": false,
+  "secs": 2.0,
+  "loads": true,
+  "n_input": 200,
+  "panel_nodes_printed": [
+   160
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 1|2 r98-102mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.040089  at x =   0.033",
+   "Max camber    =     0.048598  at x =   0.709",
+   "LE  x,y  =  -0.00000   0.00013  |   Chord =   1.00000",
+   "Sharp trailing edge",
+   "Paneling parameters used...",
+   "Number of panel nodes       160",
+   "Panel bunching parameter    1.000",
+   "TE/LE panel density ratio   0.150",
+   "Refined-area/LE panel density ratio    0.200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11409044117647053,
+  "inv_alpha_L0": -6.646043193287062,
+  "inv_cl4": 1.219,
+  "halted": false,
+  "n_conv_fail_msgs": 626,
+  "n_conv": 32,
+  "frac": 0.97,
+  "failed": [
+   -0.5
+  ],
+  "cl4": 0.9407,
+  "clmax": 1.0159,
+  "a_clmax": 8.0,
+  "cdmin": 0.03117,
+  "a_cdmin": -1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.4702,
+    0.06208
+   ],
+   [
+    -3.5,
+    -0.3765,
+    0.04989
+   ],
+   [
+    -3.0,
+    -0.2906,
+    0.04257
+   ],
+   [
+    -2.5,
+    -0.2258,
+    0.03871
+   ],
+   [
+    -2.0,
+    -0.1687,
+    0.03654
+   ],
+   [
+    -1.5,
+    -0.1103,
+    0.03492
+   ],
+   [
+    -1.0,
+    0.0823,
+    0.03117
+   ],
+   [
+    0.0,
+    0.173,
+    0.03246
+   ],
+   [
+    0.5,
+    0.2078,
+    0.03362
+   ],
+   [
+    1.0,
+    0.2796,
+    0.03439
+   ],
+   [
+    1.5,
+    0.4515,
+    0.03594
+   ],
+   [
+    2.0,
+    0.6086,
+    0.03951
+   ],
+   [
+    2.5,
+    0.6907,
+    0.0443
+   ],
+   [
+    3.0,
+    0.7582,
+    0.05005
+   ],
+   [
+    3.5,
+    0.8561,
+    0.04046
+   ],
+   [
+    4.0,
+    0.9407,
+    0.05478
+   ],
+   [
+    4.5,
+    0.9698,
+    0.06121
+   ],
+   [
+    5.0,
+    0.9806,
+    0.06904
+   ],
+   [
+    5.5,
+    0.9918,
+    0.07793
+   ],
+   [
+    6.0,
+    0.9963,
+    0.08435
+   ],
+   [
+    6.5,
+    1.0089,
+    0.09387
+   ],
+   [
+    7.0,
+    1.0037,
+    0.09874
+   ],
+   [
+    7.5,
+    0.993,
+    0.10528
+   ],
+   [
+    8.0,
+    1.0159,
+    0.11831
+   ],
+   [
+    8.5,
+    0.9779,
+    0.12103
+   ],
+   [
+    9.0,
+    0.9483,
+    0.12678
+   ],
+   [
+    9.5,
+    0.9434,
+    0.13501
+   ],
+   [
+    10.0,
+    0.9593,
+    0.14616
+   ],
+   [
+    10.5,
+    0.9395,
+    0.15257
+   ],
+   [
+    11.0,
+    0.9378,
+    0.15979
+   ],
+   [
+    11.5,
+    0.9492,
+    0.16803
+   ],
+   [
+    12.0,
+    0.9729,
+    0.17955
+   ]
+  ],
+  "tail": ""
+ },
+ {
+  "file": "deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat",
+  "re": 36909.0,
+  "paneling": "ppar200",
+  "rc": 0,
+  "killed": false,
+  "secs": 3.5,
+  "loads": true,
+  "n_input": 200,
+  "panel_nodes_printed": [
+   160,
+   200
+  ],
+  "load_msgs": [
+   "REVE    Reverse written-airfoil node ordering",
+   "PCOP    Set current-airfoil panel nodes directly from buffer airfoil points",
+   "PANE    Set current-airfoil panel nodes ( 160 ) based on curvature",
+   ".PPAR    Show/change paneling",
+   "Labeled airfoil file.  Name:  Fan blade cut 1|2 r98-102mm CAD sharpTE",
+   "Counterclockwise ordering",
+   "Max thickness =     0.040089  at x =   0.033",
+   "Max camber    =     0.048598  at x =   0.709",
+   "LE  x,y  =  -0.00000   0.00013  |   Chord =   1.00000",
+   "Present paneling parameters...",
+   "N  i   Number of panel nodes       160",
+   "P  r   Panel bunching parameter    1.000",
+   "T  r   TE/LE panel density ratio   0.150",
+   "R  r   Refined area/LE  panel density ratio   0.200",
+   "Change what ? (<cr> if nothing else)   c>",
+   "Sharp trailing edge",
+   "Maximum panel corner angle = 12.216   at  i,x,y  =  95   0.0019   0.0087",
+   "N  i   Number of panel nodes       200"
+  ],
+  "inv_n": 17,
+  "inv_cla_per_deg": 0.11408137254901955,
+  "inv_alpha_L0": -6.650189493223795,
+  "inv_cl4": 1.2194,
+  "halted": false,
+  "n_conv_fail_msgs": 1620,
+  "n_conv": 30,
+  "frac": 0.909,
+  "failed": [
+   3.5,
+   5.0,
+   5.5
+  ],
+  "cl4": 0.9485,
+  "clmax": 1.017,
+  "a_clmax": 8.0,
+  "cdmin": 0.03114,
+  "a_cdmin": -1.0,
+  "polar": [
+   [
+    -4.0,
+    -0.442,
+    0.05728
+   ],
+   [
+    -3.5,
+    -0.3647,
+    0.04886
+   ],
+   [
+    -3.0,
+    -0.2828,
+    0.04219
+   ],
+   [
+    -2.5,
+    -0.2176,
+    0.03858
+   ],
+   [
+    -2.0,
+    -0.1585,
+    0.03639
+   ],
+   [
+    -1.5,
+    -0.1005,
+    0.03491
+   ],
+   [
+    -1.0,
+    0.0902,
+    0.03114
+   ],
+   [
+    -0.5,
+    0.1408,
+    0.0312
+   ],
+   [
+    0.0,
+    0.1785,
+    0.03264
+   ],
+   [
+    0.5,
+    0.2143,
+    0.03376
+   ],
+   [
+    1.0,
+    0.2851,
+    0.0344
+   ],
+   [
+    1.5,
+    0.4657,
+    0.03618
+   ],
+   [
+    2.0,
+    0.6117,
+    0.03971
+   ],
+   [
+    2.5,
+    0.6935,
+    0.04452
+   ],
+   [
+    3.0,
+    0.7623,
+    0.04957
+   ],
+   [
+    4.0,
+    0.9485,
+    0.05508
+   ],
+   [
+    4.5,
+    0.9769,
+    0.06086
+   ],
+   [
+    6.0,
+    1.0034,
+    0.08587
+   ],
+   [
+    6.5,
+    1.0035,
+    0.09118
+   ],
+   [
+    7.0,
+    1.0045,
+    0.09829
+   ],
+   [
+    7.5,
+    0.9989,
+    0.10551
+   ],
+   [
+    8.0,
+    1.017,
+    0.11704
+   ],
+   [
+    8.5,
+    0.9802,
+    0.12059
+   ],
+   [
+    9.0,
+    0.9544,
+    0.12693
+   ],
+   [
+    9.5,
+    0.9778,
+    0.1384
+   ],
+   [
+    10.0,
+    0.9512,
+    0.1446
+   ],
+   [
+    10.5,
+    0.9411,
+    0.15202
+   ],
+   [
+    11.0,
+    0.9532,
+    0.1607
+   ],
+   [
+    11.5,
+    0.9614,
+    0.16931
+   ],
+   [
+    12.0,
+    0.9609,
+    0.17522
+   ]
+  ],
+  "tail": ""
+ }
+]

@@ -1,0 +1,2912 @@
+{
+ "meta": {
+  "units": "mm, degrees, SI for speeds and Reynolds number",
+  "source": {
+   "stl": "deliverables/fan.stl (primary: sectioned with trimesh)",
+   "step": "deliverables/fan.step (exact OCC section, check only)",
+   "params": "deliverables/fan_params.json",
+   "outline": "round_rim.smooth_outline, OUTLINE_GROW = build_cad.EDGE['outline_compensation'] = 0.22 mm"
+  },
+  "blade_mapping": "pattern frame -> fan frame: fm.blade_eval(p, x, y, k=0) WITH the global azimuth 31.621 deg = the blade of fan.stl spanning theta ~ 10..53 deg; checked: the section loop of that blade contains the mid-surface curve for every cut",
+  "conventions": {
+   "frame": "Z = rotation axis, +Z out of the closed hub face; rotation counter-clockwise seen from +Z",
+   "leading_edge": "high-z end of the section (counter-clockwise, raised edge)",
+   "upper_surface": "the +Z face (suction side)",
+   "chord": "trailing-edge point to the outline point farthest from it (the pair of outline points farthest apart)",
+   "dat_order": "Selig: TE -> upper surface -> LE (0,0) -> lower surface -> TE; first point = last point = (1,0)"
+  },
+  "files": {
+   "xfoil": "deliverables/xfoil_dat/cad_sharp_te/ (cuts[].xfoil_file = cuts[].sharp_te.file): sharp-TE variant, the files to run XFOIL on; its numbers are in cuts[].sharp_te",
+   "as_built": "deliverables/xfoil_dat/cad_asbuilt_roundTE/ (cuts[].file): exact as-built section with the closed rounded TE; all other per-cut numbers refer to it. Not for viscous XFOIL (see xfoil_test_cad.json)",
+   "name_line_limit": "XFOIL 6.99 keeps the first 48 characters of the name line"
+  },
+  "sharp_te_effect": "the TE treatment is a modelling choice, not a cosmetic closure: it rotates the chord (alpha datum) by cuts[].sharp_te.chord_rotation_vs_asbuilt_deg, reshapes the last 12-25 %% of the chord (max_dev_from_asbuilt_over_taper_pct_chord) and raises the max camber; with it XFOIL's inviscid zero-lift angle moves by several degrees against the rounded file (xfoil_test_cad.json summary)",
+  "reynolds": {
+   "definition": "Re = W c / nu, W = sqrt((omega r_mid)^2 + va^2)",
+   "omega_rad_s": 130.89969389957471,
+   "rpm": 1250,
+   "va_ms": 3.3,
+   "nu_m2s": 1.5e-05
+  },
+  "resampling": "cosine spacing in arc length, 101 points per surface (201 in the file); coordinates rounded to 6 decimals, and a point whose rounded x would not strictly progress (only next to a blunt leading edge) is dropped",
+  "smoothing": "periodic smoothing cubic spline through the STL section points, rms tolerance 0.004 mm",
+  "kerf": "saw kerf ~1.0 mm: the two faces of a marker cut lie 0.5 mm either side of the line; the files are taken on the line itself (difference listed per cut in kerf_faces). The root file is taken at y = +0.5 mm, the blade-side face of the root kerf, because the y = 0 plane runs through the hub (see cut 'root' -> at_y0).",
+  "photo_mapping": "work/profiles/pNN.json: strip k + edge 'root' (hub side) = cut k|k+1 (strip 7: the root cut); edge 'tip' = cut (k-1)|k. p_joint_approx = strip confidence x edge confidence (independence assumed, rough). p_cut_marginal_approx = the sum of p(strip) x p(edge) over all readings giving that cut (the two faces of one cut belong to different strips). cuts[].photos.photo_reading_shows_this_cut lists the photos whose pNN.json reading (strip most_likely + edge value) is this cut; most_probable_for lists the photos for which this cut has the highest marginal probability. Reading clearly less probable than another cut: photo 06: reading 2|3 (p 0.34), but 1|2 (p 0.48; edge confidence 0.40); photo 11: reading 5|6 (p 0.31), but 4|5 (p 0.42; edge confidence 0.45); near ties (runner-up within 0.05): photo 09 (root 0.42 vs 6|7 0.38), photo 10 (5|6 0.38 vs 6|7 0.37). Photos 03+04 show the same face, 12+13 show the same face.",
+  "photos": [
+   {
+    "photo": "03",
+    "strip": 1,
+    "strip_confidence": 0.93,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.9,
+    "cut": "1|2",
+    "p_joint_approx": 0.93,
+    "p_cut_marginal_approx": {
+     "1|2": 0.933,
+     "2|3": 0.027
+    },
+    "most_probable_cut": "1|2",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_strip": 0.03,
+      "cut": "2|3",
+      "p_joint_approx": 0.027
+     }
+    ],
+    "note": "strip 1 has only one sawn face (its hub side), so the edge follows from the strip"
+   },
+   {
+    "photo": "04",
+    "strip": 1,
+    "strip_confidence": 0.9,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.9,
+    "cut": "1|2",
+    "p_joint_approx": 0.9,
+    "p_cut_marginal_approx": {
+     "1|2": 0.905,
+     "2|3": 0.045
+    },
+    "most_probable_cut": "1|2",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_strip": 0.05,
+      "cut": "2|3",
+      "p_joint_approx": 0.045
+     }
+    ],
+    "note": "strip 1 has only one sawn face (its hub side), so the edge follows from the strip"
+   },
+   {
+    "photo": "06",
+    "strip": 2,
+    "strip_confidence": 0.8,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.4,
+    "cut": "2|3",
+    "p_joint_approx": 0.32,
+    "p_cut_marginal_approx": {
+     "1|2": 0.48,
+     "2|3": 0.338,
+     "3|4": 0.114,
+     "4|5": 0.068
+    },
+    "most_probable_cut": "1|2",
+    "reading_is_most_probable": false,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_strip": 0.17,
+      "cut": "4|5",
+      "p_joint_approx": 0.068
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_strip": 0.03,
+      "cut": "3|4",
+      "p_joint_approx": 0.012
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 2,
+      "edge": "tip",
+      "p_edge": 0.6,
+      "p_edge_note": "not given in the file; 1 - edge confidence",
+      "cut": "1|2",
+      "p_joint_approx": 0.48
+     }
+    ],
+    "note": "edge confidence < 0.5: the file calls this reading a weak prior, not a measurement"
+   },
+   {
+    "photo": "07",
+    "strip": 3,
+    "strip_confidence": 0.88,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.72,
+    "cut": "3|4",
+    "p_joint_approx": 0.634,
+    "p_cut_marginal_approx": {
+     "3|4": 0.653,
+     "2|3": 0.268,
+     "4|5": 0.05,
+     "1|2": 0.008
+    },
+    "most_probable_cut": "3|4",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": "4|5",
+      "p_joint_approx": 0.05
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_strip": 0.03,
+      "cut": "2|3",
+      "p_joint_approx": 0.022
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 3,
+      "edge": "tip",
+      "p_edge": 0.28,
+      "p_edge_note": "not given in the file; 1 - edge confidence",
+      "cut": "2|3",
+      "p_joint_approx": 0.246
+     }
+    ],
+    "note": ""
+   },
+   {
+    "photo": "08",
+    "strip": 4,
+    "strip_confidence": 0.88,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.72,
+    "cut": "4|5",
+    "p_joint_approx": 0.634,
+    "p_cut_marginal_approx": {
+     "4|5": 0.653,
+     "3|4": 0.268,
+     "5|6": 0.05,
+     "2|3": 0.008
+    },
+    "most_probable_cut": "4|5",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": "5|6",
+      "p_joint_approx": 0.05
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_strip": 0.03,
+      "cut": "3|4",
+      "p_joint_approx": 0.022
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 4,
+      "edge": "tip",
+      "p_edge": 0.28,
+      "p_edge_note": "not given in the file; 1 - edge confidence",
+      "cut": "3|4",
+      "p_joint_approx": 0.246
+     }
+    ],
+    "note": ""
+   },
+   {
+    "photo": "09",
+    "strip": 7,
+    "strip_confidence": 0.85,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.5,
+    "cut": "root",
+    "p_joint_approx": 0.425,
+    "p_cut_marginal_approx": {
+     "root": 0.425,
+     "6|7": 0.38,
+     "5|6": 0.047,
+     "4|5": 0.032,
+     "3|4": 0.016
+    },
+    "most_probable_cut": "root",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_strip": 0.08,
+      "cut": "6|7",
+      "p_joint_approx": 0.04
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_strip": 0.04,
+      "cut": "4|5",
+      "p_joint_approx": 0.02
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_strip": 0.03,
+      "cut": "5|6",
+      "p_joint_approx": 0.015
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_edge": 0.4,
+      "cut": "6|7",
+      "p_joint_approx": 0.34
+     }
+    ],
+    "note": ""
+   },
+   {
+    "photo": "10",
+    "strip": 6,
+    "strip_confidence": 0.6,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.55,
+    "cut": "6|7",
+    "p_joint_approx": 0.33,
+    "p_cut_marginal_approx": {
+     "5|6": 0.38,
+     "6|7": 0.366,
+     "4|5": 0.129,
+     "root": 0.044,
+     "3|4": 0.032
+    },
+    "most_probable_cut": "5|6",
+    "reading_is_most_probable": false,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_strip": 0.2,
+      "cut": "5|6",
+      "p_joint_approx": 0.11
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 7,
+      "edge": "root",
+      "p_strip": 0.08,
+      "cut": "root",
+      "p_joint_approx": 0.044
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": "4|5",
+      "p_joint_approx": 0.039
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 6,
+      "edge": "tip",
+      "p_edge": 0.45,
+      "p_edge_note": "not given in the file; 1 - edge confidence",
+      "cut": "5|6",
+      "p_joint_approx": 0.27
+     }
+    ],
+    "note": ""
+   },
+   {
+    "photo": "11",
+    "strip": 5,
+    "strip_confidence": 0.6,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.45,
+    "cut": "5|6",
+    "p_joint_approx": 0.27,
+    "p_cut_marginal_approx": {
+     "4|5": 0.42,
+     "5|6": 0.314,
+     "3|4": 0.142,
+     "2|3": 0.039,
+     "6|7": 0.036
+    },
+    "most_probable_cut": "4|5",
+    "reading_is_most_probable": false,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_strip": 0.2,
+      "cut": "4|5",
+      "p_joint_approx": 0.09
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_strip": 0.08,
+      "cut": "6|7",
+      "p_joint_approx": 0.036
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": "3|4",
+      "p_joint_approx": 0.032
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 5,
+      "edge": "tip",
+      "p_edge": 0.55,
+      "p_edge_note": "not given in the file; 1 - edge confidence",
+      "cut": "4|5",
+      "p_joint_approx": 0.33
+     }
+    ],
+    "note": "edge confidence < 0.5: the file calls this reading a weak prior, not a measurement"
+   },
+   {
+    "photo": "12",
+    "strip": 7,
+    "strip_confidence": 0.85,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.7,
+    "cut": "root",
+    "p_joint_approx": 0.595,
+    "p_cut_marginal_approx": {
+     "root": 0.595,
+     "6|7": 0.268,
+     "5|6": 0.02
+    },
+    "most_probable_cut": "root",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_strip": 0.08,
+      "cut": "6|7",
+      "p_joint_approx": 0.056
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": "other",
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": null,
+      "p_joint_approx": 0.049
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_edge": 0.25,
+      "cut": "6|7",
+      "p_joint_approx": 0.212
+     }
+    ],
+    "note": ""
+   },
+   {
+    "photo": "13",
+    "strip": 7,
+    "strip_confidence": 0.85,
+    "edge_facing_camera": "root",
+    "edge_confidence": 0.7,
+    "cut": "root",
+    "p_joint_approx": 0.595,
+    "p_cut_marginal_approx": {
+     "root": 0.595,
+     "6|7": 0.268,
+     "5|6": 0.02
+    },
+    "most_probable_cut": "root",
+    "reading_is_most_probable": true,
+    "alternatives": [
+     {
+      "kind": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_strip": 0.08,
+      "cut": "6|7",
+      "p_joint_approx": 0.056
+     },
+     {
+      "kind": "other strip, same edge",
+      "strip": "other",
+      "edge": "root",
+      "p_strip": 0.07,
+      "cut": null,
+      "p_joint_approx": 0.049
+     },
+     {
+      "kind": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_edge": 0.25,
+      "cut": "6|7",
+      "p_joint_approx": 0.212
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "cuts": [
+  {
+   "cut": "root",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_root.dat",
+   "name_line": "Fan blade cut root y+0.5mm CAD+blend roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_root.dat",
+   "line": {
+    "a": 0.0,
+    "b": 0.0,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 0.5,
+    "y_shift_used_mm": 0.5
+   },
+   "pattern_x_range_mm": [
+    -31.08445619553813,
+    8.434492069082312
+   ],
+   "plane": {
+    "point": [
+     33.994163764223,
+     22.11773214821432,
+     -22.942460221872363
+    ],
+    "normal": [
+     0.8922302402369153,
+     0.4515807076949589,
+     -0.0002506880467790658
+    ],
+    "planarity_rms_mm": 3.366120691540479e-05,
+    "planarity_max_mm": 0.00014380533000363276,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.3616500159700222,
+      -0.7148779892723971,
+      -0.598463638329629
+     ],
+     "e2_toward_plusZ": [
+      0.2704338446934098,
+      -0.5338766944637822,
+      0.8011499302582297
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 39.49640681094784,
+    "r_range_mm": [
+     40.31782787099231,
+     44.72722416429286
+    ],
+    "z_range_mm": [
+     -33.922646349384685,
+     -10.580414071504075
+    ]
+   },
+   "outline_r_range_mm": [
+    40.317342964137396,
+    45.0027426913849
+   ],
+   "outline_z_range_mm": [
+    -34.28650591530018,
+    -10.280097229536006
+   ],
+   "r_mid_chord_mm": 40.5902122131463,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 40.49516544157724,
+   "leading_edge_3d": [
+    27.00384224631368,
+    35.93581309860855,
+    -10.96531433748471
+   ],
+   "trailing_edge_3d": [
+    41.5330194725533,
+    7.216617682191645,
+    -33.55635382117002
+   ],
+   "le_theta_deg": 53.07709573829298,
+   "te_theta_deg": 9.857081446691321,
+   "chord_mm": 39.322312256418115,
+   "t_max_mm": 2.945821376529399,
+   "t_max_pct_chord": 7.491475468990477,
+   "x_t_max": 0.6488957193722926,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 2.920347574589149,
+   "t_plate_max_pct_chord": 7.4266934140234735,
+   "x_t_plate_max": 0.6488957193722926,
+   "t_plate_median_25_75_mm": 2.4261934002609973,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.999935326100186,
+   "camber_max_pct_chord": -4.9741095991391395,
+   "x_camber_max": 0.31411353572289397,
+   "camber_pos_max_pct": 0.7899461164349073,
+   "x_camber_pos": 0.015708419435684462,
+   "camber_neg_min_pct": -4.9741095991391395,
+   "x_camber_neg": 0.31411353572289397,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 35.06528501799606,
+   "omega_r_mid_ms": 5.313246354019631,
+   "W_ms": 6.254645219235292,
+   "reynolds": 16396.47415759219,
+   "smoothing": {
+    "n_stl_pts": 451,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.003872607783611672,
+    "resid_max_mm": 0.019232111245845628
+   },
+   "step_check": {
+    "n_step_pts": 8207,
+    "stl_section_vs_step_max_mm": 0.032027818297755625,
+    "stl_section_vs_step_mean_mm": 0.005010684927919287,
+    "smoothed_outline_vs_step_max_mm": 0.0301402041861306,
+    "smoothed_outline_vs_step_mean_mm": 0.004631025416367234,
+    "dat_points_vs_step_max_mm": 0.029269706145592603
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.010955167495958864,
+     "rms_dev_mm": 0.0009980131208175758,
+     "area_diff_mm2": 0.0026285584199996492
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.010954646090373813,
+     "rms_dev_mm": 0.0007436154016374569,
+     "area_diff_mm2": 0.005176872294015311
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.010499128229883062,
+     "rms_dev_mm": 0.0007183090608604562,
+     "area_diff_mm2": -0.000960687615318534
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.010955167495941439,
+     "rms_dev_mm": 0.0009521511776300214,
+     "area_diff_mm2": 0.0018720558785076946
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.00970462649582494,
+     "rms_dev_mm": 0.0006878264485154022,
+     "area_diff_mm2": -0.0017209852552042548
+    }
+   ],
+   "six_blade_max_dev_mm": 0.010955167495958864,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 370,
+     "area_mm2": 116.7959413258082,
+     "frac_mid_inside": 0.0
+    },
+    {
+     "n_pts": 467,
+     "area_mm2": 90.00246943505552,
+     "frac_mid_inside": 1.0
+    },
+    {
+     "n_pts": 433,
+     "area_mm2": 137.52375074876815,
+     "frac_mid_inside": 0.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.00025700778198334734,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": null,
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_root.dat",
+    "name_line": "Fan blade cut root y+0.5mm CAD+blend sharpTE",
+    "chord_mm": 39.323386688238735,
+    "chord_rotation_vs_asbuilt_deg": 0.4235479588332735,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 35.488832956859625,
+    "chord_angle_check_deg": 35.488832976829336,
+    "le_shift_pct_chord": 0.0,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 1.3234568374853412e-15,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 2.5059279809551405,
+    "t_max_pct_chord": 7.497402119872911,
+    "x_t_max": 0.6451423386272312,
+    "t_plate_max_pct_chord": 7.425206730897638,
+    "camber_max_pct_chord": -4.740150297819824,
+    "x_camber_max": 0.30684573062279197,
+    "camber_change_vs_asbuilt_pct_chord": 0.23395930131931558,
+    "construction": {
+     "t_ref": 0.06233740913380925,
+     "x_taper_start": 0.750650363464763,
+     "x_meanline_end": 0.9501300726929526,
+     "te_slope_deg": -1.775995473923949,
+     "chord_change_frac": 2.732371925673327e-05,
+     "te_angle_deg": 15.705976910452419,
+     "le_shift_pct_chord": 0.0,
+     "te_y_pct_chord": -0.73924410784896,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 1.3234568374853412e-15,
+     "max_dev_from_asbuilt_over_taper_pct": 2.5059279809551405
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 200,
+     "n_upper": 100,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.00025203174403237385,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "09",
+      "strip": 7,
+      "strip_confidence": 0.85,
+      "edge": "root",
+      "edge_confidence": 0.5,
+      "p_joint_approx": 0.425,
+      "p_cut_marginal_approx": 0.425,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "6|7",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.04
+       },
+       {
+        "cut": "4|5",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.02
+       },
+       {
+        "cut": "5|6",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.015
+       },
+       {
+        "cut": "6|7",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.34
+       }
+      ]
+     },
+     {
+      "photo": "12",
+      "strip": 7,
+      "strip_confidence": 0.85,
+      "edge": "root",
+      "edge_confidence": 0.7,
+      "p_joint_approx": 0.595,
+      "p_cut_marginal_approx": 0.595,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "6|7",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.056
+       },
+       {
+        "cut": null,
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.049
+       },
+       {
+        "cut": "6|7",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.212
+       }
+      ]
+     },
+     {
+      "photo": "13",
+      "strip": 7,
+      "strip_confidence": 0.85,
+      "edge": "root",
+      "edge_confidence": 0.7,
+      "p_joint_approx": 0.595,
+      "p_cut_marginal_approx": 0.595,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "6|7",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.056
+       },
+       {
+        "cut": null,
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.049
+       },
+       {
+        "cut": "6|7",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.212
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [
+     {
+      "photo": "09",
+      "p_cut_marginal_approx": 0.425,
+      "photo_reading": "root",
+      "runner_up": [
+       [
+        "6|7",
+        0.38
+       ]
+      ]
+     },
+     {
+      "photo": "12",
+      "p_cut_marginal_approx": 0.595,
+      "photo_reading": "root",
+      "runner_up": [
+       [
+        "6|7",
+        0.268
+       ]
+      ]
+     },
+     {
+      "photo": "13",
+      "p_cut_marginal_approx": 0.595,
+      "photo_reading": "root",
+      "runner_up": [
+       [
+        "6|7",
+        0.268
+       ]
+      ]
+     }
+    ],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "10",
+      "as_alternative": "other strip, same edge",
+      "strip": 7,
+      "edge": "root",
+      "p_joint_approx": 0.044,
+      "photo_reading": "6|7"
+     }
+    ]
+   },
+   "at_y0": {
+    "plane_point": [
+     33.48859100801862,
+     22.03627054781104,
+     -22.98385152025676
+    ],
+    "plane_normal": [
+     0.8939945559543245,
+     0.44807774052202465,
+     -0.000269021759482675
+    ],
+    "planarity_rms_mm": 3.195141899525143e-05,
+    "loops_holding_mid_curve": [
+     {
+      "n_pts": 261,
+      "area_mm2": 129.5708536694304,
+      "frac_mid_inside": 0.6957605985037406
+     },
+     {
+      "n_pts": 143,
+      "area_mm2": 20.030032701370377,
+      "frac_mid_inside": 0.2194513715710723
+     }
+    ],
+    "mid_curve_fraction_inside_hub_or_trimmed": 0.2543640897755611,
+    "mid_curve_min_clearance_mm": -0.2659517162190781,
+    "mid_curve_x_inside_hub": [
+     -10.470375498124941,
+     -0.6068915853921553
+    ],
+    "verdict": "no free-standing blade section: the y = 0 plane runs through the hub wall and the trimmed zone below the bottom rim over the aft part of the chord; the section of the fused solid splits into a piece merged with the hub wall and a separate tail piece"
+   },
+   "used_section": {
+    "y_shift_mm": 0.5,
+    "reason": "blade-side face of the ~1 mm root saw kerf (y = +KERF/2)",
+    "outline_min_clearance_to_hub_mm": 0.22298897913429983,
+    "mid_curve_min_clearance_to_hub_mm": 0.24523970980359167,
+    "mid_curve_clearance_to_hub_aft_half_mm": [
+     0.24523970980359167,
+     1.9386074939523965
+    ],
+    "x_c_range_mid_curve_within_1mm_of_hub": [
+     0.4198257940506983,
+     0.8635527790982991
+    ],
+    "clearance_definition": "radial distance outside the hub wall (below the bottom rim: outside the rim radius, where the CAD trims the blades); mid-surface = blade centre plane",
+    "root_blend_note": "the CAD flares each blade face by up to 0.5 mm where the mid-surface is within 1 mm of the hub wall (root blend); at y = +0.5 that zone is part of this section"
+   },
+   "blend_free_reference": {
+    "y_mm": 1.25,
+    "chord_mm": 39.9064043010804,
+    "t_plate_max_mm": 2.1573727199541963,
+    "t_plate_median_mm": 2.0946050273709744,
+    "t_max_pct": 5.456482999295969,
+    "camber_max_pct": -4.711296528330599,
+    "x_camber_max": 0.31411353572289397,
+    "note": "first plane (0.25 mm steps) whose mid-surface curve is > 1 mm from the hub wall; no file written"
+   }
+  },
+  {
+   "cut": "6|7",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_6-7.dat",
+   "name_line": "Fan blade cut 6|7 r47-51mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat",
+   "line": {
+    "a": 8.02331431186563,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 8.02331431186563,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -32.02973691330291,
+    12.185340661121922
+   ],
+   "plane": {
+    "point": [
+     40.631074639006094,
+     24.463918589795103,
+     -21.370695507471755
+    ],
+    "normal": [
+     0.8449023888957526,
+     0.5347568693764423,
+     0.013230415449149789
+    ],
+    "planarity_rms_mm": 0.03038601165889302,
+    "planarity_max_mm": 0.0914150051888946,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.44907552532404266,
+      -0.6956555262395414,
+      -0.5607089809939927
+     ],
+     "e2_toward_plusZ": [
+      0.29063916768595655,
+      -0.4796858132852098,
+      0.8279072380041868
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 43.879516962986344,
+    "r_range_mm": [
+     47.38408540648068,
+     51.39813525341001
+    ],
+    "z_range_mm": [
+     -33.16942922141405,
+     -8.900137978737154
+    ]
+   },
+   "outline_r_range_mm": [
+    47.397891386168475,
+    51.51401728714564
+   ],
+   "outline_z_range_mm": [
+    -33.564528555605165,
+    -8.544174336886243
+   ],
+   "r_mid_chord_mm": 47.42856898175484,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 47.4297838018676,
+   "leading_edge_3d": [
+    30.812862905952514,
+    39.67851681008129,
+    -9.328773207074063
+   ],
+   "trailing_edge_3d": [
+    50.72988554920681,
+    8.789181096320442,
+    -32.73359739856006
+   ],
+   "le_theta_deg": 52.168413694711866,
+   "te_theta_deg": 9.829178989748108,
+   "chord_mm": 43.573210201265816,
+   "t_max_mm": 2.195245679247251,
+   "t_max_pct_chord": 5.038062766335904,
+   "x_t_max": 0.9724030232334391,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 2.126633735682663,
+   "t_plate_max_pct_chord": 4.880599170590565,
+   "x_t_plate_max": 0.9146407437808788,
+   "t_plate_median_25_75_mm": 2.0841591120820997,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.986184022239055,
+   "camber_max_pct_chord": -3.863012553300976,
+   "x_camber_max": 0.2712570176813698,
+   "camber_pos_max_pct": 1.799329549868837,
+   "x_camber_pos": 0.7970605314510194,
+   "camber_neg_min_pct": -3.863012553300976,
+   "x_camber_neg": 0.2712570176813698,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 32.489017461706055,
+   "omega_r_mid_ms": 6.208385161806573,
+   "W_ms": 7.030934953286087,
+   "reynolds": 20424.027108730785,
+   "smoothing": {
+    "n_stl_pts": 341,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.003897661785220019,
+    "resid_max_mm": 0.013590408519709909
+   },
+   "step_check": {
+    "n_step_pts": 9081,
+    "stl_section_vs_step_max_mm": 0.022144975202170878,
+    "stl_section_vs_step_mean_mm": 0.004623279240095842,
+    "smoothed_outline_vs_step_max_mm": 0.016348069247506487,
+    "smoothed_outline_vs_step_mean_mm": 0.003078830595717112,
+    "dat_points_vs_step_max_mm": 0.016434374696689034
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.009943989938300889,
+     "rms_dev_mm": 0.0011757848398442118,
+     "area_diff_mm2": -0.018472731583742075
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.005058680310841015,
+     "rms_dev_mm": 0.0007092309234703147,
+     "area_diff_mm2": 6.859629679922818e-05
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.01493986417920354,
+     "rms_dev_mm": 0.002057059229210244,
+     "area_diff_mm2": -0.02664251358096692
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.014530792848271062,
+     "rms_dev_mm": 0.0014291950429007273,
+     "area_diff_mm2": -0.03746061956400126
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.014939310596988676,
+     "rms_dev_mm": 0.0020472702832238705,
+     "area_diff_mm2": -0.03189351718967259
+    }
+   ],
+   "six_blade_max_dev_mm": 0.01493986417920354,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 317,
+     "area_mm2": 96.54723802098485,
+     "frac_mid_inside": 0.0
+    },
+    {
+     "n_pts": 413,
+     "area_mm2": 111.3574694862735,
+     "frac_mid_inside": 0.0
+    },
+    {
+     "n_pts": 343,
+     "area_mm2": 90.65848296506479,
+     "frac_mid_inside": 1.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.00025700778198334777,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 6 face (y = a + 0.5)": {
+     "chord_mm": 43.8731448319068,
+     "t_max_pct": 5.046143604957032,
+     "t_plate_median_mm": 2.078533095698251,
+     "camber_max_pct": -3.8118968363059675,
+     "max_dy_vs_line_pct_chord": 0.1610222138848311
+    },
+    "strip 7 face (y = a - 0.5)": {
+     "chord_mm": 43.271274216876904,
+     "t_max_pct": 5.162925654063617,
+     "t_plate_median_mm": 2.0907111603061543,
+     "camber_max_pct": -3.897317463715084,
+     "max_dy_vs_line_pct_chord": 0.1474833945204212
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_6-7.dat",
+    "name_line": "Fan blade cut 6|7 r47-51mm CAD sharpTE",
+    "chord_mm": 43.576086676480415,
+    "chord_rotation_vs_asbuilt_deg": 0.6681937428964719,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 33.15712838395762,
+    "chord_angle_check_deg": 33.157211204602525,
+    "le_shift_pct_chord": 0.025600351994115575,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 1.1181006461397688e-15,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 2.2314224422687396,
+    "t_max_pct_chord": 4.90962632567409,
+    "x_t_max": 0.6656689442312855,
+    "t_plate_max_pct_chord": 4.8748706253595095,
+    "camber_max_pct_chord": -3.5726599828266274,
+    "x_camber_max": 0.2643016315870012,
+    "camber_change_vs_asbuilt_pct_chord": 0.290352570474349,
+    "construction": {
+     "t_ref": 0.04841322336230597,
+     "x_taper_start": 0.8063471065507761,
+     "x_meanline_end": 0.9612694213101552,
+     "te_slope_deg": -11.119632454548864,
+     "chord_change_frac": 6.601476460676992e-05,
+     "te_angle_deg": 14.301826239389735,
+     "le_shift_pct_chord": 0.025600351994115575,
+     "te_y_pct_chord": -1.140669059154549,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 1.1181006461397688e-15,
+     "max_dev_from_asbuilt_over_taper_pct": 2.2314224422687396
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 201,
+     "n_upper": 101,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.0002510019920239678,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "10",
+      "strip": 6,
+      "strip_confidence": 0.6,
+      "edge": "root",
+      "edge_confidence": 0.55,
+      "p_joint_approx": 0.33,
+      "p_cut_marginal_approx": 0.366,
+      "reading_is_most_probable": false,
+      "alternatives": [
+       {
+        "cut": "5|6",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.11
+       },
+       {
+        "cut": "root",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.044
+       },
+       {
+        "cut": "4|5",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.039
+       },
+       {
+        "cut": "5|6",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.27
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "09",
+      "as_alternative": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_joint_approx": 0.04,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "09",
+      "as_alternative": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_joint_approx": 0.34,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "11",
+      "as_alternative": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_joint_approx": 0.036,
+      "photo_reading": "5|6"
+     },
+     {
+      "photo": "12",
+      "as_alternative": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_joint_approx": 0.056,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "12",
+      "as_alternative": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_joint_approx": 0.212,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "13",
+      "as_alternative": "other strip, same edge",
+      "strip": 6,
+      "edge": "root",
+      "p_joint_approx": 0.056,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "13",
+      "as_alternative": "other edge of the same strip",
+      "strip": 7,
+      "edge": "tip",
+      "p_joint_approx": 0.212,
+      "photo_reading": "root"
+     }
+    ]
+   }
+  },
+  {
+   "cut": "5|6",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_5-6.dat",
+   "name_line": "Fan blade cut 5|6 r59-65mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat",
+   "line": {
+    "a": 20.205781712842352,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 20.205781712842352,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -34.74811733478279,
+    17.658991890770395
+   ],
+   "plane": {
+    "point": [
+     51.881535933674726,
+     29.122036423763035,
+     -18.32851206347115
+    ],
+    "normal": [
+     0.8286402612417758,
+     0.5591737835879231,
+     0.026076755878137296
+    ],
+    "planarity_rms_mm": 0.005110881657280716,
+    "planarity_max_mm": 0.015790285987940977,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.4903008961098028,
+      -0.7025226231817733,
+      -0.5158168232926535
+     ],
+     "e2_toward_plusZ": [
+      0.2701117337752765,
+      -0.44021204398081465,
+      0.8563019371758699
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 52.26475521122396,
+    "r_range_mm": [
+     59.240360967088144,
+     65.22242434660828
+    ],
+    "z_range_mm": [
+     -31.989701740340116,
+     -5.54757044210895
+    ]
+   },
+   "outline_r_range_mm": [
+    59.21769510937056,
+    65.45971660020592
+   ],
+   "outline_z_range_mm": [
+    -32.26746061683368,
+    -5.098207292641559
+   ],
+   "r_mid_chord_mm": 59.48895626439732,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 59.47786667443034,
+   "leading_edge_3d": [
+    38.87963278509874,
+    47.81043060865965,
+    -5.909776480008526
+   ],
+   "trailing_edge_3d": [
+    64.49710366145501,
+    11.042919833137686,
+    -31.535649920782415
+   ],
+   "le_theta_deg": 50.881853290326376,
+   "te_theta_deg": 9.715732355718627,
+   "chord_mm": 51.62160451140245,
+   "t_max_mm": 2.298001950079188,
+   "t_max_pct_chord": 4.451628289801788,
+   "x_t_max": 0.9724030232334391,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 2.0877750959795494,
+   "t_plate_max_pct_chord": 4.044382416510108,
+   "x_t_plate_max": 0.9221639627510075,
+   "t_plate_median_25_75_mm": 2.0170085456800475,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.9178019112742108,
+   "camber_max_pct_chord": 4.817760951045598,
+   "x_camber_max": 0.7545207078751857,
+   "camber_pos_max_pct": 4.817760951045598,
+   "x_camber_pos": 0.7545207078751857,
+   "camber_neg_min_pct": -2.4352525243372174,
+   "x_camber_neg": 0.2222148834901989,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 29.763272537099624,
+   "omega_r_mid_ms": 7.787086165414798,
+   "W_ms": 8.457464806169432,
+   "reynolds": 29105.86022621223,
+   "smoothing": {
+    "n_stl_pts": 374,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.0038000855470826716,
+    "resid_max_mm": 0.016338473539561367
+   },
+   "step_check": {
+    "n_step_pts": 10753,
+    "stl_section_vs_step_max_mm": 0.03676690419785268,
+    "stl_section_vs_step_mean_mm": 0.005389670837627065,
+    "smoothed_outline_vs_step_max_mm": 0.03196389702436587,
+    "smoothed_outline_vs_step_mean_mm": 0.003442368114745155,
+    "dat_points_vs_step_max_mm": 0.031924176755542856
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.010375751553325343,
+     "rms_dev_mm": 0.0012397940268223091,
+     "area_diff_mm2": 0.007580877722517698
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.009351412545116128,
+     "rms_dev_mm": 0.0008748247384750389,
+     "area_diff_mm2": 0.0023158785937056336
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.01037529469062383,
+     "rms_dev_mm": 0.001102204304973463,
+     "area_diff_mm2": -0.010598063530977697
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.014172492038839204,
+     "rms_dev_mm": 0.0013305062412019854,
+     "area_diff_mm2": 0.008838873534543268
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.005776903036048684,
+     "rms_dev_mm": 0.000723360090400646,
+     "area_diff_mm2": -0.012206942539421561
+    }
+   ],
+   "six_blade_max_dev_mm": 0.014172492038839204,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 377,
+     "area_mm2": 104.84846687222658,
+     "frac_mid_inside": 1.0
+    },
+    {
+     "n_pts": 374,
+     "area_mm2": 88.20775695569259,
+     "frac_mid_inside": 0.0
+    },
+    {
+     "n_pts": 76,
+     "area_mm2": 5.515337188712658,
+     "frac_mid_inside": 0.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.00025700778198334734,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 5 face (y = a + 0.5)": {
+     "chord_mm": 51.89464033219493,
+     "t_max_pct": 4.4814056757847105,
+     "t_plate_median_mm": 2.013187127380102,
+     "camber_max_pct": 4.895328991824206,
+     "max_dy_vs_line_pct_chord": 0.11228271331130378
+    },
+    "strip 6 face (y = a - 0.5)": {
+     "chord_mm": 51.325267851346425,
+     "t_max_pct": 4.526878311198769,
+     "t_plate_median_mm": 2.0157835395596355,
+     "camber_max_pct": 4.740457724119063,
+     "max_dy_vs_line_pct_chord": 0.10603257536558955
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_5-6.dat",
+    "name_line": "Fan blade cut 5|6 r59-65mm CAD sharpTE",
+    "chord_mm": 51.625579111337565,
+    "chord_rotation_vs_asbuilt_deg": 0.7201989483986108,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 30.483144099867193,
+    "chord_angle_check_deg": 30.483471485498235,
+    "le_shift_pct_chord": 0.025730002997043457,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 1.388972544977658e-15,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 1.826122099049323,
+    "t_max_pct_chord": 4.059921382614522,
+    "x_t_max": 0.8277000854558971,
+    "t_plate_max_pct_chord": 4.024417288879799,
+    "camber_max_pct_chord": 5.74395934351107,
+    "x_camber_max": 0.7612492823579744,
+    "camber_change_vs_asbuilt_pct_chord": 0.9261983924654722,
+    "construction": {
+     "t_ref": 0.039827808635798746,
+     "x_taper_start": 0.840688765456805,
+     "x_meanline_end": 0.968137753091361,
+     "te_slope_deg": -21.195302938302653,
+     "chord_change_frac": 7.699489337320564e-05,
+     "te_angle_deg": 14.605870945938596,
+     "le_shift_pct_chord": 0.025730002997043457,
+     "te_y_pct_chord": -1.2313187527925291,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 1.388972544977658e-15,
+     "max_dev_from_asbuilt_over_taper_pct": 1.826122099049323
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 201,
+     "n_upper": 101,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.0002512687803926519,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "11",
+      "strip": 5,
+      "strip_confidence": 0.6,
+      "edge": "root",
+      "edge_confidence": 0.45,
+      "p_joint_approx": 0.27,
+      "p_cut_marginal_approx": 0.314,
+      "reading_is_most_probable": false,
+      "alternatives": [
+       {
+        "cut": "4|5",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.09
+       },
+       {
+        "cut": "6|7",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.036
+       },
+       {
+        "cut": "3|4",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.032
+       },
+       {
+        "cut": "4|5",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.33
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [
+     {
+      "photo": "10",
+      "p_cut_marginal_approx": 0.38,
+      "photo_reading": "6|7",
+      "runner_up": [
+       [
+        "6|7",
+        0.366
+       ]
+      ]
+     }
+    ],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "08",
+      "as_alternative": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_joint_approx": 0.05,
+      "photo_reading": "4|5"
+     },
+     {
+      "photo": "09",
+      "as_alternative": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_joint_approx": 0.015,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "10",
+      "as_alternative": "other strip, same edge",
+      "strip": 5,
+      "edge": "root",
+      "p_joint_approx": 0.11,
+      "photo_reading": "6|7"
+     },
+     {
+      "photo": "10",
+      "as_alternative": "other edge of the same strip",
+      "strip": 6,
+      "edge": "tip",
+      "p_joint_approx": 0.27,
+      "photo_reading": "6|7"
+     }
+    ]
+   }
+  },
+  {
+   "cut": "4|5",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_4-5.dat",
+   "name_line": "Fan blade cut 4|5 r69-76mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat",
+   "line": {
+    "a": 30.13117381565953,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 30.13117381565953,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -36.95554130060553,
+    20.951910532556184
+   ],
+   "plane": {
+    "point": [
+     61.092169407189154,
+     32.85341752458683,
+     -15.63999333642807
+    ],
+    "normal": [
+     0.8306741262484554,
+     0.5563296443905476,
+     0.021859157203609012
+    ],
+    "planarity_rms_mm": 0.008651528894779405,
+    "planarity_max_mm": 0.019142849756841076,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.49737372501222776,
+      -0.7238567999657998,
+      -0.478174351895554
+     ],
+     "e2_toward_plusZ": [
+      0.25019966756338036,
+      -0.40807923239924765,
+      0.8779928624058484
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 57.909003946688,
+    "r_range_mm": [
+     68.99939455230286,
+     75.78456544806023
+    ],
+    "z_range_mm": [
+     -30.161762995715367,
+     -3.1532429164374296
+    ]
+   },
+   "outline_r_range_mm": [
+    68.96855152470113,
+    76.03969317265783
+   ],
+   "outline_z_range_mm": [
+    -30.397903260281105,
+    -2.6553598036684667
+   ],
+   "r_mid_chord_mm": 69.35176065975622,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 69.31456846280344,
+   "leading_edge_3d": [
+    46.404698922714864,
+    54.3043763020621,
+    -3.439273953820249
+   ],
+   "trailing_edge_3d": [
+    74.93587495416301,
+    12.736676314738295,
+    -29.733332930089784
+   ],
+   "le_theta_deg": 49.48512982720235,
+   "te_theta_deg": 9.646245149145194,
+   "chord_mm": 56.861931249485195,
+   "t_max_mm": 2.3966525376173196,
+   "t_max_pct_chord": 4.21486306383415,
+   "x_t_max": 0.9749178396404589,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 2.037427938347678,
+   "t_plate_max_pct_chord": 3.583114209414271,
+   "x_t_plate_max": 0.8914398527981507,
+   "t_plate_median_25_75_mm": 1.9366717723297908,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.8370194165427474,
+   "camber_max_pct_chord": 6.585828614579491,
+   "x_camber_max": 0.7408768370508577,
+   "camber_pos_max_pct": 6.585828614579491,
+   "x_camber_pos": 0.7408768370508577,
+   "camber_neg_min_pct": -1.7717785516860918,
+   "x_camber_neg": 0.2061073738537635,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 27.543336176483898,
+   "omega_r_mid_ms": 9.078124241758658,
+   "W_ms": 9.659313627210073,
+   "reynolds": 36616.48182584231,
+   "smoothing": {
+    "n_stl_pts": 475,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.003676793542925451,
+    "resid_max_mm": 0.021401644847883677
+   },
+   "step_check": {
+    "n_step_pts": 11872,
+    "stl_section_vs_step_max_mm": 0.025830713787677408,
+    "stl_section_vs_step_mean_mm": 0.003899592719193942,
+    "smoothed_outline_vs_step_max_mm": 0.014372654579510985,
+    "smoothed_outline_vs_step_mean_mm": 0.002332787846343119,
+    "dat_points_vs_step_max_mm": 0.014431662673525518
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.013284892987681086,
+     "rms_dev_mm": 0.0007451699612204771,
+     "area_diff_mm2": 0.017181740537694168
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.008549188335204922,
+     "rms_dev_mm": 0.0005853894261887785,
+     "area_diff_mm2": 0.00029989404656305396
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.008547600108383449,
+     "rms_dev_mm": 0.0006635173866814067,
+     "area_diff_mm2": -0.00043989370524855076
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.03391726248873727,
+     "rms_dev_mm": 0.002382773526069985,
+     "area_diff_mm2": 0.06209782614260462
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.008549188335185627,
+     "rms_dev_mm": 0.0006512514705503429,
+     "area_diff_mm2": -0.004393194300902792
+    }
+   ],
+   "six_blade_max_dev_mm": 0.03391726248873727,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 253,
+     "area_mm2": 61.07955035544447,
+     "frac_mid_inside": 0.0
+    },
+    {
+     "n_pts": 480,
+     "area_mm2": 112.39736330921892,
+     "frac_mid_inside": 1.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.000257001945517928,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 4 face (y = a + 0.5)": {
+     "chord_mm": 57.117068310561685,
+     "t_max_pct": 4.176351281629245,
+     "t_plate_median_mm": 1.9325189456434848,
+     "camber_max_pct": 6.654664572853177,
+     "max_dy_vs_line_pct_chord": 0.17208763234987742
+    },
+    "strip 5 face (y = a - 0.5)": {
+     "chord_mm": 56.59914457329245,
+     "t_max_pct": 4.231969470317417,
+     "t_plate_median_mm": 1.9391529028608652,
+     "camber_max_pct": 6.442838136298502,
+     "max_dy_vs_line_pct_chord": 0.15945862979934053
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_4-5.dat",
+    "name_line": "Fan blade cut 4|5 r69-76mm CAD sharpTE",
+    "chord_mm": 56.86561761118294,
+    "chord_rotation_vs_asbuilt_deg": 0.662425389363457,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 28.20555899828692,
+    "chord_angle_check_deg": 28.205761565847354,
+    "le_shift_pct_chord": 0.025829195096366282,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 0.00015959226118796984,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 1.6460593798677,
+    "t_max_pct_chord": 3.688177314325821,
+    "x_t_max": 0.8549390618276451,
+    "t_plate_max_pct_chord": 3.572589498831258,
+    "camber_max_pct_chord": 7.414828561218524,
+    "x_camber_max": 0.7425955994617919,
+    "camber_change_vs_asbuilt_pct_chord": 0.8289999466390335,
+    "construction": {
+     "t_ref": 0.03499754925006282,
+     "x_taper_start": 0.8600098029997487,
+     "x_meanline_end": 0.9720019605999497,
+     "te_slope_deg": -26.22934930093486,
+     "chord_change_frac": 6.483004739266107e-05,
+     "te_angle_deg": 15.086795552049482,
+     "le_shift_pct_chord": 0.025829195096366282,
+     "te_y_pct_chord": -1.1303711895460877,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 0.00015959226118796984,
+     "max_dev_from_asbuilt_over_taper_pct": 1.6460593798677
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 201,
+     "n_upper": 101,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.0002530019762768561,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "08",
+      "strip": 4,
+      "strip_confidence": 0.88,
+      "edge": "root",
+      "edge_confidence": 0.72,
+      "p_joint_approx": 0.634,
+      "p_cut_marginal_approx": 0.653,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "5|6",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.05
+       },
+       {
+        "cut": "3|4",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.022
+       },
+       {
+        "cut": "3|4",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.246
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [
+     {
+      "photo": "08",
+      "p_cut_marginal_approx": 0.653,
+      "photo_reading": "4|5",
+      "runner_up": [
+       [
+        "3|4",
+        0.268
+       ]
+      ]
+     },
+     {
+      "photo": "11",
+      "p_cut_marginal_approx": 0.42,
+      "photo_reading": "5|6",
+      "runner_up": [
+       [
+        "5|6",
+        0.314
+       ]
+      ]
+     }
+    ],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "06",
+      "as_alternative": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_joint_approx": 0.068,
+      "photo_reading": "2|3"
+     },
+     {
+      "photo": "07",
+      "as_alternative": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_joint_approx": 0.05,
+      "photo_reading": "3|4"
+     },
+     {
+      "photo": "09",
+      "as_alternative": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_joint_approx": 0.02,
+      "photo_reading": "root"
+     },
+     {
+      "photo": "10",
+      "as_alternative": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_joint_approx": 0.039,
+      "photo_reading": "6|7"
+     },
+     {
+      "photo": "11",
+      "as_alternative": "other strip, same edge",
+      "strip": 4,
+      "edge": "root",
+      "p_joint_approx": 0.09,
+      "photo_reading": "5|6"
+     },
+     {
+      "photo": "11",
+      "as_alternative": "other edge of the same strip",
+      "strip": 5,
+      "edge": "tip",
+      "p_joint_approx": 0.33,
+      "photo_reading": "5|6"
+     }
+    ]
+   }
+  },
+  {
+   "cut": "3|4",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_3-4.dat",
+   "name_line": "Fan blade cut 3|4 r78-85mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat",
+   "line": {
+    "a": 39.3784690862315,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 39.3784690862315,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -38.436894510716684,
+    23.2346135778077
+   ],
+   "plane": {
+    "point": [
+     69.74899913547132,
+     36.213021853126214,
+     -13.289016571242092
+    ],
+    "normal": [
+     0.8357988353681218,
+     0.5486748274802454,
+     0.01990579028358517
+    ],
+    "planarity_rms_mm": 0.008549451970071079,
+    "planarity_max_mm": 0.018339504297726277,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.5014240775362269,
+      -0.7480494139166006,
+      -0.4347366660473606
+     ],
+     "e2_toward_plusZ": [
+      0.22363855048769,
+      -0.3733336417047804,
+      0.9003375981859314
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 61.66223264977823,
+    "r_range_mm": [
+     78.1381686399967,
+     85.37363345248852
+    ],
+    "z_range_mm": [
+     -27.961075533478258,
+     -1.9282467324925665
+    ]
+   },
+   "outline_r_range_mm": [
+    78.1125782860548,
+    85.57738041921928
+   ],
+   "outline_z_range_mm": [
+    -28.228979144775412,
+    -1.399279827679647
+   ],
+   "r_mid_chord_mm": 78.56375349567107,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 78.50743874496327,
+   "leading_edge_3d": [
+    53.934005977685224,
+    59.89872720422133,
+    -2.116259187387023
+   ],
+   "trailing_edge_3d": [
+    84.31306594388525,
+    14.541979793286146,
+    -27.46955445366687
+   ],
+   "le_theta_deg": 47.999498281648165,
+   "te_theta_deg": 9.785867920846464,
+   "chord_mm": 60.19062552415052,
+   "t_max_mm": 2.3144607929800016,
+   "t_max_pct_chord": 3.845218043217314,
+   "x_t_max": 0.9761313434206977,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 1.8977015653839053,
+   "t_plate_max_pct_chord": 3.152819145603468,
+   "x_t_plate_max": 0.8080026256314549,
+   "t_plate_median_25_75_mm": 1.8153703777783452,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.7557545765448779,
+   "camber_max_pct_chord": 7.918994719509259,
+   "x_camber_max": 0.7287429823186302,
+   "camber_pos_max_pct": 7.918994719509259,
+   "x_camber_pos": 0.7287429823186302,
+   "camber_neg_min_pct": -1.0005048099174807,
+   "x_camber_neg": 0.18128800512565518,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 24.911425243926843,
+   "omega_r_mid_ms": 10.283971284184986,
+   "W_ms": 10.80046597948169,
+   "reynolds": 43339.12021715399,
+   "smoothing": {
+    "n_stl_pts": 478,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.0037689845131822462,
+    "resid_max_mm": 0.015788591087411583
+   },
+   "step_check": {
+    "n_step_pts": 12604,
+    "stl_section_vs_step_max_mm": 0.026577630462544265,
+    "stl_section_vs_step_mean_mm": 0.00770353653419361,
+    "smoothed_outline_vs_step_max_mm": 0.021937660756752814,
+    "smoothed_outline_vs_step_mean_mm": 0.00769304661240915,
+    "dat_points_vs_step_max_mm": 0.021819323376002096
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.018788121107435888,
+     "rms_dev_mm": 0.0025746188020412102,
+     "area_diff_mm2": 0.041583630866483645
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.016305146186192696,
+     "rms_dev_mm": 0.0022516252939429847,
+     "area_diff_mm2": -0.009665562743435885
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.01751783505286167,
+     "rms_dev_mm": 0.0019224545702729323,
+     "area_diff_mm2": -0.042274671443621514
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.016676096732450386,
+     "rms_dev_mm": 0.0023397934567432072,
+     "area_diff_mm2": -0.008115492075560837
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.013439974717616673,
+     "rms_dev_mm": 0.0017319698879396624,
+     "area_diff_mm2": -0.0013307551956103225
+    }
+   ],
+   "six_blade_max_dev_mm": 0.018788121107435888,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 482,
+     "area_mm2": 112.55674641724258,
+     "frac_mid_inside": 1.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.0002580019379772175,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 3 face (y = a + 0.5)": {
+     "chord_mm": 60.220782196781144,
+     "t_max_pct": 3.882629712452594,
+     "t_plate_median_mm": 1.8175370762714507,
+     "camber_max_pct": 8.002044142209956,
+     "max_dy_vs_line_pct_chord": 0.1846048856162734
+    },
+    "strip 4 face (y = a - 0.5)": {
+     "chord_mm": 60.13463187034092,
+     "t_max_pct": 3.896981371625588,
+     "t_plate_median_mm": 1.8241303629462713,
+     "camber_max_pct": 7.876047517523264,
+     "max_dy_vs_line_pct_chord": 0.14069330449417777
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_3-4.dat",
+    "name_line": "Fan blade cut 3|4 r78-85mm CAD sharpTE",
+    "chord_mm": 60.19437940967896,
+    "chord_rotation_vs_asbuilt_deg": 0.6501742977059318,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 25.561442089709676,
+    "chord_angle_check_deg": 25.561599541632773,
+    "le_shift_pct_chord": 0.025876880791949372,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 1.9567713195395685e-15,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 1.4640716006786798,
+    "t_max_pct_chord": 3.303177098274871,
+    "x_t_max": 0.8698155474893049,
+    "t_plate_max_pct_chord": 3.1507868941672728,
+    "camber_max_pct_chord": 8.71784716725584,
+    "x_camber_max": 0.7304871872677313,
+    "camber_change_vs_asbuilt_pct_chord": 0.7988524477465814,
+    "construction": {
+     "t_ref": 0.030980388256257402,
+     "x_taper_start": 0.8760784469749704,
+     "x_meanline_end": 0.975215689394994,
+     "te_slope_deg": -30.105282443468333,
+     "chord_change_frac": 6.236661433156598e-05,
+     "te_angle_deg": 15.311368435434403,
+     "le_shift_pct_chord": 0.025876880791949372,
+     "te_y_pct_chord": -1.108938545913239,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 1.9567713195395685e-15,
+     "max_dev_from_asbuilt_over_taper_pct": 1.4640716006786798
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 201,
+     "n_upper": 101,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.0002539488137401276,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "07",
+      "strip": 3,
+      "strip_confidence": 0.88,
+      "edge": "root",
+      "edge_confidence": 0.72,
+      "p_joint_approx": 0.634,
+      "p_cut_marginal_approx": 0.653,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "4|5",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.05
+       },
+       {
+        "cut": "2|3",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.022
+       },
+       {
+        "cut": "2|3",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.246
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [
+     {
+      "photo": "07",
+      "p_cut_marginal_approx": 0.653,
+      "photo_reading": "3|4",
+      "runner_up": [
+       [
+        "2|3",
+        0.268
+       ]
+      ]
+     }
+    ],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "06",
+      "as_alternative": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_joint_approx": 0.012,
+      "photo_reading": "2|3"
+     },
+     {
+      "photo": "08",
+      "as_alternative": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_joint_approx": 0.022,
+      "photo_reading": "4|5"
+     },
+     {
+      "photo": "08",
+      "as_alternative": "other edge of the same strip",
+      "strip": 4,
+      "edge": "tip",
+      "p_joint_approx": 0.246,
+      "photo_reading": "4|5"
+     },
+     {
+      "photo": "11",
+      "as_alternative": "other strip, same edge",
+      "strip": 3,
+      "edge": "root",
+      "p_joint_approx": 0.032,
+      "photo_reading": "5|6"
+     }
+    ]
+   }
+  },
+  {
+   "cut": "2|3",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_2-3.dat",
+   "name_line": "Fan blade cut 2|3 r88-94mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat",
+   "line": {
+    "a": 49.13532301891306,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 49.13532301891306,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -36.25307012829135,
+    20.924785894212413
+   ],
+   "plane": {
+    "point": [
+     78.40784407106918,
+     40.625744385537615,
+     -11.203218846145191
+    ],
+    "normal": [
+     0.8402310952656264,
+     0.542143201467633,
+     0.00961538616755368
+    ],
+    "planarity_rms_mm": 0.012216612833712616,
+    "planarity_max_mm": 0.03076247716564089,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.5145520878077028,
+      -0.7916256639090301,
+      -0.32949196829865424
+     ],
+     "e2_toward_plusZ": [
+      0.17102004409267285,
+      -0.28179701443239735,
+      0.9441094148325856
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 57.05670474436222,
+    "r_range_mm": [
+     87.90553169946918,
+     94.26794122428846
+    ],
+    "z_range_mm": [
+     -22.098328345671973,
+     -3.7089577600314403
+    ]
+   },
+   "outline_r_range_mm": [
+    87.88309476817139,
+    94.36631524777425
+   ],
+   "outline_z_range_mm": [
+    -22.51741961839398,
+    -3.1089177228732208
+   ],
+   "r_mid_chord_mm": 88.29230074218283,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 88.24406842938244,
+   "leading_edge_3d": [
+    63.5054977558322,
+    63.590282425578785,
+    -3.7831743484191396
+   ],
+   "trailing_edge_3d": [
+    92.39439190880445,
+    19.133878823914962,
+    -21.630632352806366
+   ],
+   "le_theta_deg": 45.03822159175042,
+   "te_theta_deg": 11.699952488977837,
+   "chord_mm": 55.94168198931837,
+   "t_max_mm": 2.032846170815979,
+   "t_max_pct_chord": 3.63386673143674,
+   "x_t_max": 0.9827931027521204,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 1.7362303710391918,
+   "t_plate_max_pct_chord": 3.103643489608896,
+   "x_t_plate_max": 0.9490137878803079,
+   "t_plate_median_25_75_mm": 1.6796546151423861,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.6776051167661883,
+   "camber_max_pct_chord": 7.13535367803866,
+   "x_camber_max": 0.7217311573161294,
+   "camber_pos_max_pct": 7.13535367803866,
+   "x_camber_pos": 0.7217311573161294,
+   "camber_neg_min_pct": -0.5701829640948298,
+   "x_camber_neg": 0.14368074053739732,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 18.604687658786226,
+   "omega_r_mid_ms": 11.557435140840926,
+   "W_ms": 12.01933055684653,
+   "reynolds": 44825.43784904037,
+   "smoothing": {
+    "n_stl_pts": 482,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.00365231200224904,
+    "resid_max_mm": 0.016103862796336795
+   },
+   "step_check": {
+    "n_step_pts": 11657,
+    "stl_section_vs_step_max_mm": 0.03279435939325143,
+    "stl_section_vs_step_mean_mm": 0.007791519276902868,
+    "smoothed_outline_vs_step_max_mm": 0.029773283018373575,
+    "smoothed_outline_vs_step_mean_mm": 0.008017880824438831,
+    "dat_points_vs_step_max_mm": 0.02986445013334651
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.022492384178518333,
+     "rms_dev_mm": 0.0030068550459547744,
+     "area_diff_mm2": 0.1007133571771277
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.023314626615993896,
+     "rms_dev_mm": 0.003458943194032383,
+     "area_diff_mm2": 0.03395330989896195
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.020716051610975596,
+     "rms_dev_mm": 0.003464202506519114,
+     "area_diff_mm2": 0.002224321134903562
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.022159597566054647,
+     "rms_dev_mm": 0.0030577121471869416,
+     "area_diff_mm2": 0.06617150793309179
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.021415926503465698,
+     "rms_dev_mm": 0.00303993209419513,
+     "area_diff_mm2": 0.0753264993206102
+    }
+   ],
+   "six_blade_max_dev_mm": 0.023314626615993896,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 482,
+     "area_mm2": 96.21176984228357,
+     "frac_mid_inside": 1.0
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.00025600195311754946,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 2 face (y = a + 0.5)": {
+     "chord_mm": 55.43543610167972,
+     "t_max_pct": 3.688614251015254,
+     "t_plate_median_mm": 1.6734434742393902,
+     "camber_max_pct": 7.071953054330024,
+     "max_dy_vs_line_pct_chord": 0.11044365854852509
+    },
+    "strip 3 face (y = a - 0.5)": {
+     "chord_mm": 56.42698751235885,
+     "t_max_pct": 3.68095144083797,
+     "t_plate_median_mm": 1.6878103153834128,
+     "camber_max_pct": 7.280738701669377,
+     "max_dy_vs_line_pct_chord": 0.17494583335458358
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_2-3.dat",
+    "name_line": "Fan blade cut 2|3 r88-94mm CAD sharpTE",
+    "chord_mm": 55.94384563888292,
+    "chord_rotation_vs_asbuilt_deg": 0.5104222577388206,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 19.11508356659024,
+    "chord_angle_check_deg": 19.115109916525046,
+    "le_shift_pct_chord": 0.02564257158241521,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 0.0001827468708409381,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 1.4485038757457405,
+    "t_max_pct_chord": 3.218831384790164,
+    "x_t_max": 0.8776409061425918,
+    "t_plate_max_pct_chord": 3.074089015176544,
+    "camber_max_pct_chord": 7.752409708508569,
+    "x_camber_max": 0.7234893103355605,
+    "camber_change_vs_asbuilt_pct_chord": 0.6170560304699091,
+    "construction": {
+     "t_ref": 0.03034636291222831,
+     "x_taper_start": 0.8786145483510868,
+     "x_meanline_end": 0.9757229096702174,
+     "te_slope_deg": -26.603203723877968,
+     "chord_change_frac": 3.8676877198051685e-05,
+     "te_angle_deg": 15.180621449758265,
+     "le_shift_pct_chord": 0.02564257158241521,
+     "te_y_pct_chord": -0.8652351945671775,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 0.0001827468708409381,
+     "max_dev_from_asbuilt_over_taper_pct": 1.4485038757457405
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 201,
+     "n_upper": 101,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.00025272316870437734,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "06",
+      "strip": 2,
+      "strip_confidence": 0.8,
+      "edge": "root",
+      "edge_confidence": 0.4,
+      "p_joint_approx": 0.32,
+      "p_cut_marginal_approx": 0.338,
+      "reading_is_most_probable": false,
+      "alternatives": [
+       {
+        "cut": "4|5",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.068
+       },
+       {
+        "cut": "3|4",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.012
+       },
+       {
+        "cut": "1|2",
+        "kind": "other edge of the same strip",
+        "p_joint_approx": 0.48
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "03",
+      "as_alternative": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_joint_approx": 0.027,
+      "photo_reading": "1|2"
+     },
+     {
+      "photo": "04",
+      "as_alternative": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_joint_approx": 0.045,
+      "photo_reading": "1|2"
+     },
+     {
+      "photo": "07",
+      "as_alternative": "other strip, same edge",
+      "strip": 2,
+      "edge": "root",
+      "p_joint_approx": 0.022,
+      "photo_reading": "3|4"
+     },
+     {
+      "photo": "07",
+      "as_alternative": "other edge of the same strip",
+      "strip": 3,
+      "edge": "tip",
+      "p_joint_approx": 0.246,
+      "photo_reading": "3|4"
+     }
+    ]
+   }
+  },
+  {
+   "cut": "1|2",
+   "file": "deliverables/xfoil_dat/cad_asbuilt_roundTE/cut_1-2.dat",
+   "name_line": "Fan blade cut 1|2 r98-102mm CAD roundTE",
+   "file_note": "exact as-built section with the closed rounded TE; the XFOIL file is sharp_te.file",
+   "xfoil_file": "deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat",
+   "line": {
+    "a": 58.73579986221911,
+    "b": 0.04708277037674756,
+    "equation": "y = a + b*x (blade-pattern frame, mm)",
+    "a_used": 58.73579986221911,
+    "y_shift_used_mm": 0.0
+   },
+   "pattern_x_range_mm": [
+    -27.788784859393864,
+    14.529987771166324
+   ],
+   "plane": {
+    "point": [
+     87.06248162558272,
+     45.13288810094608,
+     -10.662837337366584
+    ],
+    "normal": [
+     0.8517206117043168,
+     0.5237276768927831,
+     -0.016772598323246853
+    ],
+    "planarity_rms_mm": 0.013661381142220687,
+    "planarity_max_mm": 0.04244807786529941,
+    "in_plane_axes": {
+     "e1_le_to_te": [
+      0.5145074267677922,
+      -0.8419326507409034,
+      -0.1625777334605847
+     ],
+     "e2_toward_plusZ": [
+      0.09926785682590977,
+      -0.12984118018904706,
+      0.9865531716680587
+     ]
+    }
+   },
+   "mid_surface_curve": {
+    "arc_mm": 42.1041895637688,
+    "r_range_mm": [
+     97.83468993316365,
+     101.52995995022852
+    ],
+    "z_range_mm": [
+     -15.069773684922835,
+     -8.28532141023825
+    ]
+   },
+   "outline_r_range_mm": [
+    97.80322620454079,
+    101.55015936402273
+   ],
+   "outline_z_range_mm": [
+    -15.598627060264105,
+    -7.6126299601581815
+   ],
+   "r_mid_chord_mm": 98.07406354839608,
+   "r_mid_chord_definition": "radius of the mean-line point at x/c = 0.5",
+   "r_chord_midpoint_mm": 98.03604760253833,
+   "leading_edge_3d": [
+    76.19067620858324,
+    62.894110554310394,
+    -8.140687020281272
+   ],
+   "trailing_edge_3d": [
+    97.68618695548244,
+    27.72102600870222,
+    -14.874783539039681
+   ],
+   "le_theta_deg": 39.5390949345843,
+   "te_theta_deg": 15.842685998693888,
+   "chord_mm": 41.76782152143578,
+   "t_max_mm": 1.774074408034056,
+   "t_max_pct_chord": 4.247466933662265,
+   "x_t_max": 0.9773154771768955,
+   "thickness_definition": "upper minus lower surface at equal x/c (normal to the chord, as XFOIL); it is inflated where the profile slopes steeply (the bent-down tail), see t_plate_*",
+   "t_plate_max_mm": 1.6621609780239917,
+   "t_plate_max_pct_chord": 3.979525188238389,
+   "x_t_plate_max": 0.0501258579738893,
+   "t_plate_median_25_75_mm": 1.6090290327837562,
+   "t_plate_definition": "diameter of the circle inscribed at the mean-line point (thickness normal to the mean line), max over 5-95 % chord; median over 25-75 % chord",
+   "cad_nominal_thickness_mm": 1.6214086095209583,
+   "camber_max_pct_chord": 4.65458620217565,
+   "x_camber_max": 0.7075451243369157,
+   "camber_pos_max_pct": 4.65458620217565,
+   "x_camber_pos": 0.7075451243369157,
+   "camber_neg_min_pct": -0.6521631410553359,
+   "x_camber_neg": 0.0799532230505291,
+   "camber_definition": "mean of upper and lower surface at equal x/c, + toward the +Z (suction) face; camber_max = the extreme of largest magnitude (signed)",
+   "chord_angle_to_rotation_plane_deg": 9.278117238461075,
+   "omega_r_mid_ms": 12.837864897972485,
+   "W_ms": 13.255216902736601,
+   "reynolds": 36909.43558809474,
+   "smoothing": {
+    "n_stl_pts": 441,
+    "sigma_mm": 0.004,
+    "resid_rms_mm": 0.0036256932596992974,
+    "resid_max_mm": 0.018801197017506956
+   },
+   "step_check": {
+    "n_step_pts": 8634,
+    "stl_section_vs_step_max_mm": 0.021211230885790817,
+    "stl_section_vs_step_mean_mm": 0.007972839083425833,
+    "smoothed_outline_vs_step_max_mm": 0.023175970015541662,
+    "smoothed_outline_vs_step_mean_mm": 0.008015888552411187,
+    "dat_points_vs_step_max_mm": 0.021764928747590204
+   },
+   "six_blade_check": [
+    {
+     "blade": 1,
+     "rotation_deg": 60.0,
+     "found": true,
+     "max_dev_mm": 0.01593953906619233,
+     "rms_dev_mm": 0.0014170965137514763,
+     "area_diff_mm2": -0.016026889064093552
+    },
+    {
+     "blade": 2,
+     "rotation_deg": 120.0,
+     "found": true,
+     "max_dev_mm": 0.013451329594061237,
+     "rms_dev_mm": 0.0013115095203161443,
+     "area_diff_mm2": -0.014097010587150294
+    },
+    {
+     "blade": 3,
+     "rotation_deg": 180.0,
+     "found": true,
+     "max_dev_mm": 0.015939635728324193,
+     "rms_dev_mm": 0.001412203407075944,
+     "area_diff_mm2": -0.025486684697469286
+    },
+    {
+     "blade": 4,
+     "rotation_deg": 240.0,
+     "found": true,
+     "max_dev_mm": 0.015115870300604286,
+     "rms_dev_mm": 0.0013619013173166103,
+     "area_diff_mm2": -0.018104595370829202
+    },
+    {
+     "blade": 5,
+     "rotation_deg": 300.0,
+     "found": true,
+     "max_dev_mm": 0.014731554595186835,
+     "rms_dev_mm": 0.0015131427895520818,
+     "area_diff_mm2": -0.009384309105769262
+    }
+   ],
+   "six_blade_max_dev_mm": 0.015939635728324193,
+   "stl_loops_in_plane": [
+    {
+     "n_pts": 444,
+     "area_mm2": 67.90855807745204,
+     "frac_mid_inside": 0.9975062344139651
+    }
+   ],
+   "dat_checks": {
+    "n_points": 201,
+    "n_upper": 101,
+    "n_lower": 101,
+    "first_equals_last": true,
+    "le_point_count": 1,
+    "upper_x_strictly_decreasing": true,
+    "lower_x_strictly_increasing": true,
+    "min_point_spacing": 0.0002540019684963091,
+    "no_consecutive_duplicates": true,
+    "simple_no_self_intersection": true,
+    "upper_above_lower": true,
+    "x_range": [
+     0.0,
+     1.0
+    ]
+   },
+   "kerf_faces": {
+    "strip 1 face (y = a + 0.5)": {
+     "chord_mm": 40.67112651769871,
+     "t_max_pct": 4.299033084580768,
+     "t_plate_median_mm": 1.6073346854948216,
+     "camber_max_pct": 4.552345040674746,
+     "max_dy_vs_line_pct_chord": 0.18884287725006965
+    },
+    "strip 2 face (y = a - 0.5)": {
+     "chord_mm": 42.808132100304576,
+     "t_max_pct": 4.140097510761367,
+     "t_plate_median_mm": 1.6173035787884682,
+     "camber_max_pct": 4.799941084882812,
+     "max_dy_vs_line_pct_chord": 0.18692692519109955
+    }
+   },
+   "sharp_te": {
+    "file": "deliverables/xfoil_dat/cad_sharp_te/cut_1-2.dat",
+    "name_line": "Fan blade cut 1|2 r98-102mm CAD sharpTE",
+    "chord_mm": 41.76800551539832,
+    "chord_rotation_vs_asbuilt_deg": 0.17006608226615863,
+    "chord_rotation_sign": "+ = the sharp TE lies toward the -Z (lower, pressure) face of the as-built chord, i.e. TE down / nose up: alpha against the sharp chord = alpha against the as-built chord + chord_rotation_vs_asbuilt_deg",
+    "chord_angle_to_rotation_plane_deg": 9.448158747053572,
+    "chord_angle_check_deg": 9.448183320727233,
+    "le_shift_pct_chord": 0.0,
+    "max_dev_from_asbuilt_ahead_of_taper_pct_chord": 1.2459580503279654e-15,
+    "max_dev_from_asbuilt_over_taper_pct_chord": 1.865033050813469,
+    "t_max_pct_chord": 4.00789577028473,
+    "x_t_max": 0.034392532620598215,
+    "t_plate_max_pct_chord": 3.9792721177066506,
+    "camber_max_pct_chord": 4.862276692051168,
+    "x_camber_max": 0.7093298687687142,
+    "camber_change_vs_asbuilt_pct_chord": 0.20769048987551858,
+    "construction": {
+     "t_ref": 0.038763608390828756,
+     "x_taper_start": 0.844945566436685,
+     "x_meanline_end": 0.968989113287337,
+     "te_slope_deg": -15.741284013422487,
+     "chord_change_frac": 4.405160619835868e-06,
+     "te_angle_deg": 14.434592079215347,
+     "le_shift_pct_chord": 0.0,
+     "te_y_pct_chord": -0.29682217984809794,
+     "max_dev_from_asbuilt_ahead_of_taper_pct": 1.2459580503279654e-15,
+     "max_dev_from_asbuilt_over_taper_pct": 1.865033050813469
+    },
+    "construction_note": "thickness (normal to the as-built chord) tapered linearly to zero from x_taper_start (TAPER_T = 4 plate thicknesses from the TE) to the TE, the mean line continued along its tangent from x_meanline_end (clear of the round); then re-normalised to the new TE and the outline point farthest from it",
+    "dat_checks": {
+     "n_points": 200,
+     "n_upper": 100,
+     "n_lower": 101,
+     "first_equals_last": true,
+     "le_point_count": 1,
+     "upper_x_strictly_decreasing": true,
+     "lower_x_strictly_increasing": true,
+     "min_point_spacing": 0.00025089440009695886,
+     "no_consecutive_duplicates": true,
+     "simple_no_self_intersection": true,
+     "upper_above_lower": true,
+     "x_range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "photos": {
+    "photo_reading_shows_this_cut": [
+     {
+      "photo": "03",
+      "strip": 1,
+      "strip_confidence": 0.93,
+      "edge": "root",
+      "edge_confidence": 0.9,
+      "p_joint_approx": 0.93,
+      "p_cut_marginal_approx": 0.933,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "2|3",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.027
+       }
+      ]
+     },
+     {
+      "photo": "04",
+      "strip": 1,
+      "strip_confidence": 0.9,
+      "edge": "root",
+      "edge_confidence": 0.9,
+      "p_joint_approx": 0.9,
+      "p_cut_marginal_approx": 0.905,
+      "reading_is_most_probable": true,
+      "alternatives": [
+       {
+        "cut": "2|3",
+        "kind": "other strip, same edge",
+        "p_joint_approx": 0.045
+       }
+      ]
+     }
+    ],
+    "most_probable_for": [
+     {
+      "photo": "03",
+      "p_cut_marginal_approx": 0.933,
+      "photo_reading": "1|2",
+      "runner_up": [
+       [
+        "2|3",
+        0.027
+       ]
+      ]
+     },
+     {
+      "photo": "04",
+      "p_cut_marginal_approx": 0.905,
+      "photo_reading": "1|2",
+      "runner_up": [
+       [
+        "2|3",
+        0.045
+       ]
+      ]
+     },
+     {
+      "photo": "06",
+      "p_cut_marginal_approx": 0.48,
+      "photo_reading": "2|3",
+      "runner_up": [
+       [
+        "2|3",
+        0.338
+       ]
+      ]
+     }
+    ],
+    "alternative_readings_showing_this_cut": [
+     {
+      "photo": "06",
+      "as_alternative": "other edge of the same strip",
+      "strip": 2,
+      "edge": "tip",
+      "p_joint_approx": 0.48,
+      "photo_reading": "2|3"
+     }
+    ]
+   }
+  }
+ ]
+}
