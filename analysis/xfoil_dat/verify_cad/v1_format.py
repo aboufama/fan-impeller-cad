@@ -134,7 +134,7 @@ def check(path):
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(ROOT, "deliverables/xfoil_dat/cad/*.dat"))) + \
+    files = sorted(glob.glob(os.path.join(ROOT, "deliverables/xfoil_dat/cad_asbuilt_roundTE/*.dat"))) + \
         sorted(glob.glob(os.path.join(ROOT, "deliverables/xfoil_dat/cad_sharp_te/*.dat")))
     out = {}
     for f in files:

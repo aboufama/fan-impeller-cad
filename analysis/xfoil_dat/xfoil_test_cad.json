@@ -1666,7 +1666,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.0,
+     "seconds": 3.1,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -1870,7 +1870,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.6,
+     "seconds": 1.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -3019,7 +3019,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.1,
+     "seconds": 1.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -3587,7 +3587,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.8,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -4144,7 +4144,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.4,
+     "seconds": 3.7,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -4701,7 +4701,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 4.9,
+     "seconds": 4.8,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -5277,7 +5277,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.7,
+     "seconds": 3.6,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -5812,7 +5812,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.9,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -6016,7 +6016,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.0,
+     "seconds": 1.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -7121,7 +7121,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 0.6,
+     "seconds": 0.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -7709,7 +7709,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.7,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -8266,7 +8266,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 4.3,
+     "seconds": 4.7,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -8823,7 +8823,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.5,
+     "seconds": 3.4,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -9627,7 +9627,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.2,
+     "seconds": 3.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -9831,7 +9831,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.3,
+     "seconds": 2.7,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -10388,7 +10388,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.8,
+     "seconds": 2.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -10969,7 +10969,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.1,
+     "seconds": 2.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -11526,7 +11526,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.8,
+     "seconds": 1.9,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -12105,7 +12105,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.8,
+     "seconds": 2.9,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -12673,7 +12673,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 5.2,
+     "seconds": 5.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -13249,7 +13249,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.4,
+     "seconds": 2.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -13806,7 +13806,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.6,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -14010,7 +14010,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.3,
+     "seconds": 2.4,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -14567,7 +14567,7 @@
      "solver_messages": [],
      "timed_out": true,
      "return_code": null,
-     "seconds": 153.7,
+     "seconds": 153.8,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -14956,7 +14956,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.8,
+     "seconds": 2.9,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -15918,7 +15918,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 9.0,
+     "seconds": 8.9,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -16308,7 +16308,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 13.7,
+     "seconds": 14.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -16707,7 +16707,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.1,
+     "seconds": 2.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -16913,7 +16913,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.1,
+     "seconds": 3.2,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -17117,7 +17117,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.9,
+     "seconds": 2.7,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -17674,7 +17674,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 7.0,
+     "seconds": 6.2,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -18110,7 +18110,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.8,
+     "seconds": 1.7,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -18678,7 +18678,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 4.8,
+     "seconds": 5.2,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -19094,7 +19094,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 7.7,
+     "seconds": 7.4,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -19517,7 +19517,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 14.0,
+     "seconds": 14.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -19940,7 +19940,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.9,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -20497,7 +20497,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.4,
+     "seconds": 3.6,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -20701,7 +20701,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.4,
+     "seconds": 3.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -22287,7 +22287,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 5.2,
+     "seconds": 5.5,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -22715,7 +22715,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 5.6,
+     "seconds": 5.8,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -23250,7 +23250,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 168.2,
+     "seconds": 172.3,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -23634,7 +23634,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 15.7,
+     "seconds": 17.1,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -23925,7 +23925,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.9,
+     "seconds": 3.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -24129,7 +24129,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 2.1,
+     "seconds": 2.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -24708,7 +24708,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 3.7,
+     "seconds": 3.9,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -25846,7 +25846,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 1.9,
+     "seconds": 2.2,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -26425,7 +26425,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 6.1,
+     "seconds": 6.2,
      "inviscid": {
       "n_converged": 17,
       "alpha": [
@@ -26960,7 +26960,7 @@
      "solver_messages": [],
      "timed_out": false,
      "return_code": 0,
-     "seconds": 7.7,
+     "seconds": 8.0,
      "inviscid": {
       "n_converged": 17,
       "alpha": [

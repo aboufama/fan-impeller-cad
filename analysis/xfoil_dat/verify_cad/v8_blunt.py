@@ -90,5 +90,5 @@ def make(f):
 
 
 if __name__ == "__main__":
-    jobs = [make(f) for f in sorted(glob.glob(os.path.join(ROOT, "deliverables/xfoil_dat/cad/*.dat")))]
+    jobs = [make(f) for f in sorted(glob.glob(os.path.join(ROOT, "deliverables/xfoil_dat/cad_asbuilt_roundTE/*.dat")))]
     print(" ".join("%s:%.0f" % j for j in jobs))

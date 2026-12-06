@@ -1366,8 +1366,10 @@ def write_readmes(table, summary, PNAME):
       "rotation in the table. The *chord angle to rotation plane* in the table is that of the sharp chord, i.e. "
       "the blade-element pitch angle to use with these files." % (min(rot), max(rot)))
     a("- **It is a modelling choice:** against the rounded as-built files, XFOIL's inviscid zero-lift angle moves by "
-      "%.1f-%.1f deg toward negative angles%s. The physical trailing edge is somewhere between the two; treat the difference as a modelling "
-      "uncertainty. (An open blunt TE with only the round removed gives zero-lift angles close to the sharp files.)" % (
+      "%.1f-%.1f deg toward negative angles%s. The rounded files' values come from where XFOIL puts its Kutta point (on top of the hook); an "
+      "independent check with an open blunt TE (only the round removed, not shipped) gave inviscid zero-lift angles "
+      "0.1-1.7 deg from those of the sharp files, so the sharp files are the better model. Still, treat the TE closure as a modelling "
+      "uncertainty of the order of these differences." % (
           min(-x_ for x_ in sh0), max(-x_ for x_ in sh0), (" and the viscous CL at 4 deg rises by %.2f-%.2f where both converge" % (min(dcl), max(dcl)))
           if dcl else ""))
     a("")
