@@ -16,7 +16,7 @@ Strokes are opened up where they would pass in front of the wheel, so it stays v
 | Animation: long paths with travel time | `python3 trace_flow.py` | `work/flow_paths.npz` |
 | Animation: tube buffers | `python3 build_flow.py` | `web/c_*.bin`, `web/flow_meta.json` |
 | Animation: frames | `node record.js work/frames 30 1080 1.5` | 480 JPEG frames |
-| Animation: video | see `make_video.sh` | `deliverables/airflow/fan_vortex.mp4` |
+| Animation: video | see `make_video.sh` | `deliverables/airflow/fan_vortex.mp4` (the stored clip is the first 8 s, 242 frames: the camera turns about 180 degrees and it does not loop) |
 
 In the animation each stroke travels along its path at the air's own speed, slowed 83 times (0.012 s of air travel
 per second of video), and the camera circles the axis once in the 16 s loop. Every stroke repeats a whole number of
