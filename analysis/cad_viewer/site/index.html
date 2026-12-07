@@ -1,0 +1,310 @@
+<title>Fan Impeller CAD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering model viewer for a school fluids project
+   IDEA a datasheet page for one part, with the part itself live on it
+   PICTURE the 3D impeller with the simulated air streaming through it, and the saw-cut sections on one blade
+   COLOUR white ground, black ink, cobalt title strip, pale cobalt zones; airflow keeps its blue/cyan/orange
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: cobalt strip with title and figures, then viewer left and control panel right; phone: strip, viewer, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5263,#a3abbd);--line:light-dark(#d9def0,#232b45);--zone:light-dark(#eef2ff,#11172a);--cobalt:light-dark(#1240e0,#1a3fc4);--accent:#e76624;--canvas:light-dark(#ffffff,#0a0d18);--fan:light-dark(#9aa2ad,#8b94a1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+.strip{background:var(--cobalt);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(20px,3vw,36px))}
+.strip .inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:600 clamp(32px,4.4vw,48px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.strip p{margin:0;color:#dfe6ff;max-width:56ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff55}
+.figs div{padding:10px 10px 0 0}
+.figs b{display:block;font:600 clamp(20px,2.2vw,26px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:#dfe6ff}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.viewer{position:relative;height:clamp(440px,74vh,780px);border:1px solid var(--line);background:var(--canvas);overflow:hidden;touch-action:none}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:8px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--canvas) 85%,transparent);padding:2px 6px}
+.load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;background:var(--canvas)}
+.load b{display:block;font:600 20px "Space Grotesk",sans-serif;color:var(--ink);margin-bottom:6px}
+.bar{width:220px;height:4px;background:var(--line);margin:10px auto 0}.bar i{display:block;height:100%;width:0;background:var(--cobalt)}
+.panel{display:grid;gap:14px}
+.box{border:1px solid var(--line);background:var(--zone);padding:14px}
+.box h2{font:600 17px/1.2 "Space Grotesk",sans-serif;margin:0 0 10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;cursor:pointer;font-size:15px}
+.sw input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;margin:0;flex:none;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:left .15s}
+.sw input:checked{background:var(--cobalt)}.sw input:checked::after{left:21px}
+.sw input:focus-visible,button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--cobalt)}button[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+label.sl{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--cobalt);height:28px}
+.cuts{display:grid;gap:2px}
+.cuts button{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;text-align:left;border:0;border-left:3px solid transparent;background:transparent;padding:7px 8px;min-height:36px}
+.cuts button span:nth-child(2),.cuts button span:nth-child(3){color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cuts button[aria-pressed=true]{background:var(--bg);border-left-color:var(--accent);color:var(--ink)}
+.prof{position:relative;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line)}
+.prof svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{font-size:13px;color:var(--mute)}.stats b{display:block;font:600 16px "Space Grotesk",sans-serif;color:var(--ink);white-space:nowrap}
+.file{font-size:13px;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+.notes{background:var(--zone)}
+.notes .inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.notes h3{font:600 18px "Space Grotesk",sans-serif;margin:0 0 6px}.notes p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
+.key{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px}.key span{display:flex;align-items:center;gap:6px}.key i{width:22px;height:6px;border-radius:3px}
+code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.strip .inner{grid-template-columns:minmax(0,1fr)}.notes .inner{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:600px){.viewer{height:62vh;min-height:380px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band strip"><div class="inner">
+  <div><h1>Fan impeller CAD</h1>
+  <p>Six-blade window-fan impeller modelled from photos, with the air paths from its flow simulation at 1250 rpm.</p></div>
+  <div class="figs">
+    <div><b>210.8 mm</b><span>tip diameter</span></div><div><b>79.8 mm</b><span>hub diameter</span></div>
+    <div><b>6</b><span>blades</span></div><div><b>1250 rpm</b><span>simulated speed</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="inner main">
+  <div class="viewer" id="viewer">
+    <div class="hint">Drag to turn, scroll or pinch to zoom, right-drag to pan</div>
+    <div class="load" id="load"><div><b>Loading the model</b><span id="loadTxt">0 of 9.4 MB</span><div class="bar"><i id="loadBar"></i></div></div></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>Show</h2>
+      <label class="sw">Airflow<input type="checkbox" id="tFlow" checked></label>
+      <label class="sw">Saw cuts on one blade<input type="checkbox" id="tCuts"></label>
+      <label class="sw">Turntable<input type="checkbox" id="tSpin" checked></label>
+      <label class="sl" for="speed">Air speed shown: <span id="speedTxt"></span></label>
+      <input type="range" id="speed" min="0" max="100" value="50">
+      <div class="row"><button id="play" aria-pressed="false">Pause airflow</button></div>
+    </div>
+    <div class="box"><h2>Camera</h2>
+      <div class="row" id="views">
+        <button data-v="three">Three-quarter</button><button data-v="top">Top</button>
+        <button data-v="side">Side</button><button data-v="under">Underside</button><button data-v="blade">Blade close-up</button>
+      </div>
+    </div>
+    <div class="box"><h2>Saw cuts</h2>
+      <div class="cuts" id="cuts"></div>
+      <div class="prof" id="prof"></div>
+      <div class="stats" id="stats"></div>
+      <div class="file" id="file"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band notes"><div class="inner">
+  <div><h3>The model</h3><p>Built from 13 photos and a walk-around video of the real impeller. The CAD files are <code>deliverables/fan.step</code> and <code>fan.stl</code>; overlays of the model on the photos are in <code>deliverables/overlays</code>.</p></div>
+  <div><h3>Airflow</h3><p>Paths from the OpenFOAM simulation of one impeller at 1250 rpm in a plain 228.6 mm opening, seen riding with the impeller, which is why they coil tightly. They move at the simulated speed, slowed down.</p>
+    <div class="key"><span><i style="background:#e9a055"></i>near the axis</span><span><i style="background:#2e6fd8"></i>jet</span><span><i style="background:#3cc0d6"></i>outer air</span></div></div>
+  <div><h3>Saw cuts</h3><p>The loops are where one blade was sawn into strips 1 to 7; the chosen cut is orange. Each is the exact CAD section in that plane, the same shape as the files in <code>cad_asbuilt_roundTE/</code> (chord = 1, Selig order).</p></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const SIZES = {'fan_pos.b64.txt': 2132256, 'fan_nor.b64.txt': 533064, 'fan_idx.b64.txt': 4074368, 'flow_pts.b64.txt': 2545836, 'flow.json': 38303, 'cuts.json': 54841};
+const TOTAL = Object.values(SIZES).reduce((a, b) => a + b, 0), got = {};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function progress() {
+  const s = Object.values(got).reduce((a, b) => a + b, 0);
+  $('loadTxt').textContent = (s / 1e6).toFixed(1) + ' of ' + (TOTAL / 1e6).toFixed(1) + ' MB';
+  $('loadBar').style.width = Math.min(100, 100 * s / TOTAL) + '%';
+}
+async function load(name) {
+  const r = await fetch(name); if (!r.ok) throw new Error(name + ' ' + r.status);
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; got[name] = n; progress(); }
+  const buf = new Uint8Array(n); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  if (!name.endsWith('.b64.txt')) return buf.buffer;
+  const bin = atob(new TextDecoder().decode(buf)), out = new Uint8Array(bin.length);   // binary data travels as base64 text
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
+const txt = b => new TextDecoder().decode(b);
+const view = $('viewer');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { $('load').innerHTML = '<div><b>3D needs WebGL</b>This browser could not start WebGL.</div>'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(28, 1, 10, 20000); cam.up.set(0, 0, 1);
+const key = new THREE.DirectionalLight(0xffffff, 1.0), fill = new THREE.DirectionalLight(0xffffff, 0.25);
+cam.add(key); cam.add(fill); key.position.set(-400, 700, 300); fill.position.set(500, -100, 200); scene.add(cam);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d3de, 0.15));
+const controls = new THREE.OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true; controls.autoRotateSpeed = -0.8;
+function cssColour(v) {
+  const p = document.createElement('div'); p.style.background = 'var(' + v + ')'; p.style.display = 'none'; document.body.append(p);
+  const c = getComputedStyle(p).backgroundColor; p.remove(); return new THREE.Color(c);
+}
+let fanMat = null;
+function theme() { renderer.setClearColor(cssColour('--canvas'), 1); if (fanMat) fanMat.color.copy(cssColour('--fan').convertSRGBToLinear()); }
+new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme); theme();
+const ro = new ResizeObserver(() => { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); });
+ro.observe(view);
+
+// camera views (mm, fan frame: +Z out of the closed hub face)
+const VIEWS = { three: [-38, 16, 720, [0, 0, -30]], top: [-90, 88, 760, [0, 0, -20]], side: [-38, 3, 900, [0, 0, -60]],
+  under: [-38, -38, 820, [0, 0, -40]], blade: [31, 62, 340, [60, 34, -18]] };
+let tween = null;
+function goView(v) {
+  const [az, el, d, t] = VIEWS[v], a = az * Math.PI / 180, e = el * Math.PI / 180;
+  const to = new THREE.Vector3(t[0] + d * Math.cos(e) * Math.cos(a), t[1] + d * Math.cos(e) * Math.sin(a), t[2] + d * Math.sin(e));
+  const tt = new THREE.Vector3(...t);
+  if (reduce) { cam.position.copy(to); controls.target.copy(tt); return; }
+  tween = { p0: cam.position.clone(), t0: controls.target.clone(), p1: to, t1: tt, s: performance.now() };
+  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+}
+$('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('tSpin').checked = false; controls.autoRotate = false; goView(b.dataset.v); } });
+
+const uni = { uT: { value: 0 }, uK: { value: 0.012 }, uCam: { value: new THREE.Vector3(1, 0, 0) } };
+let flowMesh = null, cutGroup = new THREE.Group(), cutData = [], sel = 3, playing = !reduce;
+scene.add(cutGroup); cutGroup.visible = false;
+
+function buildFlow(pts, meta) {
+  const P = new Float32Array(pts), small = innerWidth < 600;
+  let nv = 0, ni = 0;
+  for (const p of meta.paths) { const seg = p.r > 1.5 ? (small ? 6 : 8) : (small ? 5 : 6); p.seg = seg; nv += p.n * seg; ni += (p.n - 1) * seg * 6; }
+  const pos = new Float32Array(nv * 3), off = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), s = new Float32Array(nv),
+    par = new Float32Array(nv * 4), ext = new Float32Array(nv * 2), col = new Float32Array(nv * 3), idx = new Uint32Array(ni);
+  let v = 0, k = 0; const c = new THREE.Color();
+  for (const p of meta.paths) {
+    c.set(p.c).convertSRGBToLinear();
+    const n = p.n, seg = p.seg; let ax = 0, ay = 0, az = 1, first = true;
+    for (let j = 0; j < n; j++) {
+      const i0 = 4 * (p.o + Math.max(j - 1, 0)), i1 = 4 * (p.o + Math.min(j + 1, n - 1)), ic = 4 * (p.o + j);
+      let tx = P[i1] - P[i0], ty = P[i1 + 1] - P[i0 + 1], tz = P[i1 + 2] - P[i0 + 2]; const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+      let bx = -tz * tx, by = -tz * ty, bz = 1 - tz * tz;                 // z made normal to the tangent
+      let bl = Math.hypot(bx, by, bz);
+      if (bl < 0.2) { const d = ax * tx + ay * ty + az * tz; bx = ax - d * tx; by = ay - d * ty; bz = az - d * tz; bl = Math.hypot(bx, by, bz) || 1; }
+      bx /= bl; by /= bl; bz /= bl;
+      if (!first && bx * ax + by * ay + bz * az < 0) { bx = -bx; by = -by; bz = -bz; }
+      ax = bx; ay = by; az = bz; first = false;
+      const cx = ty * az - tz * ay, cy = tz * ax - tx * az, cz = tx * ay - ty * ax;   // B = T x A
+      for (let q = 0; q < seg; q++) {
+        const ph = 2 * Math.PI * q / seg, co = Math.cos(ph), si = Math.sin(ph);
+        pos.set([P[ic], P[ic + 1], P[ic + 2]], 3 * v);
+        off.set([co * ax + p.f * si * cx, co * ay + p.f * si * cy, co * az + p.f * si * cz], 3 * v);
+        let nx = co * ax + si / p.f * cx, ny = co * ay + si / p.f * cy, nz = co * az + si / p.f * cz; const nl = Math.hypot(nx, ny, nz);
+        nor.set([nx / nl, ny / nl, nz / nl], 3 * v); s[v] = P[ic + 3];
+        par.set([p.r, p.P, p.ph, p.L], 4 * v); ext.set([p.b, p.k], 2 * v); col.set([c.r, c.g, c.b], 3 * v);
+        if (j < n - 1) { const a0 = v, a1 = v - q + (q + 1) % seg; idx.set([a0, a1, a1 + seg, a0, a1 + seg, a0 + seg], k); k += 6; }
+        v++;
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  [['position', pos, 3], ['aOff', off, 3], ['normal', nor, 3], ['aS', s, 1], ['aP', par, 4], ['aX', ext, 2], ['color', col, 3]]
+    .forEach(([n, a, d]) => g.setAttribute(n, new THREE.BufferAttribute(a, d)));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.5 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, uni);
+    sh.vertexShader = 'uniform float uT; uniform float uK; uniform vec3 uCam;\nattribute vec3 aOff; attribute float aS; attribute vec4 aP; attribute vec2 aX;\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', `
+      float prof = 0.0;
+      for (int w = 0; w < 2; w++) {
+        float hd = mod(uT * uK + aP.z + 0.5 * aP.y * float(w), aP.y);
+        float u = (aS - (hd - aP.w)) / aP.w;
+        if (u > 0.0 && u < 1.0) prof = max(prof, pow(sin(3.14159265 * pow(u, aX.x)), 0.62));
+      }
+      float rr = length(position.xy);
+      float facing = dot(position.xy / max(rr, 1e-3), normalize(uCam.xy + vec2(1e-5)));
+      float hide = smoothstep(0.47, 0.69, facing) * smoothstep(-40.0, -22.0, position.z) * (1.0 - smoothstep(110.0, 135.0, position.z))
+                 * smoothstep(40.0, 56.0, rr) * (1.0 - aX.y) * (1.0 - smoothstep(0.55, 0.85, abs(uCam.z)));
+      prof *= 1.0 - hide;
+      vec3 transformed = position + aOff * aP.x * prof * 0.8;`);
+  };
+  flowMesh = new THREE.Mesh(g, m); flowMesh.frustumCulled = false; scene.add(flowMesh);
+  const axm = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, roughness: 0.6 });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 600, 12), axm); shaft.rotation.x = Math.PI / 2; shaft.position.z = -60;
+  const head = new THREE.Mesh(new THREE.ConeGeometry(4.2, 16, 20), axm); head.rotation.x = Math.PI / 2; head.position.z = 248;
+  flowMesh.add(shaft, head);
+}
+
+function buildCuts(list) {
+  cutData = list;
+  list.forEach((c, i) => {
+    const curve = new THREE.CatmullRomCurve3(c.loop.filter((_, j) => j % 2 === 0).map(p => new THREE.Vector3(...p)), true);
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, envMapIntensity: 0.3 });
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.42, 8, true), mat); m.userData.i = i; cutGroup.add(m);
+  });
+  $('cuts').innerHTML = list.map((c, i) => `<button data-i="${i}" aria-pressed="false"><span>${c.cut === 'root' ? 'root' : 'cut ' + c.cut}</span><span>r ${c.r[0]}–${c.r[1]} mm</span><span>${c.chord} mm</span></button>`).join('');
+  $('cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { selectCut(+b.dataset.i); if (!$('tCuts').checked) { $('tCuts').checked = true; showCuts(true); } } });
+  selectCut(sel);
+}
+function selectCut(i) {
+  sel = i; const c = cutData[i];
+  document.querySelectorAll('#cuts button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  cutGroup.children.forEach(m => { const on = m.userData.i === i; m.material.color.set(on ? 0xe76624 : 0x5a6270).convertSRGBToLinear(); m.material.emissive.set(on ? 0x2a0c00 : 0x000000); });
+  drawProfile();
+  $('stats').innerHTML = [['Chord', c.chord + ' mm'], ['Radius', c.r[0] + '–' + c.r[1] + ' mm'], ['Plate', c.t + ' mm'],
+    ['Max camber', (c.camber > 0 ? '+' : '') + c.camber + ' %'], ['Pitch angle', c.angle + '°'], ['Re', c.re.toLocaleString('en-US')]]
+    .map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join('');
+  $('file').textContent = 'File: cad_asbuilt_roundTE/' + c.file;
+}
+const prof = $('prof');
+function drawProfile() {
+  if (!cutData.length) return;
+  const c = cutData[sel], W = prof.clientWidth, H = prof.clientHeight, m = 16;
+  const xs = c.xy.map(p => p[0]), ys = c.xy.map(p => p[1]);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys), sc = Math.min((W - 2 * m) / 1, (H - 34) / (y1 - y0));
+  const ox = (W - sc) / 2, oy = 14 + (H - 34) / 2 + (y1 + y0) / 2 * sc;
+  const d = c.xy.map((p, j) => (j ? 'L' : 'M') + (ox + p[0] * sc).toFixed(1) + ' ' + (oy - p[1] * sc).toFixed(1)).join('') + 'Z';
+  prof.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Section at ${c.cut}"><line x1="${ox}" x2="${ox + sc}" y1="${oy}" y2="${oy}" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <path d="${d}" fill="#e7662433" stroke="#e76624" stroke-width="1.5"/>
+    <text x="${ox}" y="${H - 6}" font-size="13" fill="var(--mute)">LE</text><text x="${ox + sc}" y="${H - 6}" font-size="13" fill="var(--mute)" text-anchor="end">TE</text>
+    <text x="${W / 2}" y="${H - 6}" font-size="13" fill="var(--mute)" text-anchor="middle">true shape, +Z face up</text></svg>`;
+}
+new ResizeObserver(drawProfile).observe(prof);
+function showCuts(on) { cutGroup.visible = on; if (on) { $('tSpin').checked = false; controls.autoRotate = false; $('tFlow').checked = false; if (flowMesh) flowMesh.visible = false; goView('blade'); } }
+$('tCuts').addEventListener('change', e => showCuts(e.target.checked));
+$('tFlow').addEventListener('change', e => { if (flowMesh) flowMesh.visible = e.target.checked; });
+$('tSpin').addEventListener('change', e => { controls.autoRotate = e.target.checked; });
+function setSpeed() { const k = 1 / (300 * Math.pow(30 / 300, $('speed').value / 100)); uni.uK.value = k; $('speedTxt').textContent = '1/' + Math.round(1 / k) + ' of real'; }
+$('speed').addEventListener('input', setSpeed); setSpeed();
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause airflow' : 'Play airflow'; });
+if (reduce) { $('tSpin').checked = false; $('play').textContent = 'Play airflow'; }
+controls.autoRotate = $('tSpin').checked;
+
+(async () => {
+  try {
+    const [fp, fn, fi, pts, fj, cj] = await Promise.all(['fan_pos.b64.txt', 'fan_nor.b64.txt', 'fan_idx.b64.txt', 'flow_pts.b64.txt', 'flow.json', 'cuts.json'].map(load));
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(fp), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(fn), 3, true));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(fi), 1));
+    fanMat = new THREE.MeshPhysicalMaterial({ color: cssColour('--fan').convertSRGBToLinear(), roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.3, side: THREE.DoubleSide });
+    scene.add(new THREE.Mesh(g, fanMat));
+    buildFlow(pts, JSON.parse(txt(fj)));
+    buildCuts(JSON.parse(txt(cj)));
+    $('load').hidden = true;
+  } catch (e) { $('load').innerHTML = '<div><b>The model did not load</b>' + String(e.message).replace(/[<>&]/g, '') + '</div>'; }
+})();
+goView('three'); if (tween) { cam.position.copy(tween.p1); controls.target.copy(tween.t1); tween = null; }
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (tween) { const u = Math.min(1, (now - tween.s) / 700), e = u * u * (3 - 2 * u);
+    cam.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
+  if (playing) uni.uT.value += dt;
+  controls.update();
+  uni.uCam.value.copy(cam.position).sub(controls.target).normalize();
+  renderer.render(scene, cam);
+});
+}
+</script>

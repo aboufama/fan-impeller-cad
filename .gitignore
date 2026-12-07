@@ -52,3 +52,5 @@ analysis/report_check_reader/*.py
 analysis/xfoil_dat/verify_*/*.npz
 analysis/flowviz/art/work/
 analysis/flowviz/art/web/*.bin
+analysis/cad_viewer/site/*.bin
+analysis/cad_viewer/site/*.b64.txt
