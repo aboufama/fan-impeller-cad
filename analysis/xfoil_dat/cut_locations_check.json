@@ -1,0 +1,107 @@
+[
+ {
+  "cut": "root",
+  "file": "cut_root.dat",
+  "name_line": "Fan blade cut root y+0.5mm CAD+blend roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.01934873210433686,
+  "mean_dist_mm": 0.0034964092635753957,
+  "max_dist_to_cut_plane_mm": 5.60371491607934e-15,
+  "chord_mm": 39.322312256418115,
+  "r_range_mm": [
+   40.317849771470804,
+   45.0027274145421
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "6|7",
+  "file": "cut_6-7.dat",
+  "name_line": "Fan blade cut 6|7 r47-51mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.016405220767967063,
+  "mean_dist_mm": 0.004408804929302522,
+  "max_dist_to_cut_plane_mm": 1.0981886427277048e-14,
+  "chord_mm": 43.573210201265816,
+  "r_range_mm": [
+   47.39828258617532,
+   51.51392686353883
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "5|6",
+  "file": "cut_5-6.dat",
+  "name_line": "Fan blade cut 5|6 r59-65mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.026102056846890608,
+  "mean_dist_mm": 0.0037939893904614186,
+  "max_dist_to_cut_plane_mm": 1.277198534073453e-14,
+  "chord_mm": 51.62160451140245,
+  "r_range_mm": [
+   59.21829822808713,
+   65.4587319182162
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "4|5",
+  "file": "cut_4-5.dat",
+  "name_line": "Fan blade cut 4|5 r69-76mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.02137130563885114,
+  "mean_dist_mm": 0.004151692077726333,
+  "max_dist_to_cut_plane_mm": 1.4723068830357923e-14,
+  "chord_mm": 56.861931249485195,
+  "r_range_mm": [
+   68.9693441589206,
+   76.03962243346763
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "3|4",
+  "file": "cut_3-4.dat",
+  "name_line": "Fan blade cut 3|4 r78-85mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.015325870112484529,
+  "mean_dist_mm": 0.0034695677068743804,
+  "max_dist_to_cut_plane_mm": 1.1431015745259156e-14,
+  "chord_mm": 60.19062552415052,
+  "r_range_mm": [
+   78.11332805722185,
+   85.57733848201876
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "2|3",
+  "file": "cut_2-3.dat",
+  "name_line": "Fan blade cut 2|3 r88-94mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.020278839004532315,
+  "mean_dist_mm": 0.0027578059512577153,
+  "max_dist_to_cut_plane_mm": 1.3827973833110923e-14,
+  "chord_mm": 55.94168198931837,
+  "r_range_mm": [
+   87.88309571767358,
+   94.36598814276148
+  ],
+  "first_equals_last": true
+ },
+ {
+  "cut": "1|2",
+  "file": "cut_1-2.dat",
+  "name_line": "Fan blade cut 1|2 r98-102mm CAD roundTE",
+  "n_points": 201,
+  "max_dist_to_cad_section_mm": 0.018936123732771426,
+  "mean_dist_mm": 0.0032678499893629104,
+  "max_dist_to_cut_plane_mm": 1.2061869021296998e-14,
+  "chord_mm": 41.76782152143578,
+  "r_range_mm": [
+   97.8036452990393,
+   101.54987551043095
+  ],
+  "first_equals_last": true
+ }
+]
