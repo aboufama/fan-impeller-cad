@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fan vortex flow</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const EL = +(q.get('el') ?? 24), DIST = +(q.get('dist') ?? 1820), FOV = +(q.get('fov') ?? 20), TZ = +(q.get('tz') ?? -52);
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping; renderer.setClearColor(0xffffff, 1);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 2.1); scene.add(key); key.target.position.set(0, 0, TZ); scene.add(key.target);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); scene.add(fill); fill.target.position.set(0, 0, TZ); scene.add(fill.target);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d3de, 0.25));
+const meta = await (await fetch('flow_meta.json')).json();
+async function bin(name, T) { return new T(await (await fetch(name)).arrayBuffer()); }
+const [cp, co, cn, cs, cpar, cext, ccol, cidx, fp, fn] = await Promise.all([
+  bin('c_pos.bin', Float32Array), bin('c_off.bin', Int16Array), bin('c_nor.bin', Int16Array), bin('c_s.bin', Float32Array),
+  bin('c_par.bin', Float32Array), bin('c_ext.bin', Float32Array), bin('c_col.bin', Uint8Array), bin('c_idx.bin', Uint32Array),
+  bin('f_pos.bin', Float32Array), bin('f_nor.bin', Float32Array)]);
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(cp, 3));
+g.setAttribute('aOff', new THREE.BufferAttribute(co, 3, true));
+g.setAttribute('normal', new THREE.BufferAttribute(cn, 3, true));
+g.setAttribute('aS', new THREE.BufferAttribute(cs, 1));
+g.setAttribute('aP', new THREE.BufferAttribute(cpar, 4));
+g.setAttribute('aX', new THREE.BufferAttribute(cext, 2));
+const lin = new Float32Array(ccol.length); const c = new THREE.Color();
+for (let i = 0; i < ccol.length; i += 3) { c.setRGB(ccol[i] / 255, ccol[i + 1] / 255, ccol[i + 2] / 255, THREE.SRGBColorSpace); lin[i] = c.r; lin[i + 1] = c.g; lin[i + 2] = c.b; }
+g.setAttribute('color', new THREE.BufferAttribute(lin, 3));
+g.setIndex(new THREE.BufferAttribute(cidx, 1));
+const uni = { uT: { value: 0 }, uK: { value: meta.k }, uCamDir: { value: new THREE.Vector2(1, 0) } };
+const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.45 });
+mat.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, uni);
+  sh.vertexShader = `uniform float uT; uniform float uK; uniform vec2 uCamDir;
+attribute vec3 aOff; attribute float aS; attribute vec4 aP; attribute vec2 aX;
+` + sh.vertexShader.replace('#include <begin_vertex>', `
+  // two strokes ride each path, half a period apart
+  float prof = 0.0;
+  for (int w = 0; w < 2; w++) {
+    float hd = mod(uT * uK + aP.z + 0.5 * aP.y * float(w), aP.y);
+    float u = (aS - (hd - aP.w)) / aP.w;
+    if (u > 0.0 && u < 1.0) prof = max(prof, pow(sin(3.14159265 * pow(u, aX.x)), 0.62));
+  }
+  float rr = length(position.xy);
+  float facing = dot(position.xy / max(rr, 1e-3), uCamDir);
+  float hide = smoothstep(0.47, 0.69, facing) * smoothstep(-40.0, -22.0, position.z) * (1.0 - smoothstep(110.0, 135.0, position.z))
+             * smoothstep(40.0, 56.0, rr) * (1.0 - aX.y);
+  prof *= (1.0 - hide);
+  vec3 transformed = position + aOff * aP.x * prof;`);
+};
+const strokes = new THREE.Mesh(g, mat); strokes.frustumCulled = false; scene.add(strokes);
+const fg = new THREE.BufferGeometry();
+fg.setAttribute('position', new THREE.BufferAttribute(fp, 3)); fg.setAttribute('normal', new THREE.BufferAttribute(fn, 3));
+scene.add(new THREE.Mesh(fg, new THREE.MeshPhysicalMaterial({ color: 0xb9bfc7, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.5, side: THREE.DoubleSide })));
+const axm = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, roughness: 0.6 });
+const Z0 = -360, Z1 = 240;
+const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, Z1 - Z0, 12), axm); shaft.rotation.x = Math.PI / 2; shaft.position.z = (Z0 + Z1) / 2; scene.add(shaft);
+const head = new THREE.Mesh(new THREE.ConeGeometry(4.2, 16, 20), axm); head.rotation.x = Math.PI / 2; head.position.z = Z1 + 8; scene.add(head);
+const cam = new THREE.PerspectiveCamera(FOV, W / H, 50, 10000); cam.up.set(0, 0, 1);
+const e = THREE.MathUtils.degToRad(EL);
+window.renderAt = (t, azDeg) => {
+  const a = THREE.MathUtils.degToRad(azDeg);
+  cam.position.set(DIST * Math.cos(e) * Math.cos(a), DIST * Math.cos(e) * Math.sin(a), TZ + DIST * Math.sin(e));
+  cam.lookAt(0, 0, TZ); cam.updateMatrixWorld();
+  uni.uT.value = t; uni.uCamDir.value.set(Math.cos(a), Math.sin(a));
+  // lights keep the same place relative to the camera (as in the still)
+  const k0 = new THREE.Vector3(-600, -900, 1400), f0 = new THREE.Vector3(900, 300, 200);
+  const rot = THREE.MathUtils.degToRad(azDeg + 38);
+  key.position.copy(k0).applyAxisAngle(new THREE.Vector3(0, 0, 1), rot);
+  fill.position.copy(f0).applyAxisAngle(new THREE.Vector3(0, 0, 1), rot);
+  renderer.render(scene, cam);
+};
+window.__meta = meta; window.__ready = true;
+</script></body></html>
