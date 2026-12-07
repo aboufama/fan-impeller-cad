@@ -54,3 +54,4 @@ analysis/flowviz/art/work/
 analysis/flowviz/art/web/*.bin
 analysis/cad_viewer/site/*.bin
 analysis/cad_viewer/site/*.b64.txt
+work/dissect/
