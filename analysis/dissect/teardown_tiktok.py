@@ -279,91 +279,45 @@ def pan_labels(shot, dur, items, t_min=0.6, edge=0.86):
 
 
 def cut():
+    """each part is named once, in the shot where it is clearest; only the fan's own working parts get a label"""
     S = []
-    # 1. the fan as we got it
-    S.append((Clip("Fan Stationary.mov", 0.2, 4.6, 1.5), 9.4,
+    # the fan as we got it
+    S.append((Clip("Fan Stationary.mov", 0.2, 4.6, 1.5), 8.2,
               [Pop("Twin window fan\nteardown", (0.5, 0.42), 0.2, 4.3, size=76, style="Bold"),
                caption("The front", at=(0.5, 0.93), t0=4.7)]
-              + stagger(5.0, 0.5, [
-                  ("Speed knobs (x2)", (0.52, 0.035), [(0.37, 0.115), (0.66, 0.11)]),
+              + stagger(4.9, 0.5, [
+                  ("Speed knob", (0.24, 0.04), [(0.37, 0.115)]),
                   ("Airflow-direction switch", (0.30, 0.215), [(0.51, 0.12)]),
                   ("Thermostat dial", (0.78, 0.25), [(0.53, 0.175)]),
-                  ("Spiral front grilles", (0.28, 0.40), [(0.22, 0.30)]),
-                  ("Brand label", (0.76, 0.50), [(0.70, 0.575)]),
-                  ("Power cord", (0.38, 0.75), [(0.62, 0.66)])])))
-    # 2. running
+                  ("Front grille", (0.28, 0.40), [(0.22, 0.30)])])))
     S.append((Clip("Fan Running.mov", 0.3, 3.0), 3.0, [caption("Here it is running", t0=0.1)]))
-    # 3. the back
-    S.append((Clip("Fan Stationary More In Depth.mov", 0.0, 1.5), 5.0,
-              [caption("The back", t0=0.1)] + stagger(1.6, 0.5, [
-                  ("Rear wire grille", (0.66, 0.20), [(0.5, 0.3)]),
-                  ("Impeller", (0.30, 0.52), [(0.2, 0.4)]),
-                  ("Rating label", (0.62, 0.58), [(0.5, 0.66)]),
-                  ("Carry handle", (0.40, 0.90), [(0.5, 0.82)])])))
-    # 4. unscrewing, with the team
-    S.append((Photo(src(P["unscrew"]), rotate=90, fit=1.5), 4.0,
-              [caption("Whole team on it", t0=0.3)]
-              + stagger(0.9, 0.5, [("Screwdriver", (0.80, 0.69), [(0.50, 0.74)])])))
+    S.append((Clip("Fan Stationary More In Depth.mov", 0.0, 1.5), 3.4,
+              [caption("The back", t0=0.1)] + stagger(1.6, 0.5, [("Rear grille", (0.66, 0.20), [(0.5, 0.3)])])))
+    # taking it apart
+    S.append((Photo(src(P["unscrew"]), rotate=90, fit=1.5), 3.2, [caption("Whole team on it", t0=0.3)]))
     S.append((WideClip("IMG_7643.MOV", 3.8, 4.2), 4.2, []))
-    # 5. on the bench
-    S.append((Photo(src(P["bench"])), 5.6, stagger(0.7, 0.5, [
-        ("Carry handle", (0.50, 0.25), [(0.5, 0.17)]),
-        ("Rating label", (0.80, 0.31), [(0.5, 0.24)]),
-        ("Impellers (x2)", (0.50, 0.52), [(0.3, 0.38), (0.67, 0.38)]),
-        ("Rear wire grille", (0.47, 0.875), [(0.40, 0.62)]),
-        ("Screwdriver", (0.78, 0.79), [(0.62, 0.69)]),
-        ("Power cord + plug", (0.22, 0.78), [(0.12, 0.81)])])))
-    # 6. splitting the housing
-    S.append((WideClip("IMG_7643.MOV", 9.0, 3.5), 7.6, stagger(3.7, 0.5, [
-        ("Motor", (0.56, 0.255), [(0.50, 0.25)]),
-        ("Wiring + board", (0.22, 0.23), [(0.30, 0.25)]),
-        ("Adjustable wrench", (0.78, 0.33), [(0.685, 0.40)]),
-        ("Front housings", (0.30, 0.76), [(0.38, 0.55)]),
-        ("Screwdriver", (0.76, 0.76), [(0.68, 0.82)])])))
-    # 7. cover off
-    S.append((Photo(src(P["cover"])), 5.2, [caption("Cover off")] + stagger(0.6, 0.5, [
-        ("Impellers (x2)", (0.55, 0.235), [(0.5, 0.27), (0.73, 0.3)]),
+    S.append((Photo(src(P["bench"])), 2.4, []))
+    S.append((WideClip("IMG_7643.MOV", 9.0, 3.5), 3.5, []))
+    S.append((Photo(src(P["cover"])), 4.4, [caption("Cover off")] + stagger(0.6, 0.5, [
+        ("Impeller", (0.50, 0.235), [(0.5, 0.27)]),
         ("Front housing", (0.84, 0.30), [(0.86, 0.25)]),
-        ("Rear housing + grille", (0.24, 0.30), [(0.3, 0.5)]),
-        ("Carry handle", (0.25, 0.80), [(0.3, 0.66)]),
-        ("Expandable side panel", (0.66, 0.80), [(0.8, 0.65)])])))
-    # 8. inside the front housing
-    S.append((Photo(src(P["board_in"])), 5.6, [caption("Inside the front housing")] + stagger(0.6, 0.45, [
-        ("Impellers", (0.55, 0.30), [(0.33, 0.38), (0.27, 0.73)]),
-        ("Control board", (0.17, 0.47), [(0.25, 0.54)]),
-        ("Spiral grille", (0.60, 0.50), [(0.45, 0.62)]),
-        ("Side panel", (0.82, 0.22), [(0.8, 0.25)]),
-        ("Screwdriver", (0.82, 0.45), [(0.75, 0.6)]),
-        ("Power cord", (0.52, 0.78), [(0.62, 0.72)]),
-        ("Marker", (0.86, 0.79), [(0.7, 0.78)])])))
-    # 9. motors + board out
-    S.append((Clip("IMG_7364.mov", 0.0, 4.5), 8.2, stagger(4.6, 0.5, [
-        ("Motors (x2)", (0.50, 0.30), [(0.12, 0.42), (0.86, 0.43)]),
-        ("Front housing", (0.78, 0.205), [(0.88, 0.13)]),
-        ("Wiring", (0.16, 0.56), [(0.30, 0.58)]),
-        ("Control board (PCB)", (0.45, 0.80), [(0.46, 0.66)]),
-        ("Impeller blade", (0.78, 0.70), [(0.86, 0.58)])])))
-    # 10. board close-up
-    S.append((Photo(src("IMG_7374.jpeg"), fit=1.5), 3.6, [caption("The control board")] + stagger(0.6, 0.5, [
-        ("Control board (PCB)", (0.62, 0.72), [(0.47, 0.6)]),
-        ("Wires to the motors", (0.30, 0.30), [(0.27, 0.57)])])))
-    # 11. motors apart: pan along the row of parts
-    sh = Photo(src("IMG_7373.jpeg"), fit=1.78, zoom=(1.0, 1.0), cx=(0.285, 0.53))
-    S.append((sh, 8.0, pan_labels(sh, 8.0, [
-        ("End cover", (0.087, 0.54), 0.085), ("Stator\n(copper coils)", (0.18, 0.51), 0.17),
-        ("Rotor + shaft", (0.268, 0.50), 0.085), ("Impeller", (0.204, 0.415), -0.08),
-        ("End cover\n+ bearing", (0.402, 0.50), 0.17), ("Stator", (0.524, 0.51), 0.085),
-        ("Impeller", (0.605, 0.415), -0.08), ("Rotor + shaft", (0.725, 0.48), 0.17)])))
-    # 12-13. the blade
-    S.append((Photo(src("IMG_7432.jpeg")), 4.6, stagger(0.8, 0.5, [
-        ("Calipers", (0.22, 0.20), [(0.1, 0.3)]),
+        ("Rear housing", (0.22, 0.30), [(0.3, 0.5)])])))
+    S.append((Photo(src(P["board_in"])), 2.6, [caption("Inside the front housing")]))
+    S.append((Clip("IMG_7364.mov", 0.0, 4.5), 6.2, stagger(4.6, 0.5, [("Motor", (0.30, 0.30), [(0.12, 0.42)])])))
+    S.append((Photo(src("IMG_7374.jpeg"), fit=1.5), 3.2, stagger(0.5, 0.5, [("Control board (PCB)", (0.62, 0.72), [(0.47, 0.6)])])))
+    # inside a motor: one motor's parts, riding with a slow pan
+    sh = Photo(src("IMG_7373.jpeg"), fit=1.78, zoom=(1.0, 1.0), cx=(0.27, 0.33))
+    S.append((sh, 5.6, [Pop(t, None, 0.6 + 0.5 * k, 99, [uv], rel=(0, dy)) for k, (t, uv, dy) in enumerate([
+        ("End cover", (0.087, 0.54), 0.085), ("Stator (copper coils)", (0.18, 0.51), 0.17),
+        ("Rotor + shaft", (0.268, 0.50), 0.085), ("Bearing", (0.402, 0.50), 0.17)])]))
+    # the blade we cut up
+    S.append((Photo(src("IMG_7432.jpeg")), 3.6, stagger(0.6, 0.5, [
         ("Hub", (0.72, 0.30), [(0.43, 0.38)]),
-        ("Blade", (0.76, 0.50), [(0.4, 0.55)]),
-        ("Steel rule", (0.62, 0.66), [(0.4, 0.65)])])))
-    S.append((Photo(src("IMG_7433.jpeg")), 4.0, stagger(0.8, 0.5, [
-        ("Hub", (0.80, 0.25), [(0.53, 0.27)])])))
-    S.append((Photo(os.path.join(ROOT, "photos", "07.png")), 3.0, []))
-    # 14. team
+        ("Blade", (0.76, 0.50), [(0.4, 0.55)])])))
+    S.append((Photo(src("IMG_7433.jpeg")), 2.8, []))
+    S.append((Photo(os.path.join(ROOT, "photos", "07.png")), 3.4, stagger(0.5, 0.5, [
+        ("1 of 7 sections cut for analysis", (0.5, 0.80), [(0.55, 0.62)])])))
+    # team
     g, tw = 24, (W - 3 * 24) // 2
     team = ImageOps.exif_transpose(Image.open(src(P["unscrew"]))).convert("RGB").rotate(90, expand=True)
     S.append((Collage([(team, (g, 230, W - 2 * g, 590)),
@@ -371,8 +325,7 @@ def cut():
                        (grab("IMG_7364.mov", 1.0), (2 * g + tw, 230 + 590 + g, tw, 520)),
                        (Image.open(os.path.join(ROOT, "photos", "01.png")).convert("RGB"), (g, 230 + 590 + 520 + 2 * g, tw, 520)),
                        (Image.open(os.path.join(ROOT, "photos", "07.png")).convert("RGB"), (2 * g + tw, 230 + 590 + 520 + 2 * g, tw, 520))]),
-              4.2, [Pop("Teardown by the whole team", (0.5, 0.06), 0.15, 99, size=50, style="Bold", fill=(255, 214, 10))]))
-    # 15. credit
+              4.0, [Pop("Teardown by the whole team", (0.5, 0.06), 0.15, 99, size=50, style="Bold", fill=(255, 214, 10))]))
     S.append((Card(), 3.4, [Pop("Thanks for watching", (0.5, 0.44), 0.1, 99, size=64, style="Bold"),
                             Pop("\n".join(CREDIT), (0.5, 0.58), 0.3, 99, size=30, style="Regular", fill=(14, 16, 22),
                                 ink=(200, 204, 212))]))
