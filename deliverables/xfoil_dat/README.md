@@ -15,16 +15,19 @@ the CAD as built. Dashed: the photo traces. Every outline is shown in its own no
 
 - **To run XFOIL, use `cad_sharp_te/`**: one file per cut, complete and to scale. The paneling to use for each file is
   in the [XFOIL test](#xfoil-test) table.
+- **The real fan turns the other way** (counter-clockwise seen from the motor side). For that direction use
+  `clockwise/`: the same sections turned end for end, so the edge that really leads is the nose.
 - To see what the photos show, use `photos/` (one file per cut) and `photos/extra_views/` (three more photos).
 - Do not run viscous XFOIL on `cad_asbuilt_roundTE/`. It is the exact CAD shape, but XFOIL fails on its rounded
   trailing edge.
-- `xfoil_dat_files.zip` holds all 24 `.dat` files with their folder names, the README files and the figure.
+- `xfoil_dat_files.zip` holds all 38 `.dat` files with their folder names, the README files and the figure.
 
 ## Folders
 
 | Folder | What is in it | Use it for |
 |---|---|---|
 | `cad_sharp_te/` | 7 files, one per cut, from the CAD. The rounded trailing edge is replaced by a sharp one over the last 12–25 % of the chord. | XFOIL and any calculation. Has its own README with more detail. |
+| `clockwise/` | The same 7 sections turned end for end for the real turning direction (counter-clockwise seen from the motor side), with a sharp trailing edge. `clockwise/as_built_round/` has them with both edges rounded. | XFOIL in the real direction. Has its own README. |
 | `cad_asbuilt_roundTE/` | The same 7 sections exactly as built, with the 0.6 mm rounded trailing edge. | Geometry only. XFOIL's viscous solution fails on 11 of 14 test runs with these files. |
 | `photos/` | 7 files, one per cut, traced from the best photo of each cut. | Comparison with the CAD. |
 | `photos/extra_views/` | Photos 03 and 12 (second views of the faces in 04 and 13) and photo 09 (root or 6\|7, not reliable). | Comparison only. |
@@ -45,38 +48,22 @@ Each file is a plain text file. Line 1 is the airfoil name. Every other line is 
   closed hub face (the side with the bore and the boss), so this is the blade face on the closed-hub-face side.
 - **Leading edge = the raised edge.** Lay the fan on a table with the closed hub face up: it rests on its trailing
   edges, and the leading edges are the raised ones.
-- These roles hold for the fan's normal rotation: counter-clockwise seen from the closed hub face, 1250 rpm.
+- These roles hold for counter-clockwise rotation seen from the closed hub face, the direction the blade's curve
+  favours. **The real fan turns the other way**; for that direction use `clockwise/` (next section).
 - **CAD files** have a closed trailing edge: the first and last points are both (1, 0).
 - **Photo files** have an open, blunt trailing edge as thick as the blade (a gap of 3–5 % of the chord): the first
   point is the upper corner, the last point the lower corner, and their midpoint is (1, 0).
 
-### If the fan turns the other way
+### The real turning direction: `clockwise/`
 
-Turning clockwise (seen from the closed hub face), the low edge leads and the other face (on the open side of the hub
-cup) becomes the suction side. The section is the same piece of plastic, seen with the other edge in front. Its
-coordinates are a half turn of the file about the point (0.5, 0):
+The real fan turns counter-clockwise seen from the motor side (clockwise seen from the closed hub face). Then the low edge
+leads and the motor-side face becomes the suction side. The section is the same piece of plastic, with the other edge in
+front: a half turn of the file about (0.5, 0), x' = 1 − x, y' = −y, put back into Selig order.
 
-> x' = 1 − x  
-> y' = −y
-
-The points must also be put back into Selig order: start at the old leading edge, go along the old lower surface to
-the old trailing edge, then along the old upper surface back to the old leading edge. This Python snippet does both:
-
-```python
-import numpy as np
-src, dst = "cad_sharp_te/cut_4-5.dat", "cut_4-5_reversed.dat"
-name = open(src).readline().strip()
-xy = np.loadtxt(src, skiprows=1)
-i = np.flatnonzero((xy[:, 0] == 0) & (xy[:, 1] == 0))[0]   # the leading-edge point (0, 0)
-xy = np.vstack([xy[i:], xy[1:i + 1]])                       # restart the loop at the old leading edge
-xy = np.column_stack([1 - xy[:, 0], 0 - xy[:, 1]])          # x' = 1 - x, y' = -y
-np.savetxt(dst, xy, fmt="%.6f", header=name + " reversed", comments="")
-```
-
-Chord, radius, Reynolds number and the chord angle stay the same. The camber changes sign: cut 4|5 goes from +7.4 %
-to −7.4 %. The new trailing edge is the old rounded nose, and XFOIL handles a rounded trailing edge badly (see
-[Caveats](#caveats)). For a photo file the half turn puts the open blunt base at the nose, so the result is not
-usable as it is.
+`clockwise/` has all seven cuts done this way, with the new trailing edge (the old rounded nose) closed to a sharp edge
+like `cad_sharp_te/`. Chord, radius and Reynolds number stay the same. The camber changes sign: cut 4|5 goes from +7.4 %
+to −7.4 %. All seven files converge in XFOIL; its README has the test. Do not turn a photo file this way: the half turn
+puts its open blunt base at the nose.
 
 ## The cuts
 

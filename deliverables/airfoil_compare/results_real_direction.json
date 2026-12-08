@@ -1,0 +1,57 @@
+{
+ "settings": "XFOIL 6.99, Ncrit 5, 160 panel nodes, fixed Re per cut, alpha -6..16 deg step 0.5",
+ "6-7": {
+  "re": 20424,
+  "chord_mm": 43.6,
+  "label": "cut 6|7, near the hub (S-shaped)",
+  "ours": {
+   "best_L_over_D": 13.348590259978028,
+   "alpha_best_deg": 3.5,
+   "cl_at_best": 0.7291,
+   "cl_max": 0.9932,
+   "alpha_cl_max_deg": 16.0,
+   "cd_min": 0.04604,
+   "cl_at_4deg": 0.7716,
+   "cd_at_4deg": 0.05888,
+   "points": 45
+  },
+  "naca": {
+   "best_L_over_D": 9.342767723499795,
+   "alpha_best_deg": 7.0,
+   "cl_at_best": 0.6866,
+   "cl_max": 0.9166,
+   "alpha_cl_max_deg": 16.0,
+   "cd_min": 0.03794,
+   "cl_at_4deg": 0.4642,
+   "cd_at_4deg": 0.05599,
+   "points": 45
+  }
+ },
+ "4-5": {
+  "re": 36616,
+  "chord_mm": 56.9,
+  "label": "cut 4|5, mid-blade",
+  "ours": {
+   "best_L_over_D": 3.873789146995204,
+   "alpha_best_deg": 7.0,
+   "cl_at_best": 0.4119,
+   "cl_max": 0.7292,
+   "alpha_cl_max_deg": 16.0,
+   "cd_min": 0.06025,
+   "cl_at_4deg": 0.2539,
+   "cd_at_4deg": 0.07584,
+   "points": 43
+  },
+  "naca": {
+   "best_L_over_D": 21.665993537964457,
+   "alpha_best_deg": 9.5,
+   "cl_at_best": 1.0729,
+   "cl_max": 1.1266,
+   "alpha_cl_max_deg": 14.0,
+   "cd_min": 0.02973,
+   "cl_at_4deg": 0.6615,
+   "cd_at_4deg": 0.03641,
+   "points": 45
+  }
+ }
+}

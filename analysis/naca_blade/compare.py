@@ -1,6 +1,10 @@
 """Airflow of the fan with normal-airfoil blades (NACA 4412, NACA 8412) against the as-built blades, same flow simulation.
 
-  python3 analysis/naca_blade/compare.py   ->  deliverables/airfoil_compare/airflow_vs_naca.png, airflow_results.json
+  python3 analysis/naca_blade/compare.py        ->  deliverables/airfoil_compare/airflow_vs_naca.png, airflow_results.json
+  python3 analysis/naca_blade/compare.py --cw   ->  airflow_vs_naca_real_direction.png, airflow_results_real_direction.json:
+                                                    clockwise seen from the closed hub face (counter-clockwise from the
+                                                    motor side, the way the real fan turns); NACA fans with the noses
+                                                    flipped to lead that way (make_naca_fan.py --cw), runs ring_cw_h102
 
 Runs: as built = analysis/cfd/runs/ring_ccw_h102, NACA fans = analysis/naca_blade/cfd_naca*/runs/ring_ccw_h102,
 all with the same settings (sharp 9 in ring, CCW 1250 rpm, h0 = 0.1024 m, 500 iterations).
@@ -22,12 +26,16 @@ for f in glob.glob("/usr/share/fonts/opentype/inter/Inter-*.otf"):
 plt.rcParams.update({"font.family": "Inter", "font.size": 12, "axes.edgecolor": "#c9ced8", "axes.labelcolor": "#444",
                      "xtick.color": "#555", "ytick.color": "#555"})
 CFM = 2118.88
+CW = "--cw" in sys.argv
 RUNS = [("asbuilt", "Our blade", "#1d2330", os.path.join(ROOT, "deliverables", "fan.stl"),
          os.path.join(ROOT, "analysis", "cfd", "runs", "ring_ccw_h102")),
         ("naca4412", "NACA 4412", "#257de0", os.path.join(HERE, "out", "fan_naca4412.stl"),
          os.path.join(HERE, "cfd_naca4412", "runs", "ring_ccw_h102")),
         ("naca8412", "NACA 8412", "#e76624", os.path.join(HERE, "out", "fan_naca8412.stl"),
          os.path.join(HERE, "cfd_naca8412", "runs", "ring_ccw_h102"))]
+if CW:
+    RUNS = [(k, n, c, stl.replace(".stl", "cw.stl") if k != "asbuilt" else stl,
+             run.replace("cfd_" + k, "cfd_" + k + "cw").replace("ring_ccw", "ring_cw")) for k, n, c, stl, run in RUNS]
 SUB = {"asbuilt": "thin, curved (2 mm)", "naca4412": "normal airfoil, 4 % camber", "naca8412": "normal airfoil, 8 % camber"}
 R_SHOW = 72.5
 
@@ -37,7 +45,9 @@ def section(stl, r):
     p = cyl_section(trimesh.load(stl, process=False), r)
     s = np.column_stack((p[:, 0] * r, p[:, 1]))
     le, te = s[np.argmax(s[:, 0])], s[np.argmin(s[:, 0])]
-    c = te - le; L = np.linalg.norm(c); e1 = c / L; e2 = np.array([-e1[1], e1[0]]); e2 = e2 if e2[1] > 0 else -e2
+    if CW:                                       # the low edge leads and the -Z face lifts: shown turned 180 deg
+        le, te = te, le
+    c = te - le; L = np.linalg.norm(c); e1 = c / L; e2 = np.array([-e1[1], e1[0]]); e2 = e2 if (e2[1] > 0) != CW else -e2
     x = (s - le) @ e1; y = (s - le) @ e2
     X = np.linspace(0, L, 200)
     mid = np.polyval(np.polyfit(x, y, 4), X)
@@ -64,12 +74,13 @@ def main():
                         Q_variation_last_iters_percent=S.get("Q_variation_last_iters_percent"))
         print(f"{name:10s} {res[key]['cfm']:6.1f} CFM  {S['thrust_N']:.3f} N  {S['shaft_power_W']:.2f} W  "
               f"var {S.get('Q_variation_last_iters_percent', 0):.2f} %")
-    json.dump(res, open(os.path.join(OUTD, "airflow_results.json"), "w"), indent=1)
+    TAG = "_real_direction" if CW else ""
+    json.dump(res, open(os.path.join(OUTD, f"airflow_results{TAG}.json"), "w"), indent=1)
     runs = [r for r in RUNS if r[0] in res]
 
     fig = plt.figure(figsize=(15, 7.4), dpi=130)
     n = len(runs)
-    gs = fig.add_gridspec(n, 2, width_ratios=[1.0, 1.25], wspace=0.04, hspace=0.25, left=0.16, right=0.97, top=0.80, bottom=0.11)
+    gs = fig.add_gridspec(n, 2, width_ratios=[1.0, 1.25], wspace=0.04, hspace=0.25, left=0.16, right=0.97, top=0.77 if CW else 0.80, bottom=0.11)
     xmax = max(r["cfm"] for r in res.values()) * 1.45
     secs = [section(stl, R_SHOW) for key, name, col, stl, run in runs]
     Lmax = max(sc[1] for sc in secs)
@@ -97,10 +108,11 @@ def main():
             ax.set_title(f"Blade cut at mid-span (r = {R_SHOW:g} mm)", loc="left", fontsize=12, color="#555")
             bx.set_title("Airflow", loc="left", fontsize=12, color="#555")
     fig.text(0.03, 0.965, "Airflow: our blade vs normal airfoil blades", fontsize=19, fontweight="bold", va="top")
-    fig.text(0.03, 0.915, "Same fan, outline, chord and pitch; only the blade cross-section changes.  "
-             "OpenFOAM, one impeller at 1250 rpm in a 9 in opening.", fontsize=12, color="#444", va="top")
-    fig.savefig(os.path.join(OUTD, "airflow_vs_naca.png"), facecolor="white")
-    print("wrote", os.path.join(OUTD, "airflow_vs_naca.png"))
+    fig.text(0.03, 0.915, ("Fan turning the way the real one does (counter-clockwise seen from the motor side).\n" if CW else "")
+             + "Same outline, chord and pitch; only the cross-section changes.  "
+             "OpenFOAM, 1250 rpm, 9 in opening.", fontsize=12, color="#444", va="top", linespacing=1.5)
+    fig.savefig(os.path.join(OUTD, f"airflow_vs_naca{TAG}.png"), facecolor="white")
+    print("wrote", os.path.join(OUTD, f"airflow_vs_naca{TAG}.png"))
 
 
 if __name__ == "__main__":

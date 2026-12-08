@@ -61,4 +61,5 @@ analysis/s_blade/run_cfd.log
 analysis/potato_chip/web/*.stl
 analysis/naca_blade/cfd_*/
 analysis/naca_blade/out/*.stl
-analysis/naca_blade/run_cfd*.log
+analysis/naca_blade/run_*.log
+analysis/airfoil_compare/run_*.log

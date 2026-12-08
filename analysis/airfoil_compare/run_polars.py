@@ -1,6 +1,9 @@
 """Our blade sections against a normal airfoil (NACA 4412) of the same chord, in XFOIL at the same Reynolds number.
 
-  python3 analysis/airfoil_compare/run_polars.py      -> analysis/airfoil_compare/polars.json, dat/naca4412.dat
+  python3 analysis/airfoil_compare/run_polars.py        -> analysis/airfoil_compare/polars.json, dat/naca4412.dat
+  python3 analysis/airfoil_compare/run_polars.py --cw   -> polars_cw.json: the cuts turned for clockwise rotation seen from
+                                                           the closed hub face (deliverables/xfoil_dat/clockwise); the
+                                                           NACA 4412 polars are copied from polars.json
 
 Sections: the S-shaped cut 6|7 near the hub and the mid-blade cut 4|5 (deliverables/xfoil_dat/cad_sharp_te).
 Settings as in the rest of the project: XFOIL 6.99, Ncrit 5, 160 panel nodes, fixed Re per cut (1250 rpm).
@@ -14,7 +17,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "analysis", "xfoil_b"))
 from xfoil_driver import run_polar
 
-DAT = os.path.join(ROOT, "deliverables", "xfoil_dat", "cad_sharp_te")
+CW = "--cw" in sys.argv
+DAT = os.path.join(ROOT, "deliverables", "xfoil_dat", "clockwise" if CW else "cad_sharp_te")
 CUTS = {"6-7": dict(re=20424, chord_mm=43.6, label="cut 6|7, near the hub (S-shaped)"),
         "4-5": dict(re=36616, chord_mm=56.9, label="cut 4|5, mid-blade")}
 
@@ -48,14 +52,18 @@ def main():
     jobs = []
     for c, d in CUTS.items():
         jobs.append((f"cut_{c}", f"cut {c}", load(os.path.join(DAT, f"cut_{c}.dat")), d["re"]))
-        jobs.append((f"naca4412_{c}", "NACA 4412", naca, d["re"]))
+        if not CW:
+            jobs.append((f"naca4412_{c}", "NACA 4412", naca, d["re"]))
     out = {"cuts": CUTS}
+    if CW:
+        P0 = json.load(open(os.path.join(HERE, "polars.json")))
+        out.update({k: v for k, v in P0.items() if k.startswith("naca4412_")})
     with ProcessPoolExecutor(4) as ex:
         for key, r in ex.map(job, jobs):
             out[key] = r
             a = np.array(r["alpha"]); print(f"{key:16s} {len(a)} points, {a.min() if len(a) else 'nan'} .. {a.max() if len(a) else 'nan'} deg, "
                                             f"{r['seconds']:.0f} s", flush=True)
-    json.dump(out, open(os.path.join(HERE, "polars.json"), "w"))
+    json.dump(out, open(os.path.join(HERE, "polars_cw.json" if CW else "polars.json"), "w"))
 
 
 if __name__ == "__main__":
