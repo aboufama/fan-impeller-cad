@@ -160,7 +160,7 @@ SEG = [  # (frames generator factory, duration s, captions)
     (lambda: section(9.5), 9.5, [
         Cap(say("Here's a slice through the blades, laid out flat"), 0.5, 4.6, 0.065),
         Cap(say("Each blade bends the air as it goes by, and that's what pushes it through the fan"), 4.9, 9.2, 0.065)]),
-    (lambda: ending(5.2, 16.9), 5.2, [
+    (lambda: ending(5.1, 16.9), 5.1, [
         Cap(pill(["This isn't AI-generated.", "The clips and photos are ours, the model is our CAD",
                   "rendered in three.js, and the airflow is from OpenFOAM."], [40, 32, 32], ["SemiBold", "Regular", "Regular"]),
             0.3, 5.6, 0.84)]),
