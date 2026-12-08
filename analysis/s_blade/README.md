@@ -32,3 +32,9 @@ hook (the run does not settle: its flow swings by +-2.4 %).
 
 Limits: coarse mesh only (the baseline's three-mesh study put the as-built CCW flow within 1.5 % between meshes), wall
 functions, steady RANS; the more-S case is unsteady, so its numbers are averages over the last 400 of 800 iterations.
+
+**Real turning direction.** The real fan turns the other way (counter-clockwise seen from the motor side, clockwise from
+the closed hub face). `analysis/naca_blade/run_cfd_rot.sh s_k0.30 <abs path>/out/fan_k0.30.stl CW s_k1.70 ... CW` runs
+the two variants that way (into `analysis/naca_blade/cfd_s_k*/runs/ring_cw_h102`) and `compare.py --cw` writes
+`swirl_comparison_real_direction.png` and `results_real_direction.json`: 141 / 176 / 146 CFM, 0.23 / 0.16 / 0.13 N,
+1.62 / 1.93 / 2.66 W (less S / as built / more S). Summary in `deliverables/s_blade/README.md`.
