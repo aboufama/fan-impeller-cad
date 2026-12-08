@@ -10,6 +10,7 @@ from PIL import Image, ImageOps, ImageFilter, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "work", "dissect", "src", "Photos")
 END = os.path.join(ROOT, "work", "dissect", "end")
+SECTION = os.path.join(ROOT, "work", "dissect", "section")
 OUT = os.path.join(ROOT, "deliverables", "dissection", "fan_dissection.mp4")
 W, H, FPS, XF = 1080, 1920, 30, 15          # crossfade 0.5 s
 
@@ -36,6 +37,26 @@ def video(name, start, dur, speed=1.0):
         got += 1; yield last
 
 
+def video_fit(name, start, dur, speed=1.0, fg_w=1352):
+    """landscape clip shown across the full width (fg_w wide, cropped to 1080) over a blurred, darkened copy of itself"""
+    fc = (f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={FPS},split[a][b];"
+          f"[a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=12:2,"
+          f"eq=brightness=-0.16:saturation=0.85,scale={W}:{H}[bg];"
+          f"[b]scale={fg_w}:-2,crop={W}:ih[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur * speed), "-i", os.path.join(SRC, name),
+           "-filter_complex", fc, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    n, got, last = int(round(dur * FPS)), 0, None
+    while got < n:
+        b = p.stdout.read(W * H * 3)
+        if len(b) < W * H * 3:
+            break
+        last = np.frombuffer(b, np.uint8).reshape(H, W, 3); got += 1; yield last
+    p.stdout.close(); p.wait()
+    while got < n and last is not None:
+        got += 1; yield last
+
+
 def still(name, dur, rotate=0, zoom=(1.0, 1.06)):
     """photo fitted inside the frame over a blurred, darkened copy of itself, slow push-in"""
     im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, name))).convert("RGB")
@@ -57,10 +78,16 @@ def still(name, dur, rotate=0, zoom=(1.0, 1.06)):
         yield np.asarray(bg.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch)))
 
 
-def ending(dur):
-    n = int(round(dur * FPS))
-    for i in range(n):
+def ending(dur, start=0.0):
+    n, i0 = int(round(dur * FPS)), int(round(start * FPS))
+    for i in range(i0, i0 + n):
         yield np.asarray(Image.open(os.path.join(END, f"e{i:04d}.jpg")).convert("RGB"))
+
+
+def section(dur):
+    """the slice through the blades (section_flow.py), work/dissect/section/s%04d.jpg"""
+    for i in range(int(round(dur * FPS))):
+        yield np.asarray(Image.open(os.path.join(SECTION, f"s{i:04d}.jpg")).convert("RGB"))
 
 
 # ---------------------------------------------------------------- captions
@@ -117,7 +144,7 @@ SEG = [  # (frames generator factory, duration s, captions)
      [Cap(say("We took apart a twin window fan", 56), 0.4, 4.2, 0.12), Cap(say("Here it is before we opened it up"), 0.6, 8.2)]),
     (lambda: video("Fan Running.mov", 0.2, 9.5), 9.5, [Cap(say("And here it is running"), 0.6, 9.2)]),
     (lambda: video("Fan Stationary More In Depth.mov", 0.0, 14.2, 1.7), 14.2, [Cap(say("Looking in through the grille"), 0.6, 13.9)]),
-    (lambda: still(P["unscrew"], 3.6, rotate=90), 3.6, [Cap(say("Time to take it apart"), 0.5, 3.3)]),
+    (lambda: video_fit("IMG_7643.MOV", 4.1, 8.9), 8.9, [Cap(say("Time to take it apart"), 0.5, 4.6)]),
     (lambda: still(P["bench"], 3.6), 3.6, [Cap(say("We laid it flat to get the case open"), 0.5, 3.3)]),
     (lambda: still(P["cover"], 3.6), 3.6, [Cap(say("With the cover off you can see both impellers"), 0.5, 3.3)]),
     (lambda: still(P["board_in"], 3.6), 3.6, [Cap(say("The control board and wiring sit right in the case"), 0.5, 3.3)]),
@@ -126,13 +153,17 @@ SEG = [  # (frames generator factory, duration s, captions)
     (lambda: still("IMG_7373.jpeg", 3.6), 3.6, [Cap(say("Everything apart: the motors and impellers"), 0.5, 3.3)]),
     (lambda: still("IMG_7432.jpeg", 3.8), 3.8, [Cap(say("We marked one blade where we'd cut it"), 0.5, 3.5)]),
     (lambda: still("IMG_7433.jpeg", 4.0), 4.0, [Cap(say("Then we sawed it into seven strips"), 0.5, 3.7)]),
-    (lambda: ending(22.0), 22.0, [
+    (lambda: ending(17.0), 17.0, [
         Cap(say("We built a CAD model and lined it up with the photo"), 0.8, 4.2),
         Cap(say("Then we spun it up in a flow simulation"), 10.2, 16.6),
-        Cap(pill(["1250 rpm in OpenFOAM, slowed down 83 times.", "The lines show the air the way the blades see it."], [34, 34], ["Regular", "Regular"]), 10.6, 16.6, 0.89),
+        Cap(pill(["1250 rpm in OpenFOAM, slowed down 83 times.", "The lines show the air the way the blades see it."], [34, 34], ["Regular", "Regular"]), 10.6, 16.6, 0.89)]),
+    (lambda: section(9.5), 9.5, [
+        Cap(say("Here's a slice through the blades, laid out flat"), 0.5, 4.6, 0.065),
+        Cap(say("Each blade bends the air as it goes by, and that's what pushes it through the fan"), 4.9, 9.2, 0.065)]),
+    (lambda: ending(5.2, 16.9), 5.2, [
         Cap(pill(["This isn't AI-generated.", "The clips and photos are ours, the model is our CAD",
                   "rendered in three.js, and the airflow is from OpenFOAM."], [40, 32, 32], ["SemiBold", "Regular", "Regular"]),
-            17.0, 22.6, 0.84)]),
+            0.3, 5.6, 0.84)]),
 ]
 
 

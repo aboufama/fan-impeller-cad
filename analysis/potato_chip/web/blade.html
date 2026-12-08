@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Blade renders</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// One fan blade with the seven saw-cut lines on it (the "potato chip"), from a few angles.
+// show(view) draws one view; views are listed in VIEWS.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0xffffff, 1);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 2.6), fill = new THREE.DirectionalLight(0xffffff, 0.35);
+scene.add(key, fill, key.target, fill.target, new THREE.HemisphereLight(0xffffff, 0x9aa6b4, 0.25));
+
+const D = await (await fetch('cuts.json')).json();
+const loader = new STLLoader();
+function smooth(g) { g.deleteAttribute('normal'); g = mergeVertices(g, 1e-4); g.computeVertexNormals(); return g; }
+const bladeG = smooth(await loader.loadAsync('blade.stl'));
+const fanG = smooth(await loader.loadAsync('fan.stl'));
+const plastic = new THREE.MeshPhysicalMaterial({ color: 0xc3cad3, roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.32, side: THREE.DoubleSide });
+const ghost = new THREE.MeshPhysicalMaterial({ color: 0xb5bcc6, roughness: 0.5, envMapIntensity: 0.35, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false });
+const blade = new THREE.Mesh(bladeG, plastic);
+const fan = new THREE.Mesh(fanG, ghost); fan.renderOrder = 2;
+const lineMat = new THREE.MeshStandardMaterial({ color: 0x257de0, roughness: 0.5, emissive: 0x0f4a96, emissiveIntensity: 0.25 });
+const lines = new THREE.Group();
+for (const L of D.loops) {
+  const pts = L.pts.map(p => new THREE.Vector3(...p));
+  const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+  lines.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(200, pts.length * 2), 0.32, 8, true), lineMat));
+}
+scene.add(blade, lines);
+
+const C = new THREE.Vector3(...D.centroid), az = THREE.MathUtils.degToRad(D.azimuth_deg);
+const radial = new THREE.Vector3(Math.cos(az), Math.sin(az), 0), tang = new THREE.Vector3(-Math.sin(az), Math.cos(az), 0), Z = new THREE.Vector3(0, 0, 1);
+const cam = new THREE.PerspectiveCamera(20, W / H, 5, 5000); cam.up.set(0, 0, 1);
+// view: camera direction from the target (in the blade's radial / tangential / axial frame), distance, field of view
+const VIEWS = {
+  hero:  { dir: [0.55, 0.65, 0.75], dist: 175, fov: 24, target: C, fan: false },
+  tip:   { dir: [1.0, 0.0, 0.10], dist: 265, fov: 13, target: C, fan: false },     // look in along the span from past the tip
+  edge:  { dir: [0.15, 1.0, 0.05], dist: 245, fov: 16, target: C, fan: false },     // look at the leading edge, along the rotation
+  fan:   { dir: [0.75, 0.35, 0.85], dist: 500, fov: 26, target: new THREE.Vector3(0, 0, -14), fan: true },
+};
+window.show = (name) => {
+  const v = VIEWS[name];
+  const d = radial.clone().multiplyScalar(v.dir[0]).add(tang.clone().multiplyScalar(v.dir[1])).add(Z.clone().multiplyScalar(v.dir[2])).normalize();
+  cam.fov = v.fov; cam.updateProjectionMatrix();
+  cam.position.copy(v.target).addScaledVector(d, v.dist); cam.lookAt(v.target);
+  key.position.copy(cam.position).add(Z.clone().multiplyScalar(260)).add(tang.clone().multiplyScalar(-160)); key.target.position.copy(v.target);
+  fill.position.copy(v.target).addScaledVector(d, -300).add(Z.clone().multiplyScalar(-100)); fill.target.position.copy(v.target);
+  if (v.fan) scene.add(fan); else scene.remove(fan);
+  renderer.render(scene, cam);
+};
+window.__ready = true;
+</script></body></html>

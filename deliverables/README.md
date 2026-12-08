@@ -15,6 +15,10 @@ A one-piece 6-blade axial fan impeller, modelled from 13 phone photos and one lo
 | `build_cad.py`, `round_rim.py`, `render_cad.py`, `make_process_video.py` | Scripts that produce all of the above |
 | `AIRFLOW.md`, `airflow/` | Computed airflow of the impeller at 1250 RPM compared with the published 870 CFM: simulation, blade theory, an audit of the simulation setup, the flow over the blades in 3D and an XFOIL strip estimate, with seven figures |
 | `AIRFLOW_onepage.pdf`, `AIRFLOW_onepage.html` | The airflow result on one page with one chart (source and build script in `analysis/onepage/`) |
+| `dissection/` | The teardown video (`fan_dissection.mp4`) and the animated slice through the blades on its own (`blade_slice_flow.mp4`) |
+| `potato_chip/` | Renders of one blade with the seven saw cuts drawn on it |
+| `airfoil_compare/` | Two saw-cut sections against a NACA 4412 of the same chord in XFOIL: graphs, numbers, `.dat` file |
+| `s_blade/` | Less-S and more-S versions of the blade with their flow simulations |
 | `xfoil_dat/` | XFOIL airfoil files (`.dat`) of the seven saw cuts of the sliced blade, from the CAD (`cad_sharp_te/` for XFOIL) and from the cut photos, with a comparison figure, the XFOIL test results and a zip of all files; start with [`xfoil_dat/README.md`](xfoil_dat/README.md) |
 
 ## Main dimensions

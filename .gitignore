@@ -58,3 +58,4 @@ work/dissect/
 analysis/s_blade/cfd_k*/
 analysis/s_blade/out/*.stl
 analysis/s_blade/run_cfd.log
+analysis/potato_chip/web/*.stl
