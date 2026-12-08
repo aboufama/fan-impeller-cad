@@ -22,6 +22,9 @@ Method
   * Bernoulli in the turning frame: p/rho + W^2/2 - (omega r)^2/2 is constant along a streamline where there is no
     friction.  On r = const the last term is the same everywhere, so p + 1/2 rho W^2 (the "Bernoulli total") stays
     constant where Bernoulli holds and drops where energy is lost: boundary layers, separation, wakes.
+  * Loss = 1/2 rho (omega r)^2 - (p + 1/2 rho W^2): the energy the air has lost compared with still room air (both
+    open boundaries of the run are at total pressure 0, so air drawn from the room arrives with loss 0).  It is
+    worked out point by point, so it does not depend on the streamlines.
 """
 import glob, json, math, os, sys
 import numpy as np
@@ -45,7 +48,7 @@ DIRTXT = ("Fan turning the other way (clockwise seen from the motor side)" if CC
 OUT = os.path.join(ROOT, "deliverables", "blade_flow"); os.makedirs(OUT, exist_ok=True)
 RHO = 1.2
 D = 0.15                                              # grid step, mm
-RADII = [(50.0, "near the hub (saw cut 6|7)"), (72.5, "middle of the blade (saw cut 4|5)"), (92.0, "outer blade (saw cut 2|3)")]
+RADII = [(50.0, "near the hub, saw cut 6|7"), (72.5, "middle of the blade, saw cut 4|5"), (92.0, "outer blade, saw cut 2|3")]
 NSEED = 18                                            # streamlines per blade passage
 
 for f in glob.glob("/usr/share/fonts/opentype/inter/Inter-*.otf"):
@@ -197,50 +200,52 @@ def blade_box(F):
 
 
 def pick(F, lines, xb0, xb1):
-    """three lines passing blade 0 at mid-chord: just above it (suction side), mid passage, just below it (pressure side)"""
+    """three lines past blade 0 at mid-chord: the first one above it (suction side), the first one below it (pressure
+    side), and the one half a passage of air above the first (mid passage)"""
     xm = 0.5 * (xb0 + xb1)
     col = F["solid"][:, int(round((np.mod(xm - F["xs"][0], F["per"])) / D)) % len(F["xs"])]
-    ys = F["ys"][col]; ylo, yhi = ys.min(), ys.max()                # blade 0 at mid-chord, plus neighbours if any
-    # the blade piece containing the mid-chord point: contiguous run of solid around its centre
     idx = np.where(col)[0]; runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
     run = max(runs, key=len); b_lo, b_hi = F["ys"][run.min()], F["ys"][run.max()]
-    cand = []
-    for L in lines:
-        for k in range(-3, 4):
-            x = L[:, 0] + k * F["per"]
-            if x.min() > xm or x.max() < xm:
-                continue
-            i = np.argmin(np.abs(x - xm)); y = L[i, 1]
-            cand.append((k, L, y))
-    above = [c for c in cand if c[2] > b_hi]; below = [c for c in cand if c[2] < b_lo]
-    A = min(above, key=lambda c: c[2] - b_hi); C = max(below, key=lambda c: c[2])
-    # mid passage: halfway from the suction side of blade 0 up to the next blade surface above it at mid-chord
-    others = [F["ys"][r_.min()] for r_ in runs if F["ys"][r_.min()] > b_hi]
-    top = min(others) if others else b_hi + F["per"] * 0.6
-    mid = 0.5 * (b_hi + top)
-    B = min(cand, key=lambda c: abs(c[2] - mid))
-    return [("A", "just above the blade (suction side)", A), ("B", "middle of the passage", B),
-            ("C", "just below the blade (pressure side)", C)]
+    def y_at(n, k):
+        L = lines[n]; x = L[:, 0] + k * F["per"]
+        if x.min() > xm or x.max() < xm or L[-1, 1] > F["ys"][0] + 1.0:   # must pass xm and run all the way through
+            return None
+        return L[np.argmin(np.abs(x - xm)), 1]
+    cand = [(n, k, y_at(n, k)) for n in range(len(lines)) for k in range(-3, 4)]
+    cand = [c for c in cand if c[2] is not None]
+    nA, kA, _ = min([c for c in cand if c[2] > b_hi], key=lambda c: c[2])
+    nC, kC, _ = max([c for c in cand if c[2] < b_lo], key=lambda c: c[2])
+    nB = nA + len(lines) // 2; kB = kA + nB // len(lines); nB %= len(lines)    # equal air between seeds: half a passage
+    if y_at(nB, kB) is None:
+        nB, kB, _ = min(cand, key=lambda c: abs(c[2] - (b_hi + 0.3 * F["per"])))
+    return [("A", "suction side", (kA, lines[nA], 0)), ("B", "mid passage", (kB, lines[nB], 0)),
+            ("C", "pressure side", (kC, lines[nC], 0))]
 
 
 def draw_map(ax, F, Z, cmap, norm, lines, picks, x0, ncopy, label_txt):
     per = F["per"]
-    Zt = np.tile(Z, (1, ncopy + 1)); xt = np.concatenate([F["xs"] + k * per for k in range(ncopy + 1)]) + x0
+    k0 = int(np.floor((x0 - F["xs"][0]) / per)); ks = range(k0, k0 + ncopy + 2)     # copies covering the view
+    Zt = np.tile(Z, (1, len(ks))); xt = np.concatenate([F["xs"] + k * per for k in ks])
     im = ax.pcolormesh(xt, F["ys"], np.ma.masked_invalid(Zt), cmap=cmap, norm=norm, shading="auto", rasterized=True)
-    S = np.tile(F["solid"], (1, ncopy + 1)).astype(float)
+    S = np.tile(F["solid"], (1, len(ks))).astype(float)
     ax.contourf(xt, F["ys"], S, levels=[0.5, 1.5], colors=[BLADE]); ax.contour(xt, F["ys"], S, levels=[0.5], colors=[INK], linewidths=0.9)
     for L in lines:
-        ends_inside = L[-1, 1] > F["ys"][0] + 1.0
         for k in range(-4, ncopy + 5):
-            ax.plot(L[:, 0] + k * per, L[:, 1], color=INK, lw=0.55, alpha=0.85, solid_capstyle="round")
-            if ends_inside:
-                ax.plot(L[-1, 0] + k * per, L[-1, 1], "o", ms=2.6, color=INK)
+            ax.plot(L[:, 0] + k * per, L[:, 1], color=INK, lw=0.5, alpha=0.8, solid_capstyle="round")
+    W = ncopy * per; labs = []
     for name, _, (k, L, y) in picks:
         ax.plot(L[:, 0] + k * per, L[:, 1], color="white", lw=3.2, solid_capstyle="round")
         ax.plot(L[:, 0] + k * per, L[:, 1], color=INK, lw=1.6, solid_capstyle="round")
-        xv = L[:, 0] + k * per; ok = np.where((xv > x0 + 3) & (L[:, 1] < F["ys"][-1] - 3))[0]
+        xv = L[:, 0] + k * per; ok = np.where((xv > x0 + 0.035 * W) & (L[:, 1] < F["ys"][-1] - 0.02 * W))[0]
         i = ok[0] if len(ok) else 0
-        ax.text(xv[i] - 1.2, L[i, 1], name, ha="right", va="center", fontsize=11, fontweight="bold", color=INK,
+        labs.append([name, xv[i] - 0.006 * W, L[i, 1]])
+    labs.sort(key=lambda t: -t[2]); dmin = 0.03 * W                  # keep labels that start close together apart
+    for _ in range(20):
+        for a_, b_ in zip(labs, labs[1:]):
+            if abs(a_[1] - b_[1]) < 0.05 * W and a_[2] - b_[2] < dmin:
+                m = 0.5 * (a_[2] + b_[2]); a_[2] = m + 0.5 * dmin; b_[2] = m - 0.5 * dmin
+    for name, xl, yl in labs:
+        ax.text(xl, yl, name, ha="right", va="center", fontsize=11, fontweight="bold", color=INK,
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     ax.set_xlim(x0, x0 + ncopy * per); ax.set_ylim(F["ys"][0], F["ys"][-1]); ax.set_aspect("equal")
     ax.set_xticks([]); ax.set_yticks([])
@@ -251,78 +256,69 @@ def draw_map(ax, F, Z, cmap, norm, lines, picks, x0, ncopy, label_txt):
 
 
 def run_radius(grid, r_mm, where):
-    F = trim(periodic_field(grid, r_mm), up=14.0, down=22.0)
-    # references: the air arriving, averaged along the top row
+    F = trim(periodic_field(grid, r_mm), up=14.0, down=15.0)
+    # the air arriving, averaged along the top row (pressure reference); loss against still room air
     top = np.isfinite(F["w"][-3:]).all(0)
     w_up = float(np.nanmean(F["w"][-3:][:, top])); p_up = float(np.nanmean(F["p"][-3:][:, top]))
-    P0 = F["p"] + 0.5 * RHO * F["w"] ** 2; P0_up = p_up + 0.5 * RHO * w_up ** 2
-    F["dP0"] = P0 - P0_up
+    F["loss"] = 0.5 * RHO * (OMZ * r_mm * 1e-3) ** 2 - (F["p"] + 0.5 * RHO * F["w"] ** 2)
+    loss_up = float(np.nanmedian(F["loss"][-3:][:, top]))
     xs0, y0 = seeds(F)
     lines = trace(F, xs0, y0)
     xb0, xb1, yb0, yb1 = blade_box(F)
     picks = pick(F, lines, xb0, xb1)
+    F["yb"] = (yb0, yb1)
 
     # ---- figure
     ncopy = 2
-    x0 = xb0 - 0.35 * F["per"]
+    gap = F["per"] - (xb1 - xb0)
+    x0 = xb1 - F["per"] + 0.45 * gap if gap > 4 else xb0 - 0.1 * F["per"]
     wfig = 13.0; mapw = 10.6 / 13.0
     h_map = (F["ys"][-1] - F["ys"][0]) / (ncopy * F["per"]) * 10.6
-    fig = plt.figure(figsize=(wfig, 3 * h_map + 5.8), dpi=130)
+    fig = plt.figure(figsize=(wfig, 3 * h_map + 5.4), dpi=130)
     H = fig.get_figheight()
-    top_ = 1 - 1.55 / H; gap = 0.5 / H; hm = h_map / H
+    top_ = 1 - 1.3 / H; gap = 0.5 / H; hm = h_map / H
     axes = [fig.add_axes([0.035, top_ - (i + 1) * hm - i * gap, mapw, hm]) for i in range(3)]
     vmax_w = float(np.nanpercentile(F["w"], 99.5))
     dp = F["p"] - p_up; lim = float(np.nanpercentile(np.abs(dp), 99))
-    lossmax = float(np.nanpercentile(-F["dP0"], 99.5))
-    specs = [(F["w"], SPEED, plt.Normalize(0.35 * w_up, vmax_w), "Air speed past the blade", "m/s"),
-             (dp, PRESS, TwoSlopeNorm(0, -lim, lim), "Pressure (compared with the air arriving)", "Pa"),
-             (-F["dP0"], LOSS, plt.Normalize(0, lossmax), "Bernoulli check: drop in p + ½ρW² (white = Bernoulli holds)", "Pa")]
+    lossmax = float(np.nanpercentile(F["loss"], 99.5))
+    specs = [(F["w"], SPEED, plt.Normalize(0.35 * w_up, vmax_w), "Speed relative to the blade", "m/s"),
+             (dp, PRESS, TwoSlopeNorm(0, -lim, lim), "Pressure", "Pa"),
+             (F["loss"], LOSS, plt.Normalize(0, lossmax), "Energy lost, compared with still room air  (white: none)", "Pa")]
     for ax, (Z, cm, nm, t, unit) in zip(axes, specs):
         im = draw_map(ax, F, Z, cm, nm, lines, picks, x0, ncopy, t)
         pos = ax.get_position(); cax = fig.add_axes([pos.x1 + 0.012, pos.y0 + 0.1 * pos.height, 0.012, 0.8 * pos.height])
         cb = fig.colorbar(im, cax=cax); cb.outline.set_visible(False); cb.set_label(unit, color="#444")
-    # arrows: which way the air and the blades go
-    ax = axes[0]
-    ax.annotate("", xy=(x0 + 6, F["ys"][-1] - 10), xytext=(x0 + 6, F["ys"][-1] - 2),
-                arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
-    ax.text(x0 + 8, F["ys"][-1] - 6, "air", fontsize=10, color=INK, va="center")
-    ax.annotate("", xy=(x0 + ncopy * F["per"] - 14, F["ys"][-1] - 4), xytext=(x0 + ncopy * F["per"] - 4, F["ys"][-1] - 4),
-                arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
-    ax.text(x0 + ncopy * F["per"] - 15, F["ys"][-1] - 4, "blades move", fontsize=10, color=INK, va="center", ha="right")
     # ---- along the three marked streamlines
-    y_lp = 0.75 / H; h_lp = (top_ - 3 * hm - 2 * gap - 0.85 / H) - y_lp
+    y_lp = 1.05 / H; h_lp = (top_ - 3 * hm - 2 * gap - 0.85 / H) - y_lp
     lp = [fig.add_axes([0.035 + i * 0.315 + (0.03 if i == 0 else 0.0), y_lp, 0.265, h_lp]) for i in range(3)]
     rows = []
     for ax, (name, desc, (k, L, _)) in zip(lp, picks):
         x = L[:, 0]; y = L[:, 1]
         w = sample(F, x, y, "w"); p_ = sample(F, x, y, "p")
         dist = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(y)))]
-        dyn = 0.5 * RHO * w ** 2 - 0.5 * RHO * w_up ** 2; dps = p_ - p_up
+        dyn = 0.5 * RHO * (w ** 2 - w[0] ** 2); dps = p_ - p_[0]          # change from where the line starts
         xx = x + k * F["per"]
-        beside = (xx >= xb0) & (xx <= xb1)
+        beside = (y >= yb0) & (y <= yb1)
         if beside.any():
-            ax.axvspan(dist[beside].min(), dist[beside].max(), color="#eef1f5", lw=0)
-            ax.text(0.5 * (dist[beside].min() + dist[beside].max()), 1.0, "beside the blade", transform=ax.get_xaxis_transform(),
-                    ha="center", va="bottom", fontsize=9, color="#666")
+            ax.axvspan(dist[beside].min(), dist[beside].max(), color="#eef1f5", lw=0, label="in the blade row")
         ax.axhline(0, color="#999", lw=0.8)
         ax.plot(dist, dps, color="#257de0", lw=2, label="pressure")
-        ax.plot(dist, dyn, color="#e76624", lw=2, label="½ρW² (speed)")
-        ax.plot(dist, dps + dyn, color=INK, lw=2.2, label="sum: constant if Bernoulli holds")
-        ax.set_title(f"{name}: {desc}", loc="left", fontsize=11, fontweight="bold", color=INK, pad=14)
+        ax.plot(dist, dyn, color="#e76624", lw=2, label="½ρW²")
+        ax.plot(dist, dps + dyn, color=INK, lw=2.2, label="p + ½ρW²")
+        ax.set_title(f"Line {name}, {desc}", loc="left", fontsize=11, fontweight="bold", color=INK, pad=6)
         ax.set_xlabel("distance along the streamline, mm"); ax.grid(color=GRIDC, lw=0.7); ax.set_axisbelow(True)
         for s_ in ("top", "right"):
             ax.spines[s_].set_visible(False)
         if name == "A":
-            ax.set_ylabel("change from the air arriving, Pa")
+            ax.set_ylabel("change from the line's start, Pa")
         rows.append((name, dist, xx, y, w, p_, dps + dyn))
     lo = min(a.get_ylim()[0] for a in lp); hi = max(a.get_ylim()[1] for a in lp)
     for a in lp:
         a.set_ylim(lo, hi)
-    lp[0].legend(frameon=False, fontsize=9.5, loc="lower left")
-    fig.text(0.035, 1 - 0.32 / H, f"Air past the blades at r = {r_mm:g} mm, {where}", fontsize=17, fontweight="bold", va="top")
-    fig.text(0.035, 1 - 0.72 / H, f"{DIRTXT}.\nAs the blade sees it: slice unrolled flat, air goes down the page, blades move left.  "
-             "Lines: streamlines with equal amounts of air between neighbours, so crowded lines = fast air.", fontsize=10.5,
-             color="#444", va="top", linespacing=1.5)
+    hnd, lab = lp[0].get_legend_handles_labels()
+    fig.legend(hnd, lab, loc="lower center", bbox_to_anchor=(0.5, 0.12 / H), ncol=4, frameon=False, fontsize=10.5)
+    fig.text(0.035, 1 - 0.32 / H, f"Air past the blades, r = {r_mm:g} mm ({where})", fontsize=17, fontweight="bold", va="top")
+    fig.text(0.035, 1 - 0.74 / H, f"{DIRTXT}.  Air goes down the page; the blades move left.", fontsize=11, color="#444", va="top")
     base = os.path.join(OUT, f"{TAG}_r{r_mm:g}")
     fig.savefig(base + ".png", facecolor="white"); plt.close(fig)
 
@@ -330,22 +326,25 @@ def run_radius(grid, r_mm, where):
     with open(base + "_streamlines.csv", "w") as f:
         f.write("# streamlines of the air relative to the blade, r = %g mm, %s. x, y as drawn (mm; air goes -y); "
                 "s_mm = r*theta, z_mm in the fan frame; W = speed relative to the blade (m/s, incl. radial part); "
-                "p = pressure (Pa, OpenFOAM gauge); p0rel = p + 0.5*1.2*W^2 (Pa)\n" % (r_mm, DIRTXT))
-        f.write("line,mark,x_mm,y_mm,s_mm,z_mm,W_ms,p_Pa,p0rel_Pa\n")
+                "p = pressure (Pa, 0 = still room air); p0rel = p + 0.5*1.2*W^2 (Pa); loss = 0.5*1.2*(omega r)^2 - p0rel "
+                "(Pa, energy lost compared with still room air)\n" % (r_mm, DIRTXT))
+        f.write("line,mark,x_mm,y_mm,s_mm,z_mm,W_ms,p_Pa,p0rel_Pa,loss_Pa\n")
+        rot = 0.5 * RHO * (OMZ * r_mm * 1e-3) ** 2
         marks = {id(L): name for name, _, (k, L, _) in picks}
         for n, L in enumerate(lines):
             w = sample(F, L[:, 0], L[:, 1], "w"); p_ = sample(F, L[:, 0], L[:, 1], "p")
             for (x, y), a, b in zip(L[::3], w[::3], p_[::3]):
-                f.write(f"{n},{marks.get(id(L), '')},{x:.3f},{y:.3f},{SIG * x:.3f},{TAU * y:.3f},{a:.4f},{b:.4f},{b + 0.5 * RHO * a * a:.4f}\n")
-    np.savez_compressed(base + "_field.npz", x_mm=F["xs"], y_mm=F["ys"], Wx=F["wx"], Wy=F["wy"], W=F["w"], p=F["p"],
-                        p0rel=F["p"] + 0.5 * RHO * F["w"] ** 2, blade=F["solid"], note=np.array(
+                f.write(f"{n},{marks.get(id(L), '')},{x:.3f},{y:.3f},{SIG * x:.3f},{TAU * y:.3f},{a:.4f},{b:.4f},{b + 0.5 * RHO * a * a:.4f},{rot - b - 0.5 * RHO * a * a:.4f}\n")
+    f4 = lambda a: np.asarray(a, dtype=np.float32)
+    np.savez_compressed(base + "_field.npz", x_mm=f4(F["xs"]), y_mm=f4(F["ys"]), Wx=f4(F["wx"]), Wy=f4(F["wy"]), W=f4(F["w"]),
+                        p=f4(F["p"]), p0rel=f4(F["p"] + 0.5 * RHO * F["w"] ** 2), loss=f4(F["loss"]), blade=F["solid"], note=np.array(
                             "one blade passage, periodic in x with period %.3f mm; x, y as drawn (air goes -y); NaN in the blade"
                             % F["per"]))
     res = dict(r_mm=r_mm, passage_mm=F["per"], w_arriving_ms=w_up, w_max_ms=float(np.nanmax(F["w"])),
-               p_min_Pa=float(np.nanmin(dp)), p_max_Pa=float(np.nanmax(dp)))
+               p_min_Pa=float(np.nanmin(dp)), p_max_Pa=float(np.nanmax(dp)), loss_arriving_Pa=loss_up)
     for name, dist, xx, y, w, p_, tot in rows:
         res[f"line_{name}"] = dict(w_max_ms=float(w.max()), p_min_Pa=float(p_.min() - p_up),
-                                   bernoulli_total_change_end_Pa=float(tot[-1] - P0_up))
+                                   bernoulli_total_change_Pa=float(tot[-1] - tot[0]))
     print(json.dumps(res))
     return res
 
