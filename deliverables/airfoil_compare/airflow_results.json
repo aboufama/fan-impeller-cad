@@ -1,0 +1,29 @@
+{
+ "asbuilt": {
+  "name": "Our blade",
+  "cfm": 173.8383679671102,
+  "thrust_N": 0.42974446279000006,
+  "shaft_power_W": 2.798680410769315,
+  "cfm_per_W": 62.11440480955975,
+  "converged": true,
+  "Q_variation_last_iters_percent": 0.13527903303630331
+ },
+ "naca4412": {
+  "name": "NACA 4412",
+  "cfm": 161.32415714145958,
+  "thrust_N": 0.408840006895,
+  "shaft_power_W": 2.243362622665128,
+  "cfm_per_W": 71.91176117118574,
+  "converged": true,
+  "Q_variation_last_iters_percent": 0.0016800084104118436
+ },
+ "naca8412": {
+  "name": "NACA 8412",
+  "cfm": 172.53609161324624,
+  "thrust_N": 0.4355212511,
+  "shaft_power_W": 2.7486422436422773,
+  "cfm_per_W": 62.77138904210955,
+  "converged": true,
+  "Q_variation_last_iters_percent": 0.025414855184206702
+ }
+}
