@@ -34,6 +34,8 @@ def outline(tt,zz,r):
     return pts[loop]
 RADII=[0.055,0.075,0.102]
 NAMES=['55 mm from the axis, near the hub','75 mm, mid-blade','102 mm, 3 mm inside the tip']
+DECK='--deck' in sys.argv            # slide version: one title, short labels -> deliverables/airflow/flow_over_blades.png
+if DECK: NAMES=['r = 55 mm, near the hub','r = 75 mm, mid-blade','r = 102 mm, near the tip']
 def panel_data(r):
     span=0.150/r; th=np.linspace(0,span,620); z=np.linspace(-0.062,0.024,230)
     TH,Z=np.meshgrid(th,z); X=np.c_[r*np.cos(TH.ravel()),r*np.sin(TH.ravel()),Z.ravel()]
@@ -65,8 +67,13 @@ def figure(layout,path):
         ax.text(x[-1]-32,18.5,'blade moves',ha='right',va='center',fontsize=fs,color=INK,zorder=6,bbox=dict(fc='white',ec='none',alpha=0.82,pad=1.5))
         if wide or k==2: ax.set_xlabel('around the circle, unrolled (mm)',fontsize=fs,color=INK2)
     axs[0].text(0.015,0.045,'air comes in from the top',transform=axs[0].transAxes,fontsize=fs,color=INK,bbox=dict(fc='white',ec='none',alpha=0.82,pad=2),zorder=7)
-    axs[2].text(0.015,0.045,'below the tip the air drifts up: return flow',transform=axs[2].transAxes,fontsize=fs,color=INK,bbox=dict(fc='white',ec='none',alpha=0.82,pad=2),zorder=7)
-    if wide:
+    axs[2].text(0.015,0.045,'return flow' if DECK else 'below the tip the air drifts up: return flow',transform=axs[2].transAxes,fontsize=fs,color=INK,bbox=dict(fc='white',ec='none',alpha=0.82,pad=2),zorder=7)
+    if wide and DECK:
+        fig.set_size_inches(12.6,3.95)
+        fig.suptitle('Flow past the blades at three radii (other direction)',x=0.058,ha='left',y=0.965,fontsize=fs+2.5,fontweight='bold',color=INK)
+        fig.subplots_adjust(left=0.058,right=0.992,top=0.80,bottom=0.24,wspace=0.11)
+        cax=fig.add_axes([0.40,0.065,0.30,0.025]); fig.text(0.392,0.0775,'speed past the blade (m/s)',ha='right',va='center',fontsize=fs,color=INK2)
+    elif wide:
         fig.subplots_adjust(left=0.058,right=0.992,top=0.915,bottom=0.265,wspace=0.11)
         cax=fig.add_axes([0.40,0.075,0.30,0.028]); fig.text(0.392,0.089,'speed past the blade (m/s)',ha='right',va='center',fontsize=fs,color=INK2)
     else:
@@ -74,4 +81,7 @@ def figure(layout,path):
         cax=fig.add_axes([0.46,0.038,0.48,0.011]); fig.text(0.445,0.0435,'speed past the blade (m/s)',ha='right',va='center',fontsize=fs,color=INK2)
     cb=fig.colorbar(im,cax=cax,orientation='horizontal'); cb.outline.set_edgecolor(RULE); cb.set_ticks(TICKS); cax.tick_params(labelsize=fs-0.8,colors=INK2,length=2)
     fig.savefig(path,dpi=150,facecolor='white'); plt.close(fig)
-figure('wide','../web/blade_cuts_wide.png'); figure('tall','../web/blade_cuts_tall.png'); print('saved')
+if DECK:
+    figure('wide','../../../deliverables/airflow/flow_over_blades.png'); print('saved deliverables/airflow/flow_over_blades.png')
+else:
+    figure('wide','../web/blade_cuts_wide.png'); figure('tall','../web/blade_cuts_tall.png'); print('saved')

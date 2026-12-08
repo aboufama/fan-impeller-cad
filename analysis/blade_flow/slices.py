@@ -48,7 +48,7 @@ DIRTXT = ("Fan turning the other way (clockwise seen from the motor side)" if CC
 OUT = os.path.join(ROOT, "deliverables", "blade_flow"); os.makedirs(OUT, exist_ok=True)
 RHO = 1.2
 D = 0.15                                              # grid step, mm
-RADII = [(50.0, "near the hub, saw cut 6|7"), (72.5, "middle of the blade, saw cut 4|5"), (92.0, "outer blade, saw cut 2|3")]
+RADII = [(50.0, "Near the hub"), (72.5, "Mid-blade"), (92.0, "Outer blade")]
 NSEED = 18                                            # streamlines per blade passage
 
 for f in glob.glob("/usr/share/fonts/opentype/inter/Inter-*.otf"):
@@ -276,14 +276,14 @@ def run_radius(grid, r_mm, where):
     h_map = (F["ys"][-1] - F["ys"][0]) / (ncopy * F["per"]) * 10.6
     fig = plt.figure(figsize=(wfig, 3 * h_map + 5.4), dpi=130)
     H = fig.get_figheight()
-    top_ = 1 - 1.3 / H; gap = 0.5 / H; hm = h_map / H
+    top_ = 1 - 0.95 / H; gap = 0.5 / H; hm = h_map / H
     axes = [fig.add_axes([0.035, top_ - (i + 1) * hm - i * gap, mapw, hm]) for i in range(3)]
     vmax_w = float(np.nanpercentile(F["w"], 99.5))
     dp = F["p"] - p_up; lim = float(np.nanpercentile(np.abs(dp), 99))
     lossmax = float(np.nanpercentile(F["loss"], 99.5))
     specs = [(F["w"], SPEED, plt.Normalize(0.35 * w_up, vmax_w), "Speed relative to the blade", "m/s"),
              (dp, PRESS, TwoSlopeNorm(0, -lim, lim), "Pressure", "Pa"),
-             (F["loss"], LOSS, plt.Normalize(0, lossmax), "Energy lost, compared with still room air  (white: none)", "Pa")]
+             (F["loss"], LOSS, plt.Normalize(0, lossmax), "Energy lost  (white: none)", "Pa")]
     for ax, (Z, cm, nm, t, unit) in zip(axes, specs):
         im = draw_map(ax, F, Z, cm, nm, lines, picks, x0, ncopy, t)
         pos = ax.get_position(); cax = fig.add_axes([pos.x1 + 0.012, pos.y0 + 0.1 * pos.height, 0.012, 0.8 * pos.height])
@@ -317,8 +317,8 @@ def run_radius(grid, r_mm, where):
         a.set_ylim(lo, hi)
     hnd, lab = lp[0].get_legend_handles_labels()
     fig.legend(hnd, lab, loc="lower center", bbox_to_anchor=(0.5, 0.12 / H), ncol=4, frameon=False, fontsize=10.5)
-    fig.text(0.035, 1 - 0.32 / H, f"Air past the blades, r = {r_mm:g} mm ({where})", fontsize=17, fontweight="bold", va="top")
-    fig.text(0.035, 1 - 0.74 / H, f"{DIRTXT}.  Air goes down the page; the blades move left.", fontsize=11, color="#444", va="top")
+    fig.text(0.035, 1 - 0.3 / H, f"{where}, r = {r_mm:g} mm" + ("  (other direction)" if CCW else ""), fontsize=17,
+             fontweight="bold", va="top")
     base = os.path.join(OUT, f"{TAG}_r{r_mm:g}")
     fig.savefig(base + ".png", facecolor="white"); plt.close(fig)
 

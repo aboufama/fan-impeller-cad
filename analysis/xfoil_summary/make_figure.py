@@ -38,7 +38,9 @@ INK = '#14181d'; INK2 = '#48525e'; INK3 = '#6b7582'; RULE = '#dfe4e9'
 BLUE = '#257de0'; BLUE2 = '#0f4a96'; ORANGE = '#e76624'
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10.5, 'axes.edgecolor': INK3, 'axes.linewidth': 0.8,
                      'xtick.color': INK2, 'ytick.color': INK2, 'axes.labelcolor': INK, 'text.color': INK})
-fig, (ax, ax2) = plt.subplots(2, 1, figsize=(8.2, 11.4), dpi=200, gridspec_kw={'height_ratios': [1.25, 1], 'hspace': 0.72})
+fig, (ax, ax2) = plt.subplots(2, 1, figsize=(8.2, 10.6), dpi=200, gridspec_kw={'height_ratios': [1.25, 1], 'hspace': 0.62})
+fig.subplots_adjust(top=0.905)
+fig.suptitle('XFOIL blade thrust vs CFD (other direction)', x=0.125, ha='left', y=0.965, fontsize=13.5, fontweight='bold')
 for a in (ax, ax2):
     a.grid(True, color=RULE, lw=0.8); a.set_axisbelow(True)
     for s in ('top', 'right'): a.spines[s].set_visible(False)
@@ -55,31 +57,31 @@ for kp, (x, t) in LBL.items():
 qa = np.array([p['cfm'] for p in A['thrust_vs_flow']]); ta = np.array([p['thrust_N'] for p in A['thrust_vs_flow']])
 qb = np.array([p['cfm'] for p in B['thrust_vs_flow']]); tb = np.array([p['thrust_N'] for p in B['thrust_vs_flow']])
 ax.axhline(0, color=INK3, lw=0.9)
-ax.plot(qb, tb, color=BLUE, lw=2.2, label='Blade thrust, XFOIL strips, build B (260 sections per blade)')
-ax.plot(qa, ta, color=BLUE2, lw=1.6, ls=(0, (2, 1.6)), label='Blade thrust, XFOIL strips, build A (240 sections per blade)')
-ax.plot([], [], color=INK3, lw=1.3, ls=(0, (5, 3)), label='Thrust the air needs at that flow, for three kinds of housing')
+ax.plot(qb, tb, color=BLUE, lw=2.2, label='XFOIL, build B')
+ax.plot(qa, ta, color=BLUE2, lw=1.6, ls=(0, (2, 1.6)), label='XFOIL, build A')
+ax.plot([], [], color=INK3, lw=1.3, ls=(0, (5, 3)), label='thrust needed, by housing type')
 first = True
 for kp, name in CLOSURES:
     oa, ob = op(A, kp), op(B, kp)
     ax.plot([oa['cfm'], ob['cfm']], [oa['thrust_N'], ob['thrust_N']], ls='none', marker='o', ms=7.5, mfc='white', mec=BLUE, mew=2,
-            label='Balanced operating points of both builds (every ring of the blade in balance, with swirl)' if first else None, zorder=6)
+            label='operating points' if first else None, zorder=6)
     first = False
     lo, hi = sorted([oa['cfm'], ob['cfm']])
     off, ha, va = {0.5: ((0, -11), 'center', 'top'), 1.18: ((9, -5), 'left', 'top'), 2.0: ((-10, 7), 'right', 'bottom')}[kp]
     ax.annotate('%.0f–%.0f' % (lo, hi), ((oa['cfm'] + ob['cfm']) / 2, (oa['thrust_N'] + ob['thrust_N']) / 2), xytext=off,
                 textcoords='offset points', ha=ha, va=va, fontsize=9.0, color=INK)
 ax.plot([176], [S['with_cfd_inflow']['cfd']['thrust_N']], ls='none', marker='D', ms=7.5, color=ORANGE, mec='white', mew=1.2,
-        label='Flow simulation: 176 CFM, 0.47 N pressure force on the blades', zorder=7)
-ax.annotate('simulation', (176, S['with_cfd_inflow']['cfd']['thrust_N']), xytext=(-9, -1), textcoords='offset points', ha='right', va='center', fontsize=9.5, color=INK)
+        label='CFD: 176 CFM, 0.47 N', zorder=7)
+ax.annotate('CFD', (176, S['with_cfd_inflow']['cfd']['thrust_N']), xytext=(-9, -1), textcoords='offset points', ha='right', va='center', fontsize=9.5, color=INK)
 z = (A['zero_thrust_flow_cfm'], B['zero_thrust_flow_cfm'])
-ax.annotate('blade thrust falls to zero\nat %.0f–%.0f CFM' % (min(z), max(z)), (np.mean(z), 0), xytext=(292, -0.30), fontsize=9.5,
+ax.annotate('zero thrust\nat %.0f–%.0f CFM' % (min(z), max(z)), (np.mean(z), 0), xytext=(292, -0.30), fontsize=9.5,
             ha='right', va='center', arrowprops=dict(arrowstyle='-', color=INK3, lw=0.8, shrinkB=3))
 ax.axvline(435, color=INK3, lw=0.9, ls=(0, (1, 2)))
-ax.text(439, -0.62, 'published:\n435 CFM\nper impeller', fontsize=9.5, color=INK2, ha='left', va='center', linespacing=1.15)
+ax.text(439, -0.62, 'published\n435 CFM', fontsize=9.5, color=INK2, ha='left', va='center', linespacing=1.15)
 ax.set_xlim(0, 500); ax.set_ylim(-1.45, 1.5)
 ax.set_xlabel('Air flow through one impeller (CFM)'); ax.set_ylabel('Thrust on the six blades (N)')
-ax.set_title('Blade thrust from XFOIL section data against air flow, 1250 RPM', loc='left', fontsize=12, fontweight='bold', pad=10)
-ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.135), frameon=False, fontsize=9.3, ncol=1, handlelength=2.6, labelcolor=INK)
+ax.set_title('Thrust vs airflow', loc='left', fontsize=11.5, fontweight='bold', pad=8)
+ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.13), frameon=False, fontsize=9.3, ncol=3, handlelength=2.6, labelcolor=INK)
 
 # --- bottom: where along the blade the thrust is made, with the simulation's inflow
 cr = np.array(B['with_cfd_inflow']['cfd_raw']['r_mm']); cf = np.array(B['with_cfd_inflow']['cfd_raw']['dFz_dr'])
@@ -87,14 +89,14 @@ ra = np.array(A['with_cfd_inflow']['per_section']['r_mm']); da = np.array(A['wit
 rb = np.array(B['section_loads']['r_mm']); db = np.array(B['section_loads']['cfd_inflow']['dT_dr'])
 rev = A['with_cfd_inflow']['reversed_flow_below_blades_from_r_mm']
 ax2.axvspan(rev, 105.4, color='#eef1f4', lw=0)
-ax2.text((rev + 105.4) / 2, 37.2, 'simulation:\nair flows\nback below\nthe blades', fontsize=9, color=INK2, ha='center', va='top', linespacing=1.15)
-ax2.plot(rb, db, color=BLUE, lw=1.8, label='XFOIL strips fed with the simulation\'s flow (mean of the planes above and below\nthe blades), build B (total %.2f N)' % B['with_cfd_inflow']['thrust_N'])
-ax2.plot(ra, da, color=BLUE2, lw=1.4, ls=(0, (2, 1.6)), label='The same, build A (total %.2f N)' % A['with_cfd_inflow']['thrust_N'])
-ax2.plot(cr, cf, color=ORANGE, lw=2.2, label='Flow simulation: pressure force on the blades (total %.2f N)' % S['with_cfd_inflow']['cfd']['thrust_N'])
+ax2.text((rev + 105.4) / 2, 37.2, 'CFD:\nreturn\nflow', fontsize=9, color=INK2, ha='center', va='top', linespacing=1.15)
+ax2.plot(rb, db, color=BLUE, lw=1.8, label='XFOIL with CFD inflow, build B (%.2f N)' % B['with_cfd_inflow']['thrust_N'])
+ax2.plot(ra, da, color=BLUE2, lw=1.4, ls=(0, (2, 1.6)), label='build A (%.2f N)' % A['with_cfd_inflow']['thrust_N'])
+ax2.plot(cr, cf, color=ORANGE, lw=2.2, label='CFD (%.2f N)' % S['with_cfd_inflow']['cfd']['thrust_N'])
 ax2.set_xlim(38, 108); ax2.set_ylim(0, 38)
 ax2.set_xlabel('Radius (mm)'); ax2.set_ylabel('Thrust per metre of radius, six blades (N/m)')
-ax2.set_title('Thrust along the blade at 176 CFM: an open difference', loc='left', fontsize=12, fontweight='bold', pad=10)
-ax2.legend(loc='upper center', bbox_to_anchor=(0.5, -0.16), frameon=False, fontsize=9.3, ncol=1, handlelength=2.6, labelcolor=INK)
+ax2.set_title('Thrust along the blade at 176 CFM', loc='left', fontsize=11.5, fontweight='bold', pad=8)
+ax2.legend(loc='upper center', bbox_to_anchor=(0.5, -0.16), frameon=False, fontsize=9.3, ncol=3, handlelength=2.6, labelcolor=INK)
 out = os.path.join(ROOT, 'deliverables', 'airflow', 'xfoil_thrust.png')
 fig.savefig(out, bbox_inches='tight', facecolor='white'); print('saved', os.path.normpath(out))
 print(json.dumps({k: S[k] for k in ('static_thrust_N', 'zero_thrust_flow_cfm')}))

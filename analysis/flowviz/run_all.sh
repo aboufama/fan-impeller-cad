@@ -19,4 +19,4 @@ node shot.js work/shots desk,room,dir,tip,phone,poster,figure   # screenshots of
 python3 -c "from PIL import Image; Image.open('work/shots/poster.png').convert('RGB').resize((1600,1002), Image.LANCZOS).save('web/poster.jpg', quality=82)"
 # the two figures of deliverables/AIRFLOW.md
 python3 static_figure.py                                                  # deliverables/airflow/flow_3d.png
-cp web/blade_cuts_wide.png ../../deliverables/airflow/flow_over_blades.png
+python3 blade_cuts.py --deck                                             # deliverables/airflow/flow_over_blades.png

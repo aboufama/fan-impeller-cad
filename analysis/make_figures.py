@@ -5,7 +5,8 @@
     python3 analysis/make_figures.py flow       # one of: compare, flow, curve, housing
 
 Inputs: analysis/airflow_summary.json (the numbers quoted in deliverables/AIRFLOW.md) and the sampled CFD fields in
-analysis/cfd/plot_data/.  Colours mean the same in every figure: blue = counter-clockwise, orange = clockwise,
+analysis/cfd/plot_data/.  Colours mean the same in every figure: blue = counter-clockwise seen from the closed hub face
+("other direction"), orange = clockwise (the real fan, "real direction"),
 grey = figures published or measured by others (and context lines); one blue ramp for speed."""
 import json, os, sys
 import numpy as np
@@ -55,6 +56,30 @@ def bar_h(ax, y, x1, h_px, color, zorder=3):
     ax.add_patch(box)
     box.set_clip_path(Rectangle((0, y - h), max(x1, 0) + r, 2 * h, transform=ax.transData))
     return box
+
+
+# Short on-figure text for slides; the long notes stay in airflow_summary.json and AIRFLOW.md.
+# Direction names: clockwise seen from the closed hub face = the real fan = "real direction".
+COMPARE_SHORT = {
+    ("Simulation (CFD), plain 9 in opening", "ccw"): ("CFD, plain 9 in opening", "other direction"),
+    ("Simulation (CFD), plain 9 in opening", "cw"): ("CFD, plain 9 in opening", "real direction"),
+    ("Blade-element theory, same opening", "ccw"): ("Blade-element theory", None),
+    ("XFOIL strip estimate, three housing cases", "ccw"): ("XFOIL strip estimate", None),
+    ("Simulation, close-fitting rounded duct", "ccw"): ("CFD, close-fitting duct", None),
+    ("Blade theory, ideal duct (upper bound)", "ccw"): ("Blade theory, ideal duct", "upper bound"),
+    ("Published for the Utilitech WDF9-1", "outside"): ("Utilitech WDF9-1, published", None),
+    ("Box test of the sibling WDF9-1S", "outside"): ("WDF9-1S box test", None),
+    ("One listing of the sibling WDF9-2", "outside"): ("WDF9-2 listing", None),
+    ("Catalogue fans of this size at 1250 RPM", "outside"): ("Catalogue fans, same size", "scaled to 1250 RPM"),
+    ("Certified 200 mm wall fans at 1250 RPM", "outside"): ("Certified 200 mm wall fans", "scaled to 1250 RPM"),
+}
+HOUSING_SHORT = {
+    "Plain 9 in opening, sharp edges": ("Plain 9 in opening", "tip gap 8.9 mm"),
+    "Same opening, rounded edges": ("Rounded edges", "edge radius 15 mm"),
+    "Wider opening, sharp edges": ("Wider opening (250 mm)", "tip gap 19.6 mm"),
+    "Close-fitting rounded duct": ("Close-fitting rounded duct", "tip gap 3 mm"),
+    "No housing (bare rotor), medium mesh": ("No housing (bare rotor)", None),
+}
 
 
 def clean_axes(ax, grid="x"):
@@ -110,18 +135,18 @@ def fig_flow(S=None):
     fig, axes = plt.subplots(3, 1, figsize=(8.0, 13.6), constrained_layout=True)
     S = S or {}
     lab = S.get("flow_titles", {})
-    im = flow_panel(axes[0], "ring_ccw_h077", lab.get("ccw", "Counter-clockwise (seen from the closed hub face): a straight jet toward the motor side"), polys)
-    flow_panel(axes[1], "ring_cw_h077", lab.get("cw1", "Clockwise, first pattern (coarse and medium mesh): discharge clings to the wall"), polys)
-    flow_panel(axes[2], "ring_cw_h060", lab.get("cw2", "Clockwise, second pattern (fine mesh, one instant): a wide swirling cone"), polys)
+    im = flow_panel(axes[0], "ring_ccw_h077", lab.get("ccw", "Other direction: straight jet toward the motor side"), polys)
+    flow_panel(axes[1], "ring_cw_h077", lab.get("cw1", "Real direction, pattern 1: flow clings to the wall"), polys)
+    flow_panel(axes[2], "ring_cw_h060", lab.get("cw2", "Real direction, pattern 2: wide swirling cone"), polys)
     for ax in axes:
         ax.set_ylabel("across the opening (m)")
         bb = dict(boxstyle="round,pad=0.25", fc=SURF, ec="none", alpha=0.85)
-        ax.text(-0.41, -0.247, "motor side (−Z)", ha="left", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
-        ax.text(0.41, -0.247, "closed hub face side (+Z)", ha="right", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
+        ax.text(-0.41, -0.247, "motor side", ha="left", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
+        ax.text(0.41, -0.247, "closed hub side", ha="right", va="bottom", fontsize=8.5, color=INK2, zorder=6, bbox=bb)
     axes[-1].set_xlabel("along the axis (m)")
     cb = fig.colorbar(im, ax=axes, shrink=0.36, aspect=28, pad=0.02)
     cb.set_label("air speed (m/s)"); cb.outline.set_visible(False); cb.ax.tick_params(length=0)
-    fig.suptitle("Computed air speed around one impeller at 1250 RPM, in a 9 in opening in a wall",
+    fig.suptitle("Air speed around one impeller",
                  x=0.01, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "flow_field.png")
 
@@ -139,6 +164,8 @@ def fig_compare(S):
     clean_axes(ax)
     col = {"ccw": BLUE, "cw": ORANGE, "outside": GREY2}
     num = lambda v: f"{v:.0f}" if abs(v - round(v)) < 1e-9 else f"{v:.1f}"
+    rows = [dict(r, label=COMPARE_SHORT.get((r["label"], r["kind"]), (r["label"], None))[0],
+                 note=COMPARE_SHORT.get((r["label"], r["kind"]), (None, None))[1]) for r in rows]
     for i, r in enumerate(rows):
         bar_h(ax, i, r["best"], 14, col[r["kind"]])
         end = r["best"]
@@ -156,9 +183,9 @@ def fig_compare(S):
     ax.set_xlabel("airflow of the twin unit (CFM)")
     h = [Rectangle((0, 0), 1, 1, fc=BLUE, ec="none"), Rectangle((0, 0), 1, 1, fc=ORANGE, ec="none"),
          Rectangle((0, 0), 1, 1, fc=GREY2, ec="none"), plt.Line2D([0], [0], color=INK, linewidth=1.2)]
-    fig.legend(h, ["computed, counter-clockwise", "computed, clockwise", "published or measured by others", "low to high"],
+    fig.legend(h, ["computed, other direction", "computed, real direction", "published or measured", "range"],
                loc="upper left", bbox_to_anchor=(0.01, 1 - 0.36 / (0.44 * n + 1.5)), ncol=4, handlelength=1.2, columnspacing=1.4)
-    fig.suptitle(S["compare"]["title"], x=0.01, y=0.985, ha="left", fontsize=11.5, fontweight="bold")
+    fig.suptitle("Twin-fan airflow at 1250 RPM: computed vs published", x=0.01, y=0.985, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "comparison.png")
 
 
@@ -168,7 +195,7 @@ def fig_compare(S):
 def fig_curve(S):
     C = S["curve"]
     fig, ax = plt.subplots(figsize=(8.0, 4.6))
-    fig.subplots_adjust(left=0.09, right=0.90, top=0.80, bottom=0.12)
+    fig.subplots_adjust(left=0.09, right=0.90, top=0.84, bottom=0.12)
     clean_axes(ax, "both")
     q = np.linspace(0, C["xmax"], 200)
     for K in C["K"]:                                           # system curves dp = K rho/2 (Q/A)^2
@@ -189,10 +216,9 @@ def fig_curve(S):
     ax.set_xlabel("airflow of one impeller (CFM)"); ax.set_ylabel("back pressure (Pa)")
     h = [plt.Line2D([0], [0], color=BLUE, lw=2, marker="o", ms=7, mec=SURF), plt.Line2D([0], [0], color=ORANGE, lw=2, marker="o", ms=7, mec=SURF),
          plt.Line2D([0], [0], color=GREY, lw=1), plt.Line2D([0], [0], color=INK2, lw=0, marker="o", ms=7, mfc=SURF, mec=INK2, mew=1.4)]
-    lab = C.get("labels", {"CCW": "counter-clockwise", "CW": "clockwise"})
-    fig.legend(h, [lab["CCW"], lab["CW"], "resistance of grilles, K", "not settled"], loc="upper left",
+    fig.legend(h, ["other direction", "real direction", "grille resistance K", "not settled"], loc="upper left",
                bbox_to_anchor=(0.01, 0.92), ncol=4, handlelength=1.6, columnspacing=1.6)
-    fig.suptitle(C["title"], x=0.01, y=0.97, ha="left", fontsize=11.5, fontweight="bold")
+    fig.suptitle("Airflow vs back pressure, one impeller", x=0.01, y=0.97, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "fan_curve.png")
 
 
@@ -201,11 +227,12 @@ def fig_curve(S):
 # ---------------------------------------------------------------------------------------------------------
 def fig_housing(S):
     H = S["housing"]
-    rows = H["rows"]                                           # label, note, ccw, cw (None = not run)
+    rows = [dict(r, label=HOUSING_SHORT.get(r["label"], (r["label"], r.get("note")))[0],
+                 note=HOUSING_SHORT.get(r["label"], (r["label"], r.get("note")))[1]) for r in H["rows"]]   # label, note, ccw, cw
     n = len(rows)
     hgt = 0.62 * n + 1.5
     fig, ax = plt.subplots(figsize=(8.0, hgt))
-    fig.subplots_adjust(left=0.40, right=0.95, top=1 - 0.75 / hgt, bottom=0.62 / hgt)
+    fig.subplots_adjust(left=0.33, right=0.95, top=1 - 0.75 / hgt, bottom=0.62 / hgt)
     ax.set_xlim(0, H["xmax"]); ax.set_ylim(n - 0.5, -0.5)
     clean_axes(ax)
     for i, r in enumerate(rows):
@@ -225,9 +252,9 @@ def fig_housing(S):
     ax.spines["left"].set_color(AXIS); ax.spines["bottom"].set_visible(False)
     ax.set_xlabel("airflow of one impeller (CFM)")
     h = [Rectangle((0, 0), 1, 1, fc=BLUE, ec="none"), Rectangle((0, 0), 1, 1, fc=ORANGE, ec="none")]
-    fig.legend(h, ["counter-clockwise, air toward the motor side", "clockwise, air toward the closed hub face"], loc="upper left",
+    fig.legend(h, ["other direction", "real direction"], loc="upper left",
                bbox_to_anchor=(0.01, 1 - 0.36 / hgt), ncol=2, handlelength=1.2, columnspacing=1.6)
-    fig.suptitle(H["title"], x=0.01, y=0.985, ha="left", fontsize=11.5, fontweight="bold")
+    fig.suptitle("Airflow in different housings, one impeller", x=0.01, y=0.985, ha="left", fontsize=11.5, fontweight="bold")
     save(fig, "housing.png")
 
 
