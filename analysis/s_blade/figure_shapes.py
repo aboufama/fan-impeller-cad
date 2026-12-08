@@ -39,8 +39,8 @@ def angles(t):
     return a(q[10] - q[0]), a(q[-1] - q[-11])          # over the first and the last 10 % of the chord
 
 
-fig = plt.figure(figsize=(15, 10.2), dpi=130)
-gs = fig.add_gridspec(2, 3, height_ratios=[0.78, 1.05], hspace=0.12, wspace=0.06)
+fig = plt.figure(figsize=(15, 8.4), dpi=130)
+gs = fig.add_gridspec(2, 3, height_ratios=[0.93, 1.0], hspace=0.22, wspace=0.06, top=0.895, bottom=0.07, left=0.05, right=0.98)
 # --- edge-on renders: camera just outside the tip of blade 0, looking in along the blade
 for j, (k, name, col) in enumerate(V):
     stl = os.path.join(ROOT, "deliverables", "fan.stl") if k == "1.00" else os.path.join(HERE, "out", f"fan_k{k}.stl")
@@ -74,8 +74,6 @@ for j, r0 in enumerate([52.0, 72.5, 95.0]):
     for i, (col, s) in enumerate(txt):
         ax.text(0.02, 0.11 + 0.065 * (2 - i), s, transform=ax.transAxes, fontsize=11, color=col, family="monospace", fontweight="bold")
     ax.set_xlim(-8, 62); ax.set_ylim(-36, 12)
-fig.text(0.012, 0.985, "Same blade outline, chord and pitch: only the S (camber) changes", fontsize=17, fontweight="bold", va="top")
-fig.text(0.012, 0.955, "Top: one blade seen edge-on from its tip.  Bottom: the blade cut by a cylinder at three radii and unrolled; "
-         "the leading edge is on the left.", fontsize=11.5, color="#444", va="top")
+fig.text(0.012, 0.985, "Less S, as built, more S", fontsize=17, fontweight="bold", va="top")
 fig.savefig(os.path.join(OUTD, "blade_shapes.png"), bbox_inches="tight", facecolor="white")
 print("wrote", os.path.join(OUTD, "blade_shapes.png"))

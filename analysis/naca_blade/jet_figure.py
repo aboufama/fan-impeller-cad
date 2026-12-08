@@ -46,8 +46,8 @@ def field(run, xr=0.30, z0=-0.46, z1=0.20, n=(300, 330)):
 
 def main():
     import json
-    fig, axs = plt.subplots(1, 3, figsize=(15, 7.1), dpi=130)
-    fig.subplots_adjust(left=0.03, right=0.90, top=0.79, bottom=0.03, wspace=0.06)
+    fig, axs = plt.subplots(1, 3, figsize=(15, 5.7), dpi=130)
+    fig.subplots_adjust(left=0.03, right=0.90, top=0.86, bottom=0.02, wspace=0.06)
     for ax, (name, col, run) in zip(axs, RUNS):
         S = json.load(open(os.path.join(run, "summary.json")))
         X, Z, ux, uz = field(run)
@@ -64,11 +64,8 @@ def main():
                 fontsize=11.5, color="#444", va="bottom", ha="right")
     cax = fig.add_axes([0.915, 0.25, 0.012, 0.42]); cb = fig.colorbar(im, cax=cax)
     cb.set_label("air speed, m/s", color="#444"); cb.outline.set_visible(False)
-    fig.text(0.03, 0.965, "Where the air goes", fontsize=19, fontweight="bold", va="top")
-    fig.text(0.03, 0.918, ("Fan turning the way the real one does (counter-clockwise seen from the motor side).  " if CW else
-                           "Fan turning the other way (clockwise seen from the motor side).  ")
-             + "Slice through the axis, air goes down the page.\nGrey: the wall with the 9 in opening, and the hub.  "
-             "Lines: the air's path.", fontsize=12, color="#444", va="top", linespacing=1.5)
+    fig.text(0.03, 0.965, "Where the air goes" + ("" if CW else " (other direction)"), fontsize=19, fontweight="bold",
+             va="top")
     out = os.path.join(OUTD, "where_the_air_goes.png" if CW else "where_the_air_goes_other_direction.png")
     fig.savefig(out, facecolor="white"); print("wrote", out)
 

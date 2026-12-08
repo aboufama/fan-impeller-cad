@@ -78,9 +78,9 @@ def main():
     json.dump(res, open(os.path.join(OUTD, f"airflow_results{TAG}.json"), "w"), indent=1)
     runs = [r for r in RUNS if r[0] in res]
 
-    fig = plt.figure(figsize=(15, 7.4), dpi=130)
+    fig = plt.figure(figsize=(15, 6.9), dpi=130)
     n = len(runs)
-    gs = fig.add_gridspec(n, 2, width_ratios=[1.0, 1.25], wspace=0.04, hspace=0.25, left=0.16, right=0.97, top=0.77 if CW else 0.80, bottom=0.11)
+    gs = fig.add_gridspec(n, 2, width_ratios=[1.0, 1.25], wspace=0.04, hspace=0.25, left=0.16, right=0.97, top=0.86, bottom=0.11)
     xmax = max(r["cfm"] for r in res.values()) * 1.45
     secs = [section(stl, R_SHOW) for key, name, col, stl, run in runs]
     Lmax = max(sc[1] for sc in secs)
@@ -107,10 +107,8 @@ def main():
         if i == 0:
             ax.set_title(f"Blade cut at mid-span (r = {R_SHOW:g} mm)", loc="left", fontsize=12, color="#555")
             bx.set_title("Airflow", loc="left", fontsize=12, color="#555")
-    fig.text(0.03, 0.965, "Airflow: our blade vs normal airfoil blades", fontsize=19, fontweight="bold", va="top")
-    fig.text(0.03, 0.915, ("Fan turning the way the real one does (counter-clockwise seen from the motor side).\n" if CW else "")
-             + "Same outline, chord and pitch; only the cross-section changes.  "
-             "OpenFOAM, 1250 rpm, 9 in opening.", fontsize=12, color="#444", va="top", linespacing=1.5)
+    fig.text(0.03, 0.965, "Airflow: our blade vs NACA blades" + ("" if CW else " (other direction)"), fontsize=19,
+             fontweight="bold", va="top")
     fig.savefig(os.path.join(OUTD, f"airflow_vs_naca{TAG}.png"), facecolor="white")
     print("wrote", os.path.join(OUTD, f"airflow_vs_naca{TAG}.png"))
 

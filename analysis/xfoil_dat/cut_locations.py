@@ -84,14 +84,10 @@ views = {
 }
 order = ["1|2", "2|3", "3|4", "4|5", "5|6", "6|7", "root"]          # tip to hub
 CUT = {c["cut"]: c for c in CUTS}
-fig = plt.figure(figsize=(15, 11.6))
+fig = plt.figure(figsize=(15, 11.0))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.43], hspace=0.10, wspace=0.03,
-                      left=0.02, right=0.98, top=0.87, bottom=0.02)
-fig.text(0.02, 0.982, "Where the seven CAD sections (.dat files) are cut from the blade", fontsize=19,
-         weight="bold", va="top")
-fig.text(0.02, 0.942, "Each orange loop is the exact outline of the CAD blade in one saw-cut plane. The .dat files in "
-         "cad_asbuilt_roundTE/ are these loops, scaled to chord = 1.\nNumbers 1-7 are the strips between the cuts "
-         "(1 = tip cap, 7 = root piece). One blade shown; all six are identical.", fontsize=12, color="#333", va="top")
+                      left=0.02, right=0.98, top=0.915, bottom=0.02)
+fig.text(0.02, 0.982, "Where the seven sections are cut", fontsize=19, weight="bold", va="top")
 for i, (key, ((R, t), f, S)) in enumerate(views.items()):
     img = rc.shade(model, R, t, f, S)[:, :, ::-1]
     cam = fv.Camera.for_size(f * S[1], S, R, t)
@@ -120,9 +116,7 @@ for i, (key, ((R, t), f, S)) in enumerate(views.items()):
             ax.text(p[0], p[1], "root cut" if cut == "root" else f"cut {cut}", rotation=-math.degrees(math.atan2(d[1], d[0])),
                     rotation_mode="anchor", ha="left", va="center", fontsize=11.5, weight="bold", color="#111",
                     bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=ORANGE, lw=1.1))
-    ax.set_title("Looking straight down the axis at the closed-hub (+Z) face" if key == "top"
-                 else "Angled view: each cut is a flat plane across the twisted blade",
-                 fontsize=13, loc="left", color="#222")
+    ax.set_title("Top view (closed hub face)" if key == "top" else "Angled view", fontsize=13, loc="left", color="#222")
 
 # ---------------- the sections at true size ----------------
 ax = fig.add_subplot(gs[1, :])
@@ -135,11 +129,10 @@ for k, cut in enumerate(order):
     ax.fill(X, Y, color=BLUE, alpha=0.18, lw=0); ax.plot(X, Y, color=BLUE, lw=1.6)
     ax.text(col * 70, -row * 24 + 7.5, ("root cut" if cut == "root" else f"cut {cut}") +
             f"   ({os.path.basename(c['file'])}, chord {c['chord_mm']:.1f} mm)", fontsize=11, color="#111")
-ax.text(3 * 70, -24 + 6, "All at the same mm scale.\nLeading edge (raised edge) at the left,\n"
-        "+Z (suction) face up, as in the .dat files.", fontsize=11, color="#333", va="top")
+ax.text(3 * 70, -24 + 6, "Leading edge on the left", fontsize=11, color="#333", va="top")
 ax.plot([3 * 70, 3 * 70 + 10], [-24 - 10, -24 - 10], color="#111", lw=2); ax.text(3 * 70 + 12, -24 - 10, "10 mm",
         va="center", fontsize=11)
 ax.set_aspect("equal"); ax.set_axis_off(); ax.set_xlim(-3, 4 * 70 - 5); ax.set_ylim(-24 - 14, 11)
-ax.set_title("The seven sections as they are in the .dat files (true size)", fontsize=13, loc="left", color="#222")
+ax.set_title("The seven sections (true size)", fontsize=13, loc="left", color="#222")
 fig.savefig(OUT, dpi=110, facecolor="white")
 print("wrote", OUT)

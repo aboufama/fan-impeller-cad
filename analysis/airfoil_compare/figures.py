@@ -26,13 +26,11 @@ OURS, NACA, GRID, INK = "#1d2330", "#257de0", "#e3e6ec", "#1d2330"
 P = json.load(open(os.path.join(HERE, "polars_cw.json" if CW else "polars.json")))
 NACA_XY = np.loadtxt(os.path.join(HERE, "dat", "naca4412.dat"), skiprows=1)
 THICK = {"6-7": "4.8 % thick, S-shaped camber", "4-5": "3.4 % thick, 7.4 % camber"}
-FIG = {"6-7": ("S-shaped blade section vs a normal airfoil", "Cut 6|7 near the hub", "s_cut_vs_naca4412.png"),
-       "4-5": ("Mid-blade section vs a normal airfoil", "Cut 4|5, middle of the blade", "midblade_cut_vs_naca4412.png")}
-DIR = ""
+FIG = {"6-7": ("Hub section (cut 6|7) vs NACA 4412 (other direction)", "s_cut_vs_naca4412.png"),
+       "4-5": ("Mid-blade section (cut 4|5) vs NACA 4412 (other direction)", "midblade_cut_vs_naca4412.png")}
 if CW:
     THICK = {"6-7": "4.8 % thick, S-shaped camber", "4-5": "3.4 % thick, curve reversed"}
-    FIG = {k: (t, sub, f.replace(".png", "_real_direction.png")) for k, (t, sub, f) in FIG.items()}
-    DIR = "Fan turning the way the real one does (counter-clockwise seen from the motor side).\n"
+    FIG = {k: (t.replace(" (other direction)", ""), f.replace(".png", "_real_direction.png")) for k, (t, f) in FIG.items()}
 
 
 def polar(key):
@@ -47,12 +45,12 @@ def style(ax):
 
 
 def figure(cut):
-    title, sub, fname = FIG[cut]
+    title, fname = FIG[cut]
     c = dict(P["cuts"][cut], thick=THICK[cut]); chord, re_ = c["chord_mm"], c["re"]
     ours_xy = np.loadtxt(os.path.join(DAT, f"cut_{cut}.dat"), skiprows=1)
     A = {"ours": polar(f"cut_{cut}"), "naca": polar(f"naca4412_{cut}")}
-    fig = plt.figure(figsize=(15, 9.4), dpi=130)
-    gs = fig.add_gridspec(2, 3, height_ratios=[0.62, 1.0], hspace=0.38, wspace=0.26, left=0.06, right=0.98, top=0.83 if CW else 0.86, bottom=0.08)
+    fig = plt.figure(figsize=(15, 9.0), dpi=130)
+    gs = fig.add_gridspec(2, 3, height_ratios=[0.62, 1.0], hspace=0.38, wspace=0.26, left=0.06, right=0.98, top=0.90, bottom=0.08)
     # shapes, true size, one above the other
     ax = fig.add_subplot(gs[0, :])
     dy = 0.30 * chord
@@ -93,8 +91,6 @@ def figure(cut):
                 ax.plot([], [], color=col, lw=2.2, label=lab)
             ax.legend(frameon=False, loc="upper left", fontsize=11.5)
     fig.text(0.06, 0.975, title, fontsize=19, fontweight="bold", va="top")
-    fig.text(0.06, 0.935, f"{DIR}{sub}.  XFOIL at the fan's Reynolds number ({re_:,.0f}), same chord for both.", fontsize=12.5, linespacing=1.5,
-             color="#444", va="top")
     fig.savefig(os.path.join(OUT, fname), facecolor="white")
     plt.close(fig)
     res = {}

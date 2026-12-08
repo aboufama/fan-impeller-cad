@@ -69,27 +69,19 @@ left, right_ax = 0.055, 0.715          # axes span in figure fraction
 ax_w_in = (right_ax - left) * fig_w
 ax_h_in = ax_w_in * (YL[1] - YL[0]) / (XL[1] - XL[0])
 row_in = ax_h_in + 0.62                 # axes + title + gap
-top_in = 1.55                           # header
+top_in = 0.95                           # header
 bot_in = 0.45                           # x label
 fig_h = top_in + 7 * row_in + bot_in
 
 fig = plt.figure(figsize=(fig_w, fig_h))
 fig.patch.set_facecolor("white")
 
-fig.text(left, 1 - 0.30 / fig_h, "Blade sections at the seven saw cuts: CAD files and photo traces",
+fig.text(left, 1 - 0.30 / fig_h, "Blade sections at the seven saw cuts: CAD vs photos",
          fontsize=15, fontweight="bold", color=INK, va="top")
-fig.text(left, 1 - 0.68 / fig_h,
-         "Each outline as its .dat file has it: chord = 1, leading edge (the raised, high-z edge) on the left, "
-         "suction (+Z) face up, equal x and y scale.",
-         fontsize=10, color=INK2, va="top")
-fig.text(left, 1 - 0.93 / fig_h,
-         "Photo outlines cover only the visible chord (x = 0 is where the fingers held the strip) and end in a "
-         "blunt base. Hub at the top, tip at the bottom.",
-         fontsize=10, color=INK2, va="top")
-fig.legend(handles=[Line2D([], [], color=BLUE, lw=2.0, label="CAD, sharp trailing edge (the XFOIL file)"),
-                    Line2D([], [], color=GREY_LINE, lw=1.0, label="CAD as built, rounded trailing edge"),
-                    Line2D([], [], color=DARK, lw=1.5, ls=(0, (5, 2.5)), label="photo trace (named at the right)")],
-           loc="upper left", bbox_to_anchor=(left - 0.006, 1 - 1.13 / fig_h), ncol=3, frameon=False, fontsize=9.5,
+fig.legend(handles=[Line2D([], [], color=BLUE, lw=2.0, label="CAD (XFOIL file)"),
+                    Line2D([], [], color=GREY_LINE, lw=1.0, label="CAD, rounded trailing edge"),
+                    Line2D([], [], color=DARK, lw=1.5, ls=(0, (5, 2.5)), label="photo trace")],
+           loc="upper left", bbox_to_anchor=(left - 0.006, 1 - 0.62 / fig_h), ncol=3, frameon=False, fontsize=9.5,
            handlelength=3.2, columnspacing=1.8, borderaxespad=0.0)
 
 for i, cut in enumerate(order):

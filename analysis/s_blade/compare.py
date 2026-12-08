@@ -102,7 +102,7 @@ def main():
 
     ks = [r[0] for r in RUNS if r[0] in data]
     fig = plt.figure(figsize=(15, 11.5), dpi=130)
-    gs = fig.add_gridspec(2, 3, height_ratios=[1.25, 1.0], hspace=0.28, wspace=0.22)
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.25, 1.0], hspace=0.28, wspace=0.22, top=0.915)
     vmax = max(np.nanpercentile(data[k]["mer"][2], 99.5) for k in ks)
     for j, (k, name, col, run) in enumerate(RUNS):
         ax = fig.add_subplot(gs[0, j])
@@ -117,11 +117,11 @@ def main():
         ax.set_title(f"{name}:  {res[k]['cfm']:.0f} CFM", loc="left", fontsize=14, fontweight="bold", color=col)
         ax.set_xlabel("radius, mm", color="#444"); ax.tick_params(colors="#555", labelsize=9)
         if j == 0:
-            ax.set_ylabel(("z, mm" if not CW else "z, mm, flipped") + "  (air goes down)", color="#444")
+            ax.set_ylabel("z, mm  (air goes down)", color="#444")
         for s in ax.spines.values():
             s.set_color("#c9ced8")
-    cax = fig.add_axes([0.915, 0.555, 0.01, 0.32]); cb = fig.colorbar(im, cax=cax)
-    cb.set_label("swirl speed, m/s (how fast the air spins around the axis)", color="#444"); cb.outline.set_edgecolor("#c9ced8")
+    cax = fig.add_axes([0.915, 0.575, 0.01, 0.32]); cb = fig.colorbar(im, cax=cax)
+    cb.set_label("swirl speed, m/s", color="#444"); cb.outline.set_edgecolor("#c9ced8")
     # profiles just past the opening
     for j, (idx, lab) in enumerate([(2, "swirl speed, m/s"), (1, "axial speed, m/s")]):
         ax = fig.add_subplot(gs[1, j])
@@ -130,10 +130,9 @@ def main():
                 rc, va, vt, *_ = data[k]["ex"]
                 ax.plot(rc * 1e3, data[k]["ex"][idx], color=col, lw=2.6 if k == "1.00" else 2.0, label=name)
         ax.axvspan(0, 39.6, color="#eef1f5", lw=0); ax.axvline(105.4, color="#9aa1aa", lw=1, ls="--")
-        ax.text(106.5, ax.get_ylim()[1] * 0.92 if j == 0 else 0.2, "blade tip", fontsize=9, color="#666")
+        ax.text(106.5, ax.get_ylim()[1] * 0.92, "blade tip", fontsize=9, color="#666")
         ax.set_xlim(0, 125); ax.grid(color="#e3e6ec"); ax.set_xlabel("radius, mm", color="#444")
-        ax.set_title(("Swirl" if j == 0 else "Axial speed") + f" just past the opening (z = {1e3 * ZEXIT:+.0f} mm)".replace("-", "−"),
-                     loc="left", fontsize=12.5)
+        ax.set_title(("Swirl" if j == 0 else "Axial speed") + " just past the opening", loc="left", fontsize=12.5)
         ax.set_ylabel(lab, color="#444"); ax.tick_params(colors="#555", labelsize=9)
         for s in ax.spines.values():
             s.set_color("#c9ced8")
@@ -141,12 +140,12 @@ def main():
             ax.legend(frameon=False, fontsize=10.5, loc="upper left")
     # numbers
     ax = fig.add_subplot(gs[1, 2]); ax.set_axis_off()
-    rows = [("Airflow", "cfm", "{:.0f}"), ("Thrust, N", "thrust_N", "{:.2f}"), ("Motor power, W", "shaft_power_W", "{:.2f}"),
+    rows = [("Airflow, CFM", "cfm", "{:.0f}"), ("Thrust, N", "thrust_N", "{:.2f}"), ("Motor power, W", "shaft_power_W", "{:.2f}"),
             ("Swirl angle at exit", "exit_swirl_angle_deg", "{:.0f}°"), ("Swirl angle 0.1 m out", "swirl_angle_0p1m_deg", "{:.0f}°"),
             ("Swirl ÷ axial speed", None, None)]
     if CW:      # turning this way the air spreads sideways: 0.1 m out there is little or no forward flow to measure
         rows = [r for r in rows if r[1] != "swirl_angle_0p1m_deg"]
-    ax.text(0.0, 1.0, "Per impeller, 1250 rpm, 9 in ring (airflow in CFM)", fontsize=12.5, va="top", transform=ax.transAxes)
+    ax.text(0.0, 1.0, "Per impeller", fontsize=12.5, va="top", transform=ax.transAxes)
     xs = [0.62, 0.79, 0.96]
     for c, (k, name, col, run) in enumerate(RUNS):
         ax.text(xs[c], 0.88, name.replace("Way less S", "Less S").replace("Way more S", "More S"), color=col, fontweight="bold", ha="center", va="top",
@@ -160,12 +159,8 @@ def main():
             v = (fmt.format(res[k][key]) if key else f"{res[k]['exit_swirl_speed_flux_weighted_ms'] / res[k]['exit_axial_speed_flux_weighted_ms']:.2f}")
             ax.text(xs[c], y, v, fontsize=11.5, ha="center", va="center", transform=ax.transAxes,
                     fontweight="bold" if k == "1.00" else "normal", color="#111")
-    fig.text(0.012, 0.985, "What the S does to the air: same fan, same speed, only the blade camber changed", fontsize=17,
+    fig.text(0.012, 0.985, "What the S does to the air" + ("" if CW else " (other direction)"), fontsize=17,
              fontweight="bold", va="top")
-    fig.text(0.012, 0.957, ("Fan turning the way the real one does (counter-clockwise seen from the motor side).\n" if CW else "")
-             + "OpenFOAM, one impeller at 1250 rpm in a 9 in opening.  Top: swirl speed on a slice through the axis "
-             "(the blades sit in the orange/black band).  Swirl angle = how far the air leaving the fan is turned from straight.",
-             fontsize=11, color="#444", va="top", linespacing=1.5)
     fig.savefig(os.path.join(OUTD, f"swirl_comparison{TAG}.png"), bbox_inches="tight", facecolor="white")
     print("wrote", os.path.join(OUTD, f"swirl_comparison{TAG}.png"))
 
